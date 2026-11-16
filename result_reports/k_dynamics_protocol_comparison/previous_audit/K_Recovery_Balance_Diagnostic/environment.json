@@ -1,0 +1,16 @@
+{
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "packages": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "matplotlib": "3.10.8",
+    "PyMuPDF": "1.26.7",
+    "pytest": "9.0.2"
+  },
+  "source_archive_sha256": "1315bc95966970d58f45634b9f4a03df08c607c6c9711bebb16faadc9d5c9a63",
+  "upstream_archive_and_manuscript_modified": false,
+  "completed_main_diagnostic_runs": 52,
+  "completed_tighter_or_independent_trajectory_checks": 7,
+  "tests_passed": 10
+}

@@ -1,0 +1,7 @@
+family,DH,VH
+alphaS_x_Pkgap,1.0,0.125
+alphaS_x_Pkgap_x_T50,1.0,0.25
+alphaS_x_Pkgap_x_kappa,1.0,0.125
+rhoAlpha_x_Pkgap,1.0,0.125
+rhoAlpha_x_Pkgap_x_T50,1.0,0.25
+rhoAlpha_x_Pkgap_x_kappa,1.0,0.125

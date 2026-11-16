@@ -1,0 +1,2 @@
+Condition,ZT,DateCode,Region,ProtocolID,StimOnset_s,Reason
+Control,3,230925,DH,100Hz_1s,5,Example date/protocol-specific onset

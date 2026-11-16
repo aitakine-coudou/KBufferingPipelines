@@ -1,0 +1,62 @@
+[
+  {
+    "mapping": {
+      "abstain": "bootstrap_profile_abstain",
+      "classifier": "classifier",
+      "point": "operator_point_id",
+      "prob": "bootstrap_expected_region_probability",
+      "q": "target_condition",
+      "q05": "bootstrap_profile_margin_q05",
+      "sid": "source_configuration_id",
+      "weighting": "profile_weighting"
+    },
+    "n_equal_weight_rows": 1120,
+    "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/tables/stage33_ds_BARIUM_zero_sweep_bootstrap_source_profiles.csv",
+    "status": "AVAILABLE"
+  },
+  {
+    "mapping": {
+      "abstain": "bootstrap_profile_abstain",
+      "classifier": "classifier",
+      "point": "operator_point_id",
+      "prob": "bootstrap_expected_region_probability",
+      "q": "target_condition",
+      "q05": "bootstrap_profile_margin_q05",
+      "sid": "source_configuration_id",
+      "weighting": "profile_weighting"
+    },
+    "n_equal_weight_rows": 840,
+    "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/tables/stage33_ds_MFA_sensitivity_ray_bootstrap_source_profiles.csv",
+    "status": "AVAILABLE"
+  },
+  {
+    "mapping": {
+      "abstain": "bootstrap_profile_abstain",
+      "classifier": "classifier",
+      "point": "operator_point_id",
+      "prob": "bootstrap_expected_region_probability",
+      "q": "target_condition",
+      "q05": "bootstrap_profile_margin_q05",
+      "sid": "source_configuration_id",
+      "weighting": "profile_weighting"
+    },
+    "n_equal_weight_rows": 656,
+    "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/tables/stage33_ds_bootstrap_candidate_bootstrap_source_profiles.csv",
+    "status": "AVAILABLE"
+  },
+  {
+    "mapping": {
+      "abstain": "bootstrap_profile_abstain",
+      "classifier": "classifier",
+      "point": "operator_point_id",
+      "prob": "bootstrap_expected_region_probability",
+      "q": "target_condition",
+      "q05": "bootstrap_profile_margin_q05",
+      "sid": "source_configuration_id",
+      "weighting": "profile_weighting"
+    },
+    "n_equal_weight_rows": 40,
+    "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/tables/stage33_ds_exact_old_MFA_bootstrap_source_profiles.csv",
+    "status": "AVAILABLE"
+  }
+]

@@ -1,0 +1,13 @@
+{'test': 'Radau_tighter_sampling', 'record_id': 'D1_pulse_B15_eps0.1_tauinf', 'max_Ko_difference_mM': 2.2638954888520857e-07, 'rise_interval_difference_s': -0.0006693154115069433, 'decay_interval_difference_s': 0.01793818523541546}
+{'test': 'Radau_tighter_sampling', 'record_id': 'D1_pulse_B15_eps0.1_tau7200', 'max_Ko_difference_mM': 2.2645642161478463e-07, 'rise_interval_difference_s': -0.0006693310774750216, 'decay_interval_difference_s': 0.017938536674940053}
+{'test': 'Radau_tighter_sampling', 'record_id': 'D2_pulse_B15_eps0.1_tauinf', 'max_Ko_difference_mM': 1.9252495064847608e-07, 'rise_interval_difference_s': -0.0006056904109712491, 'decay_interval_difference_s': 0.013282219945430995}
+{'test': 'Radau_tighter_sampling', 'record_id': 'D2_pulse_B15_eps0.1_tau7200', 'max_Ko_difference_mM': 1.925244417222416e-07, 'rise_interval_difference_s': -0.0006056947565875603, 'decay_interval_difference_s': 0.013282297166941959}
+{'test': 'Radau_tighter_sampling', 'record_id': 'D3_pulse_B15_eps0.1_tauinf', 'max_Ko_difference_mM': 9.085902163974424e-08, 'rise_interval_difference_s': -2.2612481764383574e-05, 'decay_interval_difference_s': -0.001334048349079353}
+{'test': 'Radau_tighter_sampling', 'record_id': 'D3_pulse_B15_eps0.1_tau7200', 'max_Ko_difference_mM': 9.08590696013789e-08, 'rise_interval_difference_s': -2.261255566793352e-05, 'decay_interval_difference_s': -0.0013340484067114744}
+{'test': 'Radau_tighter_sampling', 'record_id': 'V1_pulse_B15_eps0.1_tauinf', 'max_Ko_difference_mM': 9.983104565236545e-08, 'rise_interval_difference_s': -0.00011446400213710461, 'decay_interval_difference_s': 6.678647628888257e-05}
+{'test': 'Radau_tighter_sampling', 'record_id': 'V1_pulse_B15_eps0.1_tau7200', 'max_Ko_difference_mM': 3.625700113474295e-07, 'rise_interval_difference_s': -0.00011393873243381591, 'decay_interval_difference_s': 6.665250782589283e-05}
+{'test': 'literal_original_G_coordinates', 'record_id': 'D1_pulse_B15_eps0.1_tauinf', 'max_Ko_difference_mM': 2.314498175337576e-07}
+{'test': 'literal_original_G_coordinates', 'record_id': 'D2_pulse_B15_eps0.1_tauinf', 'max_Ko_difference_mM': 1.899883343980946e-07}
+{'test': 'literal_original_G_coordinates', 'record_id': 'D3_pulse_B15_eps0.1_tauinf', 'max_Ko_difference_mM': 8.960191522078276e-08}
+{'test': 'literal_original_G_coordinates', 'record_id': 'V1_pulse_B15_eps0.1_tauinf', 'max_Ko_difference_mM': 1.0007035289305577e-07}
+DONE 39

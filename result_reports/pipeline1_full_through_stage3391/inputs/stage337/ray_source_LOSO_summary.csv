@@ -1,0 +1,21 @@
+condition,lane,hypothesis,phenotype,n_sources,held_6of6_fraction,mean_accepted_current_count,procedure_mean_delta_peak,interpretation
+MFA,predictive,H0,DH,12,0.8333333333333334,5.666666666666667,0.010801684942217733,Fold-reselected procedure; not one frozen operator; not new biological evidence.
+MFA,predictive,H0,VH,8,0.125,5.0,-2.450992232029745e-08,Fold-reselected procedure; not one frozen operator; not new biological evidence.
+MFA,predictive,H1_ORDERED_SAMPLED_APPROXIMATE,DH,12,0.8333333333333334,5.666666666666667,0.010801684942217733,Fold-reselected procedure; not one frozen operator; not new biological evidence.
+MFA,predictive,H1_ORDERED_SAMPLED_APPROXIMATE,VH,8,0.125,5.0,-2.450992232029745e-08,Fold-reselected procedure; not one frozen operator; not new biological evidence.
+MFA,predictive,H1_SAMPLED_APPROXIMATE,DH,12,0.8333333333333334,5.666666666666667,0.010801684942217733,Fold-reselected procedure; not one frozen operator; not new biological evidence.
+MFA,predictive,H1_SAMPLED_APPROXIMATE,VH,8,0.125,4.875,0.007349800792522774,Fold-reselected procedure; not one frozen operator; not new biological evidence.
+MFA,predictive,H2,DH,12,0.8333333333333334,5.666666666666667,0.010801684942217733,Fold-reselected procedure; not one frozen operator; not new biological evidence.
+MFA,predictive,H2,VH,8,0.125,4.875,0.007349800792522774,Fold-reselected procedure; not one frozen operator; not new biological evidence.
+MFA,predictive,H3,DH,12,0.8333333333333334,5.666666666666667,0.010801684942217733,Fold-reselected procedure; not one frozen operator; not new biological evidence.
+MFA,predictive,H3,VH,8,0.125,4.875,0.007349800792522774,Fold-reselected procedure; not one frozen operator; not new biological evidence.
+MFA,strict,H0,DH,12,0.5833333333333334,5.416666666666667,0.030862626794002358,Fold-reselected procedure; not one frozen operator; not new biological evidence.
+MFA,strict,H0,VH,8,0.0,0.0,-0.02512531445785159,Fold-reselected procedure; not one frozen operator; not new biological evidence.
+MFA,strict,H1_ORDERED_SAMPLED_APPROXIMATE,DH,12,0.5833333333333334,5.416666666666667,0.030862626794002358,Fold-reselected procedure; not one frozen operator; not new biological evidence.
+MFA,strict,H1_ORDERED_SAMPLED_APPROXIMATE,VH,8,0.0,0.0,-2.450992232029745e-08,Fold-reselected procedure; not one frozen operator; not new biological evidence.
+MFA,strict,H1_SAMPLED_APPROXIMATE,DH,12,0.5833333333333334,5.416666666666667,0.030862626794002358,Fold-reselected procedure; not one frozen operator; not new biological evidence.
+MFA,strict,H1_SAMPLED_APPROXIMATE,VH,8,0.0,0.0,-2.450992232029745e-08,Fold-reselected procedure; not one frozen operator; not new biological evidence.
+MFA,strict,H2,DH,12,0.5833333333333334,5.416666666666667,0.030862626794002358,Fold-reselected procedure; not one frozen operator; not new biological evidence.
+MFA,strict,H2,VH,8,0.0,0.0,-2.450992232029745e-08,Fold-reselected procedure; not one frozen operator; not new biological evidence.
+MFA,strict,H3,DH,12,0.5833333333333334,5.416666666666667,0.030862626794002358,Fold-reselected procedure; not one frozen operator; not new biological evidence.
+MFA,strict,H3,VH,8,0.0,0.0,-2.450992232029745e-08,Fold-reselected procedure; not one frozen operator; not new biological evidence.

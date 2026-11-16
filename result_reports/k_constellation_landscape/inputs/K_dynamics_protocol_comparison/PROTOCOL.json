@@ -1,0 +1,39 @@
+{
+  "inference": "timing-matched model INPUT SENSITIVITY; no tissue concentration fit",
+  "experimental_anchor": "Kiani et al. Glia 2026, Methods 2.3: selected 10 Hz, 30 s train",
+  "not_available": "Complete Kabeer train-duration catalogue and raw calibrated recordings are not in the handoff.",
+  "prep_s": 20,
+  "on_s": 30,
+  "post_s": 150,
+  "baseline_reservoir_mM": 4.8,
+  "bath_grid_mM": [
+    5,
+    10,
+    15,
+    20,
+    25
+  ],
+  "exchange_grid_per_s": [
+    1,
+    0.1,
+    0.03,
+    0.003
+  ],
+  "formulations": {
+    "cumulative": {
+      "lambda_per_s": 0
+    },
+    "generic_300s": {
+      "lambda_per_s": 0.0033333333333333335
+    },
+    "generic_7200s": {
+      "lambda_per_s": 0.0001388888888888889
+    }
+  },
+  "native_time_unit": "ms",
+  "parameter_changes": "external source only plus named lambda; all intrinsic parameters frozen",
+  "source_shapes": "rectangular default; equal-dose front/back loading are explicit 10 s envelope sensitivities, not observed neuronal flux",
+  "record_dt_ms": 100,
+  "recording_interval_not_solver_step": true,
+  "metric_note": "Exact scalar names from handoff; declared interpolation and fit conventions in metrics.py; not the missing original extractor."
+}

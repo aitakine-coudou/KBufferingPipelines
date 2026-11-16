@@ -1,0 +1,28 @@
+{
+  "Before": {
+    "state_comparisons_with_superiority.csv": "c300e19459b7f847aa1a9ac46b2602ba488861eeb29ccf90576e7b932b52a9a6",
+    "existing_paired_direction_counts.csv": "c4850f617d653bf2ce79076ce5a5512cbc836b89a0f4c1f5878ab1781d779d49",
+    "new_paired_regional_comparisons.csv": "82a1a0332545a3729d870f87ddeea2a60a351254cb4d1a0b4c4728d2e3b82a3b",
+    "paired_ef_component_identity_checks.csv": "6524f5b263e43c7851d2770b580817b396c3c2d308c2c989a3a828c3d62992b9",
+    "new_directional_contrasts.csv": "43283ac53136492bd09b6baf7bcca77702a35ef275dc3a9142691da2738e1da4",
+    "animal_metrics.csv": "e0fb0618403795404970f5df6139fc6c2440115bb024e692fb2d694acfd43696",
+    "control_zt3_summary.csv": "c636a90cabdf00c305ee8ac18c304e9275a01fa1ca913146e627d07063759393",
+    "ef_trial_identity_checks.csv": "48ce562121b0b8f9e0c4d6f9ac8770152a3385654024cd32f488c7a133a14b3b",
+    "existing_requested_contrasts_verbatim.csv": "fc61dd6b1d82bb742ecde4c977fd9fe89b602d416aeaecba9f50628d42c91b51"
+  },
+  "After": {
+    "state_comparisons_with_superiority.csv": "c300e19459b7f847aa1a9ac46b2602ba488861eeb29ccf90576e7b932b52a9a6",
+    "existing_paired_direction_counts.csv": "c4850f617d653bf2ce79076ce5a5512cbc836b89a0f4c1f5878ab1781d779d49",
+    "new_paired_regional_comparisons.csv": "82a1a0332545a3729d870f87ddeea2a60a351254cb4d1a0b4c4728d2e3b82a3b",
+    "paired_ef_component_identity_checks.csv": "6524f5b263e43c7851d2770b580817b396c3c2d308c2c989a3a828c3d62992b9",
+    "new_directional_contrasts.csv": "43283ac53136492bd09b6baf7bcca77702a35ef275dc3a9142691da2738e1da4",
+    "animal_metrics.csv": "e0fb0618403795404970f5df6139fc6c2440115bb024e692fb2d694acfd43696",
+    "control_zt3_summary.csv": "c636a90cabdf00c305ee8ac18c304e9275a01fa1ca913146e627d07063759393",
+    "ef_trial_identity_checks.csv": "48ce562121b0b8f9e0c4d6f9ac8770152a3385654024cd32f488c7a133a14b3b",
+    "existing_requested_contrasts_verbatim.csv": "fc61dd6b1d82bb742ecde4c977fd9fe89b602d416aeaecba9f50628d42c91b51"
+  },
+  "AllNineStatisticalCSVFilesByteIdentical": true,
+  "Differences": [],
+  "TestsPassed": 14,
+  "UpdatedInferenceScriptSHA256": "cabf915613748cbff6f1666b58e1c417ee539857f9bff538b9df8075c2e44c1e"
+}

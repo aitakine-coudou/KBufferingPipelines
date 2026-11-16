@@ -1,0 +1,8 @@
+{
+  "n_accepted_configs": 2496,
+  "n_equilibrium_configs_attempted": 100,
+  "n_virtual_rows": 6183,
+  "n_alignment_rows": 96,
+  "map_grid": 20,
+  "sim_dt_ms": 5.0
+}

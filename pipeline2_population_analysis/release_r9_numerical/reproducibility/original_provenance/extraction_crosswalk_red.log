@@ -1,0 +1,20 @@
+.....FF                                                                  [100%]
+=================================== FAILURES ===================================
+_________________ test_unique_history_output_folder_relocation _________________
+
+    def test_unique_history_output_folder_relocation():
+>       from extract_population_r9 import resolve_history_output
+E       ImportError: cannot import name 'resolve_history_output' from 'extract_population_r9' (/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/extract_population_r9.py)
+
+pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_population_extraction_r9.py:56: ImportError
+________________ test_recursive_quoted_rename_channel_identity _________________
+
+    def test_recursive_quoted_rename_channel_identity():
+>       from extract_population_r9 import rename_imports
+E       ImportError: cannot import name 'rename_imports' from 'extract_population_r9' (/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/extract_population_r9.py)
+
+pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_population_extraction_r9.py:63: ImportError
+=========================== short test summary info ============================
+FAILED pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_population_extraction_r9.py::test_unique_history_output_folder_relocation
+FAILED pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_population_extraction_r9.py::test_recursive_quoted_rename_channel_identity
+2 failed, 5 passed in 1.20s

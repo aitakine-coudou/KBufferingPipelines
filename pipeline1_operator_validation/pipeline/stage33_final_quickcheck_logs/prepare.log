@@ -1,0 +1,22 @@
+{
+  "pipeline_version": "3.3.3-publication-orchestrated",
+  "stage2_read_only": true,
+  "stage3_read_only": true,
+  "stage31_32_read_only": true,
+  "config_digest": "b38fcfd005b9cc013a937b84bd5c401ce55de35a99b18da4549bac8caecaa246",
+  "implementation_signature": "c47fde4b48ce5eb2132b207eb34b03433b317bc6b42b65ff74ce3e86ac8f0d96",
+  "n_hashed_files": 56,
+  "n_robust_CONTROL": 1323,
+  "n_existing_stage31_sources": 266,
+  "n_existing_DH": 86,
+  "n_existing_VH": 180,
+  "gate_aware_DH_challenge_currents": [
+    150,
+    175
+  ],
+  "gate_aware_VH_low_currents": [
+    50,
+    75
+  ]
+}
+

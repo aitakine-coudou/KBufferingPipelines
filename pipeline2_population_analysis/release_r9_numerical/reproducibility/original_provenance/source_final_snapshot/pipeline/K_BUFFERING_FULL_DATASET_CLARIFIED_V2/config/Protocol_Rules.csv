@@ -1,0 +1,8 @@
+Rule,Value,Rationale
+PRIMARY_K_PROTOCOL_SET,2.5Hz_40s;5Hz_20s;10Hz_10s;10Hz_30s,Core K-load/challenge set; all low-frequency labels normalized to 2.5 Hz/40 s.
+PRIMARY_ROBUSTNESS_MIN_PROTOCOLS,3,"Three distinct valid loads are sufficient for an animal-region slope; report N points, protocols used, R2, and leave-one-protocol-out range."
+MIN_VALID_TRIALS_PER_PROTOCOL,1,One clean trial provides the animal-protocol estimate; two trials quantify technical repeatability and are not extra biological replicates.
+100HZ_K_POLICY,EXCLUDE_PRIMARY_K,100 Hz/1 s is principally a conditioning/LFP protocol; retain for LFP and separate K sensitivity only.
+BARIUM_POLICY,PRE_BARIUM_ONLY_PRIMARY,Use standard pre-barium protocol trials for the state/region disease analysis; post-barium responses are a separate perturbation dataset.
+SPONTANEOUS_ACTIVITY_POLICY,TRIAL_LEVEL_OVERLAP_QC,"Do not exclude an animal for spontaneous activity alone; exclude/flag a trial only when activity overlaps baseline, rise, peak, or recovery landmarks."
+MISSING_REGION_POLICY,NO_IMPUTATION,Single-region animals contribute to marginal regional summaries but not paired DH-VH contrasts.

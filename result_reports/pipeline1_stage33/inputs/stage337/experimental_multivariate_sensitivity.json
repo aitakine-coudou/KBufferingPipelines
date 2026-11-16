@@ -1,0 +1,110 @@
+{
+  "CONTROL_to_BARIUM": {
+    "bootstrap_distance_quantile": 3.84484357888987,
+    "condition_number": 275.38436730292375,
+    "covariance": [
+      [
+        0.20831222980882771,
+        0.2280543584143129,
+        0.19121427273597763
+      ],
+      [
+        0.2280543584143129,
+        5.553419060428238,
+        0.23592174566285598
+      ],
+      [
+        0.19121427273597763,
+        0.23592174566285598,
+        0.21465532496500944
+      ]
+    ],
+    "features": [
+      "peak_depolarization_mV",
+      "plateau_level_mV",
+      "stim_end_depolarization_mV"
+    ],
+    "interpretation": "bootstrap mean-contrast compatibility sensitivity, not individual-cell predictive region",
+    "mean": [
+      1.3159156614965988,
+      1.4238285444198757,
+      1.2695008843537412
+    ],
+    "n_valid_draws": 1859,
+    "quantile": 0.95,
+    "rank": 3,
+    "status": "AVAILABLE"
+  },
+  "CONTROL_to_MFA": {
+    "bootstrap_distance_quantile": 2.7582662384647705,
+    "condition_number": 207.15593139096086,
+    "covariance": [
+      [
+        0.1691366798616363,
+        0.09088886682107503,
+        0.16392927658549272
+      ],
+      [
+        0.09088886682107503,
+        0.21098601261295755,
+        0.10068013325350086
+      ],
+      [
+        0.16392927658549272,
+        0.10068013325350086,
+        0.1636572826615886
+      ]
+    ],
+    "features": [
+      "peak_depolarization_mV",
+      "plateau_level_mV",
+      "stim_end_depolarization_mV"
+    ],
+    "interpretation": "bootstrap mean-contrast compatibility sensitivity, not individual-cell predictive region",
+    "mean": [
+      1.1216395997278914,
+      1.458784271420289,
+      1.0249038435374147
+    ],
+    "n_valid_draws": 1859,
+    "quantile": 0.95,
+    "rank": 3,
+    "status": "AVAILABLE"
+  },
+  "MFA_to_BARIUM": {
+    "bootstrap_distance_quantile": 3.8509431164479855,
+    "condition_number": 270.9784231122118,
+    "covariance": [
+      [
+        0.32171442399856454,
+        0.24382884779739017,
+        0.2946791611109565
+      ],
+      [
+        0.24382884779739017,
+        5.6516833362943055,
+        0.2418500018226041
+      ],
+      [
+        0.2946791611109565,
+        0.2418500018226041,
+        0.3096539746665324
+      ]
+    ],
+    "features": [
+      "peak_depolarization_mV",
+      "plateau_level_mV",
+      "stim_end_depolarization_mV"
+    ],
+    "interpretation": "bootstrap mean-contrast compatibility sensitivity, not individual-cell predictive region",
+    "mean": [
+      0.19427606176870738,
+      -0.03495572700041327,
+      0.2445970408163265
+    ],
+    "n_valid_draws": 1859,
+    "quantile": 0.95,
+    "rank": 3,
+    "status": "AVAILABLE"
+  }
+}

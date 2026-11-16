@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/validate_population_r9.py", line 526, in <module>
+    main()
+  File "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/validate_population_r9.py", line 513, in main
+    result = validate(args.database, args.sources, args.policy, args.require_inference)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/validate_population_r9.py", line 494, in validate
+    result['ProtocolInference'] = inference_checks(database/'protocol_inference', a)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/validate_population_r9.py", line 464, in inference_checks
+    adjustment_error = max(adjustment_error, close(q.AdjustedP, expected, context='independent multiplicity adjustment'))
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/validate_population_r9.py", line 77, in close
+    assert np.allclose(a, b, rtol=rtol, atol=atol, equal_nan=True), f'{context}: numerical mismatch'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: independent multiplicity adjustment: numerical mismatch

@@ -1,0 +1,411 @@
+{
+  "config_sha256": "39eccfe4cdc96774987a7fcb9c9e56389e78ad513961632679d0799864950609",
+  "implementation_digest": "a330dac411dde14fdf467481fcd23617803c644c4fe5774904777e3bc73d5ad1",
+  "inputs": [
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/configs/stage33_local_realized_core.json",
+      "role": "base_config",
+      "sha256": "402af4c506e570474467b4ebd85e676ec63816d79cefcd7462e5a96f6c7734f9",
+      "size": 2169
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage2/tables/complete_kpump_features_by_cell_sweep.csv",
+      "role": "experiment",
+      "sha256": "ff1b20e472184829035e117c8f1e57a780c4b1de17a46d581122dc00f7d390aa",
+      "size": 142493
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage2/tables/complete_uncertainty_registry.pkl",
+      "role": "registry",
+      "sha256": "d2bfc31f538c7793a6187022ba580c5300b3f275fd7e7ffc0995b2685c250e85",
+      "size": 4359131
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/tables/stage33_realized_core_source_manifest.csv",
+      "role": "sources",
+      "sha256": "0c4832a730e5be1bbc59c408da6a86b5211c03c396c2b9a9e1e43e782f12ac42",
+      "size": 124649
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/tables/stage33_frozen_source_current_profiles.csv",
+      "role": "baseline",
+      "sha256": "3aa98fa6d8946257fbd82efa7b052a2478cc24bf277db46a898cd5a50e6ec0d7",
+      "size": 287129
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/source_scripts/astro_kpump_atf_analysis.py",
+      "role": "original_source_script",
+      "sha256": "5c22aa9b229b7cc24aad9d722f58ecb6ba691989c308d3fde133703af3b827b4",
+      "size": 200647
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_094b57c52570919be2c2631e.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "0051164da5e9850f1a25a424c488efeb47a6a6b533e4f9f26e550c0c6f4538d5",
+      "size": 42128351
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_09cb27920800ccae9889cf65.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "b5d8c41a7849fbc9ae3abc175559261eed5ffd31c8284e4f8d6f4e49c2744dc1",
+      "size": 41735142
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_09ebadc1776f280209606090.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "13f0bf9552db6cfa69d87e0ced1ff54cedeceb77afc7529274670afe15e4ee81",
+      "size": 40939635
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_0ae32026681a306becada478.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "9f00bd45f66373f62be2a788e1f20b4901800a35ad3784ee379408fb6ce69a0c",
+      "size": 41889034
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_0c6900227784cfbd37b686e7.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "9909d154a30e3c7bdb28a1b9244fa341ebbc71c0f836c839cd8d41402570f1b7",
+      "size": 42003063
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_10168deb0bec7df683afb209.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "2d7a5d8c916bd1b43570e6d005cdab9c9822a37a2a1badf2bd6f3a2d96601b2a",
+      "size": 41892644
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_10aa4186339d11ff98010638.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "c3ffa0e0cea23188a181ee5bd3bb4bb2ae3ca91ef67cef7cfd7d8e2b5c32ad9a",
+      "size": 42128195
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_11d9beb8c05d51a64f7fa2f0.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "16930d5746163d436bef6d94db0b28f952c023356ff7d9a40c39237052d0f33c",
+      "size": 41730587
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_1b6e32336b833d65de2c6603.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "1273e9a2e187380abc82d26585feed4562bce1e1ab1b6a027c91104ffe70fb22",
+      "size": 41896773
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_1bb776ec7fe4f28db285ab28.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "19fa77fbbfdf07c795a758ae42c9e3b378365af54745cf2a1073319dcc1d2f7c",
+      "size": 40657820
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_1cc84790f1c7ea545aa791a7.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "a42d978a9faaf44acb8f5dfb868915a1bed9822d708239d5f7251111c0a53096",
+      "size": 42005514
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_25229b7520f3731ee11d0ec8.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "41bca7b918b14379baf0aade483375e483f4c381c280e0f02a42f808baddf7a0",
+      "size": 42048088
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_264808163dd3683e69db29a2.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "b334ea7f7fd568df5d68d100b4e2330ab8c36149bba62f7eead52d337ae5e0c9",
+      "size": 41614960
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_2786c87471cdb9466994ee46.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "eb480c0e36d06843956f9de6634f3eab1bae10cfb310d04dec97b2f9c88fe672",
+      "size": 41622616
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_31a2f7325b7186174183605a.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "4c660b82e8663714267770df1a7f9a1ea44e9a6f59f3392a15a1e5bf98b57cff",
+      "size": 41896146
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_3240525b474ccc344fd50fda.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "23327b1a1b379b981e89127258cd567d5db2c24fb8e59b9752dd2582e2d174e8",
+      "size": 41743501
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_38b996601f295496d3cae236.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "f06785a25c5fa707f1a859b4a6d74e0a4ed47faa7dd6ffc59b77980b79d808da",
+      "size": 41742184
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_3a3bc160e0dc054487577b5f.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "12e530cf86653bd0e714411156b19e43e0effca27f53829feb17cbaf9925fc7a",
+      "size": 40823555
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_3b7729d1795c09722f76b201.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "d61823f73daac373a973f0eacc0ebc97e9d9b3453ad9c5f7ea900f8ccb78e568",
+      "size": 40942067
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_445eef776ca9a27d274758e9.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "035cba099dd0da953e8bbb74d3685e43d1d046386c040c71dd72fbec9b260150",
+      "size": 42004648
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_566703ae2abb0ec5529014d0.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "a4fba8df1c636558f3710a426000930de995ecf9247ef70ee26a1acb0db021f0",
+      "size": 40653514
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_5cc86d6cbd3a4f533c9557e4.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "0d25296af3dcc47909f37e051e35118de3896b10677c037d2856cb86e35d7576",
+      "size": 40825305
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_793ad6dd72e9dd76dd35f65d.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "09f43edd45a131a817b0c62a6b76291e3b9d35ddfb30302877d33acbb7d40a49",
+      "size": 41801026
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_8069fa5d8e49cf4244e7f915.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "a6078ddadce439fa788649f606e830222b56e63a31c1e9781524081be58e98bb",
+      "size": 41803547
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_8a54521406f0670c5a80487e.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "9fa18f0b9284a8b778f065a625aec890a25c62ae12dc0e2a6c28fba5a32657c3",
+      "size": 40806830
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_8d36eb7a94566e7d9f6ee612.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "5177a7bb3e78232959e1a07bd437986de51b30cfe1d76aeb8263158ef74afedb",
+      "size": 41899806
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_93646631df4b7f249ba60246.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "4c96bf2fc52d184a1966d706e76cec295aa4d45d6fc7fdc9d6ae0764018cf404",
+      "size": 40945715
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_9a6ca0366069a4078990363a.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "73d5cb3d38c05749963682bfc60aa783f8eafcdc89ecbd94aa031fc90067761d",
+      "size": 40813426
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_9ad95417259ec47369178e3c.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "936bc750ffceaa13ee388b34fc2bc5ba9123424f7cdcab666cbd86dabd2d9283",
+      "size": 40652284
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_9bb97c86c17923cb5d2e1ded.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "971e56424a6daa6aaaedeed3d6d236bea1139358731946669201a03c6d2676ce",
+      "size": 40653105
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_adea92ba4743721e93f8231e.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "fda0029dd94b49792344a1e8e041561dd97e714a80450334669b2345e623933b",
+      "size": 42047773
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_ae862122828b43aebb4be348.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "757d3342523910a97f5299256fb8c698a7d1edd044a9b60ae235db49f42c55d2",
+      "size": 40828398
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_b4c9c9ee0473ea6b8c25c2eb.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "f09a0085450663f9d920c56405909451964b7ce6992f3ba332fac10580b0a2e9",
+      "size": 42118753
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_b5df53551510d09f8e9e3c26.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "6176f88a714553cd49a91688f1d0abcc6879aa9f2aadef5d64dc4b23458cdf67",
+      "size": 40817684
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_b7d46f4fe168c01dfa53d467.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "1eb3da244c13a88afb4d263819ad405a1393aa02d1a606de298d7f376b7f886d",
+      "size": 40944943
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_b81162308a9e56878ffe9776.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "6e514fd59956bb8c3a003b78581edb7027edd0504f01a0326908ca5e4e6a4089",
+      "size": 42007012
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_baaa462a336af5d9a57acd90.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "04cf5a35fa14e97bc5b6ee0ddbcd1f3d61462465cf181979c0813d16bc7311be",
+      "size": 41811120
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_be2bb0312d0bc59bdea18828.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "7168a22187a5df2c8418eeb8642fbff60fc9af4a9d9e570df52fc3a3300fbbb6",
+      "size": 42042063
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_c39b87ab971f03b7858d976c.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "e0d3bdbf43d2414db7e5e9d3266c8c5b2d04c7bdc0feedf61af1288233f98b22",
+      "size": 41615418
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_c3f604b28453eff27dc0ed3e.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "432e7823099db12382bb8936589a142fb8c307475d1f334ceedf0c8dd069727c",
+      "size": 40819475
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_c53dca8dbfb869761cfe8583.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "9ebfbd2793207878cdb393d7adde5a6b67d61718acd54007df106b30426e82ce",
+      "size": 41900482
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_ca9298a3590b2973e018730c.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "0b1690fe9b982f52114d8e1dfeb3f0f478de563c393903293c5cf2b2f6b312e0",
+      "size": 41807163
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_d05edc7e16d963905a4ac9c9.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "5ee04cab8c845eaf562eb90e5554cd2feaf8d68ef0adad8b669ef2b89aad3d0f",
+      "size": 40812581
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_d4c4625a15dafba2d1105510.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "49cd38036575ea8c305e845b47d1b6c188512aec9a0e2f40a856dffaf0fd8465",
+      "size": 41896366
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_d8784fe370542e9530a536da.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "cb9ab503a8aabe693abc16d45cc301020a2cca9be4a82149cf2a9c77c9b9700e",
+      "size": 42118125
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_dadfe0d0cd7394afb6b50b08.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "7e579b03e7075c41c141b2edb2c6fbb3312f32bedae146429cdc5d5f4debe1fd",
+      "size": 42048760
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_e8d00844308d2505130e676c.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "9ab35602eaa2b0a64f709997966d51d1b47eed53acb30f822b1453cd7e7bfc28",
+      "size": 41886073
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263/job_fe7ed382756a1aad3028b776.csv.gz",
+      "role": "predictions:convergence",
+      "sha256": "2e8271da1d47f5bc0b57368bae48442352d5aae66cf0b247293c86d2af9da49f",
+      "size": 41614804
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/tables/stage33_ds_MFA_sensitivity_ray_predictions.csv.gz",
+      "role": "predictions:mfa_ray",
+      "sha256": "e653e19bbfd66c14a22d18b57951fa7abbd60d150b224e9993e1f7f01015e51a",
+      "size": 2322396
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/tables/stage33_ds_exact_old_MFA_predictions.csv.gz",
+      "role": "predictions:old_mfa",
+      "sha256": "e5146a53d9b8918880b772177a1d3427298dcd10f6023df2cae239f2162982cd",
+      "size": 113569
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/tables/stage33_operator_predictions_pilot_primary_final.csv.gz",
+      "role": "predictions:pilot",
+      "sha256": "43c401934b53ce29acde06ecc516bdc0b95407708009f1c3a3699350d2911713",
+      "size": 30477912
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage2/tables/complete_kpump_downsampled_traces.csv.gz",
+      "role": "experimental_traces",
+      "sha256": "2705f4dfa9c14a181748a61559d60de64a30e5eadf855436c24f127445905523",
+      "size": 3519481
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/stage33/runtime.py",
+      "role": "simulation_code",
+      "sha256": "ab22e58f8192bb4594df1e4b12f9042bcb8a9558f87e425ffb7f4d5e63fca774",
+      "size": 7591
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/stage31/model_variant.py",
+      "role": "simulation_code",
+      "sha256": "39d76ced6b2ecc3729c5f5375205fa4550e53ec65ef38ebb65f023434eae0176",
+      "size": 14981
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/astrodeg/model.py",
+      "role": "simulation_code",
+      "sha256": "d29d87fb26596a63b3cc70f09db511e360313830d43eadad07d9fc35239feeb5",
+      "size": 8893
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/astrodeg/metrics.py",
+      "role": "simulation_code",
+      "sha256": "324e4b16621e18ea68af77fa5ae971762520b801542ece8eaed892a886486796",
+      "size": 7708
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/stage3/coordinates.py",
+      "role": "simulation_code",
+      "sha256": "3954df3d5b16964d0a1cd5fdb74db6416f438b0156ec0e6c689197148471931c",
+      "size": 8713
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/tables/stage33_ds_BARIUM_zero_sweep_bootstrap_source_profiles.csv",
+      "role": "classifier",
+      "sha256": "84458abde0191e3a965bc0544dfdab501aa93aba706ff37fdeabc6c47cfb5c17",
+      "size": 763667
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/tables/stage33_ds_MFA_sensitivity_ray_bootstrap_source_profiles.csv",
+      "role": "classifier",
+      "sha256": "bffbf4754b662014c3e1b571ce44a56a63ca254ae7529a238e01a7b5c80766ae",
+      "size": 462096
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/tables/stage33_ds_bootstrap_candidate_bootstrap_source_profiles.csv",
+      "role": "classifier",
+      "sha256": "d6574abf6cce0e3cd2386229852bcb19bb44bfeea6557e16c3b4a8e460cbb6b7",
+      "size": 356588
+    },
+    {
+      "path": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/tables/stage33_ds_exact_old_MFA_bootstrap_source_profiles.csv",
+      "role": "classifier",
+      "sha256": "0e670b0071da9cd310774a7e153fced5a52ca98d751a5b1069e2beef46f17ec7",
+      "size": 21631
+    }
+  ],
+  "interpretation": "Retrospective predeclared extension; not new independent biological validation.",
+  "upstream_results_read_only": true,
+  "version": "3.3.7-acceptance-profile-signature"
+}

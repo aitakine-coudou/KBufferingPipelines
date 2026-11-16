@@ -1,0 +1,105 @@
+{
+  "parameter_clustering": {
+    "space": "parameter",
+    "k": 2,
+    "silhouette": 0.47163115739013,
+    "minimum_cluster_size": 6,
+    "admissible_min2": true
+  },
+  "parameter_robust_scaling_ARI_same_k": 0.7950028392958546,
+  "response_clustering": {
+    "space": "response",
+    "k": 5,
+    "silhouette": 0.6578653772041674,
+    "minimum_cluster_size": 2,
+    "admissible_min2": true
+  },
+  "parameter_vs_response_cluster_ARI": 0.1656210790464241,
+  "cluster_interpretation": "descriptive partitions of fixed model points; not biological cell-type discovery; initial phenotype construction already affects positions",
+  "response_cluster_inputs": "peak, end and direct t1/e at B=10,15,20,25; each of 12 coordinates z-scored; no missing values imputed",
+  "parameter_cluster_inputs": "signed T50; log10(gKir); log10(alpha1/alpha2); z-score then Ward; k2..5; minimum size2; maximal silhouette",
+  "n_records": 1360,
+  "n_stimulated": 1200,
+  "n_primary_poststim_tau": 82,
+  "n_primary_tau_R2_below0p9": 5,
+  "n_primary_direct_t1e": 87,
+  "all_screening_pass": true,
+  "range_by_region_B25": {
+    "DH": {
+      "Ko_peak_mM": [
+        6.779237485925052,
+        15.260195282627112
+      ],
+      "Ko_end_mM": [
+        4.599505544961389,
+        6.321656082459572
+      ],
+      "Tau_decay_s": [
+        5.317495019979001,
+        15.260796426754071
+      ],
+      "t1e_s": [
+        3.3929633896353977,
+        12.604093294424345
+      ]
+    },
+    "VH": {
+      "Ko_peak_mM": [
+        8.131019234643176,
+        12.465318723952809
+      ],
+      "Ko_end_mM": [
+        3.636329167534008,
+        4.614420805266367
+      ],
+      "Tau_decay_s": [
+        1.6373292603276643,
+        4.258106237651671
+      ],
+      "t1e_s": [
+        1.710729471430966,
+        4.449480248259846
+      ]
+    }
+  },
+  "selected_four_B25": [
+    {
+      "display_id": "D1",
+      "Ko_peak_mM": 11.07115277065312,
+      "Ko_end_mM": 6.321656082459572,
+      "Tau_decay_s": 6.929737675415552,
+      "t1e_s": 3.5117084773651044,
+      "tau_fit_R2": 0.9125481503324258,
+      "gate_max0_30": 3.261623473482135e-155
+    },
+    {
+      "display_id": "D2",
+      "Ko_peak_mM": 11.14507283132512,
+      "Ko_end_mM": 6.213823407307184,
+      "Tau_decay_s": 5.317495019979001,
+      "t1e_s": 3.3929633896353977,
+      "tau_fit_R2": 0.9565249394755804,
+      "gate_max0_30": 0.9999998315684102
+    },
+    {
+      "display_id": "D3",
+      "Ko_peak_mM": 15.260195282627112,
+      "Ko_end_mM": 5.395182679866174,
+      "Tau_decay_s": 10.392979858735297,
+      "t1e_s": 9.165729764711664,
+      "tau_fit_R2": 0.9963780728187742,
+      "gate_max0_30": 8.32291636313038e-20
+    },
+    {
+      "display_id": "V1",
+      "Ko_peak_mM": 12.465318723952809,
+      "Ko_end_mM": 3.726988757100479,
+      "Tau_decay_s": 4.258106237651671,
+      "t1e_s": 4.449480248259846,
+      "tau_fit_R2": 0.9997171844222468,
+      "gate_max0_30": 1.0
+    }
+  ],
+  "parameter_distance_vs_response_distance_spearman_descriptive": 0.2520830872994004,
+  "pairwise_correlation_no_p": "pairwise distances are dependent; no independent-pair significance test was performed"
+}

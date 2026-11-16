@@ -1,0 +1,27 @@
+{
+  "stage": "preflight",
+  "status": "PASS",
+  "n_primary_sources": 20,
+  "phenotypes": {
+    "DH": 12,
+    "VH": 8
+  },
+  "baseline_rows": 120,
+  "datasets": {
+    "convergence": 48,
+    "mfa_ray": 1,
+    "old_mfa": 1,
+    "pilot": 1
+  },
+  "source_statistics_script_verified": true,
+  "n_inputs_hashed": 67,
+  "output_dir": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/stage337_acceptance_signature",
+  "validation": {
+    "stage": "preflight",
+    "status": "PASS",
+    "n_sources": 20,
+    "n_baseline_profiles": 120,
+    "n_inputs": 67
+  },
+  "elapsed_seconds": 1.1010529159684666
+}

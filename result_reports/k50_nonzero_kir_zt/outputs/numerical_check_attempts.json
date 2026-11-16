@@ -1,0 +1,8 @@
+[
+  {
+    "check_id": "ZT15:V8",
+    "attempt": "ZT15_Radau_rtol1e-10",
+    "status": "CHECK_RETRY",
+    "error": "RuntimeError('RHS evaluation budget exceeded')"
+  }
+]

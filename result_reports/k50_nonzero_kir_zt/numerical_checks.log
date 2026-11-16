@@ -1,0 +1,15 @@
+{'check_id': 'pharma:D1:cumulative', 'kind': 'Radau_rtol1e-10', 'mid': 'D1', 'formulation': 'cumulative', 'max_Ko_error_mM': 4.916787741393591e-07, 'max_voltage_error_mV': 1.6446114159407443e-06, 'event': 'none'}
+{'check_id': 'pharma:D1:generic7200', 'kind': 'Radau_rtol1e-10', 'mid': 'D1', 'formulation': 'generic7200', 'max_Ko_error_mM': 4.849847865529e-07, 'max_voltage_error_mV': 1.6294208933231857e-06, 'event': 'none'}
+{'check_id': 'pharma:D3:cumulative', 'kind': 'Radau_rtol1e-10', 'mid': 'D3', 'formulation': 'cumulative', 'max_Ko_error_mM': 1.7249366734972682e-07, 'max_voltage_error_mV': 4.71849901373389e-07, 'event': 'none'}
+{'check_id': 'pharma:D3:generic7200', 'kind': 'Radau_rtol1e-10', 'mid': 'D3', 'formulation': 'generic7200', 'max_Ko_error_mM': 1.726934328871721e-07, 'max_voltage_error_mV': 4.718079509302697e-07, 'event': 'none'}
+{'check_id': 'pharma:V1:cumulative', 'kind': 'Radau_rtol1e-10', 'mid': 'V1', 'formulation': 'cumulative', 'max_Ko_error_mM': 1.8989272980718397e-06, 'max_voltage_error_mV': 4.145427297430615e-06, 'event': 'none'}
+{'check_id': 'pharma:V1:generic7200', 'kind': 'Radau_rtol1e-10', 'mid': 'V1', 'formulation': 'generic7200', 'max_Ko_error_mM': 1.8989496730625888e-06, 'max_voltage_error_mV': 4.145229368646142e-06, 'event': 'none'}
+{'check_id': 'pharma:V8:cumulative', 'kind': 'Radau_rtol1e-10', 'mid': 'V8', 'formulation': 'cumulative', 'max_Ko_error_mM': 3.709079372526958e-07, 'max_voltage_error_mV': 8.154845829722035e-07, 'event': 'none'}
+{'check_id': 'pharma:V8:generic7200', 'kind': 'Radau_rtol1e-10', 'mid': 'V8', 'formulation': 'generic7200', 'max_Ko_error_mM': 3.7620356962975166e-07, 'max_voltage_error_mV': 8.430536411196954e-07, 'event': 'none'}
+{'check_id': 'literal:D1', 'kind': 'literal_G_Radau_rtol1e-9', 'mid': 'D1', 'formulation': 'cumulative', 'max_Ko_error_mM': 3.7516923612201936e-07, 'max_voltage_error_mV': 1.0908760259553674e-06, 'event': 'none'}
+{'check_id': 'literal:V1', 'kind': 'literal_G_Radau_rtol1e-9', 'mid': 'V1', 'formulation': 'cumulative', 'max_Ko_error_mM': 8.384225758106822e-08, 'max_voltage_error_mV': 4.0528647105020355e-07, 'event': 'none'}
+{'check_id': 'ZT15:D1', 'kind': 'ZT15_Radau_rtol1e-10', 'mid': 'D1', 'formulation': 'cumulative', 'max_Ko_error_mM': 2.4727165737203904e-07, 'max_voltage_error_mV': 1.0425798109281459e-06, 'event': 'none'}
+{'check_id': 'ZT15:D3', 'kind': 'ZT15_Radau_rtol1e-10', 'mid': 'D3', 'formulation': 'cumulative', 'max_Ko_error_mM': 1.8906080612168807e-07, 'max_voltage_error_mV': 2.8853902733771974e-07, 'event': 'none'}
+{'check_id': 'ZT15:V1', 'kind': 'ZT15_Radau_rtol1e-10', 'mid': 'V1', 'formulation': 'cumulative', 'max_Ko_error_mM': 3.8560271420351455e-07, 'max_voltage_error_mV': 7.514350599535646e-07, 'event': 'none'}
+{'check_id': 'ZT15:V8', 'kind': 'ZT15_literal_G_Radau_rtol1e-9_after_retry', 'mid': 'V8', 'formulation': 'cumulative', 'max_Ko_error_mM': 2.0677007306346695e-07, 'max_voltage_error_mV': 7.780355559816599e-07, 'event': 'none'}
+COMPLETE 14 settings; check retries 1

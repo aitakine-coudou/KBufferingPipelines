@@ -1,0 +1,35 @@
+{
+  "InputFiles": [
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/02_population_adjudicated/historical_trial_features.csv",
+      "SHA256": "6be9a2a20610dbc192186359cc48d53e9f298c1b38e2e66d61ba5460d191c0ca"
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/02_population_adjudicated/historical_per_trial_metric_eligibility.csv",
+      "SHA256": "2c1733a5b2154fc25a689b45860167f7591dcf03f1ecff37a946b427b1359dd7"
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_report_repair_20261018T215959Z/waveforms/PROCESSED_WAVEFORM_TRIAL_MANIFEST.csv",
+      "SHA256": "dbd0732cf8687e43eaf300d40904028d54290868767f167e224dc5e5b125dfd7"
+    }
+  ],
+  "Script": "appendix_b_delivery/directional_extension_20261020/scripts/extract_directional_features.py",
+  "ScriptSHA256": "825650475850b9d71fec77b06f1bff7fe2fa46c526eccc9767580aa42e442d51",
+  "TrialSlots": 176,
+  "AcceptedFullRateArraysRead": 170,
+  "OutputRows": 704,
+  "FeatureCounts": {
+    "FractionPeakRemainingAtOffset": 164,
+    "PeakBeforeOffset": 170,
+    "Terminal10sMedianResponse": 133,
+    "TimeOfPeakFromOnset_s": 170
+  },
+  "RawRecordingsRead": 0,
+  "FiltersRun": 0,
+  "CalibrationTransformsRun": 0,
+  "FeatureProducerExecutions": 0,
+  "PhysicalCalibrationClaimed": false,
+  "NoImputation": true,
+  "NoResponseClipping": true,
+  "Coordinate": "Existing accepted full-rate time arrays; stimulation onset/offset read per trial."
+}

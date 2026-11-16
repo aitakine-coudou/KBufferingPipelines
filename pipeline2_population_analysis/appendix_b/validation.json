@@ -1,0 +1,198 @@
+{
+  "Status": "PASS",
+  "Revision": "Directional model-tissue comparison extension 2026-10-20",
+  "PDFPages": 12,
+  "CompiledFromDeliveredLaTeX": true,
+  "Compiler": "Tectonic 0.17.0 / XeTeX / BibTeX",
+  "SourceDateEpoch": 1792454400,
+  "BodySHA256": "58e3ecbab87cc10ce0d0a91dfbd72f13471b57a690ea73a7b53833ee38666f47",
+  "PDFSHA256": "ae3deb7220edca8e05e1a975ffec7bff1cf65623cc20c18a80a94411967da262",
+  "RenderedAndVisuallyInspectedPages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "PageRenderSHA256": {
+    "page-01.png": "76de157ff4c12a7f726966fc62cd423fac6076625b5864a0ebe888e3ac00177c",
+    "page-02.png": "cb67779fd5377fd887d1294357f64c5e5f9665d73f80d3161e5b4cec43873168",
+    "page-03.png": "b0998e7b5bec32e7f05e763071587a0bf8dc82f3f51cde5c6732e601c49dd2f9",
+    "page-04.png": "92b7e11c4f4aee64775274c9c0b4f1b0501bf725bee97c4b7e25744d0df77d54",
+    "page-05.png": "19de32c758d7701410ea4a56b5ea7b87c57c8ca85be3869a729e26b6a9cec365",
+    "page-06.png": "db9cee5520221beacdd1b0752c2e08d7bea94caa4848c8832868295935e4c582",
+    "page-07.png": "888894e8d77b1eb0737c4e7c718b16ad619ef9edf9ffdd44bac6cc2c075c7458",
+    "page-08.png": "50a005672495d1a005793b12762597907dc48c5da37fd232f24942c5c72c9357",
+    "page-09.png": "7452358a90a3ab702c6b2c028eb0a9193ea3cfdc82eadf52b75c6e3ec6b96f53",
+    "page-10.png": "5c94b855a59d873a76650ffa935bcafa2ca83794c375f5d13f50c46e0765a2f7",
+    "page-11.png": "015c48892a58567d3bab8e08801794e9c54f9802a6a1de8fc35257c4a49ac4af",
+    "page-12.png": "193b0a91adb167bcca6aa2212ba6123bd1bb4a0275adda5ee8733bdc9e35c8bf"
+  },
+  "NoOverfullBoxes": true,
+  "StandaloneCitationsAndReferencesResolved": true,
+  "ExternalLabelsVerifiedInAvailableThesis": [
+    "app:ngu",
+    "ch2:closing-discussion",
+    "ch2k:EF",
+    "ch2k:resilience",
+    "chapter2",
+    "fig:appA-arc",
+    "fig:effective-buffering",
+    "sec:functional-buffering"
+  ],
+  "AuthorSuppliedLabelsRequiringUpdatedChapter3": [
+    "ch3:tissue",
+    "tab:ch3-tissue"
+  ],
+  "NewBHFamilySize": 140,
+  "NewComparisonsPassingBH05": 0,
+  "UnchangedExistingComparisons": 240,
+  "IndependentComparisonsWithStrictSuperiority": 210,
+  "ContractTestsPassed": {
+    "Statistical": 14,
+    "WaveformFeature": 13
+  },
+  "IndependentNumericalReview": {
+    "NewDeclaredTests": 140,
+    "NewBHFDRIndependentCheck": true,
+    "ExistingRowsValidated": 240,
+    "OldNumericMaximumAbsoluteExportRoundingDifferences": {
+      "Estimate": 0.0,
+      "CI95Low": 0.0,
+      "CI95High": 0.0,
+      "Ratio": 0.0,
+      "RatioCI95Low": 0.0,
+      "RatioCI95High": 0.0,
+      "PValue": 0.0,
+      "AdjustedP": 0.0,
+      "N_A": 0.0,
+      "N_B": 0.0,
+      "FamilySizeDeclared": 0.0,
+      "FamilySizeEstimable": 0.0
+    },
+    "PreservedGoldenFiles": {
+      "appendix_b_delivery/tables/essential_sustained_results.csv": "b6f47c773209ffd9d5445f2c509736d1350179e269d7097c5110807b0e091c6d",
+      "appendix_b_delivery/tables/paired_regional_results.csv": "baf3c15a6d35f7a35609c14477deb8caae6095d26e238569d0827f24d55d6da2",
+      "appendix_b_delivery/figures/figure_b1.pdf": "2f30d507dc8b3e93fbd0aef0909b9160e5c7bfab2b5426c99794ed188de13878",
+      "appendix_b_delivery/figure_source/processed_curves.npz": "713e0c0572e8f716a5a33214d0b503e6305d196290c8bb6bdb1ed3e25b252b5a"
+    },
+    "IndependentCommonEFAnimalRegionComponents": 172,
+    "NewPairedRowsIndependentlyValidated": 42,
+    "NewExactPairedPMaxError": 0.0,
+    "NewPairedBootstrapCIMaxError": 0.0,
+    "StrictSuperiorityAndTiesIndependentChecks": 210,
+    "CohortAndMissingnessChecks": true,
+    "SummaryIntegerSeedsPreservedExactly": 7,
+    "Passed": true
+  },
+  "IndependentTypesettingReview": {
+    "PreservedNumericalCSVsAndFigure": true,
+    "B1B2TabularBodiesByteIdentical": true,
+    "B3DisplayedNumericFields": 144,
+    "B4DisplayedNumericFields": 72,
+    "BannedWordsInNewReaderText": {},
+    "Citations": [
+      "abubakar2026thesis",
+      "benjamini1995",
+      "efron1979",
+      "ernst2004",
+      "holm1979",
+      "kiani2026"
+    ],
+    "OldLabelsPreserved": true,
+    "ImportableBodyAndMacros": true,
+    "InternalCrossReferencesAndCitationsResolved": true,
+    "FloatPagesVisuallyInspected": [
+      7,
+      8,
+      10
+    ],
+    "VisualFindings": "No clipping, overlaps, illegible numbers, broken glyphs or split table rows on inspected pages. Dedicated B.3 float page has generous white space but is readable and intact.",
+    "Passed": true,
+    "ControlZT3EligibleTechnicalPeaksBeforeOffset": 28,
+    "NoNewFamilyCorrectedDiscovery": true,
+    "ReviewedPDFSHA256": "ae3deb7220edca8e05e1a975ffec7bff1cf65623cc20c18a80a94411967da262",
+    "ReviewedPageImageSHA256": {
+      "7": "888894e8d77b1eb0737c4e7c718b16ad619ef9edf9ffdd44bac6cc2c075c7458",
+      "8": "50a005672495d1a005793b12762597907dc48c5da37fd232f24942c5c72c9357",
+      "10": "5c94b855a59d873a76650ffa935bcafa2ca83794c375f5d13f50c46e0765a2f7"
+    }
+  },
+  "StatisticalReplay": {
+    "TemporaryDirectory": "/var/folders/5_/5l1jcmv112n6zw14283zdnyr0000gn/T/appB_statistical_portability_2jqfrkcs",
+    "NoRepositoryInputsAvailableInCopy": true,
+    "ResultFileCount": 11,
+    "ByteIdenticalResults": true,
+    "Differences": []
+  },
+  "InferenceManifest": {
+    "Inputs": {
+      "animal_metrics": {
+        "Path": "appendix_b_delivery/directional_extension_20261020/data/accepted_animal_metrics.csv",
+        "SHA256": "29dc69833f1618cab12d18d4133f284a761f662561623895b188789376b740de"
+      },
+      "trial_metrics": {
+        "Path": "appendix_b_delivery/directional_extension_20261020/data/accepted_trial_metrics.csv",
+        "SHA256": "61ab34f3b691b5761b26134ad9255d81b87869964b6bb31305bc49f3c20be4ff"
+      },
+      "accepted_contrasts": {
+        "Path": "appendix_b_delivery/directional_extension_20261020/data/accepted_contrasts.csv",
+        "SHA256": "02199ad6c0a7a1aa1b2be65e039e2c5d4c7b49ef062a69676e78d13a100307ff"
+      },
+      "ledger": {
+        "Path": "appendix_b_delivery/directional_extension_20261020/data/authoritative_cohort_metadata.csv",
+        "SHA256": "f402d3b048c373f167ec32009b571605f813d726ed22e64119dc3fea8e7d5ec6"
+      },
+      "new_wave_features": {
+        "Path": "appendix_b_delivery/directional_extension_20261020/data/new_trial_features.csv",
+        "SHA256": "7861d30acc46c33d6567830e365a1e5cc874f0d54baf80591a185dcb62d37e26"
+      },
+      "accepted_inference_module": {
+        "Path": "appendix_b_delivery/directional_extension_20261020/accepted_methods/kbuffer_full/population_inference_r9.py",
+        "SHA256": "d4309e976f9e336f5f1986928e50003cd2466b5e32e14ca5ae1c2b62a186022e"
+      }
+    },
+    "ScriptSHA256": "cabf915613748cbff6f1666b58e1c417ee539857f9bff538b9df8075c2e44c1e",
+    "BaseSeed": 20261020,
+    "BootstrapReplicates": 20000,
+    "ExactPermutationLimit": 100000,
+    "MonteCarloPermutations": 100000,
+    "TrialIdentityMaxError": 4.440892098500626e-16,
+    "AnimalIdentityMaxError": 4.440892098500626e-16,
+    "PairedIdentityMaxError": 2.7755575615628914e-16,
+    "OutputRows": {
+      "animals": 1316,
+      "new_contrasts": 140,
+      "existing_contrasts": 240,
+      "states": 210
+    },
+    "NoRawRecordingsRead": true,
+    "NoExistingInferenceRecomputed": true,
+    "PositiveLogPolicy": "STRICTLY_POSITIVE_NO_EPSILON_OR_ZERO_IMPUTATION"
+  },
+  "NewDisplayNumericFieldsChecked": 216,
+  "OldB1B2NumericTablesByteIdentical": true,
+  "FigureB1AndItsInputsByteIdentical": true,
+  "OldScientificSourcesUnchanged": 31,
+  "OriginalThesisInputsUnchanged": 3,
+  "PriorDeliveryPreserved": true,
+  "PreExistingTrackedDiffByteIdentical": true,
+  "NothingStagedCommittedMergedOrPushed": true,
+  "NewAuthorizedResamplingExecuted": true,
+  "PriorInferenceRecomputed": false,
+  "RawRecordingProcessingOrRecalibration": false,
+  "PhysicalMMCertification": false,
+  "LFPCovariate": "PENDING_HISTORICAL_ARTIFACT_AND_INTEGRATION_DEFINITIONS",
+  "OptionalModelPartD": "SKIPPED_NUMERICAL_TRAJECTORIES_UNAVAILABLE",
+  "CleanZIPBuild": "PASS",
+  "CleanZIPPDFByteIdentical": true,
+  "CleanZIPPDFSHA256": "ae3deb7220edca8e05e1a975ffec7bff1cf65623cc20c18a80a94411967da262",
+  "ArchiveFileCount": 130
+}

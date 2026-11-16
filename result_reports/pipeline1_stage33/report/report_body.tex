@@ -1,0 +1,464 @@
+\begin{abstract}
+Stage 3.3 extends the earlier cell-level validation pipeline from current-specific source--operator matches to a stricter test of whole-cell forward prediction. A model source is defined by one fixed intrinsic parameter vector and a six-current stimulation profile calibrated under CONTROL and frozen before pharmacological transformation. This report reconstructs the available Stage-3.3 results from the supplied Stage-3.3.7 archive, places them in the deductive development through Stage 3.3.8, and preserves the distinction between completed numerical outcomes and implemented but unreported experiments.
+
+The supplied primary panel contains 20 unique strict-Core sources: 12 DH-like sources produced by Stage-3.3 synthesis, six VH-like Stage-3.1 synthetic sources, and two original robust CONTROL sources assigned to the VH-like group. Every retained source has six regularized CONTROL-accepted currents and six recorded structural passes. Nineteen sources retain the designated mechanism at all six currents and one at five. All eight VH sources have recorded stable nonzero-flux stationary behavior across their profiles; DH sustained-state classifications are more heterogeneous. These are CONTROL-compatible model configurations under the pooled experimental CONTROL reference, not established biological regional identities.
+
+The archive supports retrospective analysis of 2,359,296 convergence-prediction rows, 37,440 pilot rows, 2,520 exact-MFA-ray rows, and 120 old-MFA-point rows. Saved strict distances agree with the new normalization audit, and the supplied scan reports no simulation failures. Expected-region kinetic acceptance is distinguished from regional exclusivity: trajectories in a DH/VH overlap region remain valid expected-region predictions. Nevertheless, an acceptable endpoint need not reproduce the experimentally observed transformation. The full-panel predictive H2 MFA candidate places 11 of 12 DH and two of eight VH sources inside their expected envelopes at all six currents, with every source passing at least five currents. Its DH and VH peak loading-slope changes are approximately 0.0165 and $-0.0201$ mV per sweep, compared with experimental mean contrasts of 1.1679 and 0.0463. None of the 56 saved acceptance-leading hypothesis records passes all three primary peak-signature comparisons.
+
+The combined-perturbation screen displays a complementary tradeoff: ten saved MFA+Ba alternatives match the primary peak contrasts but have zero balanced coverage at four or more currents. These are simultaneous combined-operator results, not evidence for a locked sequential MFA-to-barium experiment. No completed locked sequential result, Stage-3.3.8 reachability gate, heavy screen, or operator-basin result is present in the supplied archive. Those analyses are therefore specified as methods and registered as missing evidence, rather than given invented figures or conclusions. The central result is a more discriminating validation framework: legitimate CONTROL sources and nontrivial perturbation compatibility have been obtained, while the desired joint whole-cell transformation remains unresolved within the reported searches.
+\end{abstract}
+
+\begin{boundarybox}{Scope of this report}
+\textbf{Completed numerical evidence:} the supplied Stage-3.3.7 result archive, including retrospective use of Stage-3.3.5/3.3.6 predictions and simultaneous MFA+Ba comparisons.\\
+\textbf{Methods and historical context:} the August 30 state summary, the two supplied earlier reports, and later decisions documented in this conversation.\\
+\textbf{Not supplied:} complete enrichment/attrition and manifold tables, full new-Mac voltage replays, locked sequential MFA$\rightarrow$MFA+Ba outputs, and Stage-3.3.8 final-search outcomes. Missing outputs are not treated as zero successes or as passed analyses.\\
+\textbf{Secondary-signature policy:} the discontinued plateau/stimulation-end multivariate scoring machinery is not repaired or used to select winners. Descriptive experimental age-subset heatmaps do not change the seven-feature endpoint metric or the primary peak criterion.
+\end{boundarybox}
+
+\tableofcontents
+\listoffigures
+\listoftables
+\clearpage
+
+\chapter{Deductive architecture and reporting contract}
+\section{What Stage 3.3 adds to the earlier pipeline}
+The two earlier reports established an experimentally constrained ensemble, structural auditing, mechanism interpretation, multibasis identifiability, source completion, and a partial shared MFA map through Stage 3.2 [R1,R2]. Their Results format is retained here: each analysis begins with its inferential purpose, identifies its data products and calculations, explains the figure at face value, states the supported interpretation, and ends by connecting the result to the next question.
+
+Stage 3.3 does not replace that foundation. It asks whether the stronger claim can be made for the \emph{same model source across the entire current protocol}. Finding unrelated fits at different currents can demonstrate model flexibility, but it cannot establish that one cell-like implementation responds coherently to changing load. Likewise, fitting CONTROL and MFA independently cannot establish a forward perturbation explanation. The identity of the source, the calibration of the stimulation, and the pharmacological operator must be separated and tracked.
+
+\begin{analysisbox}{The fixed-source forward experiment}
+For source $s$, current $c$, and condition $q$, write
+\[
+F_{s,c,q}=\mathcal{F}\!\left[\mathrm{ODE}\{\mathcal O_q(\theta_s),u_{s,c}\}\right].
+\]
+Here $\theta_s$ is the intrinsic source; $u_{s,c}$ is its external stimulation setting; $\mathcal O_q$ is the allowed effective perturbation; and $\mathcal F$ extracts the seven voltage features. Source construction uses pooled CONTROL observations. The selected $u_{s,c}$ values are frozen before $\mathcal O_q$ is tested. The data constrain the model; latent model variables do not retrospectively redefine the data target.
+\end{analysisbox}
+
+\section{The sequence of questions, not a sequence of independent confirmations}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item Does a candidate satisfy CONTROL kinetics, physical checks, and the declared structural tests?
+\item Does it retain an appropriate model-defined local or spatial phenotype across the difficult current regimes?
+\item Can the same intrinsic source pass all six currents with a regularized CONTROL-only stimulation profile?
+\item Can a restricted operator map both source populations into their expected experimental perturbation distributions?
+\item Does it also reproduce the observed population-level transformation of the peak-current relationship?
+\item Does this conclusion survive numerical replay, declared source/parameter sensitivity tests, and a local operator neighborhood?
+\item Once MFA is locked, is additional Kir reduction sufficient for the final MFA+Ba state?
+\end{enumerate}
+The development is iterative and data-informed. A later criterion or search informed by earlier outcomes is a stronger or different question, not an independent replication. A sample of many simulations does not increase the number of experimental cells or animals.
+
+\section{Three acceptance distinctions that must remain visible}
+\begin{tabularx}{\textwidth}{lXX}
+\toprule
+Distinction & Primary question & What it does not establish\\\midrule
+Endpoint compatibility & Is the response inside the expected-region kinetic envelope? & A unique region label, correct change from CONTROL, or measured latent potassium.\\
+Whole-cell coverage & Does the fixed source pass all six currents? & That another source's success can substitute for a failed current.\\
+Profile transformation & Do DH, VH and DH-minus-VH peak-slope changes match their experimental intervals? & Exact physiological equivalence or independently confirmed regional identity.\\\bottomrule
+\end{tabularx}
+
+\begin{messagebox}{Current evaluation hierarchy}
+Expected-region acceptance, with overlap allowed; then six-current coverage; then the peak-depolarization population transformation; then optional regional-classifier support. Strict and empirical-CV criteria are reported in parallel. Human trace inspection is quality control, not a replacement for these quantified decisions.
+\end{messagebox}
+
+\chapter{Results}
+\section{The frozen experimental reference contains 37 cell files and condition-dependent uncertainty}
+\subsection*{Aim and inferential role}
+The observation layer must be established before model-source interpretation. The primary table contains seven DH and four VH CONTROL files, six DH and seven VH MFA files, and six DH and seven VH MFA+Ba files. Each contributes six loading levels, for 222 cell--current observations [D03]. CONTROL and drug groups are independent experimental observations; they are not paired before/after measurements of the same experimental cell.
+\begin{analysisbox}{Data products and calculations}
+\path{experimental_cells.csv.gz}; \path{acceptance_radii.csv}; \path{experimental_missingness.csv}. Seven frozen primary voltage features are summarized across cells and currents. Model statistics later use the saved multivariate acceptance decisions; mean/SD lines shown here are descriptive displays, not substitute acceptance bands.
+\end{analysisbox}
+\reportpair{01_observation_layer/cell_counts}{01_observation_layer/acceptance_radii}{Experimental population and acceptance geometry}{Left: the cell-file counts in independent region--condition groups. Right: saved fixed and empirical-CV Mahalanobis radii. The primary CONTROL scope is pooled; drug scopes are regional. CV radii vary substantially and are not uniformly greater than the fixed radius.}
+\subsection*{What the figure shows and what it means}
+The MFA-VH CV radius is particularly large over part of the current range, while other scopes have much smaller radii. This is a statement about calibration in standardized feature space. A radius alone does not establish which raw biological feature is most variable, nor does it establish a regional difference in drug efficacy. The covariance matrices and cross-validation behavior jointly determine the geometry.
+
+The original seven coordinates are peak depolarization, rise slope, rise time constant, plateau slope, decay slope, decay time constant and undershoot magnitude. They remain in the endpoint metric even though the separate multivariate secondary-signature analysis has been discontinued. All seven are observed in the supplied primary experimental table.
+\begin{messagebox}{Result conclusion}
+The experimental input remains a small repeated-measure dataset, not 222 independent cells. Its condition-specific uncertainty justifies reporting more than one compatibility definition, but does not remove the need to test the perturbation transformation itself.
+\end{messagebox}
+
+\section{The realized source library contains 20 whole-cell Core configurations rather than 60 assumed successes}
+\subsection*{Aim and inferential role}
+The original Stage-3.3 proposal sought 30 DH and 30 VH Core sources and a separate discovery/confirmation allocation [H1]. The completed source freeze did not reach that target. The subsequent realized-Core decision retained all valid 12 DH and eight VH sources rather than duplicating sources, relaxing the observable criterion, or silently promoting incomplete profiles [D01]. The superseded target and the realized denominator must not be conflated.
+\begin{analysisbox}{Data products and calculations}
+\path{sources_frozen.csv}: 20 unique source IDs, intrinsic hashes, source origins, current-profile qualification counts, structural flags, and computational parent metadata. All source weights are 1; the recorded lineage and distance hard-gate fields are false.
+\end{analysisbox}
+\reportpair{02_sources/composition}{02_sources/qualification_matrix}{Realized-Core composition and whole-cell qualification}{Left: the 12 DH sources are Stage-3.3 DH synthetic configurations; VH contains six Stage-3.1 synthetic and two original robust CONTROL sources. Right: all 20 have six regularized CONTROL passes and six structural passes; one source has five rather than six mechanism-consistent currents.}
+\subsection*{What the figure shows and what it means}
+A smaller final source count reflects a stricter unit of inference. The 266-source Stage-3.2 library and the 20-source Stage-3.3 whole-cell panel are not interchangeable populations. The former enabled a current-dependent shared-operator study; the latter asks whether a fixed intrinsic implementation spans the complete six-current protocol. Earlier success percentages therefore cannot be compared directly with later six-current source fractions.
+
+Computational lineage remains useful for provenance and robustness analysis. It is not a biological lineage definition. In the final panel, 12 DH sources arise from five recorded parent configurations. The eight VH rows have eight recorded parent labels, some corresponding to synthetic-source self-identifiers. This is not evidence for eight independent experimental ancestors.
+\begin{boundarybox}{Source-completion evidence that cannot be reconstructed from retained rows}
+The user-reported freeze diagnostic described 42 DH and 182 VH candidates entering multicurrent qualification, with 12 DH and eight VH remaining after the strict gates. Those counts are historical terminal evidence, not a new reconstruction from the retained-source table. The full candidate and rejected-source tables were not supplied here; no new enrichment-yield or failure-cause figure is fabricated from the 20 survivors.
+\end{boundarybox}
+\begin{messagebox}{Result conclusion}
+The model supplies a finite, traceable Core population suitable for a whole-cell perturbation test. It does not supply the originally proposed 60-source confirmation design, and the report does not claim that such a held-out panel exists.
+\end{messagebox}
+
+\section{Source phenotype is maintained through asymmetric recruitment challenges}
+\subsection*{Aim and inferential role}
+A local source discovered at low load could recruit strongly at high load; a nominally spatial source might not recruit at low load. The Stage-3.3 gate-aware design explicitly challenges these possibilities rather than trusting a single origin-current label [H1].
+\begin{analysisbox}{Data products and calculations}
+The retained-source manifest stores high-current DH challenge counts, low-current VH challenge counts, mechanism consistency, and final gate-policy status. The earlier design requires DH retention at 150/175 nA and VH recruitment at 50/75 nA. These are phenotype-specific tests, not a universal gate number imposed at every current.
+\end{analysisbox}
+\reportsingle{02_sources/gate_challenge_counts}{Phenotype-specific recruitment challenges}{All retained DH rows report two high-current retention passes; all retained VH rows report two low-current recruitment passes. A zero in the other phenotype's challenge column is not a failed requirement.}
+\subsection*{What the figure shows and what it means}
+The panel was not defined by its post-drug response. Source phenotype belongs to the unperturbed model implementation and is retained as provenance through pharmacological simulation. The gate tests make the local/spatial distinction operational across load. However, a label defined from model recruitment and current/flux coordinates remains a model-defined phenotype. It is not independent evidence that the configuration is a literal dorsal or ventral astrocyte.
+\begin{messagebox}{Result conclusion}
+The supplied gate-policy summaries support a challenging baseline phenotype test on the retained sources. They do not independently validate the regional biological labels or reconstruct gate trajectories absent from the archive.
+\end{messagebox}
+
+\section{Intrinsic parameter diversity is visible, but inherited derived metadata must not be mistaken for current parameters}
+\subsection*{Aim and inferential role}
+The retained source groups should be described in coordinates actually associated with their current intrinsic parameters, without presenting inherited metadata as newly simulated mechanisms.
+\begin{analysisbox}{Data products and calculations}
+\path{sources_frozen.csv}; report-derived \path{intrinsic_coordinates_recomputed.csv} and \path{source_derived_metadata_audit.csv}. The report reconstructs $P_{K,\mathrm{gap}}=d\,p_k$ and $\rho_\alpha=g_s/g_t$ from the saved primitive fields and plots primitive $g_{\mathrm{Kir}}$, native gate midpoint and steepness separately. It does not silently use potentially inherited \path{effective_*} columns.
+\end{analysisbox}
+\reportpair{02_sources/parameter_plane}{02_sources/rho_recomputed}{Intrinsic source-coordinate characterization}{Left: current primitive $g_{\mathrm{Kir}}$ against recomputed $d\,p_k$. Right: recomputed $g_s/g_t$ by phenotype. Points are model configurations, not measured molecular conductances or estimates of phenotype prevalence.}
+\subsection*{What the figure shows and what it means}
+The source groups occupy different parameter regimes, including a lower relative spatial-conversion ratio in the DH synthetic group. The report also detects an important provenance issue: the stored \path{Pkgap} metadata does not numerically equal $d\,p_k$ for 18 of the 20 rows, and available inherited \path{effective_gki} fields differ from the current primitive \path{gki} in the DH rows. These discrepancies are exposed rather than averaged away.
+
+This observation is not, by itself, proof that the simulations used the wrong parameters. The archived output table contains historical and updated fields together; the exact installed runtime decides which fields are operational. The report therefore uses explicit primitive-field recomputation for this descriptive panel, preserves the saved simulation features for response analysis, and identifies a runtime-replay check as necessary before publishing parameter-level claims. No source is excluded and no simulation is modified by this reporting audit.
+\begin{messagebox}{Result conclusion}
+Parameter characterization is informative only with explicit field provenance. Current source parameters, origin metadata, and whole-profile simulation outcomes are kept distinct.
+\end{messagebox}
+
+\section{The same intrinsic source spans six currents through a frozen CONTROL-only stimulation profile}
+\subsection*{Aim and inferential role}
+A source-specific stimulation calibration accounts for uncertain external loading without changing the intrinsic mechanism. In the Stage-3.3 design, each current explores a permitted bath/exchange grid, and dynamic programming chooses a near-nominal smooth path. Independent best-per-current choices are an upper-bound diagnostic, not the final Core rule [H1].
+\begin{analysisbox}{Data products and calculations}
+\path{baseline_canonical.csv.gz}: 120 rows with source ID, region, current, seven voltage features, $K_{\mathrm{bath,middle}}$, and effective stimulation exchange. This report reads the frozen path, not the rejected grid nodes. The input parameters may vary with current, but are not retuned after drug application.
+\end{analysisbox}
+\reportpair{03_stimulation/Kbath_middle_mM_DH}{03_stimulation/Kbath_middle_mM_VH}{Frozen external stimulation paths}{Each line is one source's saved bath-potassium calibration over the six currents. The paired exchange-coordinate plots and every per-source feature profile are included in the atlas. These calibration curves are not inferred pharmacological effects.}
+\subsection*{What the figure shows and what it means}
+The source-specific external forcing is visible rather than hidden inside the intrinsic parameter vector. This guards against counting the same intrinsic source at different inputs as multiple independent mechanisms. It also constrains the perturbation experiment: a drug transformation must work with the already established CONTROL stimulation profile.
+
+The six-current baseline feature plots compare source medians and finite-ensemble ranges with the pooled CONTROL mean and cell SD. These descriptive bands are not replacements for the multivariate criterion. An individual feature lying outside an SD band need not fail multivariate acceptance, and an apparently close one-dimensional plot need not imply a complete seven-feature match.
+\begin{messagebox}{Result conclusion}
+The frozen 120-row profile table establishes the whole-cell unit used downstream. The stricter test is coherent current coverage of one intrinsic source, not a collection of independently optimized current-specific fits.
+\end{messagebox}
+
+\section{Finite-pulse structural robustness does not imply stable stationary behavior at every load}
+\subsection*{Aim and inferential role}
+The earlier pipeline separates finite-pulse compatibility from sustained-state equilibrium and nonequilibrium stationary-state (NESS) behavior. Stage 3.3 retains that distinction at the source-profile level.
+\reportsingle{02_sources/sustained_state_membership}{Sustained-state classes across the retained profiles}{Each row records which sustained-state classes occur somewhere in a source's six-current profile. Multiple marks represent a mixed profile, not multiple sources. The panel does not infer the current of each class from the aggregated field.}
+\subsection*{What the figure shows and what it means}
+Every source has six recorded structural passes. All eight VH sources are labeled stable nonzero-flux NESS throughout their aggregated profile records. Among the twelve DH sources, four are exclusively stable zero-throughput, one exclusively stable NESS, one has both stable classes, four include zero-throughput and unstable/unresolved classes, and two include NESS and unstable/unresolved classes [D01].
+
+Consequently, the six DH sources with an unstable/unresolved class must not be described as stable homeostatic sources under all sustained inputs. Their retained status concerns the declared finite-pulse/structural criteria. This is an existing distinction in the source records, not a new exclusion rule.
+\begin{messagebox}{Result conclusion}
+Structural admissibility and sustained-state interpretation are separate evidence layers. The retained panel is suitable for its declared finite stimulation experiment; broader homeostasis claims require additional evidence.
+\end{messagebox}
+
+\section{The available computation is extensive but uses several different source populations}
+\subsection*{Aim and inferential role}
+The report distinguishes search resolution from source-panel size and from biological sample size. Reusing completed predictions avoids changing the ODE while changing the question asked of its outputs.
+\input{tables/compute_scope.tex}
+\reportpair{05_operator_search/computation_inventory}{05_operator_search/convergence_MFA_predictive}{Calculation inventory and retrospective nested sampling}{Left: saved source--current prediction counts; the log scale distinguishes the large convergence archive from targeted checks. Right: the later six-current coverage objective evaluated on nested prefixes of the existing scrambled Sobol designs. This is a retrospective Stage-3.3.7 score, not the earlier current-based objective.}
+\subsection*{What the figure shows and what it means}
+The 48 convergence blocks represent four scrambles across twelve families, each with 1,024 operator points evaluated on four DH and four VH sources at six currents. The full-panel pilot contains 312 points across twelve families and twenty sources. The exact MFA ray has twenty-one magnitudes; the old-MFA check has one operator point. The four datasets remain separate. Their counts cannot be summed to obtain more experimental evidence, nor can a result on four diagnostic DH sources be presented as a full-panel result.
+
+The scan audit records zero simulation failures and zero discrepancies between saved strict normalized distances and the retrospective recalculation [D17]. This supports internal consistency of the supplied outputs. It is not a substitute for the unprovided new-Mac trajectory replay checks.
+\begin{messagebox}{Result conclusion}
+The computations are sufficient to inspect large sampled response clouds without rerunning the model. They do not establish continuous-space convergence or independent biological generalization.
+\end{messagebox}
+
+\section{Expected-region overlap is retained as a valid kinetic prediction}
+\subsection*{Aim and inferential role}
+The final accepted interpretation does not demand that a drug endpoint be exclusive to its nominal region. A VH source inside both MFA-VH and MFA-DH envelopes is still an expected-region-compatible VH prediction, and the same principle applies to DH.
+\begin{analysisbox}{Decision categories}
+Expected region only: PASS. Expected and other region: PASS with overlap. Other region only: FAIL for the expected phenotype. Neither: FAIL. These decisions are made separately under fixed and empirical-CV radii. The classifier is an annotation, not another gate on overlap-space acceptance.
+\end{analysisbox}
+\reportpair{10_acceptance_overlap/MFA_strict}{10_acceptance_overlap/MFA_predictive}{Expected and other-region acceptance among reviewed MFA trajectories}{Rows are deduplicated within dataset, operator point, source and current before summarizing outcome classes. These fractions are conditional on the review shortlist; they are not success rates over the whole search or experimental cells.}
+\subsection*{What the figure shows and what it means}
+A strict endpoint test can reject a VH response that is compatible under the empirical predictive radius. An endpoint classifier can also prefer DH for a trajectory that lies inside the VH envelope. These are different statements. The report preserves both without converting an overlap match into a failed kinetic prediction.
+
+The broad CV radius must not be interpreted as permission to disregard model behavior. It motivates explicit full-profile inspection and a separate perturbation-transformation test. Moreover, the fixed and CV criteria are not universally nested: in some scopes a strict pass need not be a CV pass.
+\begin{messagebox}{Result conclusion}
+Regional exclusivity is stronger evidence, not a prerequisite. This clarification removes an unnecessary restriction while retaining a mathematically explicit expected-region test.
+\end{messagebox}
+
+\section{The full-panel MFA H2 mapping obtains substantial endpoint coverage but not the required DH transformation}
+\subsection*{Aim and inferential role}
+The most pedagogically useful example is the full-panel pilot predictive H2 candidate \path{508fb6a7f7001ddcb86f6ea8}. H2 uses the same family with a phenotype-level point for DH and another for VH. It does not assign a separate point to every source or current.
+\input{tables/mfa_key_candidates.tex}
+\reportpair{06_hypothesis_comparison/pilot_MFA_predictive_coverage}{10_acceptance_overlap/MFA_H2_peak_change}{MFA endpoint coverage versus transformation fidelity}{Left: the full-panel pilot hypothesis leaders under empirical-CV scoring. Right: CONTROL-to-MFA peak-depolarization changes over current for the H2 leader. Experimental lines are independent-group contrasts; model lines are paired within-source changes aggregated by phenotype.}
+\subsection*{What the figure shows and what it means}
+Eleven of twelve DH and two of eight VH H2 sources pass all six currents under the empirical criterion. Every DH and VH source passes at least five currents. The balanced six-current fraction is therefore $\min(11/12,2/8)=0.25$, while the balanced five-current fraction is one.
+
+Nevertheless, the paired model DH peak-profile slope changes by only approximately $0.0165$ mV/sweep, and VH by approximately $-0.0201$. The expected experimental mean changes are $1.1679$ and $0.0463$, respectively. VH near-zero change can be compatible with the experimental interval; the missing large DH shift is the central mismatch. The geometric endpoint fit and the transformation test therefore yield different, noncontradictory conclusions.
+\begin{negativebox}{Result conclusion}
+Substantial MFA endpoint compatibility has been achieved in this full-panel candidate. The same candidate does not reproduce the primary regional transformation. It is not a validated joint endpoint-plus-signature mapping.
+\end{negativebox}
+
+\section{The exact historical MFA ray separates magnitude flexibility from a new mechanism direction}
+\subsection*{Aim and inferential role}
+The historical shared Stage-3.2 MFA operator acts in the \path{rhoAlpha_x_Pkgap_x_kappa} family. Stage 3.3.6 tests the exact path from identity to that point rather than assuming that a previously useful current-specific operator must generalize to the stricter source panel.
+\reportpair{07_exact_MFA_ray/predictive_ge6}{07_exact_MFA_ray/peak_shift_DH}{Exact old-MFA ray on the twenty-source panel}{Left: whole-source six-current predictive coverage versus ray magnitude. Right: the DH peak loading-slope change and the experimental DH interval. Each point is a fixed magnitude across every source and current within a phenotype.}
+\subsection*{What the figure shows and what it means}
+The full ray includes $\lambda=0$ (identity) and $\lambda=1$ (the old Stage-3.2 endpoint), with intermediate multiplicative coordinates interpolated in log space. Endpoint coverage can be favorable near identity because the experimental kinetic envelopes overlap the CONTROL-compatible source response. This does not establish that no biological MFA effect is present. It means that, along this declared ray, endpoint compatibility does not enforce the observed experimental transformation.
+
+The ray's maximum DH peak-slope change is approximately $0.03086$ mV/sweep, far below the experimental DH lower bootstrap bound. Allowing separate DH/VH magnitudes on this same ray cannot generate the missing DH effect. A new direction or a new mechanistic explanation would be a distinct question, not an automatic repair by changing $\lambda$.
+\begin{messagebox}{Result conclusion}
+The historical ray is useful negative evidence about a restricted intervention path. It is not evidence against the entire model or all admissible operator directions.
+\end{messagebox}
+
+\section{The primary peak signature tests population contrasts, not paired experimental cells}
+\subsection*{Aim and inferential role}
+The original experimental heatmap asked whether treatment changes the DH--VH difference across loading levels. This is a different form of regional information from endpoint classification. The conservative signature keeps peak depolarization alone and tests the DH shift, VH shift, and their difference.
+\input{tables/peak_targets.tex}
+\reportpair{04_peak_signatures/target_CONTROL_to_MFA}{04_peak_signatures/target_CONTROL_to_BARIUM}{Experimental primary peak-transformation targets}{GEE point estimates and saved cell-bootstrap intervals for CONTROL-to-MFA and CONTROL-to-MFA+Ba. A model comparison must match both regional mean changes as well as their difference; agreement with DD alone is insufficient.}
+\subsection*{What the figure shows and what it means}
+Under MFA, the experimental DH change is positive and well separated from zero in the supplied bootstrap interval, whereas the VH interval spans zero. Under combined treatment, the DH interval spans zero and the VH change is negative. The regional DD is positive in both total contrasts.
+
+These slopes are \emph{mV per sweep}, where one sweep step corresponds to 25 nA. They are not the time-domain rise slope in mV/s. Bootstrap draws resample cell files independently within each condition-by-region group and preserve their complete current profile. The intervals concern population mean contrasts. They cannot be imposed as prediction intervals on each individual model source.
+\begin{messagebox}{Result conclusion}
+The peak signature supplies an experimentally grounded transformation target without reweighting the seven-feature covariance or demanding endpoint exclusivity. Compatibility with an interval is not a formal equivalence test.
+\end{messagebox}
+
+\section{The sampled MFA cloud never reaches the required DH peak-profile change}
+\subsection*{Aim and inferential role}
+To distinguish winner-selection effects from sampled-range limitations, the report audits every stored regional point summary, not just the acceptance-leading candidate records.
+\input{tables/reachability.tex}
+\reportpair{05_operator_search/convergence_MFA_DH_reach}{05_operator_search/convergence_MFA_DH_tradeoff}{MFA signature reach across all convergence points}{Left: largest sampled DH peak shift in each family versus the experimental interval. Right: all sampled DH point summaries, showing endpoint coverage and peak shift together. No unobserved points or extrapolated response surfaces are used.}
+\subsection*{What the figure shows and what it means}
+Across the 24,576 sampled MFA points in the convergence archive, the largest DH cohort shift is approximately $0.04479$ mV/sweep. The analogous maxima are $0.03399$ in the full-panel pilot and $0.03086$ on the full-panel exact ray. The frozen experimental DH lower bound is approximately $0.58179$. The convergence-panel maximum is therefore about thirteenfold smaller than the required lower bound.
+
+This result is stronger than saying that the best endpoint fit has the wrong signature. It shows that none of the sampled DH means entered the experimental range. It still does not prove a continuous-space impossibility: a finite point cloud is not a global bound, the panels differ, and an unsampled nonlinear response may exist. It does, however, undermine a claim that merely increasing density inside the same bounds is already justified.
+\begin{negativebox}{Result conclusion}
+The unresolved MFA problem is a large sampled DH transformation gap, not simply an endpoint classifier failing on VH. Stage 3.3.8 appropriately places an all-source reachability audit before another heavy search.
+\end{negativebox}
+
+\section{Simultaneous MFA+Ba candidates reveal the opposite tradeoff}
+\subsection*{Aim and inferential role}
+The combined-perturbation observations provide a second endpoint target. In the supplied convergence and pilot products, BARIUM denotes an MFA-family transformation with additional Kir reduction evaluated as a combined operator. These rows are not substituted for a locked sequential experiment.
+\reportpair{06_hypothesis_comparison/pilot_BARIUM_predictive_signature}{06_hypothesis_comparison/signature_alternative_coverage}{Combined-perturbation signature and kinetic coverage}{Left: total CONTROL-to-MFA+Ba peak contrasts for the full-panel pilot leaders. Right: kinetic coverage of the ten saved peak-compatible alternatives. All displayed alternative balanced fractions at four or more accepted currents are zero.}
+\subsection*{What the figure shows and what it means}
+Some combined-operator candidates produce a plausible DD while both component regional shifts are wrong. For example, the full-panel H2 predictive leader gives DH and VH changes of approximately $-0.548$ and $-1.854$ mV/sweep. Their difference, approximately $1.306$, is near the experimental DD estimate, but the DH and VH effects individually lie outside their respective intervals. The three-part signature rule correctly rejects this cancellation.
+
+The saved alternatives solve the opposite part of the problem: their DH, VH, and DD peak values are compatible, but their expected-region kinetic coverage is poor. All ten have zero balanced fraction at $\geq4/6$, $\geq5/6$, and $6/6$ currents. This does not mean every individual current fails; it means that at least one phenotype lacks sources reaching even four accepted currents under each reported alternative.
+\begin{negativebox}{Result conclusion}
+The supplied simultaneous MFA+Ba study has not found the intersection of acceptable whole-cell kinetics and the correct total peak transformation. Near-complete Kir suppression is an allowed effective-model intervention, not a failure merely because it approaches zero; its adequacy must still be tested by the response criteria.
+\end{negativebox}
+
+\section{Source omission and classifiers remain sensitivity evidence, not new validation populations}
+\subsection*{Aim and inferential role}
+A result may depend on a few model sources or on an aggressive classifier interpretation. The report therefore retains source-omission and classification outputs while separating their inferential units from the primary kinetic and peak tests.
+\reportpair{08_robustness_classifier/source_LOSO_predictive}{08_robustness_classifier/classifier_availability}{Model-source sensitivity and classifier-data availability}{Left: exact-MFA-ray source-omission performance under empirical-CV acceptance. Right: availability of LDA/QDA annotations among review records. Repeated appearances of one source under different candidates do not create independent sources.}
+\subsection*{What the figure shows and what it means}
+For the predictive exact-ray procedure, the held-source six-current fractions are $10/12$ in DH and $1/8$ in VH across the summarized hypotheses. The mapping is reselected inside each fold. These are procedure-level robustness results, not confirmation of one unchanged final operator and not independent biological replication.
+
+The classifier ledger contains 680 source--candidate records without classifier scores and 400 with scores not meeting the stronger support criterion. Absence of a score is not a negative classification. No recorded regional super-match is established in this snapshot. Classification remains an optional stronger layer and cannot turn a legitimate overlap-space endpoint into a failure.
+\begin{messagebox}{Result conclusion}
+The available robustness summaries refine the interpretation of the candidate procedure. They do not restore the missing primary DH signature or increase the biological sample size.
+\end{messagebox}
+
+\section{Visual quality control is documented, but the uploaded replay and review record is incomplete}
+\subsection*{Aim and inferential role}
+Visual inspection was requested to identify pathological trajectory matches before heavy computation, especially for predictive-only endpoints. It is supplementary to quantified acceptance, six-current coverage, and the peak-signature result.
+\reportsingle{08_robustness_classifier/visual_review_status}{Visual-review status in the supplied archive}{The file named \path{visual_review_decisions_completed.csv} still contains 1,080 PENDING entries. A filename is not evidence of completed review. Later workstation actions described by the user are not assigned outcomes without their saved tables.}
+\subsection*{What the figure shows and what it means}
+The archive contains 6,480 selected source--current rows representing 1,080 source--candidate records and 66 candidate IDs. It also contains 420 prior QC images. These counts differ because selected roles and source/point combinations can recur and prior figures can be reused. The new atlas provides explicit candidate and source aliases, per-candidate acceptance matrices, pooled and individual CONTROL profiles, and exact source-table references.
+
+The user subsequently reported replaying complete 20-source candidates. Their actual \path{model_trajectories.csv.gz} and \path{replay_feature_check.csv} files are not in the current upload. This report therefore does not draw model voltage traces from peak/time-constant summaries or claim a numerical replay pass. A supplied earlier experimental trace snapshot contains 35 files; its descriptive trace panels are kept separate from the 37-file primary feature analysis, with matching earlier baseline/onset metadata.
+\begin{messagebox}{Result conclusion}
+The figure suite supports human inspection without creating an undocumented new acceptance rule. Complete temporal overlays require saved trajectories, not interpolation between kinetic feature values.
+\end{messagebox}
+
+\section{The age-composition disclosure changes the interpretation of CONTROL, not the frozen response tables}
+\subsection*{Aim and inferential role}
+The user disclosed that five DH CONTROL recordings derive from approximately three-month animals and two from animals older than one year, while the remaining condition groups derive from older animals. The early Optuna CONTROL target was based on the five younger DH files, whereas its limited perturbation targets came from VH. This is important provenance and a potential source-coverage bias, not an excuse to erase completed results.
+\begin{analysisbox}{Descriptive sensitivity, not a new optimization gate}
+The named subset \path{4_DH_1}, \path{4_DH_2} is used to reproduce the requested two-file analysis. The laboratory age-to-file mapping has not been supplied, so the subset is labeled by file ID rather than asserted as verified older animals. Eleven original features and three regional DD contrasts are analyzed; BH correction is over 33 contrasts separately within each cohort. This descriptive exercise does not repair or reactivate the discontinued model secondary-signature machinery.
+\end{analysisbox}
+\reportpair{14_age_descriptive/peak_subset_comparison}{14_age_descriptive/two_file_subset_heatmap}{Named DH-CONTROL subset sensitivity}{Left: the primary peak DD point estimates remain similar under the named two-file restriction. Right: all-feature exploratory DD heatmap. Annotations use native units; color is normalized within each feature row because feature units differ. Small-group Wald q-values are not definitive age-adjusted inference.}
+\subsection*{What the figure shows and what it means}
+For peak depolarization, CONTROL-to-MFA DD changes from approximately $1.1216$ to $1.1655$ mV/sweep; CONTROL-to-MFA+Ba changes from approximately $1.3159$ to $1.3598$. The incremental MFA-to-MFA+Ba peak contrast remains approximately $0.1943$. This supports the limited statement that the peak point estimate is not strongly driven by those five excluded CONTROL files in this subset calculation.
+
+Other features, notably plateau level, are more sensitive to cohort composition. Additional effects in the total combined-perturbation contrast may be reported descriptively, but are not promoted into hard success criteria after inspecting operator outcomes. With two retained DH controls, uncertainty estimation is fragile. Age is not crossed throughout the design, and a multivariable age adjustment cannot identify the missing contrasts without strong additional assumptions.
+
+The experimental unit used by this pipeline is a cell file. Animal and slice identifiers are not present in the supplied canonical analysis table. If multiple files came from one animal, biological independence would require a hierarchical reanalysis; the report does not infer independent animals from independent filenames.
+\begin{messagebox}{Result conclusion}
+The appropriate source description is \emph{CONTROL-compatible model configurations under the pooled experimental CONTROL reference}. The two-file analysis is an important sensitivity and limitation discussion, not proof of age-matched regional identity.
+\end{messagebox}
+
+\section{Source-manifold, prior, and final sequential claims remain bounded by the supplied evidence}
+\subsection*{Aim and inferential role}
+The logical programme includes source-space connectivity, previous-screen proposal bounds, operator-basin analysis and sequential MFA-to-barium composition. A complete implementation description must not be mistaken for a complete result archive.
+\begin{boundarybox}{What is known and what is absent}
+The conversation records a completed manifold summary of 84 audited edges, 1,260 simulations, 661 structural tests and 16 audited corridors, and a proposal-prior summary of 2,328 old scores and 38 focused-bound records. The corresponding node, edge, interpolation, structural, and prior tables were not supplied. These are historical run summaries, not independently reconstructed figures in this report. Likewise, no locked sequential or Stage-3.3.8 final-search result is present. The figure-availability registry lists each required table.
+\end{boundarybox}
+\subsection*{What the final implemented experiment would add}
+The Stage-3.3.8 workflow first verifies existing replays and runs a small smoke test; it then checks whether allowed full-panel MFA transformations approach the regional peak targets before committing to a heavy search. A finite corner audit cannot prove continuous-space impossibility, and overlapping marginal DH/VH ranges cannot prove a shared operator exists. Its role is a necessary-condition and computational-triage check.
+
+If justified, nested global sampling, declared local refinement, exact sensitivity rays and a basin audit test the joint kinetic-plus-peak objective. MFA is then locked. Additional Kir suppression is applied to that fixed transformed source. The primary final signature uses CONTROL-to-MFA+Ba; the incremental MFA-to-MFA+Ba contrast is secondary. Exact zero Kir is a legitimate boundary test. None of these planned comparisons is assigned a numerical outcome here.
+\begin{messagebox}{Result conclusion}
+The report reaches the combined-perturbation \emph{implementation} boundary without claiming an unprovided sequential \emph{result}. The next positive or negative result must come from the actual locked-run tables.
+\end{messagebox}
+
+\section{Integrated result: the validation question is sharper than the achieved prediction}
+The most defensible conclusion is layered. A strict whole-cell source population has been established. Substantial expected-region MFA endpoint compatibility exists and overlap is allowed. The peak-profile test exposes a major missing DH transformation that neither the old ray nor any saved MFA point cloud approaches within the experimental interval. The simultaneous combined-perturbation study contains peak-compatible alternatives, but those do not achieve adequate balanced kinetic coverage. No final sequential success has been demonstrated by the supplied outputs.
+
+These findings do not invalidate source construction or the earlier partial Stage-3.2 map. They establish the scope of those successes. A fitted endpoint, a six-current source, a population transformation, a model-source robustness test and an independently validated biological mechanism are different levels of claim. Stage 3.3 makes those distinctions explicit.
+\begin{negativebox}{Current article-draft claim}
+Within a pooled CONTROL-compatible, model-defined DH/VH source ensemble, the completed Stage-3.3 diagnostics demonstrate nontrivial perturbation kinetic compatibility but do not yet establish a broadly general whole-cell mapping that also reproduces the primary regional peak-profile transformation. The combined-perturbation and latent-potassium claims remain conditional on the missing sequential and external-validation evidence.
+\end{negativebox}
+
+\chapter{Materials and Methods}
+\section{Source authority and version separation}
+The numerical authority for this report is the supplied Stage-3.3.7 archive [D01--D20]. The two earlier LaTeX reports define the inherited presentation structure and the completed Stage-2/3.0--3.2 context [R1,R2]. The August 30 state summary describes an earlier Stage-3.3.2 design and explicitly predates the realized-Core and later scoring decisions [H1]. It is used as historical methods evidence, not as the latest source count or confirmation result. Later user decisions establish the current overlap policy, peak-only signature hierarchy, and retirement of secondary model-signature scoring [U1].
+
+Every generated plot records its source table, interpretation, relative output path and SHA-256 hash. All calculations in this reporting package are table-derived summaries or explicitly labeled experimental sensitivity reanalyses. No ODE is integrated and no archived operator ranking, phenotype label, stimulation setting or acceptance flag is overwritten.
+
+\section{Experimental design and repeated-measure units}
+The primary dataset comprises 37 cell files at six pump currents: 50, 75, 100, 125, 150 and 175 nA. Files are distinct across CONTROL, MFA and combined MFA+Ba conditions. Six sweeps from a file form a repeated-measure profile. Group-mean condition contrasts are used instead of fictitious one-to-one pairing between CONTROL and drug cells.
+
+The age disclosure is handled as provenance and sensitivity. File IDs do not themselves identify age or independent animals. The named two-file restriction is explicit and its laboratory confirmation status is stored. A separate animal/slice ledger is needed to assess between-file nesting. No unavailable animal assignment is inferred from a name, plot or kinetic slope.
+
+\section{Primary voltage features and temporal versus loading coordinates}
+The primary feature vector is
+\[
+F=(\Delta V_{\mathrm{peak}},s_{\mathrm{rise}},\tau_{\mathrm{rise}},s_{\mathrm{plateau}},s_{\mathrm{decay}},\tau_{\mathrm{decay}},U)^{\mathsf T}.
+\]
+Its components describe within-trace response amplitude, onset, approach to plateau, recovery and undershoot. The primary transformation signature later uses the change in $\Delta V_{\mathrm{peak}}$ \emph{across loading levels}. This loading slope has units mV/sweep and is not $s_{\mathrm{rise}}$, whose units are mV/s. One unit of the sweep index corresponds to 25 nA in the fixed protocol.
+
+\section{Scope-specific covariance compatibility}
+The inherited observation model uses an experimental center $\mu_{q,c,r}$ and covariance $\Sigma_{q,c,r}$ in the seven-feature space. The saved Mahalanobis distance is
+\[
+d_{q,c,r}(F)=\sqrt{(F-\mu_{q,c,r})^{\mathsf T}\Sigma_{q,c,r}^{+}(F-\mu_{q,c,r})}.
+\]
+The earlier reports identify shrinkage covariance estimation for the small groups [R1,R2]. The reporting script does not refit those covariances. It reads the saved distances and decisions.
+
+Two radius definitions are retained. The fixed seven-dimensional criterion uses
+\[
+r_{\chi}=\sqrt{\chi^2_{7,0.95}}\simeq3.750619.
+\]
+The empirical-CV radius is scope-specific and is read from the frozen registry. Neither is claimed here to be an exactly calibrated coverage guarantee when covariance is estimated, regularized, and non-Gaussian observations may occur. The empirical radius can be smaller than the fixed value. Accordingly, the two acceptance decisions are logically independent columns, not an assumed nested hierarchy.
+
+Physical validity is conjoined with expected-region compatibility. The supplied finalist table reports all seven features and physical validity for every retained row. Missingness remains a declared diagnostic; a reduced-dimensional distance must not be silently called a seven-feature success.
+
+\section{Expected, other-region and overlap outcomes}
+For criterion $a\in\{\mathrm{strict},\mathrm{predictive}\}$, define
+\[
+A^a_{s,c,q,r}=I(\mathrm{physical})I\{d_{q,c,r}(F_{s,c,q})\leq r^a_{q,c,r}\}.
+\]
+The expected-region decision is primary. A simultaneous pass in the other regional scope is labeled overlap and retains a primary pass. Other-region-only and neither are failures for the expected phenotype. Classifier margins are not included in this definition. The report's outcome fractions are deduplicated by dataset, operator point, source and current and remain conditional on the supplied review shortlist.
+
+\section{Intrinsic source identity and retained-panel provenance}
+A source is a fixed intrinsic parameter vector, not a row indexed only by an origin current. Intrinsic hashes distinguish sources from current-specific inputs. The retained manifest includes source origin, parent ID, profile gate/structural counts and source weight. The realized panel retains all twenty strict-Core records, with equal source weight and no hard parent-lineage or parameter-distance cap [D01].
+
+This decision changes the original proposed source-count/holdout design but does not silently weaken the retained observable or profile gate. Computational parents are kept for sensitivity analysis. Their labels are not biological lineages, and self-parent synthetic records are not counted as independent experimental ancestry.
+
+\section{Gate-aware source completion and regularized stimulation}
+The historical Stage-3.3 source-completion design varies declared intrinsic/effective coordinates while using pooled CONTROL as the observable target. DH synthesis is challenged at high current; VH candidates are challenged at low current. Source phenotype is defined before drug transformation.
+
+For each source/current, the original design samples a two-dimensional external grid in bath potassium and effective exchange. An independent best-per-current selection provides an optimistic bound. The primary path is selected by dynamic programming with node costs for CONTROL distance and departure from nominal settings, and transition costs for rough changes between neighboring currents. Only the final frozen path is available in the supplied archive. This report therefore displays its values without reconstructing missing node costs or rejected grids.
+
+\section{Structural and sustained-state interpretation}
+The inherited structural framework includes coordinate-equivalence, memory/regularization, neutral-direction, alternative recruitment-closure and robust-mechanism tests [R1,R2,H1]. Stage 3.3 applies structural qualification at each of the six selected currents. The retained aggregate count records six structural passes per source.
+
+Sustained-state classifications are a separate set-valued field. A source can be finite-pulse robust while having an unstable or unresolved sustained condition. The report plots class membership rather than assigning an unavailable current to each class or collapsing mixed classes into a single stable label.
+
+\section{Coordinate characterization and metadata audit}
+For descriptive source plots, current primitive fields are used explicitly: $g_{\mathrm{Kir}}$ is read from \path{gki}, $P_{K,\mathrm{gap}}$ is recomputed as $d\,p_k$, and $\rho_\alpha$ as $g_s/g_t$. Native gate midpoint and slope fields are plotted under their native parameter labels. Positive coordinates may be displayed logarithmically; this is a plotting transformation, not a new distance gate.
+
+The audit compares these recomputed quantities with cached metadata fields. Disagreements are tabulated and not corrected in the archived source file. Origin-current mechanism values are not combined as though they had been measured at a shared six-current operating point. Actual runtime replay is the appropriate next check for operational field precedence.
+
+\section{Effective perturbation families and hypothesis hierarchy}
+The Stage-3.3 design retains six MFA families based on $P_{K,\mathrm{gap}}$, either $\alpha_s$ or $\rho_\alpha$, and optionally gate midpoint or steepness. The simultaneous combined families add a Kir factor. Later sequential analysis fixes MFA first and then varies Kir alone. Perturbation coordinates are effective reduced-model transformations, not estimated molecular blocker fractions.
+
+H0 uses identical family and point for DH and VH. H1 allows different phenotype-level magnitudes on one direction. Ordered H1 additionally limits VH magnitude to DH magnitude. H2 uses one family with separate regional points. H3 allows separate families and points. These increasingly flexible descriptions must not be reported as equivalent evidence for one shared numerical operator.
+
+The generic saved-cloud H1 uses a sampled directional approximation with an explicit cosine threshold; the dedicated historical MFA ray is exact by construction. No candidate is allowed a different drug point for each current or individual source.
+
+\section{Sobol proposals, prior guidance and retrospective convergence}
+Sobol sampling covers investigator-defined coordinates and bounds; it does not discover the biologically correct search box. Earlier successful Stage-3.2 regions guide proposals but do not provide independent evidence for a Stage-3.3 result. Multiple scrambles test sensitivity to point placement, while nested budgets compare progressively larger prefixes of the same design.
+
+The supplied convergence table contains point IDs identifying family, scramble and index. The reporting script reconstructs best balanced six-current coverage at 64, 128, 256, 512 and 1,024 points per scramble. It shows the median and range over the four scrambles. These curves are explicitly labeled retrospective Stage-3.3.7 profile scores; they are not substituted for the original Stage-3.3.5 objective.
+
+\section{Whole-source coverage and phenotype balancing}
+For a source under a fixed mapping,
+\[
+N^a_{s,q}=\sum_{c\in\mathcal C}A^a_{s,c,q,r(s)}\in\{0,1,\ldots,6\}.
+\]
+For region $r$ and coverage threshold $k$,
+\[
+p^a_{r,q,\geq k}=\frac{1}{n_r}\sum_{s:r(s)=r}I(N^a_{s,q}\geq k),\qquad
+b^a_{q,\geq k}=\min\{p^a_{DH,q,\geq k},p^a_{VH,q,\geq k}\}.
+\]
+The source is the denominator, not its six individual currents. Six-of-six is the strongest coverage statement; five- and four-of-six remain explicitly partial. Two phenotype groups may fail at different currents, but complete source-level success always requires the same source to pass all six. The weaker phenotype determines the balanced fraction so the larger DH group cannot dominate the score.
+
+\section{Peak-profile contrasts and bootstrap uncertainty}
+For experimental feature $f$, the historical mean model is Gaussian GEE with region, condition, centered sweep and their interactions, clustered by cell file. Exchangeable working correlation is used with a recorded independence fallback if required. Let $\beta_{r,q}$ denote the peak loading slope. Then
+\[
+\delta_r^{a\rightarrow b}=\beta_{r,b}-\beta_{r,a},\qquad
+\Delta\Delta^{a\rightarrow b}=\delta_{DH}^{a\rightarrow b}-\delta_{VH}^{a\rightarrow b}.
+\]
+For complete balanced peak profiles, the equivalent cell-wise slope is
+\[
+\widehat\beta_i=\frac{\sum_{j=1}^{6}(j-3.5)F_{i,j}}{\sum_{j=1}^{6}(j-3.5)^2}
+=\frac{1}{17.5}\sum_{j=1}^{6}(j-3.5)F_{i,j}.
+\]
+Model source slopes are calculated across the same six current settings. Their drug-minus-CONTROL differences are averaged within the fixed source phenotype panel.
+
+Experimental bootstrap resampling is independent within each region-by-condition group, preserving all sweeps of each sampled cell. The supplied primary targets use 2,000 draws. The result is a sampling distribution of group mean contrasts, not a population of 2,000 new cells. Marginal bootstrap intervals are used for the three peak comparisons; the DD is algebraically dependent on the two regional shifts. Requiring all three is a consistency rule, not three independent tests and not a formal simultaneous-equivalence procedure.
+
+\section{Candidate selection, incomplete pair searches and source reuse}
+The report reads the saved lexicographic candidate results instead of reranking them. Coverage fractions are prioritized, while peak compatibility and continuous mismatch distinguish the transformation evidence. The saved signature-compatible alternatives are retained separately so a useful candidate is not hidden by an acceptance-only optimum. Classifier and discontinued secondary-signature values are excluded from the primary ranking.
+
+Cross-region pair searches use declared retained pools rather than every possible Cartesian product of all simulated points. The pool audit records whether truncation occurred. Consequently, no compatible pair in those pools does not imply none exists in the complete continuous space. The entire marginal DH range, in contrast, can be audited directly from all point-region summaries.
+
+\section{Source omission, experimental classifiers and visual QC}
+The exact-MFA-ray source-omission procedure removes a model source from selection, reselects a mapping, then evaluates the held source. It assesses robustness of a selection procedure. The same biological observations informed the targets, and synthetic sources are not new experimental animals. A fixed mapping's deletion sensitivity and fold-reselected performance are different quantities and should not be conflated.
+
+LDA/QDA and their bootstrap support fields remain secondary annotations. Scores can be absent if a new primary winner was not among earlier classifier-scored points. Such absence is shown as unavailable, not as zero probability or evidence against the correct label. A stronger regional super-match requires the primary evidence plus the declared classifier support.
+
+The visual review must retain all selected source/current records and a documented reviewer decision. It may identify physical artifacts, misalignment or numerical replay problems; it may not silently retune the radius, delete inconvenient sources, or require regional exclusivity. Actual time-series figures use saved ODE trajectories. No exponentials or invented traces are reconstructed from the seven feature summaries.
+
+\section{Named DH-CONTROL subset and all-feature descriptive heatmaps}
+The supplementary reanalysis uses only the explicitly named DH CONTROL files \path{4_DH_1} and \path{4_DH_2}, preserving every other group. It fits the same interaction structure feature by feature with public Patsy design metadata and checks that the resulting design columns match the fitted model. Conditional missing values are deleted only for their feature; missing plateau measurements are not replaced by peak measurements.
+
+For comparison with the earlier heatmap, the analysis includes the eleven original features and three DD contrasts, with BH correction over the 33 Wald p-values separately within each cohort. Changing the CONTROL cohort can change the fitted working correlation, feature-wise missing-data behavior and the global BH adjustment. Thus an incremental contrast that does not algebraically involve CONTROL can retain the same point estimate while its adjusted q-value changes; conditional-feature fits may also change slightly.
+
+The heatmap prints estimates in native feature units and uses row-normalized color to avoid comparing mV, mV/s and seconds as though they were commensurate magnitudes. The subset is exploratory and small. Its displayed q-values do not constitute an identified age effect, a robust age adjustment, or independent confirmation. None enters source or operator selection.
+
+\section{Sequential MFA-to-barium implementation and reporting boundary}
+The causal-composition test applies a fixed MFA mapping to the fixed source and stimulation, followed by incremental Kir reduction. The final total-effect target is CONTROL-to-MFA+Ba. The incremental MFA-to-MFA+Ba contrast is separately reported; absence of significant incremental DD is not proof of equivalence to zero. Exact zero Kir is explicitly allowable in the reduced model.
+
+A positive sequential claim requires saved MFA and barium mappings, linked source IDs, current-level outcomes, numerical/physical checks, and the total peak comparison. Simultaneous BARIUM screen results cannot supply those requirements by renaming a table. The current figure suite detects named sequential output schemas when present, but reports them absent for this upload. Similarly, Stage-3.3.8 reachability, heavy-search, refinement, basin and final handoff outcomes require their own actual run products.
+
+\section{Figure generation, reproducibility and coverage accounting}
+The standalone scripts require numerical tables and plotting libraries only. They do not load a simulation runtime, edit pipeline code or alter result directories. Each figure has PNG, PDF and SVG representations and a source-table/caption entry in \path{figure_manifest.csv}. Underlying aggregated values are written to \path{plot_data/} for inspection. The report includes a separate source and candidate alias registry so readable labels can be traced to exact IDs.
+
+A compact copy of authoritative numerical inputs accompanies the source bundle. Earlier experimental traces and their matching feature metadata are explicitly separated from the primary 37-file table. The original 420 QC images are retained separately as supplied snapshots, not counted as newly regenerated figures. The optional upstream adapter lists missing enrichment/manifold/prior tables and refuses unknown schemas. The sequential adapter likewise requires saved outputs; it does not simulate an empty branch or infer pass/fail from a missing file.
+
+\chapter{Limitations and interpretation boundaries}
+\section{No final sequential outcome has been supplied}
+The title and methods cover the Stage-3.3 programme through the combined-perturbation implementation. The results are bounded by the available archive. No claim of completed locked sequential validation, Stage-3.3.8 heavy search, successful basin robustness or independently validated latent potassium is made.
+\section{The observation and source populations are small and selected}
+The biological data comprise 37 cell files, with six or seven files in each drug-by-region group. Animal-level clustering cannot be audited without an animal/slice ledger. The twenty sources are a designed subset selected for stringent model behavior, not random draws from biological DH/VH populations. Computational parent labels and cross-condition optimization provenance further limit independence claims.
+\section{The programme is iterative rather than independently confirmatory at every layer}
+The model source design, scoring hierarchy and final search questions developed through feedback from earlier results. This improves falsifiability but does not make reused data independent. Later peak-only selection and the decision to retire secondary signatures should be documented as analysis decisions. The historical Optuna target composition can bias which model basins were initially explored even after later complete-data rescoring.
+\section{Compatibility and a mean signature are not full biological identity}
+Mahalanobis acceptance is a criterion under the chosen covariance model. A mean profile contrast is a criterion about a cohort-level effect. Neither alone proves biological identity, parameter uniqueness, molecular drug specificity, population prevalence or latent potassium correctness. Interval inclusion is not a formal equivalence test, and a sparse zero-success grid is not a theorem of structural impossibility.
+\section{Metadata and missing-output limits remain explicit}
+Inherited effective-coordinate fields are not silently substituted for recomputed primitive coordinates. Missing manifold, full qualification, prior, replay and sequential products are registered as unavailable. Missing classifier values are not failures. Retired secondary GEE failures are software/data-availability artifacts, not negative biological findings. The reporting scripts leave all such source files unchanged.
+
+\chapter{Conclusions and the next report update}
+Stage 3.3 strengthens the earlier partial mapping by defining one fixed source across six currents, separating external calibration from pharmacology, testing phenotype retention, recording source provenance, comparing operator flexibility levels, and distinguishing expected-region kinetic compatibility from the experimental transformation itself. The retained source library is a substantive positive result. The high predictive MFA endpoint coverage in selected mappings is also substantive, but it remains insufficient because the DH peak-profile change is far below the target throughout the reported MFA clouds. Combined-perturbation signature matches currently fail the accompanying whole-cell coverage test.
+
+The current report therefore supports a precise negative boundary around the \emph{joint} claim while preserving the positive source and compatibility achievements. The next update should use the actual saved reachability, basin and locked sequential tables. It should not add new success criteria to manufacture a desired conclusion, nor remove valid overlap-space predictions merely because an endpoint classifier is uncertain.
+
+\appendix
+\chapter{Evidence register and figure coverage}
+\input{tables/evidence_register.tex}
+\section{Required files for the missing parts of the requested atlas}
+\input{tables/missing_outputs.tex}
+\section{How to use the supplied atlas}
+The standalone figure atlas contains every newly generated panel, including complete source-level CONTROL profiles and candidate-specific six-current acceptance matrices. Its index gives exact source tables and interpretation notes. The HTML gallery provides the same links without forcing a large PDF download. Prior supplied QC snapshots are packaged separately with their original hashes and an explicit status label. Figures with missing inputs are not replaced by generic diagrams that resemble quantitative results.
+
+\begin{thebibliography}{99}
+\bibitem[R1]{priorintegrated} Supplied \emph{Experimentally Constrained Degeneracy and Regional Phenotype Mapping in a Minimal Astrocytic Potassium-Buffering Model: Integrated Results and Methods through Stage 3.2}. LaTeX source bundle: \path{astrocyte_integrated_pipeline_report_source(1).zip}.
+\bibitem[R2]{priorcell} Supplied \emph{Cell-level validation report through Stage 2}. LaTeX source bundle: \path{astrocyte_cell_level_validation_report_source(4).zip}.
+\bibitem[H1]{state} Supplied \emph{State of the Project and Knowledge}, August 30, 2026. Historical Stage-3.3.2 implementation snapshot. Later realized-Core and scoring decisions supersede its proposed source counts and confirmation design.
+\bibitem[U1]{conversation} User/assistant development record in this conversation. Source-count revision; equal-source/lineage policy; independent experimental condition groups; overlap acceptance; peak-only transformation criterion; age-composition disclosure; retirement of secondary model-signature scoring; Stage-3.3.8 conditional workflow. Historical statements are distinguished from table-derived results.
+\bibitem[D]{archive} Supplied \path{stage337_acceptance_signature.zip}. The detailed table-to-claim register appears in Appendix A and in \path{input_provenance.json}. Numerical outputs and hashes are retained in the accompanying reproducible source bundle.
+\end{thebibliography}

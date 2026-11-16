@@ -1,0 +1,239 @@
+{
+  "CohortN": 45,
+  "PairedCandidates": 43,
+  "TrialEFIdentityMaxAbsLogError": 4.440892098500626e-16,
+  "InputPaths": 10,
+  "ExistingRequestedContrasts": 504,
+  "Existing10Hz30PairedRows": 72,
+  "ExistingInferenceScales": {
+    "AccumulationRate_25_75": [
+      "RAW_METRIC"
+    ],
+    "ClearanceRate_75_25": [
+      "RAW_METRIC"
+    ],
+    "DecayTime_75_25_s": [
+      "RAW_METRIC"
+    ],
+    "EF_AccumulationOverClearance": [
+      "LOG_EF"
+    ],
+    "PeakAmplitude": [
+      "RAW_METRIC"
+    ],
+    "PositiveExposure": [
+      "RAW_METRIC"
+    ],
+    "PositiveExposurePerPeak_s": [
+      "RAW_METRIC"
+    ],
+    "RiseTime_25_75_s": [
+      "RAW_METRIC"
+    ],
+    "T1e_Direct_s": [
+      "RAW_METRIC"
+    ],
+    "TauDecay_s": [
+      "RAW_METRIC"
+    ],
+    "TimeToPeakFromStim_s": [
+      "RAW_METRIC"
+    ],
+    "UndershootPerPeak": [
+      "RAW_METRIC"
+    ]
+  },
+  "ControlZT3Directions": [
+    {
+      "Metric": "AccumulationRate_25_75",
+      "Condition": "Control",
+      "ZT": 3,
+      "N": 7,
+      "NVHGreaterDH": 6,
+      "NVHLessDH": 1,
+      "NTies": 0,
+      "Animals": "Control_ZT3_230925;Control_ZT3_230926;Control_ZT3_231002;Control_ZT3_231003;Control_ZT3_231010;Control_ZT3_240430;Control_ZT3_240502",
+      "RawMeanDifference": 1.1100273227399071,
+      "GeometricAnimalRatio": 5.436908000902175,
+      "TechnicalAggregation": "ARITHMETIC"
+    },
+    {
+      "Metric": "ClearanceRate_75_25",
+      "Condition": "Control",
+      "ZT": 3,
+      "N": 7,
+      "NVHGreaterDH": 6,
+      "NVHLessDH": 1,
+      "NTies": 0,
+      "Animals": "Control_ZT3_230925;Control_ZT3_230926;Control_ZT3_231002;Control_ZT3_231003;Control_ZT3_231010;Control_ZT3_240430;Control_ZT3_240502",
+      "RawMeanDifference": 0.10492421564501378,
+      "GeometricAnimalRatio": 2.327325911507353,
+      "TechnicalAggregation": "ARITHMETIC"
+    },
+    {
+      "Metric": "DecayTime_75_25_s",
+      "Condition": "Control",
+      "ZT": 3,
+      "N": 7,
+      "NVHGreaterDH": 5,
+      "NVHLessDH": 2,
+      "NTies": 0,
+      "Animals": "Control_ZT3_230925;Control_ZT3_230926;Control_ZT3_231002;Control_ZT3_231003;Control_ZT3_231010;Control_ZT3_240430;Control_ZT3_240502",
+      "RawMeanDifference": 1.440210128517202,
+      "GeometricAnimalRatio": 1.0946416068495992,
+      "TechnicalAggregation": "ARITHMETIC"
+    },
+    {
+      "Metric": "EF_AccumulationOverClearance",
+      "Condition": "Control",
+      "ZT": 3,
+      "N": 7,
+      "NVHGreaterDH": 5,
+      "NVHLessDH": 2,
+      "NTies": 0,
+      "Animals": "Control_ZT3_230925;Control_ZT3_230926;Control_ZT3_231002;Control_ZT3_231003;Control_ZT3_231010;Control_ZT3_240430;Control_ZT3_240502",
+      "RawMeanDifference": 5.829800470217827,
+      "GeometricAnimalRatio": 2.368186190654404,
+      "TechnicalAggregation": "GEOMETRIC"
+    },
+    {
+      "Metric": "PeakAmplitude",
+      "Condition": "Control",
+      "ZT": 3,
+      "N": 7,
+      "NVHGreaterDH": 6,
+      "NVHLessDH": 1,
+      "NTies": 0,
+      "Animals": "Control_ZT3_230925;Control_ZT3_230926;Control_ZT3_231002;Control_ZT3_231003;Control_ZT3_231010;Control_ZT3_240430;Control_ZT3_240502",
+      "RawMeanDifference": 2.04252827966977,
+      "GeometricAnimalRatio": 2.4919402334210137,
+      "TechnicalAggregation": "ARITHMETIC"
+    },
+    {
+      "Metric": "PositiveExposure",
+      "Condition": "Control",
+      "ZT": 3,
+      "N": 7,
+      "NVHGreaterDH": 6,
+      "NVHLessDH": 1,
+      "NTies": 0,
+      "Animals": "Control_ZT3_230925;Control_ZT3_230926;Control_ZT3_231002;Control_ZT3_231003;Control_ZT3_231010;Control_ZT3_240430;Control_ZT3_240502",
+      "RawMeanDifference": 63.06513669868151,
+      "GeometricAnimalRatio": 2.778557677832109,
+      "TechnicalAggregation": "ARITHMETIC"
+    },
+    {
+      "Metric": "PositiveExposurePerPeak_s",
+      "Condition": "Control",
+      "ZT": 3,
+      "N": 7,
+      "NVHGreaterDH": 4,
+      "NVHLessDH": 3,
+      "NTies": 0,
+      "Animals": "Control_ZT3_230925;Control_ZT3_230926;Control_ZT3_231002;Control_ZT3_231003;Control_ZT3_231010;Control_ZT3_240430;Control_ZT3_240502",
+      "RawMeanDifference": 3.6564430550890523,
+      "GeometricAnimalRatio": 1.1219535519185282,
+      "TechnicalAggregation": "ARITHMETIC"
+    },
+    {
+      "Metric": "RiseTime_25_75_s",
+      "Condition": "Control",
+      "ZT": 3,
+      "N": 7,
+      "NVHGreaterDH": 0,
+      "NVHLessDH": 7,
+      "NTies": 0,
+      "Animals": "Control_ZT3_230925;Control_ZT3_230926;Control_ZT3_231002;Control_ZT3_231003;Control_ZT3_231010;Control_ZT3_240430;Control_ZT3_240502",
+      "RawMeanDifference": -2.161461812853737,
+      "GeometricAnimalRatio": 0.4530952276648905,
+      "TechnicalAggregation": "ARITHMETIC"
+    },
+    {
+      "Metric": "T1e_Direct_s",
+      "Condition": "Control",
+      "ZT": 3,
+      "N": 7,
+      "NVHGreaterDH": 7,
+      "NVHLessDH": 0,
+      "NTies": 0,
+      "Animals": "Control_ZT3_230925;Control_ZT3_230926;Control_ZT3_231002;Control_ZT3_231003;Control_ZT3_231010;Control_ZT3_240430;Control_ZT3_240502",
+      "RawMeanDifference": 6.403401521472551,
+      "GeometricAnimalRatio": 1.399693632865065,
+      "TechnicalAggregation": "ARITHMETIC"
+    },
+    {
+      "Metric": "TauDecay_s",
+      "Condition": "Control",
+      "ZT": 3,
+      "N": 5,
+      "NVHGreaterDH": 3,
+      "NVHLessDH": 2,
+      "NTies": 0,
+      "Animals": "Control_ZT3_230925;Control_ZT3_230926;Control_ZT3_231002;Control_ZT3_231010;Control_ZT3_240502",
+      "RawMeanDifference": 5.243915651219755,
+      "GeometricAnimalRatio": 1.3326886870532166,
+      "TechnicalAggregation": "ARITHMETIC"
+    },
+    {
+      "Metric": "TimeToPeakFromStim_s",
+      "Condition": "Control",
+      "ZT": 3,
+      "N": 7,
+      "NVHGreaterDH": 1,
+      "NVHLessDH": 6,
+      "NTies": 0,
+      "Animals": "Control_ZT3_230925;Control_ZT3_230926;Control_ZT3_231002;Control_ZT3_231003;Control_ZT3_231010;Control_ZT3_240430;Control_ZT3_240502",
+      "RawMeanDifference": -4.429285714285715,
+      "GeometricAnimalRatio": 0.589497790657692,
+      "TechnicalAggregation": "ARITHMETIC"
+    },
+    {
+      "Metric": "UndershootPerPeak",
+      "Condition": "Control",
+      "ZT": 3,
+      "N": 4,
+      "NVHGreaterDH": 1,
+      "NVHLessDH": 3,
+      "NTies": 0,
+      "Animals": "Control_ZT3_230926;Control_ZT3_231002;Control_ZT3_240430;Control_ZT3_240502",
+      "RawMeanDifference": -0.004470877429753654,
+      "GeometricAnimalRatio": 0.7831232187745211,
+      "TechnicalAggregation": "ARITHMETIC"
+    }
+  ],
+  "ControlZT3CommonEFComponents": [
+    {
+      "Metric": "EF",
+      "Condition": "Control",
+      "ZT": 3,
+      "N": 7,
+      "NVHGreaterDH": 5,
+      "NVHLessDH": 2,
+      "NTies": 0,
+      "Ratio": 2.368186190654404,
+      "Animals": "Control_ZT3_230925;Control_ZT3_230926;Control_ZT3_231002;Control_ZT3_231003;Control_ZT3_231010;Control_ZT3_240430;Control_ZT3_240502"
+    },
+    {
+      "Metric": "Rise",
+      "Condition": "Control",
+      "ZT": 3,
+      "N": 7,
+      "NVHGreaterDH": 0,
+      "NVHLessDH": 7,
+      "NTies": 0,
+      "Ratio": 0.4562372198341652,
+      "Animals": "Control_ZT3_230925;Control_ZT3_230926;Control_ZT3_231002;Control_ZT3_231003;Control_ZT3_231010;Control_ZT3_240430;Control_ZT3_240502"
+    },
+    {
+      "Metric": "Decay",
+      "Condition": "Control",
+      "ZT": 3,
+      "N": 7,
+      "NVHGreaterDH": 5,
+      "NVHLessDH": 2,
+      "NTies": 0,
+      "Ratio": 1.0804546836738274,
+      "Animals": "Control_ZT3_230925;Control_ZT3_230926;Control_ZT3_231002;Control_ZT3_231003;Control_ZT3_231010;Control_ZT3_240430;Control_ZT3_240502"
+    }
+  ]
+}

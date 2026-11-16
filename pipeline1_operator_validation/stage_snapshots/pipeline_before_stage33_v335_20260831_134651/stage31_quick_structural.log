@@ -1,0 +1,27 @@
+stage31 structural: 1/12 | CROSSFIT_MFA_175nA_trial0_f8c67699829f51 | robust=True | error=False
+stage31 structural: 2/12 | CROSSFIT_MFA_175nA_trial16902_f87dc20d083f8a | robust=True | error=False
+stage31 structural: 3/12 | CROSSFIT_MFA_150nA_trial13422_558b71518dbb35 | robust=True | error=False
+stage31 structural: 4/12 | CROSSFIT_MFA_150nA_trial11130_2749226d1f4d70 | robust=True | error=False
+stage31 structural: 5/12 | CROSSFIT_MFA_125nA_trial0_513d76dc154ae0 | robust=True | error=False
+stage31 structural: 6/12 | CROSSFIT_MFA_100nA_trial0_4d100d313ae644 | robust=True | error=False
+stage31 structural: 7/12 | CROSSFIT_MFA_100nA_trial1_e3149d86ae30a0 | robust=True | error=False
+stage31 structural: 8/12 | CROSSFIT_MFA_75nA_trial0_b7904c06c091df | robust=True | error=False
+stage31 structural: 9/12 | CROSSFIT_MFA_50nA_trial0_0f421d72b340b3 | robust=True | error=False
+stage31 structural: 10/12 | CROSSFIT_MFA_50nA_trial5044_d1ee17d169e314 | robust=True | error=False
+stage31 structural: 11/12 | SYNTH_100nA_8deafa7f6ef1a89ee0 | robust=True | error=False
+stage31 structural: 12/12 | SYNTH_100nA_3a552d6e08a74f8565 | robust=False | error=False
+{
+  "pipeline_version": "3.1.0-source-phenotype-completion",
+  "stage": "structural",
+  "run_profile": "pilot",
+  "runtime_seconds": 7.58533787727356,
+  "n_candidates": 12,
+  "n_structural_rows": 12,
+  "n_errors": 0,
+  "n_structurally_robust_new_candidates": 11,
+  "equilibrium_type_counts": {
+    "unstable_or_unresolved": 5,
+    "stable_nonzero_flux_NESS": 4,
+    "stable_zero_throughput_equilibrium": 2
+  }
+}

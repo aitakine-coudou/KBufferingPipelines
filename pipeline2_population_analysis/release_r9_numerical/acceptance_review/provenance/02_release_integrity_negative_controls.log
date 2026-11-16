@@ -1,0 +1,11 @@
+test_changed_byte_is_rejected (test_scientific_release_acceptance.ReleaseVerifierTests.test_changed_byte_is_rejected) ... ok
+test_consistent_complete_synthetic_grid_passes (test_scientific_release_acceptance.ReleaseVerifierTests.test_consistent_complete_synthetic_grid_passes) ... ok
+test_missing_required_boolean_is_rejected (test_scientific_release_acceptance.ReleaseVerifierTests.test_missing_required_boolean_is_rejected) ... ok
+test_original_nonportable_contract_path_is_rejected (test_scientific_release_acceptance.ReleaseVerifierTests.test_original_nonportable_contract_path_is_rejected) ... ok
+test_physical_admission_is_rejected_even_with_new_hash (test_scientific_release_acceptance.ReleaseVerifierTests.test_physical_admission_is_rejected_even_with_new_hash) ... ok
+test_vector_disagreement_is_rejected_even_with_new_hash (test_scientific_release_acceptance.ReleaseVerifierTests.test_vector_disagreement_is_rejected_even_with_new_hash) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.562s
+
+OK

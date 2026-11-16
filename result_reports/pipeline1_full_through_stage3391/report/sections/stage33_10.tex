@@ -1,0 +1,13 @@
+\section{The primary peak signature tests population contrasts, not paired experimental cells}
+\subsection*{Aim and inferential role}
+The original experimental heatmap asked whether treatment changes the DH--VH difference across loading levels. This is a different form of regional information from endpoint classification. The conservative signature keeps peak depolarization alone and tests the DH shift, VH shift, and their difference.
+\input{../tables/stage33/peak_targets.tex}
+\reportpair{04_peak_signatures/target_CONTROL_to_MFA}{04_peak_signatures/target_CONTROL_to_BARIUM}{Experimental primary peak-transformation targets}{GEE point estimates and saved cell-bootstrap intervals for CONTROL-to-MFA and CONTROL-to-MFA+Ba. A model comparison must match both regional mean changes as well as their difference; agreement with DD alone is insufficient.}
+\subsection*{What the figure shows and what it means}
+Under MFA, the experimental DH change is positive and well separated from zero in the supplied bootstrap interval, whereas the VH interval spans zero. Under combined treatment, the DH interval spans zero and the VH change is negative. The regional DD is positive in both total contrasts.
+
+These slopes are \emph{mV per sweep}, where one sweep step corresponds to 25 nA. They are not the time-domain rise slope in mV/s. Bootstrap draws resample cell files independently within each condition-by-region group and preserve their complete current profile. The intervals concern population mean contrasts. They cannot be imposed as prediction intervals on each individual model source.
+\begin{messagebox}{Result conclusion}
+The peak signature supplies an experimentally grounded transformation target without reweighting the seven-feature covariance or demanding endpoint exclusivity. Compatibility with an interval is not a formal equivalence test.
+\end{messagebox}
+

@@ -1,0 +1,40 @@
+Merged physical-sanity status from Stage 1 raw screen.
+Input rows: 5400
+Covariance accepted before physical sanity: 3231
+Physical-sanity failures among covariance accepted: 0
+Final unique downstream configurations: 3231
+
+Accepted configurations by experiment/current:
+experiment  current_na  n_unique_accepted  n_pooled_accepted  n_DH_accepted  n_VH_accepted
+    BARIUM          50                251                  0            239            171
+    BARIUM          75                289                  0            286            282
+    BARIUM         100                298                  0            298            298
+    BARIUM         125                300                  0            300            300
+    BARIUM         150                300                  0            300            300
+    BARIUM         175                300                  0            300            300
+   CONTROL          50                101                101              0              0
+   CONTROL          75                276                276              0              0
+   CONTROL         100                292                292              0              0
+   CONTROL         125                226                226              0              0
+   CONTROL         150                300                300              0              0
+   CONTROL         175                145                145              0              0
+       MFA          50                  4                  0              0              4
+       MFA          75                  1                  0              1              1
+       MFA         100                  2                  0              2              0
+       MFA         125                  1                  0              1              1
+       MFA         150                 90                  0             22             83
+       MFA         175                 55                  0             16             49
+
+Accepted-region distribution:
+accepted_regions
+DH,VH     1663
+POOLED    1340
+VH         126
+DH         102
+
+Detected Mahalanobis columns:
+['DH_mahalanobis_distance', 'VH_mahalanobis_distance', 'pooled_mahalanobis_distance']
+
+Saved:
+/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage2/tables/accepted_unique_top300_manifest.csv
+/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage2/tables/accepted_unique_top300_manifest_summary.csv

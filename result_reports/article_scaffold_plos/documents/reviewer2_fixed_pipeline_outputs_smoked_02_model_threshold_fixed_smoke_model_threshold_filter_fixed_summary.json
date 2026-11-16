@@ -1,0 +1,19 @@
+{
+  "n_db_files": 18,
+  "n_loaded_trials": 18,
+  "n_simulated_rows": 18,
+  "n_accepted_threshold": 10,
+  "top_n_per_db": 1,
+  "sim_dt_ms": 5.0,
+  "map_dt_ms": 20.0,
+  "threshold_meta": {
+    "threshold_mode": "q05_q95",
+    "low_col": "acceptable_low_q05",
+    "high_col": "acceptable_high_q95",
+    "n_lookup_entries": 576,
+    "threshold_csv": "/mnt/data/reviewer2_fixed_pipeline/outputs/01_experimental_thresholds_fixed/thresholds_fixed_unified_schema.csv"
+  },
+  "min_pass_fraction": 0.75,
+  "bin_scope": "experiment_current_window",
+  "acceptance_policy": "threshold-only; no objective fallback"
+}

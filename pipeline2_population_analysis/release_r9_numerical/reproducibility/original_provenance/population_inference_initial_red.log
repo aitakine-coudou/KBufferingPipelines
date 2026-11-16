@@ -1,0 +1,16 @@
+
+==================================== ERRORS ====================================
+_ ERROR collecting pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_population_inference_r9.py _
+ImportError while importing test module '/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_population_inference_r9.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../.pyenv/versions/3.12.11/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_population_inference_r9.py:8: in <module>
+    from kbuffer_full.population_inference_r9 import (
+E   ModuleNotFoundError: No module named 'kbuffer_full.population_inference_r9'
+=========================== short test summary info ============================
+ERROR pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_population_inference_r9.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.24s

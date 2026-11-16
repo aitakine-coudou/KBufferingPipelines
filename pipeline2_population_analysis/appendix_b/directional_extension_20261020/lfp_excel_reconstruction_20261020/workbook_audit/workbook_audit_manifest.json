@@ -1,0 +1,48 @@
+{
+  "WorkbookCount": 7,
+  "AllOriginalChecksumsUnchanged": true,
+  "Worksheets": 118,
+  "HiddenSheets": [],
+  "HiddenRowsOrColumns": [],
+  "NonemptyCells": 35541,
+  "FormulaCells": 3782,
+  "IntegralCandidateRows": 1756,
+  "ExplicitSinglePSPSPRows": 16,
+  "RepeatedIdentityGroups": 398,
+  "ConflictingCandidateGroups": 28,
+  "RawRecordingsRead": 0,
+  "WorkbookWrites": 0,
+  "FormulaRecalculations": 0,
+  "StatisticalTests": 0,
+  "ScriptSHA256": "a40d07622db1e38a35df2f52ed195b180331a1f8c3c1688c171e55f82a8b5240",
+  "Inputs": [
+    {
+      "Path": "Kabeer_data/Control Experiment/ZT15/ZT15_ Experiment.xlsx",
+      "SHA256": "b68fa816f4a1b16138a93a031bea91eb7d54448609449f3d4ce554571bd6194a"
+    },
+    {
+      "Path": "Kabeer_data/Control Experiment/ZT3/231002/Pop_Spike Analysis 2.xlsx",
+      "SHA256": "2f1543dc10930a4213d4f7ecdbf5da238fb75c5d9f6d2b548c34a3a89f0abbef"
+    },
+    {
+      "Path": "Kabeer_data/Control Experiment/ZT3/ZT3_Experiment.xlsx",
+      "SHA256": "7b7825eb62d331bd5ee1781d2d6226fbcb11f96321a5e2d574751aa6c064facd"
+    },
+    {
+      "Path": "Kabeer_data/Control Experiment/ZT8/ZT8_ Experiment.xlsx",
+      "SHA256": "effb0f069de42ac04e24ad50930186ed2cf2ef3ec871a0ba50152a026cfdea85"
+    },
+    {
+      "Path": "Kabeer_data/Epileptic Experiment/ZT15/Pilocarpine ZT15 Experiment.xlsx",
+      "SHA256": "a900fd9c3e1ba3417c249bf1e5a827ab7f277eb8c8f49706a6ef4645e53b4cd4"
+    },
+    {
+      "Path": "Kabeer_data/Epileptic Experiment/ZT3/Pilocarpine_ZT3.xlsx",
+      "SHA256": "304d0a3ca307dc1abdd35e81cff40b543b1c5ae345aab057973841107f6c81e3"
+    },
+    {
+      "Path": "Kabeer_data/Epileptic Experiment/ZT8/Pilocarpine ZT8 Experiment.xlsx",
+      "SHA256": "8d5ca183deab686c73d6f84c761b8a20ccd6711156fdea07888acbc2ff2b97cc"
+    }
+  ]
+}

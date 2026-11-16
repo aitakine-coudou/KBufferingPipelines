@@ -1,0 +1,22 @@
+Animal,NodeID,ImportName,Path,SeriesCount,Label,Group,Sweep,Trace,ADC,Gain,Filter
+250211,23,DH_2_5Hz40s_1_1_22_1_2,/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Epileptic Experiment/ZT15/250211/slice2_DHC.dat,22,2.5Hz40s,1,1,2,3,1,R6_FIXED_G9_NO_FIT
+250211,25,DH_2_5Hz40s_2_1_18_1_2,/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Epileptic Experiment/ZT15/250211/slice2_DHC.dat,18,2.5Hz40s,1,1,2,3,1,R6_FIXED_G9_NO_FIT
+250211,27,DH_5Hz20s_1_1_16_1_2,/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Epileptic Experiment/ZT15/250211/slice2_DHC.dat,16,5Hz20sec,1,1,2,3,1,R6_FIXED_G9_NO_FIT
+250211,29,DH_5Hz20s_2_1_20_1_2,/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Epileptic Experiment/ZT15/250211/slice2_DHC.dat,20,5Hz20sec,1,1,2,3,1,R6_FIXED_G9_NO_FIT
+250211,31,DH_10Hz10s_1_1_6_1_2,/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Epileptic Experiment/ZT15/250211/slice2_DHC.dat,6,train10Hz,1,1,2,3,1,R6_FIXED_G9_NO_FIT
+250211,33,DH_10Hz10s_2_1_12_1_2,/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Epileptic Experiment/ZT15/250211/slice2_DHC.dat,12,train10Hz,1,1,2,3,1,R6_FIXED_G9_NO_FIT
+250211,35,DH_10Hz30s_1_1_8_1_2,/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Epileptic Experiment/ZT15/250211/slice2_DHC.dat,8,train10Hz30sec,1,1,2,3,1,R6_FIXED_G9_NO_FIT
+250211,37,DH_10Hz30s_2_1_14_1_2,/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Epileptic Experiment/ZT15/250211/slice2_DHC.dat,14,train10Hz30sec,1,1,2,3,1,R6_FIXED_G9_NO_FIT
+250211,39,DH_100Hz_1_1_4_1_2,/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Epileptic Experiment/ZT15/250211/slice2_DHC.dat,4,train100Hz,1,1,2,3,1,R6_FIXED_G9_NO_FIT
+250211,41,DH_100Hz_2_1_10_1_2,/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Epileptic Experiment/ZT15/250211/slice2_DHC.dat,10,train100Hz,1,1,2,3,1,R6_FIXED_G9_NO_FIT
+250211,43,DH_Cond_100Hz_1_2_1_2,/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Epileptic Experiment/ZT15/250211/slice2_DHC.dat,2,train100Hz,1,1,2,3,1,R6_FIXED_G9_NO_FIT
+250211,1,VH_2_5Hz40s_1_1_18_1_2,/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Epileptic Experiment/ZT15/250211/slice1_VHC.dat,18,2.5Hz40s,1,1,2,3,1,R6_FIXED_G9_NO_FIT
+250211,3,VH_2_5Hz40s_2_1_22_1_2,/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Epileptic Experiment/ZT15/250211/slice1_VHC.dat,22,2.5Hz40s,1,1,2,3,1,R6_FIXED_G9_NO_FIT
+250211,5,VH_5Hz20s_1_1_16_1_2,/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Epileptic Experiment/ZT15/250211/slice1_VHC.dat,16,5Hz20sec,1,1,2,3,1,R6_FIXED_G9_NO_FIT
+250211,7,VH_5Hz20s_2_1_20_1_2,/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Epileptic Experiment/ZT15/250211/slice1_VHC.dat,20,5Hz20sec,1,1,2,3,1,R6_FIXED_G9_NO_FIT
+250211,9,VH_10Hz10s_1_1_6_1_2,/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Epileptic Experiment/ZT15/250211/slice1_VHC.dat,6,train10Hz,1,1,2,3,1,R6_FIXED_G9_NO_FIT
+250211,11,VH_10Hz10s_2_1_12_1_2,/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Epileptic Experiment/ZT15/250211/slice1_VHC.dat,12,train10Hz,1,1,2,3,1,R6_FIXED_G9_NO_FIT
+250211,13,VH_10Hz30s_1_1_8_1_2,/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Epileptic Experiment/ZT15/250211/slice1_VHC.dat,8,train10Hz30sec,1,1,2,3,1,R6_FIXED_G9_NO_FIT
+250211,15,VH_10Hz30s_2_1_14_1_2,/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Epileptic Experiment/ZT15/250211/slice1_VHC.dat,14,train10Hz30sec,1,1,2,3,1,R6_FIXED_G9_NO_FIT
+250211,17,VH_100Hz_2_1_10_1_2,/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Epileptic Experiment/ZT15/250211/slice1_VHC.dat,10,train100Hz,1,1,2,3,1,R6_FIXED_G9_NO_FIT
+250211,19,VH_Cond_100Hz_1_4_1_2,/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Epileptic Experiment/ZT15/250211/slice1_VHC.dat,4,train100Hz,1,1,2,3,1,R6_FIXED_G9_NO_FIT

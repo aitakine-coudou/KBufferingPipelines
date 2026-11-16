@@ -1,0 +1,8 @@
+{
+  "stage": "enrichment",
+  "profile": "full",
+  "status": "PASS",
+  "n_rows": 41904,
+  "n_failures": 0,
+  "n_origin_accepted": 35358
+}

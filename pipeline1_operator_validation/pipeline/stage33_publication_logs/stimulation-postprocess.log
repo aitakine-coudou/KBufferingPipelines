@@ -1,0 +1,11 @@
+{
+  "postprocess": {
+    "stage": "stimulation_profile_postprocess",
+    "profile": "full",
+    "n_sources": 224,
+    "n_core": 55,
+    "n_core_gate_policy_pass": 24,
+    "n_DH_core_gate_pass": 16,
+    "n_VH_core_gate_pass": 8
+  }
+}

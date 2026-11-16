@@ -1,0 +1,122 @@
+stim source 1/30: 50/150
+stim source 1/30: 100/150
+stim source 1/30: 150/150
+stim source 2/30: 50/150
+stim source 2/30: 100/150
+stim source 2/30: 150/150
+stim source 3/30: 50/150
+stim source 3/30: 100/150
+stim source 3/30: 150/150
+stim source 4/30: 50/150
+stim source 4/30: 100/150
+stim source 4/30: 150/150
+stim source 5/30: 50/150
+stim source 5/30: 100/150
+stim source 5/30: 150/150
+stim source 6/30: 50/150
+stim source 6/30: 100/150
+stim source 6/30: 150/150
+stim source 7/30: 50/150
+stim source 7/30: 100/150
+stim source 7/30: 150/150
+stim source 8/30: 50/150
+stim source 8/30: 100/150
+stim source 8/30: 150/150
+stim source 9/30: 50/150
+stim source 9/30: 100/150
+stim source 9/30: 150/150
+stim source 10/30: 50/150
+stim source 10/30: 100/150
+stim source 10/30: 150/150
+stim source 11/30: 50/150
+stim source 11/30: 100/150
+stim source 11/30: 150/150
+stim source 12/30: 50/150
+stim source 12/30: 100/150
+stim source 12/30: 150/150
+stim source 13/30: 50/150
+stim source 13/30: 100/150
+stim source 13/30: 150/150
+stim source 14/30: 50/150
+stim source 14/30: 100/150
+stim source 14/30: 150/150
+stim source 15/30: 50/150
+stim source 15/30: 100/150
+stim source 15/30: 150/150
+stim source 16/30: 50/150
+stim source 16/30: 100/150
+stim source 16/30: 150/150
+stim source 17/30: 50/150
+stim source 17/30: 100/150
+stim source 17/30: 150/150
+stim source 18/30: 50/150
+stim source 18/30: 100/150
+stim source 18/30: 150/150
+stim source 19/30: 50/150
+stim source 19/30: 100/150
+stim source 19/30: 150/150
+stim source 20/30: 50/150
+stim source 20/30: 100/150
+stim source 20/30: 150/150
+stim source 21/30: 50/150
+stim source 21/30: 100/150
+stim source 21/30: 150/150
+stim source 22/30: 50/150
+stim source 22/30: 100/150
+stim source 22/30: 150/150
+stim source 23/30: 50/150
+stim source 23/30: 100/150
+stim source 23/30: 150/150
+stim source 24/30: 50/150
+stim source 24/30: 100/150
+stim source 24/30: 150/150
+stim source 25/30: 50/150
+stim source 25/30: 100/150
+stim source 25/30: 150/150
+stim source 26/30: 50/150
+stim source 26/30: 100/150
+stim source 26/30: 150/150
+stim source 27/30: 50/150
+stim source 27/30: 100/150
+stim source 27/30: 150/150
+stim source 28/30: 50/150
+stim source 28/30: 100/150
+stim source 28/30: 150/150
+stim source 29/30: 50/150
+stim source 29/30: 100/150
+stim source 29/30: 150/150
+stim source 30/30: 50/150
+stim source 30/30: 100/150
+stim source 30/30: 150/150
+Wrote 4500 stimulation simulations from full-DB epsilon priors.
+                     configuration_id condition region  n_target_currents_accepted  fraction_currents_accepted  all_six_currents_accepted  median_best_normalized_distance
+CONTROL_100nA_CONTROL_100nA_trial1096   CONTROL pooled                           6                    1.000000                       True                         0.258168
+CONTROL_100nA_CONTROL_100nA_trial1172   CONTROL pooled                           6                    1.000000                       True                         0.225993
+CONTROL_100nA_CONTROL_100nA_trial1822   CONTROL pooled                           6                    1.000000                       True                         0.445184
+CONTROL_100nA_CONTROL_100nA_trial1943   CONTROL pooled                           6                    1.000000                       True                         0.323822
+ CONTROL_100nA_CONTROL_100nA_trial702   CONTROL pooled                           6                    1.000000                       True                         0.266921
+CONTROL_125nA_CONTROL_125nA_trial1244   CONTROL pooled                           6                    1.000000                       True                         0.312572
+CONTROL_125nA_CONTROL_125nA_trial1929   CONTROL pooled                           6                    1.000000                       True                         0.279329
+CONTROL_125nA_CONTROL_125nA_trial2090   CONTROL pooled                           6                    1.000000                       True                         0.382994
+CONTROL_125nA_CONTROL_125nA_trial2108   CONTROL pooled                           6                    1.000000                       True                         0.376014
+CONTROL_125nA_CONTROL_125nA_trial2439   CONTROL pooled                           5                    0.833333                      False                         0.416829
+CONTROL_150nA_CONTROL_150nA_trial1156   CONTROL pooled                           6                    1.000000                       True                         0.556590
+CONTROL_150nA_CONTROL_150nA_trial1989   CONTROL pooled                           6                    1.000000                       True                         0.273092
+CONTROL_150nA_CONTROL_150nA_trial2260   CONTROL pooled                           6                    1.000000                       True                         0.493213
+CONTROL_150nA_CONTROL_150nA_trial2333   CONTROL pooled                           6                    1.000000                       True                         0.550623
+ CONTROL_150nA_CONTROL_150nA_trial894   CONTROL pooled                           6                    1.000000                       True                         0.321198
+CONTROL_175nA_CONTROL_175nA_trial1537   CONTROL pooled                           6                    1.000000                       True                         0.354879
+ CONTROL_175nA_CONTROL_175nA_trial167   CONTROL pooled                           6                    1.000000                       True                         0.787783
+ CONTROL_175nA_CONTROL_175nA_trial221   CONTROL pooled                           6                    1.000000                       True                         0.562398
+ CONTROL_175nA_CONTROL_175nA_trial248   CONTROL pooled                           6                    1.000000                       True                         0.356907
+ CONTROL_175nA_CONTROL_175nA_trial738   CONTROL pooled                           6                    1.000000                       True                         0.484076
+  CONTROL_50nA_CONTROL_50nA_trial1580   CONTROL pooled                           6                    1.000000                       True                         0.456944
+  CONTROL_50nA_CONTROL_50nA_trial2067   CONTROL pooled                           5                    0.833333                      False                         0.562239
+  CONTROL_50nA_CONTROL_50nA_trial2106   CONTROL pooled                           5                    0.833333                      False                         0.600498
+  CONTROL_50nA_CONTROL_50nA_trial2369   CONTROL pooled                           6                    1.000000                       True                         0.564672
+  CONTROL_50nA_CONTROL_50nA_trial2409   CONTROL pooled                           6                    1.000000                       True                         0.621493
+  CONTROL_75nA_CONTROL_75nA_trial1073   CONTROL pooled                           6                    1.000000                       True                         0.379401
+  CONTROL_75nA_CONTROL_75nA_trial1225   CONTROL pooled                           6                    1.000000                       True                         0.461445
+  CONTROL_75nA_CONTROL_75nA_trial2118   CONTROL pooled                           5                    0.833333                      False                         0.488684
+  CONTROL_75nA_CONTROL_75nA_trial2425   CONTROL pooled                           6                    1.000000                       True                         0.296906
+  CONTROL_75nA_CONTROL_75nA_trial2427   CONTROL pooled                           6                    1.000000                       True                         0.446220

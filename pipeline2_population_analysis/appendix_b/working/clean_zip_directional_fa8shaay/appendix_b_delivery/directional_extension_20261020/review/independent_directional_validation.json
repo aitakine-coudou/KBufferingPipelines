@@ -1,0 +1,33 @@
+{
+  "NewDeclaredTests": 140,
+  "NewBHFDRIndependentCheck": true,
+  "ExistingRowsValidated": 240,
+  "OldNumericMaximumAbsoluteExportRoundingDifferences": {
+    "Estimate": 0.0,
+    "CI95Low": 0.0,
+    "CI95High": 0.0,
+    "Ratio": 0.0,
+    "RatioCI95Low": 0.0,
+    "RatioCI95High": 0.0,
+    "PValue": 0.0,
+    "AdjustedP": 0.0,
+    "N_A": 0.0,
+    "N_B": 0.0,
+    "FamilySizeDeclared": 0.0,
+    "FamilySizeEstimable": 0.0
+  },
+  "PreservedGoldenFiles": {
+    "appendix_b_delivery/tables/essential_sustained_results.csv": "b6f47c773209ffd9d5445f2c509736d1350179e269d7097c5110807b0e091c6d",
+    "appendix_b_delivery/tables/paired_regional_results.csv": "baf3c15a6d35f7a35609c14477deb8caae6095d26e238569d0827f24d55d6da2",
+    "appendix_b_delivery/figures/figure_b1.pdf": "2f30d507dc8b3e93fbd0aef0909b9160e5c7bfab2b5426c99794ed188de13878",
+    "appendix_b_delivery/figure_source/processed_curves.npz": "713e0c0572e8f716a5a33214d0b503e6305d196290c8bb6bdb1ed3e25b252b5a"
+  },
+  "IndependentCommonEFAnimalRegionComponents": 172,
+  "NewPairedRowsIndependentlyValidated": 42,
+  "NewExactPairedPMaxError": 0.0,
+  "NewPairedBootstrapCIMaxError": 0.0,
+  "StrictSuperiorityAndTiesIndependentChecks": 210,
+  "CohortAndMissingnessChecks": true,
+  "SummaryIntegerSeedsPreservedExactly": 7,
+  "Passed": true
+}

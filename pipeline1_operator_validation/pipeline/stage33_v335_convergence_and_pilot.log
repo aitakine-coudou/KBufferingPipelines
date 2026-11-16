@@ -1,0 +1,80 @@
+{
+  "version": "3.3.5-realized-core-crossvalidated",
+  "stages": [
+    "convergence",
+    "pilot-screen",
+    "pilot-postprocess",
+    "pilot-refine",
+    "pilot-final"
+  ],
+  "primary_weighting": "source_equal",
+  "lineage": "secondary_sensitivity_only",
+  "dimension_total_sobol_points": {
+    "2": 256,
+    "3": 512,
+    "4": 1024
+  },
+  "identity_anchor_points_per_family": 2,
+  "max_convergence_budget": 1024
+}
+
+=== convergence ===
+{
+  "stage": "sobol_convergence",
+  "panel": "primary",
+  "n_sources": 8,
+  "n_scrambles": 4,
+  "max_budget": 1024,
+  "n_rows": 240,
+  "design_signature": "d693aff2d68d326360d35a2be87b0a58343a762df7caff80eb1cf1fdda9171fa",
+  "checkpoint_namespace": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263"
+}
+
+=== pilot-screen ===
+{
+  "stage": "operator_screen",
+  "profile": "pilot",
+  "panel": "primary",
+  "convergence_budget": null,
+  "convergence_scramble": null,
+  "n_sources": 20,
+  "n_source_current_rows": 120,
+  "n_families": 12,
+  "n_prediction_rows": 25920,
+  "n_failures": 0,
+  "design_signature": "8e247df15987b5b9fe8455448e689750fcfe71cc3d9673dab890efaad8c10fc6",
+  "checkpoint_namespace": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/operator_pilot_primary_8e247df15987b5b9"
+}
+
+=== pilot-postprocess ===
+{
+  "stage": "operator_screen_postprocess",
+  "profile": "pilot",
+  "panel": "primary",
+  "n_scores": 216,
+  "n_families": 12,
+  "n_refinement_seeds": 48,
+  "n_seed_diversity_shortfalls": 0,
+  "n_preferred_targets": 2
+}
+
+=== pilot-refine ===
+{
+  "stage": "operator_refinement",
+  "profile": "pilot",
+  "panel": "primary",
+  "n_rows": 11520,
+  "n_failures": 0,
+  "design_signature": "0c04dbc7c5e89f5fd6d289b68f194d65786f9bd490abd6dd28ee12cb98e13c8c",
+  "checkpoint_namespace": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/operator_refine_pilot_primary_0c04dbc7c5e89f5f"
+}
+
+=== pilot-final ===
+{
+  "stage": "operator_discovery_final",
+  "profile": "pilot",
+  "panel": "primary",
+  "n_predictions": 37440,
+  "n_scores": 312,
+  "n_preferred": 2
+}

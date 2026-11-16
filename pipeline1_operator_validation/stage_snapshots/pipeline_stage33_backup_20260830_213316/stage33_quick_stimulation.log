@@ -1,0 +1,24 @@
+/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/stage33/stimulation.py:61: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  common["intrinsic_parameter_hash"] = rows
+/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/stage33/stimulation.py:291: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  base = pd.concat([base, vh[base.columns]], ignore_index=True, sort=False)
+{
+  "scan": {
+    "stage": "multicurrent_stimulation_scan",
+    "profile": "pilot",
+    "n_sources": 1,
+    "n_rows": 150,
+    "n_failures": 0,
+    "design_signature": "68716ae74d711f2418a156015530c4070be00e736c62b2c52eab6dda1fa1e742",
+    "checkpoint_namespace": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_quickcheck/checkpoints/stimulation_pilot_68716ae74d711f24"
+  },
+  "postprocess": {
+    "stage": "stimulation_profile_postprocess",
+    "profile": "pilot",
+    "n_sources": 1,
+    "n_core": 1,
+    "n_core_gate_policy_pass": 1,
+    "n_DH_core_gate_pass": 1,
+    "n_VH_core_gate_pass": 0
+  }
+}

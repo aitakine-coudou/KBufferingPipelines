@@ -1,0 +1,1331 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{geometry}
+\geometry{margin=2.05cm}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs,tabularx,longtable,array,multirow}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{siunitx}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage{lastpage}
+\usepackage{pdflscape}
+\usepackage{ragged2e}
+\usepackage{makecell}
+\usepackage{tocloft}
+\usepackage[most]{tcolorbox}
+\usepackage{etoolbox}
+
+\definecolor{deepblue}{RGB}{28,72,122}
+\definecolor{midblue}{RGB}{54,103,148}
+\definecolor{lightblue}{RGB}{234,243,251}
+\definecolor{lightgreen}{RGB}{235,246,237}
+\definecolor{lightgray}{RGB}{246,246,246}
+\definecolor{softorange}{RGB}{253,241,226}
+\definecolor{softred}{RGB}{252,236,236}
+\definecolor{darkgreen}{RGB}{55,103,64}
+\definecolor{darkorange}{RGB}{157,88,15}
+
+\hypersetup{
+ colorlinks=true,
+ linkcolor=deepblue,
+ citecolor=deepblue,
+ urlcolor=deepblue,
+ pdfauthor={Integrated astrocyte-model analysis},
+ pdftitle={Scientific rationale and technical validation of a minimal astrocytic potassium-buffering model}
+}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Minimal astrocytic potassium-buffering model}
+\rhead{Pedagogical supervisor report}
+\cfoot{\thepage\ of \pageref{LastPage}}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[itemize]{leftmargin=1.5em,itemsep=2.5pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.7em,itemsep=2.5pt,topsep=3pt}
+\titleformat{\part}{\Huge\bfseries\color{deepblue}}{}{0pt}{}
+\titleformat{\section}{\Large\bfseries\color{deepblue}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{0.6em}{}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{Z}{>{\centering\arraybackslash}X}
+
+\newcommand{\Ko}{K_o}
+\newcommand{\Ka}{K_a}
+\newcommand{\Va}{V_a}
+\newcommand{\Kbath}{K_{\mathrm{bath}}}
+\newcommand{\Igap}{I_{K,\mathrm{gap}}}
+\newcommand{\IKir}{I_{\mathrm{Kir}}}
+\newcommand{\Pkgap}{P_{K,\mathrm{gap}}}
+\newcommand{\NESS}{\mathrm{NESS}}
+\newcommand{\epsz}{\varepsilon_0}
+
+\newtcolorbox{plainbox}[1]{
+ enhanced,breakable,colback=lightblue,colframe=midblue,
+ title={#1},fonttitle=\bfseries,boxrule=0.8pt,arc=1.5mm,
+ left=2mm,right=2mm,top=1mm,bottom=1mm
+}
+\newtcolorbox{sciencebox}[1]{
+ enhanced,breakable,colback=lightgreen,colframe=darkgreen,
+ title={Scientific purpose: #1},fonttitle=\bfseries,boxrule=0.8pt,arc=1.5mm,
+ left=2mm,right=2mm,top=1mm,bottom=1mm
+}
+\newtcolorbox{techbox}[1]{
+ enhanced,breakable,colback=lightgray,colframe=gray,
+ title={Technical implementation: #1},fonttitle=\bfseries,boxrule=0.7pt,arc=1.5mm,
+ left=2mm,right=2mm,top=1mm,bottom=1mm
+}
+\newtcolorbox{cautionbox}[1]{
+ enhanced,breakable,colback=softorange,colframe=darkorange,
+ title={#1},fonttitle=\bfseries,boxrule=0.8pt,arc=1.5mm,
+ left=2mm,right=2mm,top=1mm,bottom=1mm
+}
+\newtcolorbox{limitbox}[1]{
+ enhanced,breakable,colback=softred,colframe=red!55!black,
+ title={#1},fonttitle=\bfseries,boxrule=0.8pt,arc=1.5mm,
+ left=2mm,right=2mm,top=1mm,bottom=1mm
+}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{0.7cm}
+{\Huge\bfseries Scientific Rationale, Dynamical Analysis, and Validation Strategy\par}
+\vspace{0.3cm}
+{\LARGE for a Minimal Astrocytic Potassium-Buffering Model\par}
+\vspace{0.55cm}
+{\Large A pedagogical supervisor report separating the scientific method from the technical implementation\par}
+\vspace{0.8cm}
+\includegraphics[width=0.96\textwidth]{scientific_vs_technical_method.png}
+\vfill
+\begin{minipage}{0.90\textwidth}
+\small
+\textbf{Purpose.} This report explains the scientific logic developed across the dynamical-analysis, degeneracy-validation, and complete-data operator pipelines. It is written for a scientific reader who does not need to know Python, Optuna, database formats, or numerical continuation software.
+
+\textbf{Status.} Analytic conclusions about the model equations are exact for the stated formulation. Numerical tables are from the completed validation-scale analyses: the re-audited 86 historical candidates, a 101-configuration evaluation ensemble, and the complete 35-cell K-pump dataset. The final top-300-per-database publication run is still pending; its counts may change, but the scientific questions, definitions, and decision rules described here will remain the same.
+\end{minipage}
+\vfill
+{\large Prepared for supervisory review\par}
+{\large 4 August 2026\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\section*{How to read this report}
+\addcontentsline{toc}{section}{How to read this report}
+
+The report is deliberately divided into three parts.
+
+\begin{description}[leftmargin=2.6cm,style=nextline]
+\item[Part I: Scientific method] explains what biological question each analysis addresses, why the analysis is necessary, and what conclusion it can or cannot support. This is the main narrative for understanding the project.
+\item[Part II: Current evidence] summarizes what the validation-scale runs currently show. These results are useful but provisional until the full database screen is complete.
+\item[Part III: Technical method] explains how the analyses are computed and made reproducible. Terms such as Mahalanobis distance, Fisher information matrix, bootstrap, Jacobian, and leave-one-out validation are defined in plain language and then given mathematically.
+\end{description}
+
+A glossary is provided in Appendix A. The complete equations and Jacobian are placed in Appendix B so that the main scientific narrative is not interrupted by technical detail.
+
+\section{Executive summary in plain language}
+
+\begin{plainbox}{The central scientific story}
+The model is a reduced hypothesis about how one astrocyte can combine three functions: immediate electrical coupling to the syncytium, local potassium uptake from the extracellular space, and delayed effective long-range redistribution. The experimental recordings constrain the membrane response, but they do not directly reveal the hidden current balance. The validation strategy therefore asks whether several hidden mechanisms can reproduce the same measured response, whether those mechanisms remain distinct after mathematical artifacts are removed, and whether they make different predictions when the system is perturbed.
+\end{plainbox}
+
+The analysis has led to six principal conclusions.
+
+\begin{enumerate}
+\item \textbf{The same core model has two scientific uses.} The piecewise K-pump version describes a finite cell-level experiment. The constant-source version describes a generic buffering unit operating continuously between a potassium source and the syncytium.
+\item \textbf{The original cumulative variables contain a structural redundancy at equilibrium.} This creates a line of equivalent hidden states and an exact zero eigenvalue. It is a mathematical property of the state representation, not evidence of biological compensation.
+\item \textbf{The finite K-pump analysis remains useful.} During the pulse, the recruitment gate depends on the local-uptake history, so the hidden allocation direction is generally observable once loading begins. Old finite-time fits can therefore be re-audited rather than discarded.
+\item \textbf{Several different ideas previously called ``degeneracy'' must be separated.} The pipeline now distinguishes structural state redundancy, practical parameter non-identifiability, voltage-only equivalence, candidate functional degeneracy inside the model, and genuinely different observable phenotypes.
+\item \textbf{A biological degeneracy claim requires more than many good fits.} Accepted configurations must be physically valid, structurally robust, mechanistically distinct in current space, and preferably predictive under blocker or stimulation changes without refitting.
+\item \textbf{The present evidence supports model mechanistic degeneracy, not yet cell-level biological homeostatic degeneracy.} No matched cell-level extracellular-potassium variability profile exists for these patched cells. Population-level potassium data from Kiani et al. can provide an external phenotype layer later, but not a cell-level equivalence criterion for the current experiment \cite{Kiani2026}.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{evidence_ladder.png}
+\caption{The evidence ladder. Passing a lower level is necessary but not sufficient for the level above it.}
+\end{figure}
+
+\part{Scientific Method and Biological Interpretation}
+
+\section{Scientific question and working hypothesis}
+
+The experimentally measured quantity is the membrane-potential transient of a patched astrocyte during controlled potassium delivery. This voltage response is biologically informative, but it is only a low-dimensional projection of several hidden processes:
+
+\begin{itemize}
+\item potassium entry through Kir-like and passive membrane currents;
+\item electrical loading by the coupled astrocytic syncytium;
+\item delayed recruitment of effective long-range redistribution;
+\item exchange of extracellular potassium with the iontronic source or bath;
+\item possible compensation among conductance, geometry, permeability, and input-delivery parameters.
+\end{itemize}
+
+The primary hypothesis is:
+
+\begin{quote}
+Experimentally similar membrane kinetics can arise from different, biologically interpretable balances between local uptake and spatial redistribution. These alternatives should be called mechanistic degeneracy only if they remain distinct after structural and identifiability controls and if they make falsifiable predictions.
+\end{quote}
+
+This definition follows the biological use of degeneracy: structurally different mechanisms produce the same function \cite{Edelman2001,Prinz2004}. It is intentionally stricter than ``many parameter sets have a low optimization loss.''
+
+\subsection{Three different sources of non-uniqueness}
+
+\begin{table}[H]
+\centering
+\caption{Three different phenomena that can all produce many apparently acceptable solutions.}
+\begin{tabularx}{\textwidth}{p{0.24\textwidth}YY}
+\toprule
+Phenomenon & Meaning & Why it matters \\
+\midrule
+Structural state redundancy & The same physical concentrations and currents are represented by different values of cumulative bookkeeping variables. & A mathematical artifact can be mistaken for biological diversity if hidden states are interpreted literally. \\
+Practical parameter non-identifiability & The available membrane data do not strongly constrain some parameters or parameter combinations. & Broad parameter ranges may reflect insufficient information rather than compensatory biology. \\
+Mechanistic degeneracy & Distinct current or flux balances reproduce the same experimentally defined function. & This is the biologically interesting claim, but it must survive the two controls above. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{What the model represents}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{model_architecture.png}
+\caption{Reduced model architecture and coordinate transformation. The model represents a local astrocyte--ECS control volume electrically connected to an unresolved syncytium and exposed to a potassium source.}
+\end{figure}
+
+\subsection{Biological meaning of the state variables}
+
+Let
+\[
+T=\Delta K_{a,t},\qquad S=\Delta K_{a,s},\qquad X=T+S=\Delta K_a.
+\]
+The physical intracellular concentration is
+\[
+\Ka=K_{a0}+X.
+\]
+The original extracellular reconstruction is
+\[
+\Ko=K_{o0}-\beta T+G,\qquad \beta=\frac{\omega_a}{\omega_o}.
+\]
+
+\begin{table}[H]
+\centering
+\caption{State variables and their intended interpretation.}
+\begin{tabularx}{\textwidth}{p{0.17\textwidth}p{0.30\textwidth}Y}
+\toprule
+Symbol & Interpretation & Important qualification \\
+\midrule
+$\Va$ & Membrane potential of the recorded astrocyte & Directly comparable to the experimental voltage trace after the same preprocessing and baseline convention. \\
+$T=\Delta K_{a,t}$ & Cumulative contribution attributed to local transmembrane uptake & A pathway-history variable, not an independently measurable intracellular compartment. \\
+$S=\Delta K_{a,s}$ & Signed cumulative contribution attributed to spatial redistribution & A pathway-attribution or memory coordinate in the minimal model, not a resolved remote syncytial concentration. \\
+$X=T+S$ & Total change in intracellular astrocytic potassium & This is the physically meaningful intracellular loading variable. \\
+$G$ & Original contribution attributed to source/bath exchange & Useful for reconstructing $\Ko$, but mixes total gain with the internal $T$--$S$ allocation. \\
+$Y=G+\beta S$ & Net potassium gain of the local astrocyte--ECS control volume, in ECS concentration units & Makes the source-to-syncytium conservation balance explicit and removes confusing bookkeeping terms. \\
+$\Ko$ & Local extracellular potassium concentration & A latent model prediction in the K-pump cell dataset; it is not measured for each patched cell. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Currents and effective fluxes}
+
+The membrane equation is
+\begin{equation}
+C_{m,a}\dot\Va=-\left(I_{K,t}+I_{l,a}+\Igap\right),
+\end{equation}
+where
+\[
+I_{K,t}=\IKir+I_{K,a}.
+\]
+
+The model deliberately retains the full gap-junction current $\Igap$ in the membrane equation. The effective long-range redistribution is
+\begin{equation}
+J_s=c_sX\chi_{r_0}(T)\Igap.
+\end{equation}
+The local uptake flux is
+\begin{equation}
+J_t=-c_t I_{K,t},
+\end{equation}
+with signs chosen so that $J_t>0$ denotes ECS-to-astrocyte uptake and $J_s>0$ denotes export toward the syncytium.
+
+\begin{sciencebox}{separating electrical coupling from long-range ionic redistribution}
+The biological premise is temporal: syncytial electrical coupling can influence the membrane immediately, while effective long-range potassium redistribution becomes prominent only after local loading and recruitment. This is compatible with the idea that gap coupling contributes to isopotentiality and preserves a driving force for local uptake \cite{Ma2016,Zhou2021}. The exact multiplier $X\chi(T)$ is a phenomenological reduced-model closure, not a directly measured connexin open probability.
+\end{sciencebox}
+
+\begin{cautionbox}{Physical interpretation of the reduced gap term}
+In a fully resolved electrodiffusive model, electrical current and particle flux across the same physical interface must satisfy charge and mass conservation exactly \cite{Halnes2013}. Here, $\Igap$ should be interpreted as the instantaneous electrical load experienced by the modeled cell, whereas $J_s$ is the effective fraction of network-mediated potassium redistribution that reaches the unresolved long-range pathway. This coarse-grained distinction must be stated explicitly in the article.
+\end{cautionbox}
+
+\subsection{Recruitment law and residual activity}
+
+The residual sigmoid is
+\begin{equation}
+\chi_{r_0}(T)=r_0+(1-r_0)\left[1+\exp\left((Z_t-T)Z_s\right)\right]^{-1}.
+\end{equation}
+The complete effective redistribution coefficient is
+\begin{equation}
+\mathcal R(X,T)=X\chi_{r_0}(T).
+\end{equation}
+
+Biologically, this expresses three assumptions:
+\begin{enumerate}
+\item when the gate is effectively closed, intracellular loading is mainly attributed to local uptake;
+\item increasing local-uptake history recruits the spatial pathway;
+\item multiplying by $X$ stops effective long-range redistribution when total intracellular loading returns to baseline, while electrical coupling may remain active.
+\end{enumerate}
+
+Because $\chi(T)>0$ for every finite $T$ in an exact logistic function, ``closed'' means dynamically negligible rather than mathematically identical to zero. A positive residual $r_0$ represents basal recruitment below threshold, but $X=0$ still gives $J_s=0$.
+
+\section{One model, two scientific regimes}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{two_regimes_same_model.png}
+\caption{The piecewise experimental model and the sustained-source model answer different scientific questions while sharing the same biological core.}
+\end{figure}
+
+\subsection{Piecewise cell-level K-pump experiment}
+
+For the ex vivo protocol,
+\[
+\Kbath(t)=
+\begin{cases}
+K_0,&\text{baseline},\\
+K_{\mathrm{pump}},&\text{20-s delivery},\\
+K_0,&\text{recovery}.
+\end{cases}
+\]
+The scientific question is not whether the system reaches a global equilibrium during the 70-s trial. It is whether the model reproduces:
+
+\begin{itemize}
+\item the amplitude and kinetics of depolarization;
+\item the plateau trend;
+\item the decay and undershoot;
+\item the timing of local uptake and spatial recruitment;
+\item condition- and current-dependent changes under MFA and MFA+Ba.
+\end{itemize}
+
+The correct dynamical object is a finite transition map through the three phases, not one equilibrium for the whole protocol.
+
+\subsection{Generic sustained-source buffering unit}
+
+For the generic model, $\Kbath$ is constant. The intended function is continuous source-to-sink throughput:
+\[
+\text{source}\rightarrow\text{local ECS}\rightarrow\text{astrocyte}\rightarrow\text{syncytium}.
+\]
+A functional stationary state has constant voltage and concentrations but nonzero balanced flux:
+\begin{equation}
+\dot\Va=\dot X=\dot\Ko=0,
+\qquad
+J_t=J_s\neq0.
+\end{equation}
+This is a nonequilibrium stationary state: the state variables are stationary, but potassium continues to flow through the system.
+
+\subsection{Coordinate transformation and minimal long-time intervention}
+
+Define
+\begin{equation}
+\boxed{Y=G+\beta S.}
+\end{equation}
+Then
+\begin{equation}
+\Ko=K_{o0}-\beta X+Y,
+\end{equation}
+and the physical balances become
+\begin{align}
+\dot X&=J_t-J_s,\\
+\dot Y&=\epsilon(\Kbath-\Ko)-\beta J_s.
+\end{align}
+This is analogous to total ion-gain variables used in open ion-homeostasis models \cite{Hubel2014}.
+
+The latest bounded formulation is
+\begin{align}
+C_{m,a}\dot\Va&=-\left(I_{K,t}+I_l+\Igap\right),\\
+\dot X&=J_t-J_s,\\
+\dot S&=-J_s-\lambda_sS,\\
+\dot Y&=\epsilon(\Kbath(t)-\Ko)-\beta J_s,
+\end{align}
+with
+\[
+T=X-S.
+\]
+
+\begin{plainbox}{Why the small $\lambda_s$ term is used}
+The term $-\lambda_sS$ makes the long-time pathway-memory coordinate bounded. It is not introduced to change the short K-pump response. If $\lambda_sT_{\mathrm{protocol}}\ll1$, the 70-s piecewise dynamics remain practically identical to the original model, whereas the sustained-source system can possess a conventional bounded stationary state.
+\end{plainbox}
+
+\section{Concise dynamical analysis and its biological meaning}
+
+\subsection{The GHK gap current at zero loading}
+
+The GHK current is
+\begin{equation}
+\Igap=\Pkgap F\Phi_a
+\frac{\Ka e^{-\Phi_a}-K_{s0}}{e^{-\Phi_a}-1},
+\qquad
+\Phi_a=\frac{F}{RT}(\Va-V_s).
+\end{equation}
+If $K_{s0}=K_{a0}=K_0$ and $\Ka=K_0+X$, then
+\begin{equation}
+\Igap
+=\Pkgap F\Phi_a
+\left[K_0+\frac{Xe^{-\Phi_a}}{e^{-\Phi_a}-1}\right].
+\end{equation}
+At $X=0$,
+\begin{equation}
+\boxed{\Igap(X=0)=\Pkgap F K_0\Phi_a.}
+\end{equation}
+Therefore, zero intracellular loading does not remove electrical coupling unless $\Va=V_s$ in this special equal-concentration case. This result supports the intended biology: long-range ionic redistribution can be off while electrical syncytial influence remains present.
+
+\subsection{Why the original model has equilibrium families}
+
+During one phase with constant $K_b$, a full equilibrium of the original cumulative equations requires
+\[
+J_t=0,\qquad \Ko=K_b,
+\]
+\[
+I_{K,t}+I_l+\Igap=0,
+\]
+and
+\begin{equation}
+X\Igap=0.
+\end{equation}
+This creates two possibilities:
+
+\begin{description}[leftmargin=2.3cm,style=nextline]
+\item[Family A: $X=0$.] Effective long-range redistribution is zero, but the electrical gap current can remain nonzero and be balanced by another membrane current.
+\item[Family B: $\Igap=0$.] The astrocyte--syncytium potassium electrochemical gradient is balanced.
+\end{description}
+
+Multiple equilibrium families are not automatically biologically wrong. The important issue is that each family contains a continuous line of hidden cumulative allocations that represent the same physical concentrations and currents.
+
+\subsection{The zero mode in plain language}
+
+The transformation
+\begin{equation}
+T\mapsto T+q,\qquad S\mapsto S-q,\qquad G\mapsto G+\beta q
+\end{equation}
+leaves $X$ and $\Ko$ unchanged. Its tangent is
+\begin{equation}
+\boxed{v_0=(0,1,-1,\beta)^\top.}
+\end{equation}
+
+The Jacobian is the matrix of local derivatives of the ODEs. It answers: if each state variable is changed very slightly, how do all state derivatives change? Because motion along $v_0$ does not change the physical equilibrium, the Jacobian satisfies
+\[
+Jv_0=0.
+\]
+The associated eigenvalue is exactly zero.
+
+\begin{plainbox}{Interpretation}
+The zero eigenvalue means the original equations do not select a unique long-time decomposition among local uptake, spatial contribution, and source contribution. It does not mean that the measured voltage is unstable, and it does not prove that biological parameter combinations are degenerate.
+\end{plainbox}
+
+\subsection{Hyperbolicity and loss of stability}
+
+For an isolated fixed point, eigenvalues with negative real parts indicate local recovery; positive real parts indicate local instability. A line of equilibria always has one zero eigenvalue tangent to the line, so ordinary hyperbolicity is impossible. The relevant property is \emph{normal hyperbolicity}: the remaining transverse directions must still contract or expand clearly.
+
+Loss of normal hyperbolicity occurs when an additional real eigenvalue reaches zero or a complex pair reaches the imaginary axis. Biologically, this may correspond to critical slowing, heightened sensitivity, oscillatory responses, or transition to another buffering regime. Such events require nonlinear continuation and should not be inferred from one small eigenvalue alone.
+
+\subsection{Why the finite-pulse analysis remains valid}
+
+The equilibrium-line transformation changes $T$. Once the pump creates $X\neq0$, the spatial flux
+\[
+J_s=c_sX\chi(T)\Igap
+\]
+changes because $\chi(T)$ changes. The hidden allocation direction is therefore not generally a symmetry of the full driven trajectory. A finite pulse can partly resolve it, especially when the gate passes through its recruitment range.
+
+The original finite-pulse analysis remains meaningful if:
+\begin{itemize}
+\item all simulations use the same initial allocation convention;
+\item conclusions are based primarily on physical voltage, concentrations, and currents;
+\item allocation-sensitive measures are subjected to robustness tests;
+\item equilibrium claims are not made from the complete piecewise trial.
+\end{itemize}
+
+\subsection{Repeated stimulation and periodic stationarity}
+
+A single 70-s trial has a finite transition map
+\begin{equation}
+P=\Phi_{\mathrm{rec}}^{30\,\mathrm{s}}
+\circ\Phi_{\mathrm{pump}}^{20\,\mathrm{s}}
+\circ\Phi_{\mathrm{base}}^{20\,\mathrm{s}}.
+\end{equation}
+If the same protocol is repeated, a fixed point $P(x^*)=x^*$ represents a repeatable periodic response. The eigenvalues of $DP(x^*)$, called Floquet multipliers, determine whether perturbations shrink from one trial to the next.
+
+This provides a specific nonequilibrium method for repeated K-pump stimulation. For one non-repeated trial, finite-time maps and phase-specific vector fields are more appropriate than periodic-orbit language.
+
+\section{Scientific logic of the publication pipeline}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.99\textwidth]{scientific_vs_technical_method.png}
+\caption{The scientific method asks what must be demonstrated. The technical method provides reproducible tests.}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{What each analysis asks scientifically and what conclusion it supports.}
+\begin{tabularx}{\textwidth}{p{0.19\textwidth}p{0.27\textwidth}YY}
+\toprule
+Analysis layer & Scientific question & Main output & Scientific conclusion if passed \\
+\midrule
+Experimental feature layer & What aspects of the membrane response are reproducible across cells and currents? & Feature means, covariance, regional profiles & Defines the observable function that the model must reproduce. \\
+Safe database re-simulation & Do old optimized configurations still reproduce the equations and remain physically valid? & Accepted, provisional, failed, nonphysical labels & Separates useful candidates from artifacts of ranking, decoding, or unsafe simulation. \\
+Mechanism reconstruction & Which current and flux balance generated each accepted voltage response? & Kir/gap/leak integrals; local/spatial measures & Converts parameter lists into biologically interpretable mechanism coordinates. \\
+Structural robustness & Does the mechanism survive changes that should not alter the biology? & Five pass/fail tests & Protects the biological interpretation from coordinate and bookkeeping artifacts. \\
+Stationarity/NESS analysis & Does a configuration represent recovery, continued drift, or a stable source-to-sink state? & Equilibrium/NESS class and stability & Distinguishes transient fits from viable long-term buffering states. \\
+Pairwise degeneracy analysis & Are two configurations experimentally equivalent but mechanistically distinct? & Pair categories and maximally separated pairs & Provides an operational test of mechanistic degeneracy. \\
+Identifiability analysis & Are parameters or mechanism predictions actually constrained by the data? & Sensitivities, FIM, profiles & Distinguishes biological compensation from weak information. \\
+No-refit perturbation & Do inferred mechanisms predict MFA or MFA+Ba responses without retuning? & Regional acceptance under shared operators & Makes the mechanism claim falsifiable. \\
+Stimulation operator & Could current-specific fits reflect uncertainty in potassium delivery rather than cell mechanisms? & Cross-current coverage over $\Kbath$--$\epsilon$ grids & Separates input uncertainty from intrinsic parameter differences. \\
+External phenotype layer & Do model-derived modes correspond to independent regional/circadian biology? & Comparison with population-level $\Ko$, Kir, coupling, pump phenotypes & Provides biological corroboration at a population level. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Stage 1: define the experimental target}
+
+\begin{sciencebox}{What function is being preserved?}
+The cell-level function currently available is the membrane-kinetic profile, not a matched extracellular-potassium trajectory. Experimental variability therefore defines equivalence in voltage-feature space. The model-predicted $\Ko$ is an additional falsifiable output, but not yet an experimentally validated cell-level function.
+\end{sciencebox}
+
+The seven-dimensional feature vector is
+\[
+F_V=(\Delta V_{\mathrm{peak}},s_{\mathrm{rise}},\tau_{\mathrm{rise}},s_{\mathrm{plateau}},s_{\mathrm{decay}},\tau_{\mathrm{decay}},\Delta V_{\mathrm{undershoot}})^\top.
+\]
+Experimental covariance is used because features vary together; a configuration should not be accepted feature by feature while ignoring these correlations.
+
+\subsection{Stage 2: reconstruct and screen the old optimization databases}
+
+The old databases are useful proposal ensembles, but objective rank alone is not an experimental acceptance criterion. Each candidate is therefore decoded, re-simulated, checked for positive concentrations and finite currents, and scored against the experimental feature distribution.
+
+This yields explicit evidence tiers:
+\begin{itemize}
+\item covariance accepted;
+\item objective-ranked provisional candidate;
+\item simulation failed;
+\item nonphysical trajectory.
+\end{itemize}
+
+\subsection{Stage 3: translate parameters into mechanism}
+
+Raw parameter differences are difficult to interpret. The primary mechanism coordinates are based on physical current integrals:
+\begin{align}
+Q_{\mathrm{Kir}}&=\int|\IKir(t)|\,dt,\\
+Q_{\mathrm{gap}}&=\int|\Igap(t)|\,dt,\\
+D_I&=\log_{10}\frac{Q_{\mathrm{Kir}}+\epsz}{Q_{\mathrm{gap}}+\epsz}.
+\end{align}
+Current fractions and mean $\Va-E_K$ describe how local entry, electrical coupling, and leak share the voltage balance.
+
+Recruitment-dependent flux measures are also computed, but are treated as secondary until they pass structural robustness.
+
+\subsection{Stage 4: test structural robustness}
+
+Every evaluated mechanism is challenged with five tests:
+\begin{enumerate}
+\item exact equivalence between $G$ and $Y$ coordinates;
+\item small positive $\lambda_s$ during the finite protocol;
+\item small changes of initial allocation along $v_0$;
+\item alternative nonnegative or saturating loading closures;
+\item stability of the robust mechanism vector and mode label.
+\end{enumerate}
+
+The scientific question is simple: does the proposed mechanism survive changes that should alter bookkeeping more than biology?
+
+\subsection{Stage 5: classify stationarity and sustained-source behavior}
+
+Configurations are separated into:
+\begin{itemize}
+\item transient responses;
+\item zero-throughput equilibria;
+\item projected quasi-stationary or asymptotic NESS behavior in the cumulative model;
+\item full nonzero-flux stationary states;
+\item stable or unstable equilibria of the transformed model.
+\end{itemize}
+
+This prevents a slowly drifting hidden state from being mislabeled as a true stationary buffering solution.
+
+\subsection{Stage 6: distinguish five degeneracy categories}
+
+\begin{table}[H]
+\centering
+\caption{Operational degeneracy categories used by the pipeline.}
+\begin{tabularx}{\textwidth}{p{0.25\textwidth}YY}
+\toprule
+Category & Criterion & Correct interpretation \\
+\midrule
+Structural state degeneracy & Same parameters and physical state; different cumulative allocation & Mathematical state redundancy, not biological compensation \\
+Parameter redundancy / practical non-identifiability & Similar voltage and similar robust mechanism despite different raw parameters & Different parameter values encode effectively the same mechanism \\
+Voltage equivalence with latent $\Ko$ divergence & Similar voltage; different model-predicted $\Ko$ & Voltage alone does not identify buffering function \\
+Model-internal functional-degeneracy candidate & Similar voltage and similar model-predicted $\Ko$; different robust mechanism & Candidate functional degeneracy inside the model; not cell-level validated \\
+Different observable function & Voltage-feature distance exceeds experimental equivalence threshold & Different phenotype rather than degeneracy \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Stage 7: determine what the data can identify}
+
+A large accepted parameter range is ambiguous. It may reflect real compensation, or it may simply mean the voltage trace is insensitive to that parameter. The pipeline therefore analyzes local sensitivities, the Fisher information matrix, and prediction profiles.
+
+The key scientific question is not ``Are all parameters uniquely identified?'' Minimal biological models rarely satisfy that standard. The useful question is:
+
+\begin{quote}
+Are the mechanism-level predictions used to define the biological modes more stable than the individual parameter values?
+\end{quote}
+
+\subsection{Stage 8: try to falsify the inferred mechanisms}
+
+CONTROL-inferred configurations are challenged by prespecified parameter operators for MFA and MFA+Ba. The remaining parameters are not refitted. A shared operator is selected on training configurations and tested on a held-out configuration or current.
+
+Success would support the interpretation that the inferred mechanism has predictive biological meaning. Failure is also informative: it indicates that the operator is incomplete, the original fits are condition specific, or the model omits relevant pharmacological mechanisms.
+
+\subsection{Stage 9: separate intrinsic mechanisms from stimulation uncertainty}
+
+The iontronic input is represented by a two-dimensional stimulation vector
+\[
+U_j=(K_{\mathrm{bath,middle}},\epsilon_{\mathrm{stim}}^{\mathrm{eff}}).
+\]
+Testing a grid around the calibration value asks whether poor cross-current generalization arises from uncertain potassium delivery rather than from a fundamentally different astrocyte configuration.
+
+\subsection{Stage 10: external biological corroboration}
+
+Kiani et al. provide population-level evidence that regional and circadian changes in Kir4.1, coupling, and pump-associated behavior can compensate or reshape extracellular-potassium dynamics \cite{Kiani2026}. These phenotypes can later classify or validate the generic sustained-source model. They cannot be used as a matched cell-level $\Ko$ covariance for the present patched cells.
+
+\section{How the pipeline maps onto the revised article}
+
+The revised manuscript scaffold correctly places experimental observation before model inference and treats non-unique parameters conservatively. The recommended article logic is:
+
+\begin{table}[H]
+\centering
+\caption{Scientific role of each proposed Results section.}
+\begin{tabularx}{\textwidth}{p{0.08\textwidth}p{0.27\textwidth}YY}
+\toprule
+Result & Main scientific message & Pipeline evidence & Claim boundary \\
+\midrule
+1 & K-pump responses define the observable membrane feature space. & Trace QC, feature distributions, regional mixed models & Experimental description only \\
+2 & The reduced model separates observable voltage from latent local and spatial coordinates. & Equations, biological interpretation, coordinate transformation & Model hypothesis, not direct measurement \\
+3 & The model reproduces experimental membrane features with quantified residuals. & Trace metrics and covariance distances & Model validity at the observable level \\
+4 & Experimental variability defines accepted ensembles. & Mahalanobis acceptance and evidence tiers & Non-unique accepted manifold \\
+5 & Accepted solutions occupy constrained but nonunique parameter regions. & Parameter ranges, clustering, identifiability & Non-identifiability/compensation, not yet degeneracy \\
+6 & Accepted solutions use different local--spatial current strategies. & Robust mechanism vectors and structural tests & Model mechanistic degeneracy if voltage equivalent \\
+7 & Hidden $\Ko$ predictions define model-internal buffering phenotypes. & Latent $\Ko$ features and pairwise categories & Prediction, not cell-level validation \\
+8 & Dynamical analysis distinguishes stable, transient, and structurally degenerate states. & Jacobians, NESS classes, transition maps, continuation & Dynamical plausibility and interpretation \\
+9 & Virtual perturbations make the mechanism hypothesis falsifiable. & No-refit operators and held-out tests & Predictive support or informative failure \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\part{Current Validation-Scale Evidence}
+
+\section{Experimental dataset and covariance model}
+
+The complete K-pump dataset contains 35 independent cells, each tested at six current levels.
+
+\begin{table}[H]
+\centering
+\caption{Complete experimental dataset.}
+\begin{tabular}{lrrr}
+\toprule
+Condition & DH & VH & Total \\
+\midrule
+CONTROL & 5 & 4 & 9 \\
+MFA & 6 & 7 & 13 \\
+MFA+Ba & 6 & 7 & 13 \\
+\midrule
+Total & 17 & 18 & 35 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This gives 210 cell-by-current feature vectors. The current primary threshold uses a shrinkage covariance and
+\[
+d_M\le\sqrt{\chi^2_{7,0.95}}=3.7506.
+\]
+CONTROL is pooled for the primary screen, with mandatory regional sensitivity analysis. MFA and MFA+Ba use region-specific DH and VH thresholds.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{complete_data_acceptance_summary.png}
+\caption{Complete-data composition and rescoring of the current 101-configuration validation ensemble.}
+\end{figure}
+
+\subsection{Regional interpretation}
+
+The complete dataset does not support an unqualified statement that DH and VH CONTROL kinetics are identical. Peak depolarization and plateau slope were not significantly different in the current mixed-model screen, but rise, decay, and undershoot measures showed regional structure. Perturbation conditions also showed region-dependent effects.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{regional_mixed_model_heatmap.png}
+\caption{Regional terms in the complete K-pump dataset. Bright cells indicate stronger BH-adjusted evidence for a regional or region-by-current effect.}
+\end{figure}
+
+\begin{plainbox}{Practical interpretation}
+Pooled CONTROL can remain a prespecified primary acceptance policy because the scientific target may emphasize the common response envelope. It should be presented as an analysis choice, not as proof that all CONTROL kinetics are regionally identical. Region-specific thresholds are appropriate for MFA and MFA+Ba prediction tests.
+\end{plainbox}
+
+\section{Re-audit of old optimized configurations}
+
+The old characterization output contained 86 rows labelled ``good enough,'' but all were selected through the fallback
+\[
+\texttt{top\_objective\_no\_threshold\_csv}.
+\]
+They were therefore reclassified as provisional candidates unless they also passed the experimental covariance rule.
+
+\begin{table}[H]
+\centering
+\caption{Re-audit of the 86 historical candidates.}
+\begin{tabular}{lr}
+\toprule
+Evidence status & Count \\
+\midrule
+Covariance accepted & 23 \\
+Provisional candidate after safe re-audit & 63 \\
+Failed safe re-simulation & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The broader validation ensemble contained 101 configurations: 38 covariance accepted and 63 re-audited provisional candidates.
+
+\section{Structural robustness results}
+
+The current 101-configuration ensemble produced the following pass rates:
+
+\begin{table}[H]
+\centering
+\caption{Five structural tests in the validation ensemble.}
+\begin{tabularx}{\textwidth}{Yrr}
+\toprule
+Test & Passed & Fraction \\
+\midrule
+Exact $G\leftrightarrow Y$ coordinate equivalence & 101/101 & 1.000 \\
+Finite-pulse compatibility with small $\lambda_s$ & 101/101 & 1.000 \\
+Output stability under $v_0$ perturbation & 93/101 & 0.921 \\
+Alternative recruitment closure & 100/101 & 0.990 \\
+Robust mechanism stability & 97/101 & 0.960 \\
+All five tests & 93/101 & 0.921 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+All 38 covariance-accepted configurations in the earlier validation run passed all five tests. Among the 86 old candidates, 78 passed all five.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{structural_robust_all_five.png}
+\caption{Fraction passing all five structural tests by condition and current in the validation ensemble.}
+\end{figure}
+
+\section{Stationarity and sustained-source behavior}
+
+The original cumulative model was evaluated after sustained-bath simulations, and the transformed model was evaluated through its bounded equilibrium problem.
+
+\begin{table}[H]
+\centering
+\caption{Sustained-source classification of the 86 historical candidates.}
+\begin{tabular}{lr}
+\toprule
+Original cumulative formulation & Count \\
+\midrule
+Full zero-throughput equilibrium & 36 \\
+Projected asymptotic NESS & 18 \\
+Projected quasi-stationary state & 5 \\
+Full nonzero-flux stationary state & 1 \\
+Transient after tested sustained interval & 26 \\
+\bottomrule
+\end{tabular}
+\hspace{0.7cm}
+\begin{tabular}{lr}
+\toprule
+Transformed equilibrium problem & Count \\
+\midrule
+Stable zero-throughput equilibrium & 50 \\
+Stable nonzero-flux NESS & 22 \\
+Unstable or unresolved & 14 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{plainbox}{Meaning of these numbers}
+The two tables answer different questions. The first asks what the original cumulative trajectories look like after finite sustained simulation. The second asks whether the regularized physical system has an isolated stable stationary state. A projected NESS in the first table is not automatically a fixed point of the original full state vector.
+\end{plainbox}
+
+\section{Pairwise degeneracy categories}
+
+The current within-condition/current comparison contains 260 pairs.
+
+\begin{table}[H]
+\centering
+\caption{Current pairwise classification.}
+\begin{tabularx}{\textwidth}{Yrr}
+\toprule
+Category & All pairs & Both covariance accepted \\
+\midrule
+Voltage-equivalent with divergent model-predicted $\Ko$ & 91 & 58 \\
+Model-internal functional-degeneracy candidate & 58 & 44 \\
+Parameter redundancy or practical non-identifiability & 33 & 25 \\
+Different observable voltage function & 78 & 0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The most defensible interpretation is:
+
+\begin{quote}
+The model ensemble contains structurally robust configurations that produce equivalent membrane kinetics through different current balances. Some of these configurations predict different extracellular-potassium behavior, showing that voltage alone cannot identify buffering function. A smaller subset preserves similar model-internal potassium behavior through different mechanisms and is therefore a candidate functional-degeneracy subset inside the model.
+\end{quote}
+
+\begin{limitbox}{What cannot yet be claimed}
+Because no matched cell-level $\Ko$ covariance or prespecified cell-level $\Ko$ function exists, the model-internal functional category is not yet experimental proof of biological homeostatic degeneracy.
+\end{limitbox}
+
+\section{Identifiability results}
+
+The Fisher information matrix summarizes how strongly the measured features respond to local parameter combinations. In the current representative analysis:
+
+\begin{itemize}
+\item 18 representative configurations and 11 effective parameters were examined;
+\item the median eigenspectrum spanned approximately 14.93 orders of magnitude;
+\item only 7--10 modes were above $10^{-12}$;
+\item median local sensitivity was approximately zero for $g_s$, $Z_t$, and $Z_s$ in many sampled configurations, largely because the gate was closed or saturated.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\textwidth]{fim.png}
+\caption{Fisher information eigenspectra. Large separation between strong and weak modes indicates practical parameter sloppiness.}
+\end{figure}
+
+\begin{plainbox}{Scientific interpretation}
+Broad parameter distributions are expected when only membrane voltage is observed. They cannot by themselves prove biological degeneracy. The useful result is that some current-based mechanism summaries are more stable than the raw parameters, which allows mechanistic comparisons despite parameter uncertainty.
+\end{plainbox}
+
+\section{No-refit pharmacological operators}
+
+Two MFA operator families were tested:
+\begin{align}
+\text{A:}\quad g_s'&=f_sg_s, & \Pkgap'&=f_P\Pkgap,\\
+\text{B:}\quad g_s'&=g_s\sqrt{f_R}, & g_t'&=\frac{g_t}{\sqrt{f_R}}, & \Pkgap'&=f_P\Pkgap.
+\end{align}
+The MFA+Ba operator adds a simultaneous Kir factor
+\[
+g_{\mathrm{Kir}}'=f_Kg_{\mathrm{Kir}}.
+\]
+All grids include factor 1.0, so one-parameter changes and the unchanged condition are part of the same operator family.
+
+\subsection{Held-out results}
+
+\begin{table}[H]
+\centering
+\caption{Leave-one-configuration-out operator performance.}
+\begin{tabularx}{\textwidth}{p{0.15\textwidth}p{0.31\textwidth}p{0.08\textwidth}p{0.18\textwidth}Y}
+\toprule
+Target & Operator & Region & Held-out pass fraction & Median normalized distance \\
+\midrule
+MFA & $(g_s/g_t)\times\Pkgap$ & DH & 0.333 & 1.041 \\
+MFA & $g_s\times\Pkgap$ & DH & 0.167 & 1.150 \\
+MFA & either family & VH & 0 & $\ge2.069$ \\
+MFA+Ba & either 3D family & DH & 0 & 4.532 \\
+MFA+Ba & either 3D family & VH & 0 & 8.462 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{operator_stimulation_summary.png}
+\caption{Held-out pharmacological and stimulation results in the validation-scale run.}
+\end{figure}
+
+The current result is partial DH compatibility for the MFA ratio operator, with negative VH and MFA+Ba generalization. This is not a failure of the scientific method. It is a falsification result showing that independently optimized condition-specific databases do not automatically provide a transferable pharmacological mechanism.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\textwidth]{operator_MFA_gsOverGt_x_Pkgap_DH.png}
+\caption{Exploratory DH MFA operator surface. The current small source set favored changes in the spatial-to-local conversion ratio more than uniform reduction of total gap permeability. This remains a model inference, not a direct molecular estimate.}
+\end{figure}
+
+\section{Stimulation operator and retrospective cross-current validation}
+
+The stimulation vector is
+\[
+U_j=(K_{\mathrm{bath,middle}},\epsilon_{\mathrm{stim}}^{\mathrm{eff}}),
+\qquad
+\epsilon_{\mathrm{stim}}^{\mathrm{eff}}=\epsilon\epsilon_{\mathrm{middle}}.
+\]
+The calibration centers are:
+
+\begin{table}[H]
+\centering
+\caption{Iontronic-pump calibration centers.}
+\begin{tabular}{lrrrrrr}
+\toprule
+Current (nA) & 50 & 75 & 100 & 125 & 150 & 175 \\
+\midrule
+$K_{\mathrm{cal}}$ (mM) & 6.40 & 7.23 & 8.20 & 9.50 & 10.10 & 10.50 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In leave-one-configuration-out calibration:
+\begin{itemize}
+\item one selected CONTROL configuration passed all six currents;
+\item three passed five of six;
+\item two passed four of six.
+\end{itemize}
+This shows that input uncertainty explains part of the current-specific fitting problem, but not all of it.
+
+\section{What the present results support}
+
+\subsection{Supported now}
+
+\begin{itemize}
+\item The original state representation contains an exact equilibrium-allocation redundancy.
+\item The transformed model provides a clearer physical conservation structure and supports bounded sustained-source analysis.
+\item Most covariance-accepted finite-pulse mechanisms are robust to the five structural tests in the current ensemble.
+\item Experimentally equivalent voltage responses can be generated through different robust current balances.
+\item Voltage equivalence does not guarantee equivalent hidden $\Ko$ behavior.
+\item Raw parameter spread is strongly affected by practical non-identifiability.
+\item The no-refit and cross-current layers provide genuine falsification tests rather than descriptive post hoc fits.
+\end{itemize}
+
+\subsection{Not yet supported}
+
+\begin{itemize}
+\item A single intrinsic parameter configuration explaining all six currents and all three pharmacological conditions.
+\item A universal regional MFA or MFA+Ba parameter operator.
+\item Cell-level experimental equivalence of $\Ko$ function.
+\item Molecular identification of the undershoot with Na$^+$/K$^+$-ATPase, because an explicit NKA mechanism is absent.
+\item Final publication counts before the top-300-per-database run.
+\end{itemize}
+
+\begin{cautionbox}{Recommended central claim at the present stage}
+Experimental membrane kinetics define a nonunique parameter ensemble. After controlling for structural state redundancy and practical non-identifiability, the ensemble contains distinct, dynamically plausible local--spatial current strategies. Some strategies are equivalent only at the voltage level and predict different extracellular-potassium behavior, while a smaller subset preserves similar model-internal potassium behavior through different current balances. No-refit pharmacological and cross-current tests provide falsifiable validation of these mechanisms.
+\end{cautionbox}
+
+\section{What may change after the full run}
+
+The full publication analysis will inspect up to 300 completed non-penalty candidates in each of 18 databases. Numerical quantities likely to change include:
+
+\begin{itemize}
+\item accepted counts and mechanism distributions;
+\item stationarity and NESS proportions;
+\item pairwise category counts and maximally separated pairs;
+\item identifiability distributions;
+\item shared-operator and cross-current coverage.
+\end{itemize}
+
+The following scientific logic should not change unless the model equations change:
+
+\begin{itemize}
+\item the GHK $X=0$ decomposition;
+\item the equilibrium-family and zero-mode derivation;
+\item the $Y$ coordinate transformation;
+\item the distinction between piecewise and sustained regimes;
+\item the five structural tests;
+\item the five degeneracy categories;
+\item the requirement for no-refit or held-out prediction before strong biological interpretation.
+\end{itemize}
+
+\part{Technical Method and Reproducibility}
+
+\section{Experimental preprocessing and feature extraction}
+
+\begin{sciencebox}{Why this technical layer exists}
+A model cannot be judged by features calculated differently from the experiment. The same definitions must be applied to experimental and simulated traces, and artifacts must be handled conservatively rather than smoothed away indiscriminately.
+\end{sciencebox}
+
+The experimental pipeline:
+\begin{enumerate}
+\item parses each ATF file and its six sweeps;
+\item detects the stimulation onset and offset;
+\item corrects brief jumps, isolated outliers, and predefined long artifacts by interpolation over flagged intervals;
+\item preserves an explicit artifact mask and quality-control table;
+\item calculates baseline, peak, rise, plateau, decay, undershoot, and return measures using one common implementation;
+\item treats each file as an independent cell and each current level as a repeated measurement within that cell.
+\end{enumerate}
+
+The seven covariance features were selected because they are available in all 210 traces. Return slope is retained separately because it is undefined when no reliable return phase exists.
+
+\section{Covariance, Mahalanobis distance, and bootstrap uncertainty}
+
+Let $F$ be a simulated feature vector, $\mu$ the experimental mean, and $\Sigma$ the experimental covariance. The Mahalanobis distance is
+\begin{equation}
+ d_M(F)=\sqrt{(F-\mu)^\top\Sigma^{-1}(F-\mu)}.
+\end{equation}
+
+Unlike a feature-by-feature range, this distance accounts for:
+\begin{itemize}
+\item the scale of each feature;
+\item correlations among features;
+\item the fact that some combinations are common and others unusual even if each individual value looks plausible.
+\end{itemize}
+
+A Ledoit--Wolf covariance is used to stabilize the estimate when the number of cells is close to the number of features. Bootstrap resampling repeatedly samples cells with replacement to assess how much thresholds and conclusions depend on the available sample.
+
+\section{Database reconstruction and simulation safety}
+
+Each Optuna database stores optimized parameters, fixed parameters, categorical distributions, and objective values. The consolidated pipeline reconstructs the complete parameter row before simulation.
+
+\begin{table}[H]
+\centering
+\caption{Simulation safeguards.}
+\begin{tabularx}{\textwidth}{p{0.30\textwidth}Y}
+\toprule
+Safeguard & Reason \\
+\midrule
+Categorical decoding from distribution metadata & Prevents database indices from being misread as biological values. \\
+Complete fixed-parameter reconstruction & Prevents representative configurations from silently falling back to defaults. \\
+Positive concentration checks & Rejects nonphysical $\Ko\le0$ or $\Ka\le0$ instead of hiding them with absolute values or clipping. \\
+Stable GHK kernel & Evaluates the removable singularity near $\Phi=0$ without an artificial current discontinuity. \\
+Finite-state and current bounds & Detects numerical integration failures and extreme nonphysiological roots. \\
+Evidence-tier labels & Prevents objective-ranked candidates from being described as experimentally accepted. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Mechanism measures}
+
+\subsection{Structurally robust current measures}
+
+The primary mechanism vector uses quantities based directly on physical currents and concentrations:
+\begin{align}
+Q_{\mathrm{Kir}}&=\int|\IKir|\,dt,\\
+Q_{\mathrm{gap}}&=\int|\Igap|\,dt,\\
+Q_l&=\int|I_l|\,dt,\\
+D_I&=\log_{10}\frac{Q_{\mathrm{Kir}}+\epsz}{Q_{\mathrm{gap}}+\epsz},\\
+f_{\mathrm{Kir}}&=\frac{Q_{\mathrm{Kir}}}{Q_{\mathrm{Kir}}+Q_{\mathrm{gap}}+Q_l+\epsz},\\
+f_{\mathrm{gap}}&=\frac{Q_{\mathrm{gap}}}{Q_{\mathrm{Kir}}+Q_{\mathrm{gap}}+Q_l+\epsz}.
+\end{align}
+The mean driving force $\langle\Va-E_K\rangle$ is included.
+
+\subsection{Recruitment-sensitive measures}
+
+A local--spatial axis is
+\begin{equation}
+D_F=\log_{10}\frac{\int[J_t]_+dt+\epsz}{\int[J_s]_+dt+\epsz}.
+\end{equation}
+Additional measures include gate mean/end, current-weighted spatial activation, spatial export amount, and recruitment delay. These are biologically informative but used as primary evidence only when the structural tests pass.
+
+\section{Five structural-robustness tests in technical form}
+
+\begin{enumerate}
+\item \textbf{Coordinate equivalence.} Simulate in $(T,S,G)$ and $(X,S,Y)$ and verify that $\Va$, $\Ka$, and $\Ko$ agree numerically.
+\item \textbf{Finite-pulse regularization.} Add a small positive $\lambda_s$ and verify that the 70-s voltage and physical concentrations remain within a strict tolerance.
+\item \textbf{$v_0$ perturbation.} Shift the initial hidden allocation along the former neutral direction while preserving the physical initial state, then compare observable outputs.
+\item \textbf{Alternative closure.} Replace the signed $X$ loading factor by positive-part or saturating positive alternatives and test whether the mechanism conclusion persists.
+\item \textbf{Mechanism stability.} Compare the robust mechanism vector and categorical mode before and after the interventions.
+\end{enumerate}
+
+\section{Stationarity residuals}
+
+The cumulative formulation is evaluated with three residuals:
+\begin{equation}
+ r_{\mathrm{phys}}=
+ \left[\left(\frac{1000\dot\Va}{10}\right)^2+(1000\dot X)^2+(1000\dot\Ko)^2\right]^{1/2},
+\end{equation}
+\begin{equation}
+ r_{\mathrm{gate}}=1000|\dot\chi|,
+\end{equation}
+\begin{equation}
+ r_{\mathrm{flux}}=
+ \frac{|J_t-J_s|+|J_{\mathrm{source}}/\beta-J_s|}
+ {\max(|J_t|,|J_s|,|J_{\mathrm{source}}/\beta|,10^{-10})}.
+\end{equation}
+
+These separate:
+\begin{itemize}
+\item physical stationarity;
+\item continued change of the recruitment state;
+\item imbalance among source, local uptake, and spatial export.
+\end{itemize}
+
+\section{Pairwise distances and classification}
+
+For configurations $i$ and $j$, experimental feature equivalence is measured by
+\begin{equation}
+ d_F^2=(F_i-F_j)^\top\Sigma_F^{-1}(F_i-F_j).
+\end{equation}
+The robust mechanism distance $d_M$ is calculated in standardized current-mechanism space. A separate $d_{K_o}$ compares model-internal potassium features.
+
+A maximally informative pair can be selected by
+\begin{equation}
+(i,j)^*=\arg\max_{i,j} d_M(i,j)
+\end{equation}
+subject to voltage equivalence and, for a model-internal functional candidate, a selected $d_{K_o}$ tolerance.
+
+The voltage threshold is experimentally calibrated. The mechanism and $\Ko$ thresholds are presented as sensitivity analyses because no direct cell-level covariance exists for these latent quantities.
+
+\section{Fisher information matrix and profile analysis}
+
+Let $F_k$ be a model feature and $p_j$ a parameter. The normalized local sensitivity is approximately
+\begin{equation}
+S_{kj}=\frac{\partial F_k}{\partial\log p_j}.
+\end{equation}
+With feature weighting matrix $W$, the Fisher information matrix is
+\begin{equation}
+\mathcal I=S^\top W S.
+\end{equation}
+
+Its eigenvectors are parameter combinations. Large eigenvalues indicate combinations that strongly affect the measured features; very small eigenvalues indicate combinations that the data barely distinguish.
+
+A profile analysis varies one parameter or effective combination while allowing other degrees of freedom to compensate. The resulting objective and prediction profiles show whether a parameter is bounded and whether important outputs remain stable despite parameter uncertainty.
+
+\section{Pharmacological operators and held-out testing}
+
+The operator grid is a model-level representation of possible blocker effects, not an exact molecular description.
+
+For MFA, the tested factors vary:
+\begin{itemize}
+\item available spatial capacity $g_s$ or the ratio $g_s/g_t$;
+\item total gap permeability $\Pkgap=dP_K$.
+\end{itemize}
+For MFA+Ba, $g_{\mathrm{Kir}}$ is varied simultaneously in the same grid.
+
+Four evidence levels are reported:
+\begin{enumerate}
+\item best point for each configuration;
+\item one globally shared operator;
+\item a prespecified biological anchor;
+\item leave-one-configuration-out prediction.
+\end{enumerate}
+Only the held-out level approaches predictive evidence. The earlier levels are exploratory or calibration summaries.
+
+\section{Stimulation operator}
+
+For each current level, $K_{\mathrm{bath,middle}}$ is varied around the calibration center and $\epsilon_{\mathrm{stim}}^{\mathrm{eff}}$ is varied over database-derived quantiles. This creates a two-dimensional input grid.
+
+Three interpretations are kept separate:
+\begin{itemize}
+\item configuration-specific best input: optimistic upper bound;
+\item shared or leave-one-out calibrated input: retrospective generalization;
+\item nominal calibration anchor: strictest direct comparison.
+\end{itemize}
+
+\section{Full-publication computational hierarchy}
+
+The recommended full run uses three levels.
+
+\begin{table}[H]
+\centering
+\caption{Efficient full-publication hierarchy.}
+\begin{tabularx}{\textwidth}{p{0.12\textwidth}p{0.29\textwidth}Y}
+\toprule
+Level & Configurations & Analysis \\
+\midrule
+A & All top-300 candidates from all 18 databases & Safe re-simulation, covariance score, physical checks, robust current integrals, preliminary mechanism and latent $\Ko$ \\
+B & Every covariance-accepted configuration & Five structural tests, NESS/equilibrium classification, pairwise degeneracy and prediction profiles \\
+C & Structurally robust, mechanism-diverse selected configurations & Dense MFA/MFA+Ba grids, stimulation operators, selected-pair perturbations and expensive identifiability calculations \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Running every large operator grid on all 5400 candidates would add more than one million ODE simulations and would overweight densely sampled versions of the same mechanism. Diversity selection in mechanism space is scientifically preferable.
+
+\section{Reproducibility and audit trail}
+
+The current pipeline stores:
+\begin{itemize}
+\item complete decoded parameter rows;
+\item simulation success and physical-safety flags;
+\item experimental target and covariance identifiers;
+\item accepted/provisional evidence tiers;
+\item current, flux, structural, NESS, identifiability, and pairwise outputs;
+\item operator grid coordinates and held-out results;
+\item configuration files, run summaries, and software tests.
+\end{itemize}
+
+The completed validation layers comprise:
+\begin{itemize}
+\item 180 database trials in the initial covariance screen;
+\item every one of the 86 historical provisional candidates;
+\item a 101-configuration evaluation ensemble;
+\item 35 experimental cells and 210 cell-by-current traces;
+\item 360 MFA grid simulations;
+\item 1200 MFA+Ba grid simulations;
+\item 324 stimulation-grid simulations.
+\end{itemize}
+
+\part{Conclusions and Decisions}
+
+\section{Recommended interpretation for the supervisor and manuscript}
+
+The model should be presented as a deliberately reduced dynamical hypothesis. Its scientific value lies in making explicit, testable distinctions among:
+
+\begin{itemize}
+\item immediate electrical syncytial influence;
+\item local potassium entry and storage;
+\item delayed effective long-range redistribution;
+\item source/ECS exchange;
+\item structural state redundancy;
+\item parameter uncertainty;
+\item genuine mechanism-level alternatives.
+\end{itemize}
+
+The current pipeline is not merely a larger fitting exercise. It is an inference framework that asks, in order:
+
+\begin{enumerate}
+\item Does the model reproduce experimental membrane kinetics within measured variability?
+\item Are the trajectories physical and dynamically plausible?
+\item Are the inferred mechanisms robust to the model's coordinate and closure choices?
+\item Are apparently different solutions actually mechanistically distinct rather than merely poorly identified?
+\item Do those mechanisms make predictions that can fail?
+\end{enumerate}
+
+\section{Immediate decisions and next steps}
+
+\begin{enumerate}
+\item Approve the separation between the piecewise experimental regime and the sustained-source generic regime.
+\item Approve the $(\Va,X,S,Y)$ formulation for long-time analysis and retain the original finite-pulse formulation as its small-$\lambda_s$ limit.
+\item Retain pooled CONTROL as the primary screen only with transparent regional sensitivity analysis.
+\item Run the full top-300-per-database screen while preserving accepted, provisional, failed, and nonphysical evidence tiers.
+\item Select expensive operator sources by mechanistic diversity, not objective rank alone.
+\item Report negative no-refit pharmacology results alongside positive partial findings.
+\item Reserve cell-level homeostatic-degeneracy language until matched $\Ko$ data or an equivalent independent functional target is available.
+\item Use Kiani et al. as a population-level external phenotype layer for future generic-model validation.
+\item Plan a later joint multi-current and multi-condition optimization with shared intrinsic parameters and explicitly structured input/pharmacology parameters.
+\end{enumerate}
+
+\appendix
+
+\section{Glossary of technical terms}
+
+\begin{longtable}{p{0.22\textwidth}p{0.34\textwidth}p{0.36\textwidth}}
+\toprule
+Term & Plain-language meaning & Role in this project \\
+\midrule
+\endfirsthead
+\toprule
+Term & Plain-language meaning & Role in this project \\
+\midrule
+\endhead
+State variable & A quantity whose current value is needed to predict future model behavior. & $\Va$, $T$, $S$, $X$, $G$, $Y$, and $\Ko$ are state or reconstructed physical variables. \\
+Latent variable & A model quantity that is not directly measured in the experiment. & $\Ko$, current balances, and recruitment coordinates are latent for the patched-cell K-pump data. \\
+Current & Electrical charge flow. & Kir, passive K, leak, and gap currents determine the membrane-potential derivative. \\
+Flux & Rate of movement of an ionic amount or concentration. & $J_t$ and $J_s$ describe local uptake and effective long-range redistribution. \\
+Equilibrium / fixed point & A state whose derivatives are all zero. & Used for frozen-phase or sustained-source analysis, not for the entire one-off piecewise trial. \\
+Nonequilibrium stationary state (NESS) & State variables are constant while nonzero input and output fluxes balance. & The appropriate sustained-source buffering state. \\
+Piecewise-autonomous system & The equations are autonomous within each time phase, but the external input changes at prescribed times. & The 20-s baseline, 20-s pump, 30-s recovery protocol. \\
+Transition map & A function taking the state at the beginning of a protocol to the state at the end. & Used for a single finite K-pump trial. \\
+Poincar\'e / stroboscopic map & A transition map sampled once per repeated cycle. & Used if the same pump protocol is repeated. \\
+Floquet multiplier & Factor by which a small perturbation grows or shrinks over one repeated cycle. & Measures stability of a repeated K-pump response. \\
+Jacobian & Matrix of local derivatives of the ODE vector field. & Describes local response, stability, and the exact zero mode. \\
+Eigenvalue & Local contraction, expansion, or oscillation rate associated with the Jacobian. & Negative real parts indicate local recovery; positive real parts indicate instability. \\
+Zero mode & Direction in state space with zero linear restoring force. & The original cumulative model has an exact allocation zero mode $v_0$. \\
+Hyperbolicity & No eigenvalue lies on the imaginary axis. & Standard condition for a robust isolated equilibrium. \\
+Normal hyperbolicity & An equilibrium manifold may have tangent zero modes, but transverse directions remain clearly stable or unstable. & Appropriate stability concept for the original equilibrium line. \\
+Continuation & Numerical procedure that follows equilibria or periodic solutions as a parameter changes. & Used to map sustained-source branches and possible folds or Hopf-like transitions. \\
+Pseudo-arclength continuation & Continuation that follows a branch through turns where ordinary parameter stepping fails. & Production method for isolated equilibrium branches. \\
+Covariance & Joint variability and correlation of measured features. & Defines the shape of the experimental acceptance region. \\
+Mahalanobis distance & Distance from the experimental mean measured in units of joint experimental variability. & Primary multivariate voltage-feature acceptance score. \\
+Shrinkage covariance & Stabilized covariance estimate for small samples. & Used because regional groups have roughly as many features as cells. \\
+Bootstrap & Repeated resampling of cells with replacement. & Quantifies threshold and summary uncertainty. \\
+Fisher information matrix (FIM) & Matrix summarizing how strongly measured features change with parameter combinations. & Reveals well-constrained and weakly constrained directions. \\
+Sloppiness & Very large differences in sensitivity across parameter combinations. & Explains why broad parameter ranges can coexist with stable predictions. \\
+Identifiability & Ability of the data to determine parameters or predictions uniquely. & Separates parameter uncertainty from mechanistic degeneracy. \\
+Profile likelihood / prediction profile & Vary one parameter or prediction while allowing other parameters to compensate. & Tests whether bounds are genuine and whether outputs remain constrained. \\
+Mechanism vector & Compact set of current/flux summaries for one configuration. & Used to compare local, gap, leak, and recruitment strategies. \\
+Structural robustness & A conclusion remains stable under coordinate changes or alternative equivalent modeling choices. & Five tests protect mechanism claims from bookkeeping artifacts. \\
+Operator & Prespecified transformation of model parameters representing a perturbation or input change. & MFA, MFA+Ba, and $\Kbath$--$\epsilon$ stimulation grids. \\
+No-refit prediction & Apply an operator without adjusting other parameters. & Stronger test of mechanistic interpretation than condition-specific fitting. \\
+Leave-one-out validation & Select or calibrate using all but one item, then test on the held-out item. & Tests whether an operator generalizes rather than overfits. \\
+Evidence tier & Label describing how strongly a result is supported. & Separates covariance accepted, provisional, failed, and nonphysical candidates. \\
+\bottomrule
+\end{longtable}
+
+\section{Complete original equations and Jacobian}
+
+Let $z=(\Va,T,S,G)^\top$, $X=T+S$, and $\Ko=K_{o0}-\beta T+G$. Write $I_t=I_{K,t}$ and $I_g=\Igap$. The original vector field is
+\begin{align}
+f_1&=-\frac{I_t+I_l+I_g}{C_m},\\
+f_2&=-c_tI_t,\\
+f_3&=-c_sX\chi(T)I_g,\\
+f_4&=\epsilon(K_b-\Ko).
+\end{align}
+Useful chain rules are
+\[
+X_T=X_S=1,\qquad (K_o)_T=-\beta,\qquad (K_o)_G=1.
+\]
+Assuming $I_g=I_g(\Va,X)$ and $I_t=I_t(\Va,X,\Ko)$, the Jacobian is
+\begin{equation}
+J=
+\begin{pmatrix}
+-\frac{I_{t,V}+I_{l,V}+I_{g,V}}{C_m}
+&-\frac{I_{t,X}-\beta I_{t,o}+I_{g,X}}{C_m}
+&-\frac{I_{t,X}+I_{g,X}}{C_m}
+&-\frac{I_{t,o}}{C_m}\\
+-c_tI_{t,V}
+&-c_t(I_{t,X}-\beta I_{t,o})
+&-c_tI_{t,X}
+&-c_tI_{t,o}\\
+-c_sX\chi I_{g,V}
+&-c_s[\chi I_g+X\chi'I_g+X\chi I_{g,X}]
+&-c_s[\chi I_g+X\chi I_{g,X}]
+&0\\
+0&\epsilon\beta&0&-\epsilon
+\end{pmatrix}.
+\end{equation}
+On the equilibrium line,
+\[
+Jv_0=0,
+\qquad
+v_0=(0,1,-1,\beta)^\top.
+\]
+
+\section{Key pipeline outputs}
+
+\begin{longtable}{p{0.43\textwidth}p{0.50\textwidth}}
+\toprule
+Output & Scientific use \\
+\midrule
+\endfirsthead
+\toprule
+Output & Scientific use \\
+\midrule
+\endhead
+\path{accepted_configurations.csv} & Configurations that pass the experimental covariance screen. \\
+\path{evaluation_ensemble_full_evaluation.csv} & Accepted and re-audited provisional configurations used for validation. \\
+\path{structural_robustness_and_NESS_classification.csv} & Five structural tests, sustained-source classes, and equilibrium stability. \\
+\path{pairwise_degeneracy_classification.csv} & Explicit pair categories and distance measures. \\
+\path{local_feature_sensitivities.csv} and \path{FIM_*} & Local identifiability and sloppy parameter combinations. \\
+\path{prediction_profiles.csv} & Stability of latent predictions across parameter uncertainty. \\
+\path{MFA_operator_grid_full.csv} & Complete two-dimensional MFA operator results. \\
+\path{MFA_Ba_operator_grid_full.csv} & Complete simultaneous three-dimensional MFA+Ba operator results. \\
+\path{operator_leave_one_configuration_out.csv} & Held-out shared-operator test. \\
+\path{stimulation_vector_grid_full.csv} & Two-dimensional $\Kbath$--$\epsilon$ stimulation operator. \\
+\path{complete_uncertainty_registry.csv} & Experimental regional feature means, covariance models, and thresholds. \\
+\bottomrule
+\end{longtable}
+
+\begin{thebibliography}{99}
+\bibitem{Cressman2009} Cressman JR, Ullah G, Ziburkus J, Schiff SJ, Barreto E. The influence of sodium and potassium dynamics on excitability, seizures, and the stability of persistent states: I. Single neuron dynamics. \emph{J Comput Neurosci}. 2009;26:159--170.
+\bibitem{Ma2016} Ma B, Buckalew R, Du Y, et al. Gap junction coupling confers isopotentiality on astrocyte syncytium. \emph{Glia}. 2016;64:214--226. doi:10.1002/glia.22924.
+\bibitem{Wallraff2006} Wallraff A, K\"ohling R, Heinemann U, Theis M, Willecke K, Steinh\"auser C. The impact of astrocytic gap junctional coupling on potassium buffering in the hippocampus. \emph{J Neurosci}. 2006;26:5438--5447.
+\bibitem{Zhou2021} Zhou M, Du Y, Aten S, Terman D. On the electrical passivity of astrocyte potassium conductance. \emph{J Neurophysiol}. 2021;126:1403--1419.
+\bibitem{Halnes2013} Halnes G, {\O}stby I, Pettersen KH, Omholt SW, Einevoll GT. Electrodiffusive model for astrocytic and neuronal ion concentration dynamics. \emph{PLoS Comput Biol}. 2013;9:e1003386. doi:10.1371/journal.pcbi.1003386.
+\bibitem{Hubel2014} H\"ubel N, Sch\"oll E, Dahlem MA. Bistable dynamics underlying excitability of ion homeostasis in neuron models. \emph{PLoS Comput Biol}. 2014;10:e1003551. doi:10.1371/journal.pcbi.1003551.
+\bibitem{Bellot2021} Bellot-Saez A, Stevenson R, K\'ekesi O, et al. Neuromodulation of astrocytic K$^+$ clearance. \emph{Int J Mol Sci}. 2021;22:2520.
+\bibitem{Edelman2001} Edelman GM, Gally JA. Degeneracy and complexity in biological systems. \emph{Proc Natl Acad Sci USA}. 2001;98:13763--13768.
+\bibitem{Prinz2004} Prinz AA, Bucher D, Marder E. Similar network activity from disparate circuit parameters. \emph{Nat Neurosci}. 2004;7:1345--1352. doi:10.1038/nn1352.
+\bibitem{Gutenkunst2007} Gutenkunst RN, Waterfall JJ, Casey FP, et al. Universally sloppy parameter sensitivities in systems biology models. \emph{PLoS Comput Biol}. 2007;3:e189.
+\bibitem{Raue2009} Raue A, Kreutz C, Maiwald T, et al. Structural and practical identifiability analysis of partially observed dynamical models by exploiting the profile likelihood. \emph{Bioinformatics}. 2009;25:1923--1929. doi:10.1093/bioinformatics/btp358.
+\bibitem{Kiani2026} Kiani N, Abubakar K, Petanjek TL, Esclapez M, Ivanov A, Bernard C. Dorso-ventral and night-day regulation of extracellular K$^+$ dynamics in mouse hippocampal astrocytes. \emph{Glia}. 2026;74:e70201. doi:10.1002/glia.70201.
+\end{thebibliography}
+
+\end{document}

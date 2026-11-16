@@ -1,0 +1,15 @@
+\section{Expected-region overlap is retained as a valid kinetic prediction}
+\subsection*{Aim and inferential role}
+The final accepted interpretation does not demand that a drug endpoint be exclusive to its nominal region. A VH source inside both MFA-VH and MFA-DH envelopes is still an expected-region-compatible VH prediction, and the same principle applies to DH.
+\begin{analysisbox}{Decision categories}
+Expected region only: PASS. Expected and other region: PASS with overlap. Other region only: FAIL for the expected phenotype. Neither: FAIL. These decisions are made separately under fixed and empirical-CV radii. The classifier is an annotation, not another gate on overlap-space acceptance.
+\end{analysisbox}
+\reportpair{10_acceptance_overlap/MFA_strict}{10_acceptance_overlap/MFA_predictive}{Expected and other-region acceptance among reviewed MFA trajectories}{Rows are deduplicated within dataset, operator point, source and current before summarizing outcome classes. These fractions are conditional on the review shortlist; they are not success rates over the whole search or experimental cells.}
+\subsection*{What the figure shows and what it means}
+A strict endpoint test can reject a VH response that is compatible under the empirical predictive radius. An endpoint classifier can also prefer DH for a trajectory that lies inside the VH envelope. These are different statements. The report preserves both without converting an overlap match into a failed kinetic prediction.
+
+The broad CV radius must not be interpreted as permission to disregard model behavior. It motivates explicit full-profile inspection and a separate perturbation-transformation test. Moreover, the fixed and CV criteria are not universally nested: in some scopes a strict pass need not be a CV pass.
+\begin{messagebox}{Result conclusion}
+Regional exclusivity is stronger evidence, not a prerequisite. This clarification removes an unnecessary restriction while retaining a mathematically explicit expected-region test.
+\end{messagebox}
+

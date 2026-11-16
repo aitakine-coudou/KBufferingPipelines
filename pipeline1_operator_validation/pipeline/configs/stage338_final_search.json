@@ -1,0 +1,60 @@
+{
+  "age_policy": "optional_confirmed_metadata_sensitivity_only",
+  "basin_max_coverage_loss": 0.1,
+  "basin_points": 64,
+  "basin_radius": 0.04,
+  "bounds": {
+    "Pkgap_factor": [
+      0.1,
+      1.0
+    ],
+    "alpha_s_factor": [
+      0.3,
+      1.0
+    ],
+    "gate_midpoint_shift_mM": [
+      0.0,
+      50.0
+    ],
+    "gate_slope_factor": [
+      0.25,
+      1.0
+    ],
+    "gki_factor": [
+      0.001,
+      1.0
+    ],
+    "rho_alpha_factor": [
+      0.3,
+      1.0
+    ]
+  },
+  "classifier_in_ranking": false,
+  "dt_ms": 25.0,
+  "inference_status": "adaptive_model_validation_not_independent_biological_confirmation",
+  "lanes": [
+    "strict",
+    "predictive"
+  ],
+  "local_points_per_direction": 64,
+  "output_dir": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/stage338_final_search",
+  "pair_pool_size": 64,
+  "peak_target_policy": "reuse_sealed_original_targets",
+  "pipeline_root": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline",
+  "points_per_dimension": {
+    "2": 256,
+    "3": 512
+  },
+  "previous_results": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/stage337_acceptance_signature",
+  "prior_used_for_global_screen": false,
+  "profile_config": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/configs/stage33_profile_signature.json",
+  "ray_directions_per_family": 2,
+  "ray_steps": 21,
+  "scrambles": 4,
+  "secondary_signatures_in_ranking": false,
+  "seed": 338,
+  "shortlist_per_hypothesis": 3,
+  "solver_timeout_s": 120,
+  "success_policy": "all_sources_6of6_and_all_three_cohort_peak_contrasts",
+  "version": "3.3.8-frozen-budget-peak"
+}

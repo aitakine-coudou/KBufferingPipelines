@@ -1,0 +1,156 @@
+note: "version 2" Tectonic command-line interface activated
+note: using only cached resource files
+note: Running TeX ...
+(main.tex
+LaTeX2e <2021-11-15> patch level 1
+L3 programming layer <2022-02-24> (report.cls
+Document Class: report 2021/10/04 v1.4n Standard LaTeX document class
+(size12.clo)) (geometry.sty (keyval.sty) (ifvtex.sty (iftex.sty))) (fontenc.sty
+(t1lmr.fd)) (inputenc.sty
+
+Package inputenc Warning: inputenc package ignored with utf8 based engines.
+
+) (babel.sty (xebabel.def (txtbabel.def)) (english.ldf)) (concmath.sty)
+(amsmath.sty
+For additional information on amsmath, use the `?' option.
+(amstext.sty (amsgen.sty)) (amsbsy.sty) (amsopn.sty)) (amssymb.sty
+(amsfonts.sty)) (graphicx.sty (graphics.sty (trig.sty) (graphics.cfg)
+(xetex.def))) (booktabs.sty) (array.sty) (tabularx.sty) (caption.sty
+(caption3.sty)) (csquotes.sty (etoolbox.sty) (csquotes.def) (csquotes.cfg))
+(biblatex.sty (pdftexcmds.sty (infwarerr.sty) (ltxcmds.sty)) (kvoptions.sty
+(kvsetkeys.sty)) (logreq.sty (logreq.def)) (ifthen.sty) (url.sty) (blx-dm.def)
+(blx-unicode.def) (blx-compat.def) (biblatex.def) (blx-natbib.def)
+(authoryear.bbx (standard.bbx)) (authoryear.cbx) (biblatex.cfg) (expl3.sty
+(l3backend-xetex.def)) (blx-case-expl3.sty (xparse.sty))) (hyperref.sty
+(kvdefinekeys.sty) (pdfescape.sty) (hycolor.sty) (letltxmacro.sty) (auxhook.sty
+) (pd1enc.def) (intcalc.sty) (etexcmds.sty) (puenc.def) (bitset.sty
+(bigintcalc.sty)) (atbegshi-ltx.sty)) (hxetex.def (stringenc.sty)
+(rerunfilecheck.sty (atveryend-ltx.sty) (uniquecounter.sty))) (fancyhdr.sty)
+(t1ccr.fd)
+No file main.aux.
+(ts1cmr.fd)
+*geometry* driver: auto-detecting
+*geometry* detected driver: xetex
+(english.lbx)
+No file main.bbl.
+(nameref.sty (refcount.sty) (gettitlestring.sty))
+
+Package hyperref Warning: Rerun to get /PageLabels entry.
+
+(appendix_b
+Appendix B.
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 7.
+
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 11.
+
+
+LaTeX Warning: Citation 'abubakar2026thesis' on page 1 undefined on input line 
+17.
+
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 17.
+
+
+LaTeX Warning: Citation 'kiani2026' on page 1 undefined on input line 17.
+
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 17.
+
+
+warning: appendix_b:18: Overfull \hbox (11.38063pt too wide) in paragraph at lines 17--18
+Overfull \hbox (11.38063pt too wide) in paragraph at lines 17--18
+[]\T1/ccr/m/n/12 The record-ings were ob-tained by Kabeer Abubakar in Con-trol 
+and pilocarpine-
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 21.
+
+(ot1ccr.fd) (omlccm.fd) (omsccsy.fd) (omxccex.fd) (umsa.fd) (umsb.fd)
+warning: appendix_b:25: Underfull \vbox (badness 2469) has occurred while \output is active
+Underfull \vbox (badness 2469) has occurred while \output is active [1]
+[2]
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 53.
+
+[3]
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 85.
+
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 88.
+
+
+LaTeX Warning: Reference `fig:appB-waveforms' on page 4 undefined on input line
+ 88.
+
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 93.
+
+
+LaTeX Warning: Reference `appB:measurements' on page 4 undefined on input line 
+93.
+
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 93.
+
+
+LaTeX Warning: Reference `appB:measurements' on page 4 undefined on input line 
+93.
+
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 97.
+
+
+LaTeX Warning: Reference `tab:appB-sustained' on page 4 undefined on input line
+ 97.
+
+(tables/sustained_results.tex [4] [5])
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 105.
+
+[6]
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 122.
+
+)
+
+LaTeX Warning: Empty bibliography on input line 39.
+
+[7] (main.aux)
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `main.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+
+Package biblatex Warning: Please (re)run Biber on the file:
+(biblatex)                main
+(biblatex)                and rerun LaTeX afterwards.
+
+ )
+(see the transcript file for additional information)
+Output written on main.xdv (7 pages, 28204 bytes).
+Transcript written on main.log.
+note: Running external tool biber ...
+note: Writing `working/latex-build/main.log` (31.3359375 KiB)
+error: No such file or directory (os error 2)

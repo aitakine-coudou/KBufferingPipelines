@@ -1,0 +1,5 @@
+Stage 3.3 differential-sensitivity and whole-profile diagnostic continuation
+Version: 3.3.6-differential-sensitivity-profile-audit
+Date: 2026-09-03
+Base: 3.3.5-realized-core-crossvalidated plus the Stage-3.2 prior-schema compatibility patch
+Scientific purpose: re-score the completed replicated Sobol convergence predictions under strict and empirical predictive uncertainty; compare H0-H3 operator architectures; audit the exact Stage-3.2 MFA point and a phenotype-dependent magnitude ray on all 20 strict Core sources; and test exact-zero/near-zero effective Kir suppression without launching the final heavy search.

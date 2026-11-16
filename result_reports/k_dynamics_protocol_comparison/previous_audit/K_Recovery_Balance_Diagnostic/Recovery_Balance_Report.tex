@@ -1,0 +1,158 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{newtxtext,newtxmath,amsmath,booktabs,tabularx,graphicx,microtype}
+\usepackage[hidelinks]{hyperref}\usepackage{fancyhdr,lastpage}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}\fancyhf{}\fancyfoot[L]{Sustained-bath balance diagnostic | Article 1 inputs retained}\fancyfoot[R]{\thepage/\pageref{LastPage}}\renewcommand{\headrulewidth}{0pt}
+\begin{document}
+{\LARGE\bfseries When can extracellular potassium fall under a permanently elevated bath?\par}
+\vspace{8pt}
+\textbf{Scope.} A mathematical and numerical follow-up using the exact four CONTROL parameterizations supplied with \texttt{Article1\_Sustained\_Load\_LaTeX.zip}. The manuscript, existing figures, model code and upstream selection were not modified. The new external-exchange tests are diagnostic experiments, not new biological fits.
+
+\section*{1. Main finding}
+The cumulative model retains the flux-balance mechanism proposed by the author. The generic compensated formulation retains the same physical potassium balances. Reverting to the cumulative version does not restore low potassium under the original strongly replenished bath. Lowering the external exchange rate, together with sufficiently long recruitment memory, does produce a substantial post-peak decrease under a bath that remains on.
+
+At a common 25-mM bath, a diagnostic change from $\epsilon=1$ to $0.003\ \mathrm{s}^{-1}$ and from $\tau_s=300$ to $7{,}200$ s gives stable throughflow concentrations of approximately 6.415, 6.703, 4.972 and 3.560 mM for D1, D2, D3 and V1. No intrinsic parameter was changed. These outcomes are not a common exact return to the initial 4.8 mM. D1 and D2 in particular have a model-level restriction on how low a positive-throughflow stationary concentration can be with their fixed intrinsic parameters.
+
+\section*{2. The relevant balance is preserved by the formulation}
+Use the archived notation $X=T+S$, $K_a=K_{a0}+X$ and $\beta=\omega_a/\omega_o$. The cumulative model has
+\begin{align}
+ \dot T&=J_t,& \dot S&=-J_s,& \dot G&=\epsilon(B-K_o),\\
+ K_o&=K_{o0}-\beta T+G,&
+ J_t&=-\alpha_t(I_{\rm Kir}+I_K),&
+ J_s&=\alpha_s X\chi(T)I_{\rm gap}.
+\end{align}
+Here $B$ is the constant bath concentration; positive $J_t$ is local uptake and positive $J_s$ is distal export in the model normalization. The decisive balances are
+\begin{equation}\boxed{\dot K_o=\epsilon(B-K_o)-\beta J_t,\qquad \dot K_a=J_t-J_s.}\end{equation}
+Thus potassium falls locally when $\beta J_t>\epsilon(B-K_o)$. Distal export exceeding local entry, $J_s>J_t$, unloads the astrocyte. That unloading can maintain the electrochemical conditions for continuing local uptake; it does not directly bypass the local membrane term in $\dot K_o$.
+
+With $Y=G+\beta S$, the generic compensated formulation actually present in the bundle is
+\begin{align}
+ \dot T&=J_t+\lambda_s S,&
+ \dot S&=-J_s-\lambda_s S,&
+ \dot Y&=\epsilon(B-K_o)-\beta J_s,\\
+ K_o&=K_{o0}-\beta X+Y.
+\end{align}
+Differentiating this expression gives exactly the same physical balances. In $G$ coordinates, the equivalent fourth equation is $\dot G=\epsilon(B-K_o)+\beta\lambda_s S$. Adding relaxation only to $\dot S$ without this compensation is a different formulation and was not used here.
+
+The expression for $Y$ alone is an exact change of variables. Introducing $\lambda_s$ changes pathway memory and can change recruitment, even though it cancels from the two instantaneous physical balances. Its effect is indirect through $T$ and $\chi(T)$.
+
+\section*{3. A low stationary concentration under continuous supply is a throughflow state}
+For fixed $V$, $K_a$ and $K_o$, positive-throughflow balance requires
+\begin{equation}\boxed{J_t^*=J_s^*=J^*>0,\qquad\epsilon(B-K_o^*)=\beta J^*,\qquad\dot V^*=0.}\end{equation}
+Equivalently,
+\begin{equation}K_o^*=B-\frac{\beta J^*}{\epsilon}.
+\end{equation}
+This is an implicit condition: $J^*$ itself depends on the concentrations, voltage and recruitment. For a desired level $K_{\rm target}<B$, the model must sustain $J^*=\epsilon(B-K_{\rm target})/\beta$ while maintaining the voltage and distal-transfer balances.
+
+In the original cumulative formulation, $T$, $S$ and $G$ may continue to increase/decrease approximately linearly while their physical combinations approach constants. It is therefore appropriate to describe a stationary-throughflow regime of the physical outputs, rather than demand that every cumulative derivative vanish. Requiring $\dot G=0$ in that original formulation would instead force $K_o=B$.
+
+In the compensated generic formulation, a bounded full-state stationary solution has
+\begin{equation}S^*=-J^*/\lambda_s,\qquad T^*=X^*+J^*/\lambda_s.
+\end{equation}
+The recorded sigmoid is
+\begin{equation}\chi(T)=\{1+\exp[(Z_{\rm th}-T)Z_s]\}^{-1}.
+\end{equation}
+For a candidate steady state to maintain at least 75\% recruitment,
+\begin{equation}
+ X^*+J^*/\lambda_s\ \geq\ Z_{\rm th}+\frac{\log 3}{Z_s}.
+\end{equation}
+A short memory can lower $T$ enough to close a high-threshold gate after the first export episode. A small instantaneous $X$ and an open gate are compatible when cumulative recruitment memory is retained.
+
+\section*{4. What the controlled numerical comparisons establish}
+The diagnostic used the supplied \texttt{astrodeg.model.components} and RHS, unchanged. Integrations used the exact rearrangement $(V,X,K_o,T)$ to avoid interpreting cumulative drift as concentration drift. All models kept their own intrinsic parameters and original volume ratio. Initial values were the preceding experiment's $V=-89$ mV, $K_a=135$ mM, $K_o=4.8$ mM and zero pathway coordinates. This is not a separately equilibrated baseline.
+
+There were 52 main diagnostic initial-value problems: cumulative versus generic at the original strong supply; all five bath concentrations under weaker supply; matched relaxation comparisons; and an intermediate-exchange comparison. The primary long diagnostic window was $36\times10^6$ ms (10 hours); the strong-supply comparison used 900,000 ms with the previous concentration/voltage screen. No bath was switched off. These windows are diagnostic choices, not claims of experimental recording duration.
+
+\subsection*{4.1 Reverting to cumulative coordinates does not solve the original strongly replenished case}
+At $B=25$ mM and $\epsilon=1\ \mathrm{s}^{-1}$, the original cumulative and generic runs have essentially the same elevated potassium response. Over matched saved times the largest difference between $\lambda_s=0$ and $\tau_s=300$ s is approximately 0.0034 mM. D1 approaches 22.572 mM, D3 approaches 23.521 mM and V1 approaches 23.176 mM. D2 reaches the $K_a=400$ mM screening boundary in both variants.
+
+At $K_o=4.8$ mM, this permanently elevated bath supplies $20.2\ \mathrm{mM/s}$ in the model's ECS normalization. Full gate recruitment does not by itself establish a membrane-entry and distal-export balance at that supply. As $K_o$ falls, the reservoir gradient increases, so the bath supplies more potassium rather than less.
+
+\subsection*{4.2 A weaker sustained source recovers the post-peak decline}
+Use the same $B=25$ mM and $\epsilon=0.003\ \mathrm{s}^{-1}$, with the previously documented alternative memory time $\tau_s=7{,}200$ s. This is a 333.3-fold lower exchange coefficient. It changes $\epsilon B$ from 25 to 0.075 mM/s; it is not the same nominal input-product experiment.
+\begin{center}\begin{tabular}{lrrrr}\toprule
+Model & Observed maximum $K_o$ & Stationary $K_o$ & Stationary $K_a$ & Gate\\
+ & (mM)&(mM)&(mM)&\\\midrule
+D1 & 12.630 & 6.415 & 138.762 & $\simeq1$\\
+D2 & 7.472 & 6.703 & 142.969 & $\simeq1$\\
+D3 & 9.644 & 4.972 & 137.750 & $\simeq1$\\
+V1 & 4.800 & 3.560 & 135.389 & $\simeq1$\\\bottomrule
+\end{tabular}\end{center}
+Maxima are from the saved trajectory grid. Stationary quantities are independently solved full-system roots, not just end-window means. For V1 the maximum is the specified initial value: it does not exhibit a stimulus-evoked overshoot in this weak-exchange initialization. The common 4.8-mM initial concentration is not a demonstrated stationary concentration for all four models under this new protocol.
+
+D3 provides the clearest instance of the proposed mechanism. It rises to approximately 9.64 mM, recruits export and decreases to approximately 4.97 mM while the bath remains at 25 mM. At the stationary solution,
+\begin{align}
+ J_t^*=J_s^*&\simeq0.057259\ \mathrm{mM/s},\\
+ \beta J_t^*=\epsilon(B-K_o^*)&\simeq0.060083\ \mathrm{mM/s}.
+\end{align}
+During the unloading phase, $J_s>J_t$ and local uptake exceeds the ECS replenishment term. At late times, entry, export and supply settle to a nonzero balance.
+
+The peak times in the weak-exchange runs are approximately $3.80\times10^6$, $0.61\times10^6$ and $1.42\times10^6$ ms for D1, D2 and D3. The diagnostic therefore establishes a sustained-flow regime, not recovery within the original short K-pump protocol.
+
+\subsection*{4.3 Relaxation matters at weaker input because it can reverse recruitment}
+With D3, $B=25$ mM and the same $\epsilon=0.003\ \mathrm{s}^{-1}$:
+\begin{center}\begin{tabular}{lrr}\toprule
+Memory setting & Late/steady $K_o$ (mM) & Gate\\\midrule
+Cumulative, $\lambda_s=0$ & 4.972 & $\simeq1$\\
+$\tau_s=300$ s & 8.585 & 0.064\\
+$\tau_s=1{,}800$ s & 4.972 & $\simeq1$\\
+$\tau_s=7{,}200$ s & 4.972 & $\simeq1$\\\bottomrule
+\end{tabular}\end{center}
+The minimum memory duration required to retain 75\% gate recruitment at the displayed candidate steady-state $J^*,X^*$ is approximately 2,923 s for D1, 387 s for D2, 1,190 s for D3 and 57 s for V1. These are algebraic consistency values for those candidate states, not a universal stability threshold. D1 exhibits repeated recruitment/recovery in some shorter-memory diagnostic runs; a final sample from such a run is not an equilibrium estimate.
+
+\section*{5. Why low balance need not equal the same nominal baseline in all four cells}
+With the recorded $X\chi(T)$ export law, positive throughflow requires $X>0$ for these parameter sets. All have $V_l>V_s$. If $X<0$ and export were positive, $I_{\rm gap}$ would have to be negative, implying $V<V_s<V_l$; then both gap and leak terms would be negative and could not supply the positive nonlocal current balance required by inward membrane uptake.
+
+For $X\geq0$, the passive gap-current expression decreases with $K_a$ at a fixed voltage, and increases with voltage at a fixed $K_a$. At $X=0$ it reduces exactly to a conductance
+\begin{equation}G_{\rm gap,0}=0.04\,P_{\rm gap}F K_{a0}.
+\end{equation}
+Define
+\begin{equation}
+ V_A=\frac{G_{\rm gap,0}V_s+g_lV_l}{G_{\rm gap,0}+g_l},\qquad
+ K_A=K_{a0}\exp(V_A/25.7).
+\end{equation}
+Positive local uptake requires $V<E_K$. With $K_a\geq K_{a0}$, a positive stationary-throughflow solution therefore requires $K_o>K_A$. Otherwise both the gap-plus-leak current and the required inward-current balance have incompatible signs.
+\begin{center}\begin{tabular}{lr}\toprule
+Model & Necessary lower bound $K_A$ (mM)\\\midrule
+D1 & 6.137\\ D2 & 6.225\\ D3 & 4.499\\ V1 & 3.305\\\bottomrule
+\end{tabular}\end{center}
+These are bounds for the stated positive-throughflow branch, not observed biological resting concentrations and not the actual finite-input equilibrium. Recruitment can impose further limitations. Consequently, varying only external supply and pathway memory cannot make D1 and D2 sustain a 4.8-mM inward-throughflow state with these fixed intrinsic parameters. Their substantial post-peak return to approximately 6--7 mM remains a genuine model outcome.
+
+\section*{6. Relation to the preprint's last figure and the next article figure}
+Preprint Figure 10 (page 18) combines different parameterizations and initial conditions and labels its colour bar $K_{\rm bath}$ in mM. Its stated range is 2.5--25 mM. It does not specify a common $\epsilon K_{\rm bath}=5$--25 mM/s protocol, nor does the figure alone identify the complete parameter/input table. The displayed endpoint range is heterogeneous, not one exact baseline. The PDF's time-axis label also cannot replace an audit of the original generator's time units.
+
+The preceding Figure 12 experiment set $\epsilon=1\ \mathrm{s}^{-1}$ as an explicit new input convention. That was a strongly replenished-bath test, not an exact recreation of preprint Figure 10. The present controlled comparisons establish which role that choice plays without inferring the missing historical settings.
+
+A defensible counterpart can retain the four selected models, plot the entire 5--25 mM bath series and show their actual endpoints together with entry/export/supply balances. The lower-exchange figure supplied here is a diagnostic candidate, not a replacement made in the article. It should be described as a different continuous-supply regime. It does not demonstrate return of every selected cell to one prespecified physiological band under the original high input product.
+
+To recover a near-baseline steady state at a specified sustained challenge, the required conditions are: an attainable local uptake rate; sufficient distal transfer at that state; memory/recruitment consistent with the transfer; and stability of the complete balance. The missing historical Figure-10 parameter table and generator remain \texttt{[TO VERIFY]} for an exact reproduction.
+
+\section*{7. Numerical verification and source record}
+The four weak-exchange stationary roots satisfy the unchanged full RHS with residual norms below $10^{-11}$ in the recorded state normalization. All have negative real parts of their local finite-difference eigenvalues. Their potassium concentrations agree with the corresponding long integrations within $10^{-6}$ mM. The physical-coordinate algebra agrees with the original RHS to below $10^{-10}$ on sampled trajectories.
+
+Tighter-tolerance LSODA checks were completed for all four comparison trajectories; additional Radau checks were completed for D1--D3. The largest saved-time potassium difference in those seven completed checks was approximately $4.14\times10^{-6}$ mM. Very tight Radau/BDF attempts for V1 exceeded the execution budget and are not counted as passed checks. Its verification uses tighter LSODA, the independent stationary root and the algebraic check. Ten reporting/balance tests passed. No new biological inference, significance test or parameter-fit was performed.
+
+\textbf{Read-only inputs inside the supplied sustained-load bundle:}\par
+{\small\raggedright\texttt{reference\_code/astrodeg/model.py}\\
+\texttt{data/model\_cells.csv}\\
+\texttt{tables/terminal\_model\_inventory.csv}\par}
+The selected row identities and original scenario membership are unchanged.
+
+\textbf{Conceptual sources:} supplied integrated report, sections 3.6--3.8 (printed pages 51--52), for the cumulative and compensated equations; supplied preprint, page 18, Figure 10 and section 3.4, for the historical claim and loading labels.
+
+\textbf{New outputs:} trajectory and endpoint tables, verified throughflow roots, exchange/memory comparisons, model-specific lower bounds and numerical checks, all under \texttt{outputs/}. Bracketed root searches are not an exhaustive proof that all unstable/tangent branches were found.
+
+\textbf{Numerical interfaces:} SciPy \texttt{solve\_ivp} and \texttt{brentq}; relevant official documentation is listed in the README. The negative-feedback balance and the lower-bound derivation above follow from the supplied equations, rather than from an external biological model.
+
+\clearpage
+\section*{Diagnostic figure A: all five sustained bath levels}
+\includegraphics[width=\linewidth]{figures/Constant_Bath_Recovery_Trajectories.pdf}
+All original model parameters and initial states are retained. Only the declared common exchange and memory setting differ from the preceding high-supply experiment. Logarithmic time compression shows the entire 10-hour diagnostic horizon. Not every low-load curve recruits or reaches a verified throughflow state within this window; stationary roots in the table refer specifically to the 25-mM comparison. V1 starts above its weak-source stationary concentration.
+
+\clearpage
+\section*{Diagnostic figure B: cumulative balance and recruitment memory}
+\includegraphics[width=\linewidth]{figures/Flux_Balance_and_Cumulative_Check.pdf}
+\textbf{A.} Original supply, cumulative and generic versions, matched over the same time window; D2 is censored at the intracellular screen boundary. \textbf{B.} The same four intrinsic models at a 25-mM bath with weaker exchange and long memory. \textbf{C.} D3 supply, local uptake and distal export, expressed on the same extracellular-volume normalization; the flux plot begins at 10,000 ms. \textbf{D.} D3 at identical weaker supply with different memory settings. The short-memory response loses sustained recruitment and approaches a different concentration.
+\end{document}

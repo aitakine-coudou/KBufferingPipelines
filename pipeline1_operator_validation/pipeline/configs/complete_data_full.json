@@ -1,0 +1,15 @@
+{
+  "atf_root": "/path/to/K+ Pumps Data",
+  "db_dir": "/path/to/extracted/old_optuna_databases",
+  "base_results": "/path/to/completed/base_degeneracy_validation_results",
+  "output_dir": "/path/to/results/complete_data_full",
+  "profile": "full",
+  "dt_ms": 10.0,
+  "bootstrap_reps": 10000,
+  "operator_sources_per_current": 5,
+  "stimulation_sources_per_db": 3,
+  "stimulation_epsilon_n": 5,
+  "stimulation_kbath_n": 5,
+  "stimulation_dt_ms": 25.0,
+  "stimulation_sources_per_current": 0
+}

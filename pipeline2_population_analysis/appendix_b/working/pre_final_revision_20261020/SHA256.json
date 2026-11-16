@@ -1,0 +1,16 @@
+{
+  "appendix_b.tex": "8ebf984bfd24147614eed82e3c3acf257472759dc45cd39aa5b10d01d61693bd",
+  "main.tex": "c35c0d05d476cf0dfa690b582b7e6e6a4d1854a5fe77532d8f20c72c204020c4",
+  "appendix_b_additions.bib": "fb28fe8fe8ac8598a425deee4550f5e1364a57286d6f891fe614b15698e7208e",
+  "appendix_b_references.bib": "d1589b97d06ff789257e150c8dab4da3b5747c177219609a6af0f0ce27947be5",
+  "README.md": "42946f2f80306f16f9d3a77cfcb5613556b926d9c296f6e24ea18e53ac412035",
+  "source_map.md": "6c05ae5177667613762cb7531981c6f057dc3c1c093ad3e607ce308dd61ede24",
+  "integration.patch": "942fccf2004ee0402a9df31303df1f8ff3d26f3ee60947c3518cc1edd73a9e87",
+  "build.log": "7e62a33c8a2002ce3d33cb6cd9e45c0b9d943defc367b79248baa188fc29333e",
+  "validation.json": "442516b6677374ddf98c251a8da80e708d18fa8c42fbc19ae70e3da11392b5b8",
+  "Appendix_B.pdf": "bc93f52ed7e3883671699e989e81604a3084bb8aad54ee1434c146e1e28ba91c",
+  "Appendix_B_LaTeX_bundle.zip": "becaae09428b50b417437480fa1e2b4b6aa06d34189725e0001b83f730ea8642",
+  "figure_source/plot_figure_b1.py": "681c4ed78f5fc7b57888ef4445981b413221ffa5da3a4db1e473aeed434fcaaf",
+  "figures/figure_b1.pdf": "7837012cb281b8b9076deb64526215a111215075d5ba397825a66f1c8fb42477",
+  "figures/figure_b1.png": "a799682cc3bbc88f191f4c17852cfdc846f56546acea1f494827de084030058f"
+}

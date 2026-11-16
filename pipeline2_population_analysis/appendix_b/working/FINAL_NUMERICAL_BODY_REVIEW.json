@@ -1,0 +1,113 @@
+{
+  "Status": "PASS",
+  "ReviewScope": "Independent numerical/formula/statistical scientific-claim check; literature/layout handled separately",
+  "TableRowsChecked": [
+    {
+      "ZT": 3,
+      "Region": "DH",
+      "Endpoint": "EF ratio",
+      "N_Control": 7,
+      "N_Pilocarpine": 5,
+      "RoundedEffectCIAndP": "PASS"
+    },
+    {
+      "ZT": 3,
+      "Region": "DH",
+      "Endpoint": "Direct t1/e difference",
+      "N_Control": 7,
+      "N_Pilocarpine": 5,
+      "RoundedEffectCIAndP": "PASS"
+    },
+    {
+      "ZT": 3,
+      "Region": "VH",
+      "Endpoint": "EF ratio",
+      "N_Control": 7,
+      "N_Pilocarpine": 6,
+      "RoundedEffectCIAndP": "PASS"
+    },
+    {
+      "ZT": 3,
+      "Region": "VH",
+      "Endpoint": "Direct t1/e difference",
+      "N_Control": 7,
+      "N_Pilocarpine": 6,
+      "RoundedEffectCIAndP": "PASS"
+    },
+    {
+      "ZT": 8,
+      "Region": "DH",
+      "Endpoint": "EF ratio",
+      "N_Control": 8,
+      "N_Pilocarpine": 8,
+      "RoundedEffectCIAndP": "PASS"
+    },
+    {
+      "ZT": 8,
+      "Region": "DH",
+      "Endpoint": "Direct t1/e difference",
+      "N_Control": 8,
+      "N_Pilocarpine": 8,
+      "RoundedEffectCIAndP": "PASS"
+    },
+    {
+      "ZT": 8,
+      "Region": "VH",
+      "Endpoint": "EF ratio",
+      "N_Control": 8,
+      "N_Pilocarpine": 7,
+      "RoundedEffectCIAndP": "PASS"
+    },
+    {
+      "ZT": 8,
+      "Region": "VH",
+      "Endpoint": "Direct t1/e difference",
+      "N_Control": 8,
+      "N_Pilocarpine": 7,
+      "RoundedEffectCIAndP": "PASS"
+    },
+    {
+      "ZT": 15,
+      "Region": "DH",
+      "Endpoint": "EF ratio",
+      "N_Control": 5,
+      "N_Pilocarpine": 10,
+      "RoundedEffectCIAndP": "PASS"
+    },
+    {
+      "ZT": 15,
+      "Region": "DH",
+      "Endpoint": "Direct t1/e difference",
+      "N_Control": 5,
+      "N_Pilocarpine": 10,
+      "RoundedEffectCIAndP": "PASS"
+    },
+    {
+      "ZT": 15,
+      "Region": "VH",
+      "Endpoint": "EF ratio",
+      "N_Control": 5,
+      "N_Pilocarpine": 10,
+      "RoundedEffectCIAndP": "PASS"
+    },
+    {
+      "ZT": 15,
+      "Region": "VH",
+      "Endpoint": "Direct t1/e difference",
+      "N_Control": 5,
+      "N_Pilocarpine": 10,
+      "RoundedEffectCIAndP": "PASS"
+    }
+  ],
+  "SourceSHA256": {
+    "appendix_b_delivery/appendix_b.tex": "8bed9e5067b905ebb459e42e680b5d2cc9cd10f2e22e4846c106cccdb32da806",
+    "appendix_b_delivery/tables/sustained_results.tex": "6aebbe291808be4c323a81ee1691e8780ca838253b687b58bc8dbaeb4ff6052d",
+    "appendix_b_delivery/tables/essential_sustained_results.csv": "b6f47c773209ffd9d5445f2c509736d1350179e269d7097c5110807b0e091c6d",
+    "appendix_b_delivery/tables/reference_example.csv": "730f6d496bf0fb1837ccd53e973633e29d760af9d495877a5c1fc2829c5b5101",
+    "appendix_b_delivery/tables/challenge_example.csv": "e719731e5dca4508aa137d439eebd99d4c2cbc2c1ec6999b1f72cf2784cbc4a0",
+    "appendix_b_delivery/working/NUMERICAL_CLAIM_SOURCES.csv": "0597a9dd2278e7355b07e9eed4296c0d2f1e4019769552c5cef68f13592a873d"
+  },
+  "NewScientificAnalysis": false,
+  "RawRecordingsRead": false,
+  "CriticalScientificFixes": []
+}

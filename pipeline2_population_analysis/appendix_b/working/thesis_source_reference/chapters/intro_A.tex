@@ -1,0 +1,1063 @@
+\chapter{Introduction}
+\label{chap:introduction}
+
+% Revision draft. Citation retention is not full-text verification.
+% Resolve [TO VERIFY] items using review/CLAIM_AUDIT.md before submission.
+
+%% BEGIN UNIT preamble
+\section*{Preamble: Scope and Organization of This Introduction}
+\label{sec:intro-preamble}
+
+% [TO VERIFY: preamble-C01] Inherited citation binding; human full-text verification not recorded.
+Among astrocytic homeostatic functions, regulation of extracellular potassium concentration ($[\mathrm{K}^+]_o$) is central to neuronal excitability \cite{kofuji2004,bellot-saez2017}.
+The question addressed here is how the interplay of local uptake and spatial redistribution relates astrocytic configurations to the dynamics of extracellular K$^+$.
+A central theme of this thesis is degeneracy: structurally different configurations may produce similar specified functional outputs \cite{albantakis2024,goaillard2021}.
+
+The biological review in Sections~\ref{sec:biological-foundation} and~\ref{sec:buffering} establishes the mechanisms, their interactions, and their state-dependent context.
+Section~\ref{sec:functional-buffering} introduces a proposed, qualitative description of capture and clearance/release; the mathematical formulation and its evaluation are reserved for the extension following the Chapter~2 results.
+Section~\ref{sec:degeneracy} then develops the neuronal perturbation perspective, formulates the astrocytic hypothesis, and motivates a coupled neuro--glia interpretation of vulnerability.
+Section~\ref{sec:models} reviews computational approaches and defines the scope of the minimal astrocyte model and the proposed extension.
+
+The immediate research contribution is a minimal astrocyte model compared with membrane-potential recordings during controlled K$^+$ delivery, followed by parameter-space and simulated-homeostasis analyses.
+The further connection between effective buffering capacity and seizure-control variables is a proposition to be evaluated, not a result inferred from membrane-potential fits alone.
+
+%% END UNIT preamble
+
+%% BEGIN UNIT 1.1
+\section{Glia, Neuronal Excitability, and the Critical Role of Potassium Homeostasis}
+\label{sec:biological-foundation}
+
+We first situate astrocytes within neural tissue and then explain why extracellular K$^+$ is relevant to neuronal excitability.
+This establishes the biological question addressed by the buffering mechanisms reviewed in Section~\ref{sec:buffering}.
+
+%% END UNIT 1.1
+
+%% BEGIN UNIT 1.1.1
+\subsection{Glia: The Other Half of the Neural Tissue}
+\label{sec:glia}
+
+% [TO VERIFY: 1.1.1-C01] Inherited citation binding; human full-text verification not recorded.
+Glial cells constitute a substantial component of neural tissue \cite{azevedo2009}.\footnote{\textbf{[TO VERIFY: C01]} Check the counted cell categories in this reference; cell counts do not by themselves establish a volume fraction.}
+Initially described by Virchow in 1856 as “neuroglia” (nerve glue) \cite{kettenmann2004}, glia were long regarded as a passive scaffold.
+The neuron doctrine established by Ramón y Cajal later demonstrated that neurons and glia are independent cell types, and revealed the complex morphologies of astrocytes (then “stellate cells”) \cite{cajal1897}.
+Subsequent work delineated major glial subtypes—astrocytes, oligodendrocytes, and microglia—each with specialized roles.
+Through much of the 20th century, however, a neurocentric framework prevailed that emphasized neuronal signaling and assigned glia primarily structural and metabolic support functions \cite{verkhratsky2013}.
+
+% [TO VERIFY: 1.1.1-C02] Inherited citation binding; human full-text verification not recorded.
+Over the past three decades, evidence has reframed glia as active regulators of brain function.
+Astrocytes extend fine processes that enwrap synapses and blood vessels, positioning them to monitor and control the extracellular milieu.
+They express neurotransmitter receptors and transporters, participate in the regulation of synaptic transmission (the “tripartite synapse”) \cite{araque1999}, and display intracellular Ca$^{2+}$ signals that coordinate activity within astrocytic networks and influence neuronal excitability and rhythms \cite{angulo2004,fellin2004}.
+At the mesoscale, astrocytes tile neuropil in non-overlapping domains, each interacting with numerous synapses \cite{bushong2002}\footnote{\textbf{[TO VERIFY: C03]} Verify the species, compartment and synapse-count estimate before restoring a numerical value.}, and human astrocytes are larger and more complex than those of rodents \cite{oberheim2006}.
+Alterations to astrocyte domain organization and physiology accompany disease states such as epilepsy \cite{oberheim2008}.
+
+% [TO VERIFY: 1.1.1-C03] Inherited citation binding; human full-text verification not recorded.
+\textit{From contact to control.} Protoplasmic astrocytes tile the parenchyma in largely non-overlapping domains and interdigitate with neurons and vessels, positioning their soma, root/stem, intermediate, terminal, reflexive processes, and perivascular endfeet to contact synapses and the microvasculature across their territories \cite{kiyoshi2020,halassa2007,ma2016,pacholko2020}.
+Serial EM reconstructions show that \emph{any} astrocyte compartment—from soma to the finest perisynaptic processes—can abut synapses, and that a single synapse may be co-ensheathed by processes from neighboring astrocytes \cite{kiyoshi2020}.
+
+% [TO VERIFY: 1.1.1-C04] Inherited citation binding; human full-text verification not recorded.
+Among astrocytic homeostatic functions, regulation of extracellular potassium concentration ([K$^+$]$_o$) is central to neuronal excitability.
+Neuronal activity elevates [K$^+$]$_o$;
+without efficient clearance, depolarization of neighboring neurons can promote runaway excitation.
+Seminal studies in the 1960s introduced the concept of spatial K$^+$ buffering by glia \cite{kuffler1964,kuffler1966,orkand1966}.
+Molecular and cellular work has since identified inward-rectifier K$^+$ channels (Kir4.1), Na$^+$/K$^+$-ATPase, and gap-junction coupling as key effectors of K$^+$ uptake and redistribution (``spatial buffering'') \cite{wallraff2006,butt2006}.
+Disruption of these pathways is linked to pathological hyperexcitability;
+for example, loss-of-function mutations in Kir4.1 are associated with seizure phenotypes in humans \cite{bockenhauer2009}, and acquired epilepsies frequently show Kir4.1 downregulation or gap-junction dysfunction \cite{coulter2015}.
+
+% [TO VERIFY: 1.1.1-C05] Inherited citation binding; human full-text verification not recorded.
+\begin{table}[t]
+\centering
+\caption{Selected functional roles of major glial cell classes (high-level overview).}
+\label{tab:glia-functions}
+\footnotesize
+\begin{tabular}{p{3cm}p{10.5cm}}
+\hline
+\textbf{Cell class} & \textbf{Principal functions (examples)} \\ \hline
+Astrocytes &
+Ionic and osmotic homeostasis (e.g., [K$^+$]$_o$ buffering), neurotransmitter uptake and modulation of synaptic transmission (tripartite synapse), metabolic support and neurovascular coupling, domain organization of neuropil \cite{araque1999,verkhratsky2013,bushong2002}.\\[2pt]
+
+Oligodendrocytes &
+Myelination and regulation of conduction velocity;
+trophic and metabolic support to axons.\\[2pt]
+Microglia &
+Immune surveillance and phagocytosis;
+activity- and development-dependent synaptic pruning; cytokine signaling in health and disease.\\[2pt]
+NG2 glia (OPCs) &
+Progenitors of oligodendrocytes;
+neuron–glia signaling at bona fide synapses in some regions.\\ \hline
+\end{tabular}
+\end{table}
+
+This anatomical and functional context motivates the next question: how does extracellular K$^+$ influence neuronal excitability?
+
+%% END UNIT 1.1.1
+
+%% BEGIN UNIT 1.1.2
+\subsection{Neuronal Excitability and Its Dependence on Extracellular Potassium}
+\label{sec:excitability}
+
+% [TO VERIFY: 1.1.2-C01] Inherited citation binding; human full-text verification not recorded.
+Neurons are excitable cells that use voltage-dependent ion channels to generate all-or-none impulses known as action potentials.
+In the classic Hodgkin-Huxley framework, an action potential is produced by a transient influx of $Na^+$  followed by an efflux of K$^+$, driven by the electrochemical gradients of these ions across the membrane \cite{hodgkin1952, johnstone2010}.
+
+% [TO VERIFY: 1.1.2-C02] Inherited citation binding; human full-text verification not recorded.
+At rest, neuronal membrane potential is strongly influenced by K$^+$ permeability through background channels; membrane potential and the K$^+$ equilibrium potential should nevertheless be distinguished.
+This resting potential is maintained by the large difference in K$^+$ concentration between the intracellular ($\sim$140~mM) and extracellular ($\sim$3~mM) spaces, established by the Na$^+$/K$^+$-ATPase pump (which continually extrudes Na$^+$ and brings in K$^+$) \cite{baker2005, Hertz2012}.
+The K$^+$ equilibrium potential depends on the concentration ratio through the Nernst equation:
+\begin{equation}
+E_K=\frac{RT}{F}\ln\frac{[\mathrm{K}^+]_o}{[\mathrm{K}^+]_i}.
+\label{eq:nernst-K}
+\end{equation}
+Here $R$ is the gas constant, $T$ the absolute temperature, and $F$ Faraday's constant.
+This relation specifies an equilibrium potential, not the complete membrane potential.
+An increase in $[\mathrm{K}^+]_o$ depolarizes neurons (making the inside less negative relative to outside), whereas a decrease hyperpolarizes them.
+
+% [TO VERIFY: 1.1.2-C03] Inherited citation binding; human full-text verification not recorded.
+During an action potential, as K$^+$ ions exit the neuron (through voltage-gated K$^+$ channels) to repolarize the membrane, they transiently raise $[\mathrm{K}^+]_o$ in the narrow extracellular clefts around the neuron.
+Under low-frequency or single-spike activity, this K$^+$ efflux is small and localized;
+neurons can often restore their ionic balance by uptake of K$^+$ via their own Na$^+$/K$^+$ pumps over the course of seconds, and excess K$^+$ diffuses away in the extracellular space (ECS) \cite{kofuji2010}.
+However, in more intense conditions—for example, a high-frequency burst or a synchronized firing of many neurons—the local $[\mathrm{K}^+]_o$ can accumulate \cite{heinemann1994} faster than individual neurons can clear it.
+The relative contributions of neuronal uptake, astrocytic uptake and extracellular diffusion depend on the preparation and activity pattern \cite{dambrosio2002, Hertz2012}.\footnote{\textbf{[TO VERIFY: C05]} The source attributes a general neuronal-pump plateau to 3--4 mM. Reconcile this claim with the isoform-specific NKA evidence below; do not equate saturation with inhibition.}
+The model cited here analyzes neuronal and astrocytic contributions to activity-dependent K$^+$ handling \cite{sibille2015}.\footnote{\textbf{[TO VERIFY: C06]} The supplied source has incomplete quantities (10 and 90 without a unit or percent sign). Verify the original modeled quantities, time window and denominators before restoring them.}
+This underscores the need for an external sink—provided by glia—to prevent buildup of $[\mathrm{K}^+]_o$ during neural activity.
+
+% [TO VERIFY: 1.1.2-C04] Inherited citation binding; human full-text verification not recorded.
+If $[\mathrm{K}^+]_o$ does build up, it directly affects neuronal excitability.
+Elevated $[\mathrm{K}^+]_o$ reduces the driving force for K$^+$ to leave the neuron (depolarizing the resting potential) and can bring neurons closer to threshold for firing.
+In extreme cases, $[\mathrm{K}^+]_o$ can reach 8–12~mM during intense stimulation, which can trigger paroxysmal depolarizations or ictal discharges characteristic of seizures \cite{cressman2009, somjen2004, dambrosio2002}.
+Neurons in such high-K$^+$ environments may fire spontaneously and synchronously (due to depolarization) until they eventually enter depolarization block \cite{baker2005}.
+On the other hand, abnormally low $[\mathrm{K}^+]_o$ (below $\sim$2~mM) hyperpolarizes neurons and raises firing thresholds, which can depress network activity or even render neurons unresponsive.
+Thus, appropriate regulation of $[\mathrm{K}^+]_o$ is essential for neurons to remain within an optimal excitability range.
+
+% [TO VERIFY: 1.1.2-C05] Inherited citation binding; human full-text verification not recorded.
+Importantly, neuronal excitability is not just a single-cell property but a network phenomenon.
+When one neuron fires and releases K$^+$, that K$^+$ can diffuse and affect neighboring neurons.
+These extracellular concentration changes provide an ionic interaction between nearby neurons.\footnote{\textbf{[TO VERIFY: C08]} Check the terminology before describing concentration-mediated coupling as ephaptic coupling.}
+For example, during a burst of activity in a neuronal ensemble, the cumulative K$^+$ released can cause a regional elevation of $[\mathrm{K}^+]_o$ that transiently depolarizes the population, potentially synchronizing their firing or altering their firing patterns \cite{kofuji2010, somjen2004}.
+The brain thus achieves a delicate balance, preventing large excursions of $[K^+]_o$ while allowing transient, localized $K^+$ changes that are part of normal signaling (e.g. $K^+$ efflux contributes to afterhyperpolarizations and refractory periods).
+
+Neuronal activity is also constrained by intrinsic feedback processes.
+Spike-frequency adaptation and activity-dependent pump currents provide examples of mechanisms that should be distinguished from the regulation of extracellular K$^+$ shared by neighboring cells.
+\textbf{[TO VERIFY: C09]} Bind these particular current examples to their primary evidence; the original paragraph contains no citation for them.
+
+% [TO VERIFY: 1.1.2-C07] Inherited citation binding; human full-text verification not recorded.
+Cell-autonomous regulation does not describe the entire problem: K$^+$ released by one neuron can alter the extracellular environment of other neurons.
+Astrocytic uptake and redistribution help limit the accumulation of $[\mathrm{K}^+]_o$ released during neuronal activity \cite{dambrosio2002, sibille2015,kofuji2010}.
+The relevant physiological context therefore includes both neuronal membrane mechanisms and extracellular regulation.
+Section~\ref{sec:buffering} examines astrocytic K$^+$ handling; the neuronal regulation and perturbation perspective is developed in Section~\ref{sec:homeostasis}.
+
+%% END UNIT 1.1.2
+
+%% BEGIN UNIT 1.2
+\section{Mechanisms of Astrocytic K$^+$ Buffering}
+\label{sec:buffering}
+
+% [TO VERIFY: 1.2-C01] Inherited citation binding; human full-text verification not recorded.
+Astrocytes have membrane and network specializations that make them effective K$^+$ reservoirs for the brain \cite{kofuji2004,bellot-saez2017}.
+Mature protoplasmic astrocytes are highly K$^+$-permeable: a large fraction of their resting conductance is carried by inward-rectifier K$^+$ channels (Kir; prominently Kir4.1), and they express specialized K$^+$ handling machinery including the Na$^+$/K$^+$-ATPase and electroneutral cotransporters \cite{djukic2007,chever2010,kofuji2004}.
+Subcellular enrichment of these proteins at perisynaptic membranes and perivascular endfeet positions astrocytes to sense local [K$^+$]$_o$ rises near active neurons and to exchange K$^+$ with boundary compartments (blood/CSF) when loads are large or prolonged \cite{orkand1966,paulson1978,filosa2006,beckner2020}.
+
+% [TO VERIFY: 1.2-C02] Inherited citation binding; human full-text verification not recorded.
+These features support two distinct but cooperative buffering modes for controlling [K$^+$]$_o$: (i) \textbf{local uptake}, whereby astrocyte membranes adjacent to active microdomains rapidly take up K$^+$ from the extracellular space, and (ii) \textbf{spatial buffering}, whereby K$^+$ is redistributed along extended astrocytic processes and through the gap-junction-coupled network \cite{orkand1966,wallraff2006,paulson1987}.
+The timing of uptake and redistribution is considered below in the context of the imposed stimulus and measured variable \cite{larsen2014a,somjen1979}.
+As loads accumulate or spread, the astrocyte syncytium shares charge and mass to prevent K$^+$ “hotspots,” while proposed perivascular and CSF routes concern exchange with boundary compartments \cite{wallraff2006,paulson1978,beckner2020}.
+
+% [TO VERIFY: 1.2-C03] Inherited citation binding; human full-text verification not recorded.
+The contributions of these mechanisms depend on the timescale and spatial extent of activity and on the amplitude of [K$^+$] transients, with membrane channels and pumps contributing to uptake and Cx43/Cx30-mediated coupling contributing to intercellular redistribution \cite{kofuji2004,bellot-saez2017}.
+Together, local uptake and spatial buffering form a robust, adaptive system that tailors [K$^+$]$_o$ dynamics to ongoing neuronal activity, thereby shaping circuit excitability.
+In the following, we describe the local and spatial mechanisms in turn, then consider how they interact and adapt to system demands.
+
+% [TO VERIFY: 1.2-C04] Inherited citation binding; human full-text verification not recorded.
+The following spatial vocabulary organizes this review: microdomains in Section~\ref{sec:local}, syncytial redistribution in Section~\ref{sec:spatial}, and state-dependent modulation in Section~\ref{sec:cooperation}:
+\emph{(i) Microscopic}—within tripartite synapses and “synaptic islands’’ inside one astrocyte’s domain, where receptors, transporters, and ion channels on perisynaptic processes modulate local transmission \cite{halassa2007,panatier2014};
+\emph{(ii) Mesoscopic}—across the gap-junction–coupled astrocyte syncytium, which shares ionic and biochemical loads and, in some conditions, supports propagating Ca$^{2+}$ waves over tens to hundreds of micrometers \cite{ma2016,scemes2006,kuga2011};
+\emph{(iii) Macroscopic}—via long-range neuromodulatory projections that engage astrocytic GPCRs across distant loci, driving state-dependent shifts in excitability and extracellular ion composition \cite{pacholko2020,ding2016}.
+Across these scales, astrocytes are endowed with neurotransmitter receptors (e.g.\ mGluRs, purinergic, adrenergic, cholinergic), high-affinity transporters (e.g.\ EAAT1/GLAST, EAAT2/GLT-1; GATs), and channels/connexins (e.g.\ Kir4.1, AQP4, Cx43/Cx30) that both sense and implement this bidirectionality \cite{halassa2007,panatier2014,ma2016}.
+
+%% END UNIT 1.2
+
+%% BEGIN UNIT 1.2.1
+\subsection{Local Uptake Mechanisms}
+\label{sec:local}
+
+“Local” K$^+$ buffering refers to processes occurring at the astrocyte’s membrane that directly contacts the high-[K$^+$] microdomains around active neurons.
+The key local mechanisms include passive influx through K$^+$ channels and active uptake via pumps and co-transporters.
+The preparation-specific evidence below concerns membrane uptake; its contribution cannot be assigned a universal time interval independently of the stimulus, spatial gradients and coupling state.
+Evidence for these mechanisms comes from both pharmacological interference (e.g. blocking specific channels or pumps) and genetic models that remove or mutate astrocytic K$^+$ handling proteins.
+We outline the main contributors below.
+
+% [TO VERIFY: 1.2.1-C02] Inherited citation binding; human full-text verification not recorded.
+\paragraph{Kir4.1 channels.}
+Astrocytic inward-rectifying K$^+$ channels (Kir), predominantly composed of the Kir4.1 subunit, generate a large resting K$^+$ conductance and are enriched on perisynaptic processes and perivascular endfeet.
+When neuronal activity elevates [K$^+$]$_o$, the potassium equilibrium potential ($E_K$) becomes less negative and drives inward Kir currents that rapidly load K$^+$ into astrocytes;
+in vivo, glial membrane potential (V$_m$) deflections are tightly phase-locked to [K$^+$]$_o$ changes with near-zero lag (few ms), consistent with Kir-mediated tracking of extracellular K$^+$ \cite{higashi2001,seifert2009,amzica2002}.
+
+% [TO VERIFY: 1.2.1-C03] Inherited citation binding; human full-text verification not recorded.
+In the preparations considered in the following studies, Kir4.1 is discussed in relation to the peak amplitude and the fast, early phase of [K$^+$]$_o$ recovery in microscale domains adjacent to release sites (e.g., $\Delta[\mathrm{K}^+]_o \lesssim 2\,\text{mM}$ and distances of tens of $\mu\text{m}$), while Na$^+$/K$^+$-ATPase contributions are considered separately below.
+\cite{larsen2014a,dAmbr2002,wotton2020}\footnote{\textbf{[TO VERIFY: C13]} Verify matched conditions, measured compartment and fitting window for each phase assignment and numerical effect below.} Pharmacological block of Kir with Ba$^{2+}$ (100 $\mu\text{M}$) in acute hippocampal slices typically increases peak [K$^+$]$_o$ and produces modest effects on the quantified late decay constant, while ouabain (5–50 $\mu\text{M}$), an NKA inhibitor, reliably slows the late decay by $\sim 30\text{–}70\%$, indicating that the slow phase in these preparations is largely pump-dependent \cite{larsen2014,gabriel1998,kivi2000}.
+
+% [TO VERIFY: 1.2.1-C04] Inherited citation binding; human full-text verification not recorded.
+Genetic and electrophysiological perturbations support a causal role for Kir4.1 in rapid K$^+$ clearance.
+Astrocyte-selective deletion of Kir4.1 produces large reductions in Ba$^{2+}$-sensitive K$^+$ currents, depolarizes resting glial V$_m$, abolishes tight stimulus-locked tracking of [K$^+$]$_o$, and alters recovery kinetics in a stimulus-dependent manner (slower recovery after brief trains and larger, prolonged undershoots after sustained stimulation).
+These findings indicate that, when present, Kir4.1 provides a high-conductance, near-instantaneous pathway for K$^+$ entry;
+the contribution of remaining pathways following Kir disruption must be established separately from the observed changes in current and recovery \cite{djukic2007,chever2010}.
+
+% [TO VERIFY: 1.2.1-C05] Inherited citation binding; human full-text verification not recorded.
+Immuno-EM reveals Kir4.1 enrichment on astrocytic processes that ensheathe synapses and vessels, but density varies across compartments and brain regions;
+this anatomical heterogeneity motivates testing whether local Kir capacity and K$^+$ uptake kinetics vary within and between astrocytes \cite{higashi2001,seifert2009}.
+
+% [TO VERIFY: 1.2.1-C06] Inherited citation binding; human full-text verification not recorded.
+Because Kir4.1 strongly influences glial V$_m$ and the temporal profile of [K$^+$]$_o$, its dysfunction elevates baseline network excitability and can promote pathological synchronization, whereas enhancing Kir4.1 expression or function increases seizure threshold in models—underscoring its physiological and pathophysiological significance \cite{djukic2007,ohno2018}.
+
+% [TO VERIFY: 1.2.1-C07] Inherited citation binding; human full-text verification not recorded.
+\paragraph{Na$^+$/$K^+$-ATPase (NKA).}
+The NKA evidence is retained to distinguish active biological uptake from the conductances explicitly represented in the minimal model; NKA and Na$^+$ dynamics are not explicit mechanisms of the supplied Chapter~2 model. The Na$^+$/$K^+$-ATPase is an electrogenic, ATP-driven transporter (3~Na$^+$ out/2~K$^+$ in) that is expressed in glia and neurons as distinct $\alpha/\beta$ isoform complexes with different kinetic tuning.
+In adult hippocampus, astrocytes are dominated by $\alpha2\beta2$ (with a minor $\alpha2\beta1$ contribution), whereas neurons are enriched in $\alpha3\beta1$ (and some $\alpha1\beta1$)\cite{stoica2017,zhang2014,cameron1994}.
+The source review distinguishes the kinetic properties of these complexes: $\alpha2\beta2$ has a low apparent $K^+$ affinity ($K_{0.5}\!\approx\!3$–5~mM) and steep voltage sensitivity, enabling rapid activation by the activity-evoked [$K^+$]$_o$ rise;
+\textbf{[TO VERIFY: C14]} Resolve the stated $\alpha2\beta1$/$\alpha2\beta2$ Na$^+$-affinity ordering and its proposed implication for modest Na$^+$ elevations;
+neuronal $\alpha3\beta1$ has particularly low $Na^+$ affinity and therefore engages as $[Na^+]_i$ builds during spiking\cite{blanco1995, crambert2000, larsen2014, larsen2016, langer2009, karus2015}.
+Isoform-selective inhibition in rat hippocampal slices demonstrates that astrocytic $\alpha2\beta2$ governs the \emph{rising/peak-shaping} phase of the [$K^+$]$_o$ transient, whereas neuronal $\alpha3\beta1$ dominates the \emph{post-stimulus recovery}.
+Specifically, low-dose digoxin-cyclobutyl (DcB, 1~$\mu$M), which preferentially inhibits $\alpha2\beta2$ over $\alpha3\beta1$, elevates baseline [$K^+$]$_o$ and increases the stimulus-evoked peak but leaves the decay constant near control;
+a higher dose (10~$\mu$M), expected to additionally inhibit $\alpha3\beta1$, markedly slows the decay, implicating neuronal pumps in the slow phase\cite{nielsen2025}.
+Notably, substantial increases of [$K^+$]$_o$ (to 40~mM) do \emph{not} suppress NKA activity in slices or in oocytes expressing $\alpha2\beta2$ or $\alpha3\beta1$, arguing against $K^+$-induced pump failure during large transients\cite{nielsen2025}.
+
+% [TO VERIFY: 1.2.1-C08] Inherited citation binding; human full-text verification not recorded.
+CA1 field trains (20~Hz, 3–10~s) produce 5–10~mM [$K^+$]$_o$ transients.
+Preferential $\alpha2\beta2$ block (DcB, 1~$\mu$M) increases the peak without slowing the decay;
+broader NKA inhibition (DcB, 10~$\mu$M or low-$\mu$M ouabain) slows the \emph{post-stimulus} decline and reduces/abolishes the undershoot—signatures of $\alpha3\beta1$ involvement in the slow phase\cite{nielsen2025,larsen2014,ransom2000}.
+
+% [TO VERIFY: 1.2.1-C09] Inherited citation binding; human full-text verification not recorded.
+Focal K$^+$ pulses that preserve spatial gradients engage NKA: ouabain elevates peak [$K^+$]$_o$ and prolongs the late tail, whereas Kir4.1 block chiefly affects the during-stimulus phase\cite{jauch2002,pasler2007,larsen2014,wallraff2006}.
+
+% [TO VERIFY: 1.2.1-C10] Inherited citation binding; human full-text verification not recorded.
+Stepwise increases in external $K^+$(bath)accelerate $\alpha2\beta2$ pumping (consistent with its $K^+$/$V_m$ sensitivity) and elevate ouabain-sensitive $^{86}$Rb$^+$ uptake;
+neither $\alpha2\beta2$ nor $\alpha3\beta1$ is inhibited by high [$K^+$]$_o$\cite{larsen2014,nielsen2025}.
+
+% [TO VERIFY: 1.2.1-C11] Inherited citation binding; human full-text verification not recorded.
+Because $\alpha2\beta2$ is both $K^+$- and voltage-sensitive, astrocytes mount a rapid, activity-gated uptake that curtails peak [$K^+$]$_o$ within the activated microdomain even when astrocytes are modestly depolarized;
+$\alpha3\beta1$, driven by neuronal $[Na^+]_i$, sustains clearance over seconds as [$K^+$]$_o$ tails off\cite{larsen2014,larsen2016,mccauley2020,ransom2000,nielsen2025}.
+The cited preparations examine NKA inhibition during stimulation and during recovery; those phases must be distinguished when comparing its effects\cite{chever2010, haj-yasein2011, mccauley2020}.
+
+% [TO VERIFY: 1.2.1-C12] Inherited citation binding; human full-text verification not recorded.
+By limiting peak [$K^+$]$_o$ and hastening recovery, NKA curtails depolarization block and burst prolongation;
+partial loss-of-function (e.g., FHM2 mutations) biases networks toward spreading depolarization and seizures\cite{capuani2016, vaillend2002, haglund1990, Binder2006}.
+
+% [TO VERIFY: 1.2.1-C13] Inherited citation binding; human full-text verification not recorded.
+The following cotransporter evidence is kept distinct from the Kir/NKA observations rather than assigning all preparations the same phase sequence \cite{karwoski1989, larsen2014, MacAulay2020, Ballanyi1984, Xiong2000}.
+
+% [TO VERIFY: 1.2.1-C14] Inherited citation binding; human full-text verification not recorded.
+\paragraph{Co-transporters (NKCC1 and KCC)}
+Astrocytes express electroneutral cation–chloride co-transporters involved in K$^+$ and Cl$^-$ transport: the Na$^+$–K$^+$–2Cl$^-$ cotransporter NKCC1 (typically inward under physiological gradients) and K$^+$–Cl$^-$ cotransporters (KCC isoforms, typically outward) \cite{walz1985,walz2000,annunziato2013,kahle2015,untiet2024}.
+NKCC1 thus allows astrocytes to sequester K$^+$ together with Cl$^-$ and osmotically obligated water, whereas KCCs provide a route for coupled KCl extrusion once intracellular Cl$^-$ and cell volume rise.
+
+% [TO VERIFY: 1.2.1-C15] Inherited citation binding; human full-text verification not recorded.
+Across preparations, NKCC1/KCC contributions are most evident during \textit{large or prolonged} [K$^+$]$_o$ excursions and contexts with pronounced cell-volume/Cl$^-$ loads (e.g., sustained high-frequency stimulation, K$^+$ puffs or bath steps to $\gtrsim$7–15\,mM, metabolic stress), with timing that must be evaluated within the relevant preparation \cite{walz1985,larsen2014a,murakami2015,lenart2004}.
+In contrast, during brief, physiological [K$^+$]$_o$ transients evoked by short trains, direct evidence indicates little or no measurable NKCC1 contribution to the \emph{initial} decay of [K$^+$]$_o$ in native tissue \cite{larsen2014a}.
+
+% [TO VERIFY: 1.2.1-C16] Inherited citation binding; human full-text verification not recorded.
+In rat hippocampal slices, ion-selective microelectrode recordings during 20\,Hz, 10\,s Schaffer stimulation and during local K$^+$-iontophoresis showed that 10\,$\mu$M bumetanide (NKCC1 inhibitor) neither altered the \emph{post-stimulus decay rate} of [K$^+$]$_o$ nor the stimulus-induced extracellular space (ECS) shrinkage measured with TMA$^+$ \cite{larsen2014a}.
+In the same experiments, ouabain slowed the late phase of [K$^+$]$_o$ recovery, and Ba$^{2+}$ had modest effects on the fast phase, providing preparation-specific comparisons of the pharmacological perturbations, rather than a universal division into fast and slow mechanisms \cite{larsen2014a}.
+Modeling studies that coupled ion–water fluxes similarly predict that NKCC activity engages with larger [K$^+$]$_o$ loads and contributes to the \emph{slow} component of ionic/volume recovery rather than the initial rapid decline \cite{murakami2015}.
+
+% [TO VERIFY: 1.2.1-C17] Inherited citation binding; human full-text verification not recorded.
+In primary astrocytes, step increases of [K$^+$]$_o$ (e.g., from 3 to 7–15\,mM) trigger robust NKCC1-dependent \emph{cell swelling} and Cl$^-$ accumulation that are abolished by bumetanide or by genetic deletion of NKCC1 \cite{larsen2014a,su2002,lenart2004}.
+Classic work demonstrated a furosemide-sensitive KCl \emph{uptake} component that tracks water influx within tens of seconds of a high-[K$^+$]$_o$ step, consistent with “bulk” NKCC1-mediated sequestration \cite{walz1985,walz1988,walz1992}.
+Under oxygen–glucose deprivation, NKCC1 deletion or inhibition markedly reduces astrocyte swelling and intracellular Na$^+$/Cl$^-$ loading, again supporting its role when ionic and osmotic loads are high and prolonged \cite{lenart2004,jayakumar2010}.
+
+% [TO VERIFY: 1.2.1-C18] Inherited citation binding; human full-text verification not recorded.
+The interpretation of bumetanide in vivo requires caution because brain penetration is poor \cite{loescher2022}.
+Nevertheless, astrocyte-selective NKCC1 knockout increases seizure propensity and prolongs seizure-like events, indicating that glial NKCC1 can shape network dynamics in intact brain (likely through Cl$^-$ and volume homeostasis) \cite{nguyen2023}.
+More generally, manipulations that block cation–chloride cotransport (e.g., furosemide) desynchronize epileptiform bursts and alter intrinsic optical signals/ECS dynamics in hippocampus—evidence that KCl co-transport contributes to the \emph{slow, volume-coupled} milieu controlling synchronization \cite{hochman1995,hochman1999,margineanu2006}.
+
+% [TO VERIFY: 1.2.1-C19] Inherited citation binding; human full-text verification not recorded.
+Multiple KCC isoforms are detected in astrocytes (notably KCC1 and KCC3), positioning them to extrude KCl when intracellular Cl$^-$ and cell volume are elevated \cite{annunziato2013,kahle2015,untiet2024}.
+Although direct, time-resolved demonstrations in mammalian astrocytes \emph{in situ} remain limited, genetic and cross-species evidence supports glial KCC-anchoring near neurons and activation under swelling, providing a plausible route for the \emph{late} return of K$^+$ (with Cl$^-$) to ECS or perivascular spaces after NKCC1-mediated loading \cite{beckner2020,untiet2024}.
+
+% [TO VERIFY: 1.2.1-C20] Inherited citation binding; human full-text verification not recorded.
+By storing KCl and water during large [K$^+$]$_o$ challenges, NKCC1 buffers peaks but shifts recovery toward a slower, volume-coupled phase;
+subsequent KCC-driven KCl efflux can shape late [K$^+$]$_o$ trajectories (including undershoot/rebound) and ECS geometry.
+Pharmacological blockade of cotransporters desynchronizes epileptiform bursts without abolishing single-cell excitability \cite{hochman1995,hochman1999}, whereas astrocyte-specific NKCC1 loss lowers seizure threshold \cite{nguyen2023}.
+Thus, co-transport predominantly tunes the \emph{slow} envelope of [K$^+$]$_o$/ECS dynamics that modulates network synchrony.
+
+% [TO VERIFY: 1.2.1-C21] Inherited citation binding; human full-text verification not recorded.
+Taken together, these studies require a distinction between membrane K$^+$ handling, Cl$^-$ and volume regulation, and the stimulus conditions under which each was measured \cite{larsen2014a,murakami2015,beckner2020,larsen2016}.
+The functional synthesis in Section~\ref{sec:functional-buffering} therefore does not assign each mechanism exclusively to one kinetic phase.
+
+%% END UNIT 1.2.1
+
+%% BEGIN UNIT 1.2.2
+\subsection{Spatial Buffering Mechanisms}
+\label{sec:spatial}
+
+% [TO VERIFY: 1.2.2-C01] Inherited citation binding; human full-text verification not recorded.
+“Spatial buffering” refers to the set of mechanisms by which astrocytes redistribute K$^+$ within an extended astrocyte and between coupled astrocytes, often transferring K$^+$ to remote sites or boundary regions (blood vessels, ventricles) where it can be dissipated or expelled.
+Spatial redistribution is not defined here as a necessarily late or slow phase: electrical coupling and transfer of K$^+$ must be distinguished, and their timing evaluated for the specified stimulus.
+Two major components of spatial buffering are (i) inter-astrocyte coupling through gap junctions, which allows astrocytes to share ionic and current loads, and (ii) routes for K$^+$ dispersion to sinks such as the bloodstream or cerebrospinal fluid.
+These processes work in tandem with local uptake: typically, an astrocyte near an active neuron will locally absorb K$^+$ (via Kir/NKA), then pass along the excess charge or K$^+$ ions to its neighbors and eventually to distal compartments.
+The result is a spatiotemporal smoothing of K$^+$ transients – high [K$^+$] peaks are reduced and spread out over a larger volume.
+We describe key spatial buffering pathways below.
+\paragraph{Gap junction coupling (Cx43/Cx30).}
+Connexins are tetraspan membrane proteins that assemble into hexameric hemichannels and, when paired across apposed membranes, form gap junction channels that directly connect the cytoplasm of neighboring cells.
+Astrocytes express primarily connexin43 (Cx43) and connexin30 (Cx30), whereas pannexins form non-junctional plasma-membrane channels with distinct gating and permeability that are more often implicated in ATP release than in electrical coupling.
+Protoplasmic astrocytes are coupled by gap junctions formed mainly by Cx43 and Cx30, creating a low-resistance syncytium that supports ion/current flow and near-uniform membrane potentials (“syncytial isopotentiality”).
+Local K$^+$ entry into one astrocyte (e.g., via Kir4.1) drives lateral currents through the network and permits redistribution of K$^+$ load to regions of lower [$\mathrm{K}^+$]$_o$, thereby contributing to redistribution of local K$^+$ loads \cite{orkand1966,wallraff2006,kiyoshi2020}.
+\textit{Importantly,} this coupling also provides \emph{electrical buffering}: by equalizing astrocytic $V_m$ across the network, it limits the depolarization of cells nearest a K$^+$ source and thus preserves the driving force for continued Kir-mediated uptake—an effect that directly conditions the time course of [$\mathrm{K}^+$]$_o$ clearance during sustained loads \cite{kiyoshi2020,bojovic2025}.
+
+% [TO VERIFY: 1.2.2-C02] Inherited citation binding; human full-text verification not recorded.
+Gap-junctional coupling can assist K$^+$ buffering from the \textit{onset} of a rise in [$\mathrm{K}^+$]$_o$ by providing strong electrical coupling that supports local passive currents (e.g., via Kir) and limits perisource depolarization.
+Nevertheless, when activity is modest and the [$\mathrm{K}^+$]$_o$ increase is small (ms; micrometre scale), local uptake pathways (Kir/NKA) typically shape the peak and initial decline so effectively that the incremental contribution of coupling is subtle and difficult to resolve experimentally \cite{wallraff2006,larsen2014a}.
+As the load intensifies and/or is sustained, coupling becomes increasingly important for redistributing accumulated K$^+$ beyond a single astrocyte’s domain (hundreds of ms–seconds;
+tens–hundreds of micrometres): uncoupling then modestly elevates peaks, slows the subsequent recovery, and reduces lateral spread \cite{breithausen2019,chever2016}.
+In these conditions the \emph{electrical} role of coupling (a hyperpolarized, near-isopotential syncytium) limits local depolarization and sustains Kir-mediated influx as [$\mathrm{K}^+$]$_o$ decays \cite{bojovic2025}.
+
+% [TO VERIFY: 1.2.2-C03] Inherited citation binding; human full-text verification not recorded.
+In slice experiments with focal K$^+$ puffs or iontophoresis, pharmacological uncoupling (e.g., CBX or Cx43 peptides) is discussed in relation to K$^+$-dependent changes in peak and recovery;\footnote{\textbf{[TO VERIFY: C15]} Verify whether each threshold refers to applied concentration, absolute extracellular concentration or concentration increment. Do not combine these quantities.}
+coupling enhancers slightly reduce peaks and speed lateral dispersion \cite{breithausen2019,amini2021}.
+In vivo, focal cortical KCl evokes [$\mathrm{K}^+$]$_o$ waves whose propagation slows with uncoupling and accelerates when coupling is promoted \cite{amini2021}.
+
+% [TO VERIFY: 1.2.2-C04] Inherited citation binding; human full-text verification not recorded.
+With modest electrical stimulation trains (leading to small [$\mathrm{K}^+$]$_o$ rises), uncoupling has little impact;
+with high-frequency/sustained stimulation, Cx30/43 double knockout (DKO) or acute block modestly elevates peaks, slows late recovery, and most clearly reduces dispersal at recording sites hundreds of micrometres from the source—consistent with a failure of network redistribution rather than local uptake \cite{wallraff2006,chever2016}.
+\textit{Consistent with an electrical-buffering role}, acute block of coupling (MFA) or Kir (Ba$^{2+}$) alone accelerates rundown of responses during 3\,s, 20\,Hz trains, and their \emph{combined} block precipitates a rapid collapse of sustained responses---an indirect response signature that should not be treated as a direct measurement of extracellular K$^+$ clearance \cite{bojovic2025}.
+\noindent\textbf{[TO VERIFY]} C16: The proposed mitigation of NKA impairment by intact coupling requires direct supporting evidence under matched conditions; the original cross-preparation citation bundle is retained in the source archive.
+
+% [TO VERIFY: 1.2.2-C05] Inherited citation binding; human full-text verification not recorded.
+By curbing local hyperkalemia but promoting spatial dispersion, coupling tends to raise the threshold for event initiation yet, once events start, can permit broader, more coherent spread;
+uncoupling shows the converse pattern (easier local buildup, poorer propagation) \cite{chever2016,amini2021}.
+In sum, coupling can contribute both electrical support and spatial redistribution; its contribution is assessed through the perturbation and recording conditions rather than assigned exclusively to the late phase \cite{wallraff2006,larsen2014a,bojovic2025}.
+
+% [TO VERIFY: 1.2.2-C06] Inherited citation binding; human full-text verification not recorded.
+\paragraph{$K^+$ dispersion to boundaries (perivascular and CSF routes)} Boundary routes concern the possible exchange of K$^+$ with perivascular and CSF compartments.
+Astrocytes connect to the brain’s boundaries in two important ways: their endfeet envelop the blood vessel walls (capillaries and arterioles), and they form the glia limitans at the brain and spinal cord surfaces bordering the cerebrospinal fluid (CSF).
+Through these interfaces, astrocytes can release or exchange K$^+$ into the blood or CSF.
+One well-known mechanism is \textit{K$^+$ siphoning} in the context of neurovascular coupling: during heightened neuronal activity, K$^+$ accumulates in astrocytes and is then released at the endfeet onto blood vessels, where a slight increase in perivascular K$^+$ can dilate vessels (as vascular smooth muscle hyperpolarizes to moderate K$^+$) and links the perivascular K$^+$ signal to vascular responses \cite{paulson1978, filosa2006}.
+Similarly, K$^+$ can be delivered to the CSF: excess K$^+$ in astrocytes can be released into the perivascular Virchow-Robin spaces and reach the CSF, or astrocyte processes at the pia can directly extrude K$^+$ into the subarachnoid CSF\cite{beckner2020}.
+Some of this transfer may involve spatial buffer currents exiting through astrocyte endfeet Kir channels, and some may involve volume flow of K$^+$ (with water) along perivascular pathways (as in the glymphatic circulation).
+The recently defined “roadmap” of glial K$^+$ fluxes describes multiple such pathways: for example, “K5” referring to astrocyte-mediated K$^+$ flux as part of neurovascular coupling, “K6” the delivery of K$^+$ to perivascular spaces, and “K7” the clearance of K$^+$ into the CSF via astrocytes\cite{beckner2020}.
+Local redistribution, release into a perivascular compartment and net export from brain tissue are distinct claims.\footnote{\textbf{[TO VERIFY: C17]} Verify the evidence for net transvascular or CSF export and its magnitude. Neuronal K$^+$ release is redistribution of existing K$^+$, not necessarily a net addition to brain tissue.}
+In summary, spatial buffering extends beyond the glial network itself to include “sink” regions at the brain’s borders – additional routes whose quantitative contributions must be distinguished from redistribution within the tissue.\paragraph{Volume dynamics and K$^+$-coupled fluxes}
+In the process of spatial buffering, astrocytes often undergo volume changes that are mechanistically distinct from fast K$^+$ clearance but nonetheless shape the extracellular milieu.
+Classical work emphasized NKCC1‑driven KCl uptake with osmotically obliged water influx, linking KCl sequestration and osmotic volume changes \cite{walz1985,walch2020}.
+Larsen and colleagues refined this picture in adult hippocampus: activity‑evoked swelling and extracellular space (ECS) shrinkage are largely driven by HCO$_3^-$ and lactate fluxes via NBCe1 and MCTs and by Cl$^-$‑dependent transport, while the rapid post‑stimulus [K$^+$]$_o$ decay is dominated by Kir and Na$^+$/K$^+$‑ATPase, with little measurable contribution from NKCC1 under physiological loads \cite{larsen2014a,larsen2016,larsen2017}.
+Selective NKCC1 block does not slow K$^+$ recovery or reduce activity‑evoked ECS shrinkage in CA1, whereas manipulations of bicarbonate and monocarboxylate transport selectively attenuate swelling without substantially altering the initial K$^+$ transient \cite{larsen2014a,larsen2017}.
+These findings motivate distinguishing K$^+$ recovery from the associated volume response and changes in ECS geometry.\footnote{\textbf{[TO VERIFY: S18]} A direct reference for the general ECS-geometry/diffusion claim is required; do not import a new BibTeX key without checking the bibliography.}
+Under the metabolic-stress conditions discussed in the cited work, NKCC1-associated ionic loading and swelling are considered separately from brief-stimulation recovery \cite{lenart2004,dietzel1980}.
+Thus, volume dynamics provide a slower, load‑dependent layer of K$^+$ regulation that interacts with, but is not simply a by‑product of, fast K$^+$ buffering and gap‑junctional coupling.
+
+% [TO VERIFY: 1.2.2-C07] Inherited citation binding; human full-text verification not recorded.
+Pharmacological block of bicarbonate transport (DIDS) or MCTs (4‑CIN) each reduces the stimulus-induced extracellular space (ECS) shrinkage by $\sim$25$\%$ while leaving the K$^+$ transients largely unchanged, demonstrating that swelling and fast K$^+$ clearance are partially decoupled and that a significant fraction of volume change is driven by HCO$_3^-$ and lactate fluxes rather than by KCl uptake per se \cite{larsen2017}.
+Consistently, lowering [Cl$^-$]$_o$ alters the time course and magnitude of ECS shrinkage without proportionate effects on the initial post‑stimulus K$^+$ decay, implicating Cl$^-$‑dependent pathways (e.g., KCCs and/or anion channels) in the volume response \cite{larsen2017}.
+Developmentally, the linkage between K$^+$ transients, pH shifts, and ECS dynamics strengthens but remains only partially coupled, further underscoring that volume responses are regulated alongside, not strictly by, K$^+$ clearance \cite{larsen2018}.
+\noindent\textbf{[TO VERIFY]} C18: Check the preparation and quantitative effects in the cited volume studies. The removed version also attributed K$^+$ extrusion to NKA; that assertion conflicts with the uptake direction described in Section~\ref{sec:local} and is not retained.
+
+%% END UNIT 1.2.2
+
+%% BEGIN UNIT 1.2.3
+\subsection{Cooperation and Modulation of Buffering Modes}
+\label{sec:cooperation}
+
+% [TO VERIFY: 1.2.3-C01] Inherited citation binding; human full-text verification not recorded.
+\paragraph{Cooperation and activity-dependent recruitment.}
+The local and spatial buffering modes described above do not operate in isolation.
+Because Kir currents depend on astrocytic $V_m$ and because $V_m$ itself is shaped by syncytial coupling, the effectiveness of local uptake must be considered together with coupling state \cite{wallraff2006,bojovic2025}.
+In summary, local uptake and spatial redistribution form a continuum: K$^+$ enters astrocytes through channels and transporters and can be redistributed through extended processes and the astrocyte network.
+This interaction motivates the functional description in Section~\ref{sec:functional-buffering}; it does not establish that the two mechanisms occupy non-overlapping time windows.
+
+% [TO VERIFY: 1.2.3-C02] Inherited citation binding; human full-text verification not recorded.
+Similarly, metabolic cooperation via gap junctions supports the sharing of energetic substrates \cite{rouach2008}.
+\textbf{[TO VERIFY: C19]} Directly attribute the proposed effects on NKA support, Na$^+$ redistribution and directional delivery to the relevant experiments before extending this statement.
+Co-localization of Kir4.1 and AQP4 at endfeet is discussed in the source review \cite{haj-Yasein2015}; co-localization alone is not treated here as a measurement of coupled K$^+$ and water transport.
+
+% [TO VERIFY: 1.2.3-C03] Inherited citation binding; human full-text verification not recorded.
+\paragraph{Coupling is a state variable, not a constant.}
+Gap-junctional coupling is the substrate of the astrocyte syncytium and therefore a direct determinant of spatial buffering capacity and syncytial isopotentiality.
+Because Kir-mediated uptake depends on astrocytic $V_m$ and $V_m$ is shaped by network coupling, changes in coupling can alter the \emph{efficiency of local uptake} as well as the \emph{reach of redistribution} \cite{scemes2006,wallraff2006,bojovic2025}.
+Importantly, astrocytic coupling is not a binary on/off property: Cx43/Cx30-based gap junctions are dynamically gated on timescales ranging from seconds (channel gating) to hours--days (connexin turnover and expression), and these changes can be spatially restricted to subregions of the syncytium \cite{giaume2010,claus2018}.
+Chapter~2 uses effective coupling and recruitment parameters. The molecular controllers reviewed here delimit their biological interpretation; they are not all explicitly implemented as dynamical states.
+\paragraph{Connexin substrates and what is being regulated.}
+Protoplasmic astrocytes are coupled predominantly through connexin43 (Cx43) with contributions from connexin30 (Cx30).
+Regulation can act at multiple ``levels'': (i) fast changes in channel open probability and effective junctional conductance (electrical coupling), (ii) altered permeability to ions and small messengers/metabolites, and (iii) slower remodeling of gap-junction plaques via phosphorylation-dependent turnover, trafficking, and transcriptional changes \cite{scemes2006,giaume2010}.
+Cx43 is especially dynamic because its long C-terminal tail contains many regulatory sites for kinase- and scaffold-dependent control, while the corresponding regulation of Cx30 requires separate evidence \cite{giaume2010}.
+
+% [TO VERIFY: 1.2.3-C04] Inherited citation binding; human full-text verification not recorded.
+\paragraph{Intracellular pH and metabolic state.}
+Intracellular acidification is a potent and rapid brake on Cx43-mediated coupling.
+Large pH drops (as during severe hypoxia/ischemia) close Cx43 channels within seconds to minutes and can subsequently promote gap-junction plaque disassembly and internalization on longer timescales \cite{duffy2004,giaume2010}.
+Mechanistically, acidification alters Cx43-associated protein complexes (including interactions with kinases and scaffolds such as c-Src and ZO-1), which favors channel closure and removal from the membrane \cite{duffy2004}.
+The consequences of uncoupling and recoupling should be interpreted in the metabolic context of the preparation \cite{duffy2004}.
+Notably, modest physiological pH fluctuations are often insufficient to produce dramatic uncoupling, implying that pH gating is most consequential when metabolic stress is substantial \cite{duffy2004,giaume2010}.
+\paragraph{Ca$^{2+}$ as a bidirectional gate.}
+Astrocytic Ca$^{2+}$ signals can both decrease and increase coupling depending on amplitude and context.
+Very large Ca$^{2+}$ elevations (micromolar-range cytosolic Ca$^{2+}$ during acute stress) tend to close gap junctions rapidly, with functional consequences that depend on the preparation \cite{scemes2006,giaume2010}.
+In contrast, moderate Ca$^{2+}$ elevations can recruit enzyme pathways (e.g.\ Ca$^{2+}$/calmodulin-dependent signaling) that increase the conductance/permeability of existing junctions over minutes, altering the extent of intercellular communication \cite{claus2018,giaume2010}.
+This duality is important for interpretation: Ca$^{2+}$ is not a monotone ``uncoupling signal'' but a context-dependent controller of coupling state \cite{scemes2006,claus2018}.
+\paragraph{Connexin post-translational control: phosphorylation, redox, and NO.}
+Cx43 is extensively regulated by post-translational modifications that can act within minutes and are often reversible.
+Activation of PKC pathways typically reduces coupling by phosphorylating Cx43 at key serine sites (classically including Ser$^{368}$), decreasing channel open probability/unitary conductance and promoting internalization \cite{giaume2010,claus2018}.
+Conversely, elevations of cAMP/PKA activity can stabilize coupling by phosphorylating distinct sites on Cx43 and promoting gap-junction assembly or persistence, although the net effect is context- and preparation-dependent \cite{giaume2010,claus2018}.
+MAPK (ERK/p38) and Src-family kinase signaling are commonly engaged under cellular stress and can drive functional uncoupling and increased Cx43 turnover \cite{duffy2004,giaume2010}.
+In inflammatory or ischemic contexts, nitric oxide and oxidative stress further modulate coupling through redox-sensitive mechanisms (including S-nitrosylation-dependent changes in connexin gating and/or kinase activation), biasing the network toward uncoupling \cite{giaume2010,castellano2014}.
+\paragraph{Inflammation, microglia, and gliosis.}
+Neuroinflammatory signals often decrease astrocytic coupling over intermediate and long timescales (hours--days).
+Pro-inflammatory cytokines (e.g.\ IL-1$\beta$, TNF$\alpha$, IFN$\gamma$) engage NO- and kinase-dependent gating acutely and can also downregulate Cx43 expression or increase connexin turnover through NF-$\kappa$B/MAPK-linked programs \cite{faustmann2003,castellano2014,giaume2010}.
+Activated microglia can additionally suppress astrocytic coupling and Cx43 expression via contact-dependent and cytokine-mediated pathways, reorganizing how astrocyte networks communicate and share homeostatic loads \cite{rouach2002,castellano2014}.
+Functionally, inflammatory uncoupling is expected to reduce syncytial K$^+$ redistribution and metabolic sharing, thereby narrowing the buffering ``reach'' of the astrocyte network during sustained demands \cite{giaume2010,castellano2014}.
+\paragraph{Mechanical injury and reactive astrogliosis.}
+Physical injury can induce a biphasic coupling phenotype.
+In the acute lesion core, astrocytes often uncouple rapidly (minutes--hours) in concert with ionic/metabolic disturbance, which can isolate damaged territory.
+On longer timescales (days--weeks), peri-lesional reactive astrocytes can show increased Cx43 plaque formation and strengthened coupling within the scar border, potentially supporting containment and local metabolite sharing while compartmentalizing the injured region from surrounding tissue \cite{giaume2010,claus2018}.
+Genetic perturbations of astrocytic Cx43 can alter the magnitude and structure of the gliotic response, consistent with an active role of gap-junction signaling in shaping tissue reorganization after injury \cite{giaume2010}.
+
+These mechanisms describe intracellular, metabolic and pathological contexts for coupling regulation.
+In the intact brain, coupling is additionally tuned by synaptic activity and diffuse neuromodulators, which simultaneously regulate Kir4.1 and Na$^+$/K$^+$-ATPase and thereby reweight local uptake versus spatial redistribution.
+Because these signals directly interface with activity-dependent K$^+$ handling, they are considered with transmitter and neuromodulator effects below.
+
+% [TO VERIFY: 1.2.3-C06] Inherited citation binding; human full-text verification not recorded.
+Table~\ref{tab:gj-modulation} summarizes the coupling controllers reviewed above.
+\begin{table}[t]
+\centering
+\caption{Major mechanisms modulating astrocytic gap-junctional communication (excluding transmitter/neuromodulator pathways; see the transmitter and neuromodulator paragraphs below).}
+\label{tab:gj-modulation}
+\footnotesize
+\begin{tabular}{p{3.2cm}p{3.2cm}p{5.3cm}}
+\hline
+\textbf{Controller} & \textbf{Timescale} & \textbf{Typical coupling effect / interpretation} \\ \hline
+Intracellular pH (metabolic acidosis) & seconds--minutes (gating); hours (turnover) & Strong acidification closes Cx43 and can trigger plaque disassembly/internalization; recovers with pH normalization \cite{duffy2004}. \\
+Ca$^{2+}$ signals & seconds--minutes & Large Ca$^{2+}$ elevations tend to uncouple (protective isolation); moderate Ca$^{2+}$ can enhance coupling via enzyme pathways \cite{scemes2006,claus2018}. \\
+Cx43 phosphorylation (PKC/PKA/MAPK/Src) & minutes--hours & PKC/MAPK/Src bias toward uncoupling and turnover; cAMP/PKA can stabilize or enhance coupling depending on context \cite{giaume2010}. \\
+Redox/NO (oxidative/nitrosative stress) & minutes--hours & Stress-associated modifications typically reduce coupling, often interacting with kinase pathways \cite{giaume2010,castellano2014}. \\
+Inflammation / microglia contact & hours--days & Cytokines and activated microglia reduce coupling and/or Cx43 expression; constrains spatial buffering/metabolic sharing \cite{faustmann2003,rouach2002,castellano2014}. \\
+Mechanical injury / reactive astrogliosis & biphasic: hours $\rightarrow$ weeks & Acute uncoupling at lesion core; later increased coupling/plaque formation in peri-lesion scar domain \cite{giaume2010}. \\ \hline
+\end{tabular}
+\end{table}
+
+% [TO VERIFY: 1.2.3-C07] Inherited citation binding; human full-text verification not recorded.
+\paragraph{Transmitter and ion clearance.} By rapidly removing glutamate and GABA from synaptic and extrasynaptic spaces, astrocytic EAATs and GATs constrain spillover, curtail receptor over-activation, and sharpen the spatial–temporal spread of excitation and inhibition;
+impaired uptake elevates network excitability and promotes pathological synchronization \cite{chen2023}.
+Critically, uptake is \emph{ionically coupled} to K$^+$ homeostasis—each glutamate co-transported with 3 Na$^+$ boosts astrocytic Na$^+$/K$^+$-ATPase drive and augments K$^+$ uptake—so transmitter clearance directly feeds local [K$^+$]$_o$ control and recovery \cite{larsen2016b}.
+This Na$^+$-linked pathway connects transmitter uptake to the ionic context of pump-mediated K$^+$ handling.
+
+% [TO VERIFY: 1.2.3-C08] Inherited citation binding; human full-text verification not recorded.
+\paragraph{Gliotransmission and state transitions.} Astrocytes release ATP (converted extracellularly to adenosine), glutamate, and D-serine to act on neuronal receptors and presynaptic terminals, biasing membrane potential, release probability, and plasticity thresholds \cite{tan2017}.
+Adenosine A$_1$ receptor signaling provides potent negative feedback that dampens excessive excitation, whereas glutamatergic gliotransmission can raise NMDA conductance and modify ensemble excitability \cite{tan2017}.
+The source review also discusses experiments in which manipulating astrocyte Ca$^{2+}$ biases cortex toward synchronized slow-oscillatory (sleep-like) or desynchronized (wake-like) regimes \cite{poskanzer2016}.
+
+These pathways are retained as context for changes in neuronal input and astrocytic ionic state, not as additional explicit mechanisms in the minimal K$^+$ model.
+
+\paragraph{Neurotransmitter-driven tuning.}
+Every bout of synaptic activity not only raises [K$^+$]$_o$ but also exposes perisynaptic astrocyte processes to transmitter signals that retune K$^+$ handling in real time.
+The glutamate--Na$^+$--NKA pathway has been described above.
+
+% [TO VERIFY: 1.2.3-C11] Inherited citation binding; human full-text verification not recorded.
+Neurotransmitter-triggered astrocyte Ca$^{2+}$ signals provide an additional route by which synaptic activity can upregulate K$^+$ clearance.
+When metabotropic receptors are engaged (e.g.\ mGluRs and purinergic receptors), Ca$^{2+}$ elevations can recruit the Na$^+$--Ca$^{2+}$ exchanger (NCX), producing secondary Na$^+$ entry that increases Na$^+$/K$^+$-ATPase drive and thereby enhances K$^+$ uptake \cite{wang2012b,wang2012bergmann}.
+
+\noindent\textbf{[TO VERIFY]} C20: The proposed network-wide Ca$^{2+}$--Na$^+$--NKA facilitation is an extrapolation; identify the measured spatial extent before presenting it as an established buffering route.
+
+% [TO VERIFY: 1.2.3-C13] Inherited citation binding; human full-text verification not recorded.
+\noindent\textbf{[TO VERIFY]} S25: Check the specific GABA$_B$--K$^+$-channel interpretation in \cite{takeda2014} against the supervisor-supplied paper (PMID 10196584). Its indexed description concerns inhibitory synaptic transmission; direct Kir-mediated K$^+$ uptake is not established by that description. No new citation key is assigned here.
+
+% [TO VERIFY: 1.2.3-C14] Inherited citation binding; human full-text verification not recorded.
+In parallel, synaptic signaling can retune the \emph{spatial} component of buffering by altering astrocyte network coupling on similar second--minute timescales.
+Activity-associated ionic depolarization and Ca$^{2+}$ signaling can increase gap-junctional communication (recruiting a larger effective syncytium), whereas strong G$_q$/PKC-linked pathways can transiently reduce coupling via connexin phosphorylation, with potential consequences for local and long-range redistribution \cite{duffy2004,claus2018,giaume2010}.
+Adenosinergic tone provides an additional state-dependent lever: A$_1$- versus A$_2$A-linked signaling can bias cAMP/PKA in opposite directions and thus modulate coupling and metabolic sharing, potentially linking sleep pressure to the spatial reach of buffering \cite{claus2018,giaume2010}.
+The relevant question is how transmitter-dependent changes in uptake and communication alter K$^+$ responses under a specified activity pattern.
+
+% [TO VERIFY: 1.2.3-C15] Inherited citation binding; human full-text verification not recorded.
+\paragraph{Neuromodulatory regulation}
+Long-range neuromodulators (such as norepinephrine, serotonin, acetylcholine, dopamine) are considered as modulators of astrocytic K$^+$ handling in different behavioral states.
+Unlike local neurotransmitters, these neuromodulators are released from subcortical nuclei in a diffusely projecting manner and target astrocytes via G-protein-coupled receptors.
+Recent studies have shown that different neuromodulators distinctly affect components of the astrocytic K$^+$ clearance machinery\cite{wotton2020,bellot-saez2021}.
+For example, serotonin (5-HT) was found to accelerate the recovery of [K$^+$]$_o$ transients in neocortex primarily by enhancing Kir4.1-mediated K$^+$ uptake: when 5-HT is applied, evoked [K$^+$]$_o$ falls faster and to a lower baseline, an effect that is abolished by Kir channel blockade (Ba$^2+$)\cite{wotton2020}.
+\noindent\textbf{[TO VERIFY]} C21: Verify the serotonergic preparation, measured K$^+$ response and blocker result. Do not infer a receptor subtype, channel number or open probability from a clearance phenotype alone.
+In contrast, norepinephrine (NE) and acetylcholine (ACh) were shown to prolong the afterhyperpolarization of neurons and reduce synaptic fatigue by enhancing the slower, pump-based clearance of K$^+$\cite{wotton2020}.
+\noindent\textbf{[TO VERIFY]} C22: The NE/ACh-to-NKA attribution requires verification of the measured cell type, pharmacology and preparation in \cite{wotton2020}. The receptor-to-pump mechanism is not inferred here from the reported phenotype.
+
+% [TO VERIFY: 1.2.3-C16] Inherited citation binding; human full-text verification not recorded.
+\noindent\textbf{[TO VERIFY]} C23: Verify the astrocytic Kir and striatal coupling claims assigned to \cite{siciliano2018}; retain neither as an established mechanism until its source is identified.
+
+% [TO VERIFY: 1.2.3-C17] Inherited citation binding; human full-text verification not recorded.
+In addition to tuning Kir and pumps, neuromodulators can reconfigure the \emph{network lever} of buffering by altering astrocyte gap-junctional coupling.
+Adrenergic signaling is a clear example of bidirectional control: G$_s$/cAMP/PKA-linked pathways can stabilize or enhance Cx43-mediated coupling in some preparations, whereas G$_q$/PKC-linked pathways promote Cx43 phosphorylation, internalization, and functional uncoupling \cite{scemes2006,duffy2004,giaume2010}.
+Because different adrenergic receptor classes engage these pathways, the net effect must be tied to the preparation rather than assigned uniformly to arousal \cite{pacholko2020,ding2016}.
+Pharmacological state manipulations require a separate interpretation: wake-promoting modafinil(promoting NE related pathways) has been reported to increase cortical astrocyte coupling and to elevate Cx30-linked communication in an activity-dependent manner, whereas sleep-promoting agents can decrease coupling even when neuronal firing is suppressed \cite{szabó2017,claus2018}.
+\noindent\textbf{[TO VERIFY]} C24: Reconcile the proposed wake/sleep coupling direction with the modafinil observation above. A behavioral-state label is not itself a measurement of coupling.
+
+% [TO VERIFY: 1.2.3-C18] Inherited citation binding; human full-text verification not recorded.
+This review therefore retains preparation-specific modulation of Kir, NKA and coupling without assigning every neuromodulator a single buffering strategy \cite{pacholko2020,bellot-saez2021}.
+
+% [TO VERIFY: 1.2.3-C19] Inherited citation binding; human full-text verification not recorded.
+\paragraph{Ca$^{2+}$-dependent cooperation and its limits.}
+Astrocytic intracellular Ca$^{2+}$ is considered here as a possible link between activity-dependent signaling, membrane uptake and coupling.
+On the \textbf{local} side, Ca$^{2+}$ elevations can tune Kir-dependent K$^+$ entry and pump-dependent uptake.
+\noindent\textbf{[TO VERIFY]} C25: Verify the spinal Ca$^{2+}$, Kir-current and K$^+$-clearance claims separately in \cite{barbay2023}; do not merge them with the Bergmann-glia experiment.
+In cerebellum, Bergmann-glia Ca$^{2+}$ signaling gates glial K$^+$ uptake and thereby switches Purkinje cells between stable firing states, directly linking Ca$^{2+}$-dependent buffering to neuronal bistability \cite{wang2012bergmann}.
+On the \textbf{spatial} side, Ca$^{2+}$-dependent kinase/phosphatase pathways regulate connexin phosphorylation and gap-junction permeability, retuning syncytial isopotentiality and thus how efficiently K$^+$ loads and metabolites are shared across the astrocyte network \cite{duffy2004,scemes2006,rouach2000}.
+Because coupling itself conditions Kir driving force, Ca$^{2+}$-dependent connexin regulation can indirectly change the efficiency of “local” uptake, producing nonlinear cross-talk between uptake and distribution.
+
+Because astrocyte phenotypes, coupling strength, and boundary access differ across regions and layers, the same Ca$^{2+}$ signal can bias buffering toward a more “local” mode (strong uptake, local redistribution) or a more “spatial” mode (strong redistribution and electrical buffering) depending on the state and activity level.
+These interactions motivate testing the context dependence of buffering rather than assuming a general Ca$^{2+}$ mode switch.
+\paragraph{Open problem.}
+Whether astrocytic Ca$^{2+}$ acts as a general-purpose “mode switch” between predominantly local versus predominantly spatial buffering across adult brain regions remains unresolved; available evidence supports strong circuit and activity level dependence, motivating explicit testing in neuro–glia models with region-specific morphology and coupling.
+
+% [TO VERIFY: 1.2.3-C21] Inherited citation binding; human full-text verification not recorded.
+\paragraph{Sleep--wake state.}
+The brain’s overall excitability and extracellular ion homeostasis shift between behavioral states like wakefulness and sleep, and astrocytes are central to these state transitions.
+A striking example is the difference in baseline [K$^+$]$_o$ between wake and sleep: during wakefulness (high neuromodulatory tone), cortical [K$^+$]$_o$ is significantly elevated, whereas as the brain enters slow-wave sleep, [K$^+$]$_o$ drops by around 1–2mM\cite{ding2016}.
+The observation of state-dependent extracellular K$^+$ must be separated from attribution to a particular astrocytic pathway.
+\noindent\textbf{[TO VERIFY]} C26: The proposed sleep-related increase in coupling and pump dominance is not established by a state-dependent K$^+$ observation alone. Verify direct pathway measurements before restoring this causal chain.
+
+\paragraph{Circadian regulation.}
+
+% [TO VERIFY: 1.2.3-C23] Inherited citation binding; human full-text verification not recorded.
+The source review also raises circadian regulation as a distinct context \cite{hastings2020}.\footnote{\textbf{[TO VERIFY: C27]} Verify the clock-dependent evidence for Kir4.1/NKA and distinguish it from sleep, arousal and sampling time.}
+There is evidence that sleep deprivation or abnormal sleep-wake cycles can lead to maladaptive changes in astrocytic K$^+$ regulation, which in turn affect EEG slow-wave amplitude and cognitive function\cite{clinton2021}.
+
+% [TO VERIFY: 1.2.3-C24] Inherited citation binding; human full-text verification not recorded.
+\paragraph{Regional astrocyte phenotype differences.}
+Astrocyte morphology and K$^+$-handling phenotypes vary across brain regions and microcircuits \cite{oberheim2011,steinhauser2012}.
+Regional variation motivates testing whether the contributions of uptake and coupling differ under matched conditions.
+For example, hippocampal astrocytes generally express very high levels of Kir4.1 and have strong coupling, which provides context for the hippocampal preparation used in this thesis\cite{seifert2009,wallraff2006}.
+\noindent\textbf{[TO VERIFY]} C28/S29: Quantitative hippocampus--cortex, cerebellar-coupling, vascular-clearance and GABA/K$^+$ comparisons need matched evidence. The supervisor requests Nari's paper; its exact identity and relevant finding remain unresolved. Original candidate keys: \cite{oberheim2011,wetherington2008,walz2000}.
+
+% [TO VERIFY: 1.2.3-C25] Inherited citation binding; human full-text verification not recorded.
+Moreover, disease or injury can push astrocytes into reactive states that differ between regions, often reducing Kir4.1 expression (notably in epilepsy or trauma in cortex and hippocampus)\cite{steinhauser2012}.
+Regional identity is therefore a context for parameter variation, not evidence by itself that different cells produce equivalent K$^+$ responses.
+This regional tuning means that the impact of a given neuromodulator or drug on K$^+$ homeostasis might differ between, say, cortex and hippocampus.
+It also implies that vulnerabilities (e.g., to seizures) from K$^+$ dysregulation can be circuit-specific.
+Understanding these differences is important when considering how the whole-brain network maintains ionic stability.
+
+%% END UNIT 1.2.3
+
+%% BEGIN UNIT 1.2.4
+\subsection{Many Paths to K$^+$ Homeostasis: Setting the Stage for Degeneracy}
+\label{sec:functional-buffering}
+
+% [TO VERIFY: 1.2.4-C01] Inherited citation binding; human full-text verification not recorded.
+\label{subsec:many-paths-K-homeostasis}
+\noindent Astrocytes possess multiple, partially overlapping mechanisms for controlling $[\mathrm{K}^+]_o$---Kir-mediated passive uptake, Na$^+$/K$^+$-ATPase, cation--chloride cotransport and volume-coupled fluxes, and redistribution through connexin-based gap junctions with access to perivascular/CSF sinks \cite{kofuji2004,bellot-saez2017,wallraff2006,beckner2020}. Perturbing a single mechanism need not abolish K$^+$ recovery; the endpoint and transient kinetics must therefore be evaluated separately \cite{djukic2007,chever2010,larsen2014a}.
+
+\paragraph{A proposed functional description of effective buffering efficiency.}
+
+% [TO VERIFY: 1.2.4-C03] Inherited citation binding; human full-text verification not recorded.
+So far, we have reviewed the biophysical substrates of astrocytic K$^+$ handling, distinguishing ``local'' uptake and ``spatial'' buffering, and described how their cooperation and compensation are dynamically tuned by activity, neuromodulators, intracellular Ca$^{2+}$ and pH \cite{kofuji2004,bellot-saez2017,larsen2014a,wallraff2006,beckner2020}.
+Here we propose a heuristic framework that maps the \emph{interplay} of local and spatial mechanisms onto observable features of [K$^+$]$_o$ dynamics.
+The goal is not to derive a biophysically exact model, but to distinguish functional aspects of a K$^+$ transient that the Chapter~2 extension will seek to operationalize.
+
+% [TO VERIFY: 1.2.4-C04] Inherited citation binding; human full-text verification not recorded.
+\noindent\textbf{Capture: cooperative uptake and immediate distribution.}
+Activity-associated changes in extracellular K$^+$ are accompanied by astrocytic membrane-potential changes \cite{somjen1979,higashi2001}.
+In perisynaptic and perisomatic microdomains, K$^+$ enters astrocytes via Kir4.1 and other K$^+$-permeable channels and through Na$^+$/K$^+$-ATPase isoforms that are kinetically tuned to respond to elevated [K$^+$]$_o$ and local Na$^+$ loads \cite{djukic2007,larsen2014a,larsen2016b}.
+When gap-junctional coupling (Cx43/Cx30) is intact, the astrocyte syncytium provides near-isopotentiality: even small local depolarizations drive lateral currents that spread charge (and, consequently, ions such as K$^+$) to neighboring cells \cite{wallraff2006,kiyoshi2020,bojovic2025}.
+Thus, from the onset of a K$^+$ transient, \emph{uptake and electrical distribution are functionally intertwined}: Kir- and NKA-mediated entry at hot spots is immediately supported by syncytial current flow that limits local depolarization and preserves the driving force for continued uptake.
+
+% [TO VERIFY: 1.2.4-C05] Inherited citation binding; human full-text verification not recorded.
+Functionally, we refer to this combined process as the \emph{capture} component of buffering.
+We use the rising phase, peak amplitude, and any decline during ongoing input as candidate descriptors of capture under a specified K$^+$ challenge \cite{larsen2014a,larsen2016}.
+In this view, capture is not purely ``local'' in a geometric sense: even at early times, its kinetics depend on the state of gap-junctional coupling and on the broader syncytium that shares ionic and metabolic loads \cite{scemes2006,rouach2008}.\footnote{\textbf{[TO VERIFY: C29]} The additional source key activityDependentPlasticity is unresolved; its original occurrence is preserved in the source archive.}
+
+% [TO VERIFY: 1.2.4-C06] Inherited citation binding; human full-text verification not recorded.
+\noindent\textbf{Clearance and release: recovery and redistribution.}
+After stimulation ceases, neuronal and astrocytic Na$^+$/K$^+$-ATPase and other pathways may continue to contribute to ionic recovery \cite{ransom2000,larsen2014a,larsen2016}.
+K$^+$ previously taken up by astrocytes can also be redistributed locally or to other compartments; the relevant routes were reviewed in Section~\ref{sec:spatial} \cite{orkand1966,paulson1978,filosa2006,beckner2020}.
+We group the processes contributing to post-input recovery under the second functional description, \emph{clearance/release}, and consider the decay, residual offset and any undershoot as candidate observables.
+Release from an astrocyte and removal from the recorded ECS compartment are not equivalent events, so the compartment and flux direction must remain explicit.
+
+This decomposition is a proposed way to describe a continuous, interacting response, not a claim that capture and clearance are separable molecular stages.
+Local uptake and spatial redistribution can contribute to both descriptions.
+The input window, baseline, observed compartment and feature definitions must be specified before comparing responses.
+
+\paragraph{Joint adequacy and load dependence.}
+Efficient buffering, as proposed here, requires both restriction of the excursion during input and adequate recovery after input.
+This is the qualitative AND-like idea: an acceptable peak does not by itself establish acceptable recovery, and a brief recovery does not by itself establish an acceptable preceding excursion.
+The formal functions, normalization and candidate geometric-mean score are reserved for the extension following the Chapter~2 results.
+No scalar score is assumed here to identify a unique mechanism or a unique waveform.
+
+The distinction is deliberately load dependent.
+Comparisons should specify the imposed challenge, observed K$^+$ amplitude, extracellular geometry and coupling context rather than rank buffering from an unconditioned decay constant alone.
+Membrane-potential slopes are likewise kept distinct from K$^+$-concentration slopes; their relationship is a model-dependent question, not part of the definition.
+
+% [TO VERIFY: 1.2.4-C10] Inherited citation binding; human full-text verification not recorded.
+\paragraph{From functional description to degeneracy.}
+The same homeostatic endpoint can be approached through responses with different peaks, recovery profiles and spatial extents \cite{djukic2007,chever2010,larsen2014a}.
+The question for Section~\ref{sec:degeneracy} is therefore whether structurally different configurations can satisfy the \emph{same specified output criterion}, and whether that equivalence persists when the challenge changes.
+This retains the distinction between restored endpoint, transient dynamics and response under perturbation.
+
+%% END UNIT 1.2.4
+
+%% BEGIN UNIT 1.3
+\section{Degeneracy: A Unifying Principle for Understanding Homeostatic Regulation}
+\label{sec:degeneracy}
+
+The preceding section moved from a mechanism inventory to a proposed functional description.
+We now distinguish the existence of alternative configurations from the regulation that can maintain or restore an output, and use this distinction to formulate the astrocytic hypothesis.
+
+%% END UNIT 1.3
+
+%% BEGIN UNIT 1.3.1
+\subsection{Definition and Theoretical Foundations}
+\label{sec:degeneracy-definition}
+
+% [TO VERIFY: 1.3.1-C01] Inherited citation binding; human full-text verification not recorded.
+Biological nervous systems are stable enough to maintain function amid fluctuations, yet flexible enough to adapt and learn.
+A key principle considered here is \emph{degeneracy}, defined as the ability of structurally different elements or configurations to produce similar outputs or functions \cite{albantakis2024}.
+
+Degeneracy is distinguished here from duplication of identical components: the relevant question is whether different configurations meet the same functional criterion.
+Neither component variability alone nor recovery after a perturbation is sufficient to establish that relation.
+The output, conditions and tolerance for similarity must be declared.
+
+% [TO VERIFY: 1.3.1-C03] Inherited citation binding; human full-text verification not recorded.
+This distinction also separates degeneracy from robustness and resilience.
+Alternative configurations may be associated with maintained output, but their limits under perturbation require a separate analysis \cite{goaillard2021,calabrese2024}.
+The operational vocabulary used in this thesis is developed in Section~\ref{sec:homeostasis}.
+
+%% END UNIT 1.3.1
+
+%% BEGIN UNIT 1.3.2
+\subsection{Evidence for Degeneracy in Neural Systems}
+\label{sec:degeneracy-evidence}
+
+% [TO VERIFY: 1.3.2-C01] Inherited citation binding; human full-text verification not recorded.
+\paragraph{Cellular and circuit evidence.}
+For example, individual neurons of the same type can have widely differing ion channel expression levels and synaptic strengths, yet generate equivalent activity patterns – a phenomenon confirmed both experimentally and in model networks\cite{goaillard2021}\cite{calabrese2024}. This means there is no single “blueprint” for a circuit output; instead, many parameter combinations can yield the same neuronal behavior\cite{goaillard2021}\cite{calabrese2024}.
+
+% [TO VERIFY: 1.3.2-C02] Inherited citation binding; human full-text verification not recorded.
+\paragraph{Network-level configurations.}
+Beyond individual neurons, entire networks can exhibit degeneracy in their circuit architecture and emergent dynamics. Network-level degeneracy means there are multiple circuit configurations or pathways that can generate the same output pattern or behavior\cite{calabrese2024}\cite{calabrese2024}. In different individuals or species, the same functional behavior (say, a particular motor rhythm) might be produced by circuits with different wiring diagrams or synaptic strength distributions\cite{calabrese2024}\cite{calabrese2024}. Even within one organism, a given behavior could sometimes be supported by distinct sets of neurons or synapses under different conditions. For example, researchers have shown that the crustacean gastric mill (chewing) rhythm can be activated in at least two degenerate ways: one via a descending modulatory projection neuron that drives the circuit, and another via a bath-applied neuropeptide that bypasses that projection\cite{calabrese2024}\cite{calabrese2024}. In both cases the same core pattern emerges, though the underlying synaptic and ionic mechanisms differ slightly\cite{calabrese2024}\cite{calabrese2024}.
+
+These examples motivate comparison of outputs and underlying configurations at distinct levels of description.
+They do not establish that every observed difference in channel expression is compensatory, or that equivalent circuit rhythms imply equivalent responses to all perturbations.
+\textbf{[TO VERIFY: C30]} Identify the primary experimental/model evidence behind the retained review citations and specify the compared outputs before claiming numerical or exact equivalence.
+
+\paragraph{From baseline output to perturbation response.}
+The next subsection uses temperature and extracellular K$^+$ challenges to ask a different question: what remains stable, what changes, and how does activity recover?
+The motor-circuit examples are retained as circuit-level precedents; direct behavioral equivalence is not added without a corresponding source.
+
+%% END UNIT 1.3.2
+
+%% BEGIN UNIT 1.3.3
+\subsection{Degeneracy and Homeostasis: A Necessary Partnership}
+\label{sec:homeostasis}
+
+% [TO VERIFY: 1.3.3-C01] Inherited citation binding; human full-text verification not recorded.
+\paragraph{Regulation across timescales.}
+Complex feedback and regulatory mechanisms allow neural circuits to remain functional under changing conditions.
+These processes range from biophysical properties to activity-dependent gene regulation \cite{marom2023}.
+Here the controller descriptions have one purpose: to interpret the perturbation and recovery examples that follow, rather than provide a second general review of neuronal excitability.
+
+% [TO VERIFY: 1.3.3-C02] Inherited citation binding; human full-text verification not recorded.
+\paragraph{Intrinsic modulation.}
+Intrinsic (cell-autonomous) mechanisms alter a neuron's responsiveness by changing membrane conductances and their biophysical properties (density, kinetics, voltage dependence).
+Such changes shift the firing-rate--input-current ($f$--$I$) relationship without directly modifying synaptic weights.
+Activity-dependent intrinsic plasticity provides homeostatic compensation when firing rates drift: chronically low activity can upregulate intrinsic excitability, whereas excessive activity can downregulate it, stabilizing firing around target ranges \cite{turrigiano2011}.
+These adjustments complement synaptic plasticity and help preserve stable network function amid ongoing learning \cite{turrigiano2011}.
+
+% [TO VERIFY: 1.3.3-C03] Inherited citation binding; human full-text verification not recorded.
+\paragraph{Synaptic modulation.}
+At synapses, short-term plasticity (facilitation/depression) dynamically shapes transmitter release on millisecond–second timescales, whereas long-term potentiation and depression (LTP/LTD) persistently retune synaptic efficacy, reconfiguring postsynaptic drive over minutes to hours or longer.
+Modulation of the excitatory/inhibitory (E/I) balance is especially consequential for excitability: strengthening excitation or weakening inhibition biases neurons toward higher firing probability, and vice versa.
+Homeostatic synaptic scaling globally adjusts synaptic strengths up or down when overall activity deviates from a set-point, providing a powerful negative-feedback mechanism that stabilizes population activity \cite{turrigiano2011}.
+Neuromodulators can gate these synaptic processes by altering release probability and receptor function (e.g., dopamine effects on specific cortical synapses) \cite{cilz2013}.
+
+% [TO VERIFY: 1.3.3-C04] Inherited citation binding; human full-text verification not recorded.
+\paragraph{Network and neuromodulatory state.}
+Emergent circuit dynamics (oscillations, waves, up/down states) and diffuse neuromodulatory systems (ACh, NE, DA, 5‑HT) collectively shape when and how strongly neurons fire.
+Network rhythms coordinate windows of high and low excitability;
+changing intrinsic excitability in a subset of neurons can scale rhythmic power at the population level \cite{klemz2022}.
+Neuromodulators, often acting via GPCR cascades, tune both intrinsic and synaptic properties across broad regions on intermediate timescales.
+For example, dopamine–cAMP signaling can increase the hyperpolarization-activated current $I_h$ and reduce input resistance, thereby dampening intrinsic excitability in entorhinal pyramidal neurons \cite{rosenkranz2006};
+conversely, neuromodulators can also enhance responsivity or reshape E/I balance in a state-dependent, cell-type-specific manner \cite{bellot-saez2021}.
+
+% [TO VERIFY: 1.3.3-C05] Inherited citation binding; human full-text verification not recorded.
+% [TO VERIFY: 1.3.3-matrix-C01] Inherited citation binding; human full-text verification not recorded.
+\noindent\textbf{Regulation matrix for the perturbation examples.}
+Table~\ref{tab:regulation-taxonomy} summarizes the regulation-centric framing above as a compact matrix organized by (i) \emph{where} regulation acts (control locus), (ii) \emph{how} it acts (control topology), and (iii) \emph{at what system level} compensation is realized. This ``matrix view'' is useful in the perturbation examples that follow because the same output can be preserved by different combinations of these regulatory axes in a degenerate solution space \cite{marder2006,goaillard2021,Marom2023}.
+\begin{table}[t]
+\centering
+\caption{Compact classification matrix for regulation of neural activity (locus, topology, and system level).}
+\label{tab:regulation-taxonomy}
+\footnotesize
+\begin{tabular}{p{0.10\linewidth}p{0.17\linewidth}p{0.34\linewidth}p{0.085\linewidth}p{0.135\linewidth}}
+\hline
+\textbf{Axis} & \textbf{Category} & \textbf{Typical signals \& readouts} & \textbf{Timescale} & \textbf{Example(s)} \\ \hline
+Control locus &
+Intrinsic ``automatic'' &
+Channel kinetics provide immediate negative feedback (AHPs, spike-frequency adaptation, slow inactivation) that stabilizes excitability and timing. &
+ms--s &
+Slow $Na^+$ inactivation; Ca$^{2+}$-activated K$^+$ AHP. \\[2pt]
+Control locus &
+Synaptic dynamics &
+Short-term depression/facilitation reshapes gain and phase, buffering fast perturbations and preventing runaway network effects. &
+100\,ms--s &
+STD maintains phase in rhythmic circuits. \\[2pt]
+Control locus &
+Neuromodulatory reconfiguration &
+GPCR/second-messenger cascades act on multiple targets, switching operating modes and extending robustness across contexts. &
+s--h &
+Modulatory stabilization under temperature stress. \\[2pt]
+Control locus &
+Gene-expression homeostasis &
+Activity/Ca$^{2+}$-dependent transcription and trafficking retune channels and synapses to restore firing/rhythm set points. &
+h--days &
+Synaptic scaling; correlated channel expression. \\[2pt]
+Control topology &
+Negative feedback control &
+Error-sensitive compensations act to return activity toward a target output manifold (rate, phase, period). &
+min--days &
+Activity-dependent channel regulation. \\[2pt]
+Control topology &
+State switch / gating &
+Context-dependent engagement of specific controllers yields discrete reconfiguration of circuit operation. &
+s--h &
+Neuromodulator-gated mode selection. \\[2pt]
+System level &
+Cell-autonomous $\leftrightarrow$ network compensation &
+Similar outputs from disparate parameters; compensation distributed across cells/synapses (degenerate solutions). &
+min--days &
+STG variability with conserved rhythm. \\
+\hline
+\end{tabular}
+\end{table}
+
+\paragraph{Temperature as a perturbation of rhythmic output.}
+Environmental robustness refers to maintenance of a specified circuit output across changes in external conditions.
+The original review uses temperature-dependent STG rhythmicity to distinguish maintained activity from failure beyond the tested operating range \cite{schapiro2024,calabrese2024}.
+\textbf{[TO VERIFY: C31]} Verify the actual temperature study and matched output criterion before restoring the numerical range or the heat-hardening account.
+The source assigns \texttt{he2020} both to temperature tolerance and to the hyperkalemia study below; those bibliographic roles must not be silently conflated.
+
+% [TO VERIFY: 1.3.3-C06] Inherited citation binding; human full-text verification not recorded.
+Elevated extracellular potassium is a stringent stress test for excitability regulation: by shifting $E_K$ it depolarizes neurons, reshapes synaptic efficacy, and challenges the stability of rhythmic circuit output. In a degenerate system, the question is not whether activity changes under such a perturbation—it does—but how circuits can recover the activity features used to define their output by recruiting \emph{different} compensations across timescales \cite{marder2006,goaillard2021}.
+The STG case is used here as a neuronal perturbation precedent, not as evidence that vertebrate astrocytes use the same compensatory mechanisms.
+\paragraph{Fast disruption and rapid compensation (ms--min)}
+In the crustacean stomatogastric ganglion (STG), an experimentally imposed elevation of extracellular K$^+$ transiently disrupts the pyloric rhythm: neurons depolarize and the network can fall silent before activity recovers despite continued hyperkalemia \cite{he2020}. Importantly, the acute loss of rhythmicity is circuit-dependent: pacemaker neurons isolated from synaptic inputs do \emph{not} show the same silence, indicating that the perturbation engages network interactions (e.g., altered inhibition and timing) rather than simply inducing depolarization block \cite{he2020}. During continued exposure, firing returns within minutes alongside changes in excitability (including a shift in spike threshold), providing a case of activity recovery during a persisting ionic perturbation \cite{he2020}.
+
+% [TO VERIFY: 1.3.3-C07] Inherited citation binding; human full-text verification not recorded.
+\paragraph{History dependence: cryptic reconfiguration that improves future resilience (min--h)}
+Repeated hyperkalemic episodes lead to progressively smaller disruptions and faster recovery, and the increased tolerance can persist after washout \cite{rue2022,lee2025}. Strikingly, baseline rhythm statistics in control saline can remain close to pre-perturbation values, consistent with a changed perturbation response despite similar baseline rhythm statistics \cite{rue2022}. This motivates a history-dependent interpretation; the specific altered regulatory routes require separate identification \cite{rue2021}.
+\paragraph{Trade-offs and gating}
+The same reconfiguration that stabilizes function during hyperkalemia can lower the safety margin in the opposite direction. Circuits that have adapted to high K$^+$ become more sensitive to subsequent hypo-excitable challenges (low [$\mathrm{K}^+$]$_o$ or direct hyperpolarization), revealing a latent reliance on the depolarized operating point (latent vulnerabilities) \cite{rue2022,rue2021}. This example motivates distinguishing the challenge used for adaptation from a subsequent, different challenge. Thus, resilience is conditional and depends on which controllers are engaged.
+\paragraph{Individual variability exposes hidden microstates}
+Even when baseline pyloric patterns are conserved, preparations show substantial variability in the depth and duration of the initial disruption and the trajectory of recovery under identical [$\mathrm{K}^+$]$_o$ challenges \cite{rue2022}. Such heterogeneity motivates the hypothesis that comparable baseline outputs can conceal different configurations, consistent with broader observations that circuits with similar outputs can exhibit perturbation-specific fragilities \cite{powell2021,goaillard2021}.
+
+\noindent\textbf{[TO VERIFY]} C32: Verify the preparation-specific disruption, recovery, history and opposite-direction challenge findings in the cited STG studies. Do not interpret an observed recovery as direct measurement of a compensatory parameter change.
+
+\paragraph{Working definitions: robustness, resilience and vulnerability.}
+For the purposes of this thesis, \emph{robustness} denotes maintenance of a specified output during a specified challenge; \emph{resilience} denotes recovery of that output after disruption; and \emph{vulnerability} denotes susceptibility to failure under a declared class of challenges.
+These are working definitions for the analysis, not interchangeable measures and not a clinical diagnostic rule.
+
+% [TO VERIFY: 1.3.3-C10] Inherited citation binding; human full-text verification not recorded.
+In a regulation-centric view, health is not the absence of variability; it concerns maintenance and recovery of relevant functional features within declared viable bounds.
+Conversely, pathology can be examined as failure or maladaptive retuning of the processes that normally maintain those features \cite{marder2006,Marom2023,goaillard2021}.
+This is the thesis's synthesis of the regulation literature, not a definition attributed verbatim to Marder or a substitute for the clinical definition of epilepsy.
+
+A baseline output alone does not specify a quantitative safety margin.
+Such a margin requires an explicit challenge, failure criterion and, when expressed geometrically, a stated model and metric.
+The next subsection applies these distinctions to the astrocytic hypothesis.
+
+%% END UNIT 1.3.3
+
+%% BEGIN UNIT 1.3.4
+\subsection{Degeneracy in Astrocytic K$^+$ Buffering: The Central Hypothesis}
+\label{sec:astrocyte-hypothesis}
+
+% [TO VERIFY: 1.3.4-C01] Inherited citation binding; human full-text verification not recorded.
+We propose that astrocytic K$^+$ buffering can be degenerate: different mechanistic configurations may satisfy the same specified functional criterion under the same challenge.
+The biological configuration can include Kir4.1, NKA, cotransport, coupling, geometry and access to other compartments; those mechanisms were reviewed in Section~\ref{sec:buffering} \cite{kofuji2004,bellot-saez2017,wallraff2006,beckner2020}.
+Heterogeneity and partial recovery after perturbation motivate this hypothesis, but do not by themselves demonstrate functionally equivalent configurations.
+
+\paragraph{Specify the output before claiming equivalence.}
+Comparable astrocytic membrane-potential traces, recovery of simulated extracellular K$^+$ toward a range, comparable transient kinetics, and equivalent neuronal responses are different criteria.
+The supplied minimal-model study examines membrane-potential fits and simulated K$^+$ recovery separately.
+Its explicit conductances, coupling and reservoir exchange do not include an explicit neuronal model or NKA/Na$^+$ dynamics; the broad biological hypothesis must therefore be distinguished from the model's tested parameterization.
+
+\paragraph{Load-dependent extension of the hypothesis.}
+The question carried forward is whether configurations that satisfy a baseline criterion remain comparable under increased or altered input.
+The proposed capture/clearance description provides a vocabulary for this comparison, not evidence that a scalar score or a baseline voltage fit establishes equal homeostatic reserve.
+
+\paragraph{Bridge to the neuro--glia perspective.}
+The STG examples highlight neuronal responses to ionic perturbation.
+In the vertebrate preparation considered here, astrocytic handling of extracellular K$^+$ adds another interacting component.
+This motivates examining vulnerability at the level of a coupled neuro--glia system rather than inferring it from either an isolated neuronal response or an isolated astrocytic parameter.
+
+%% END UNIT 1.3.4
+
+%% BEGIN UNIT 1.3.5
+\subsection{Implications for Pathology and Intervention}
+\label{sec:vulnerability}
+
+\label{subsec:physio-oscillations-K-buffer}
+\label{subsec:seizure-susceptibility-K-buffer}
+% [TO VERIFY: 1.3.5-C01] Inherited citation binding; human full-text verification not recorded.
+\paragraph{Physiological reference: activity patterns as outcomes.}
+The functional criterion need not be limited to return of extracellular K$^+$ toward baseline.
+The original review also considers how K$^+$ handling relates to bistability and rhythmic activity.
+The Bergmann-glia example reviewed in Section~\ref{sec:cooperation} connects glial signaling to neuronal firing states \cite{wang2012b}.
+Spinal Kir4.1 and cortical perturbation studies provide further contexts, with their circuit-specific outcomes to be distinguished \cite{barbay2023,bellot-saez2018}.
+
+% [TO VERIFY: 1.3.5-C02] Inherited citation binding; human full-text verification not recorded.
+\paragraph{Population bursts in hippocampus: buffering as a stabilizer of rhythmic events.}
+Hippocampal circuits generate brief, structured population events that entail concentrated K$^+$ efflux from synchronously active neurons.
+Manipulating astrocytic coupling alters the statistics and stability of these events: reducing gap-junctional coupling lowers the threshold for event initiation but curtails spatial recruitment and modifies burst structure, consistent with disrupted syncytial redistribution of K$^+$ loads \cite{chever2016}.
+More recently, Rouach and colleagues combined experiments and modeling to show that astroglial gap junctions stabilize hippocampal network activity by sustaining KCNQ-mediated afterhyperpolarization, thereby linking astrocytic buffering to an intrinsic neuronal stabilizer of rhythmic bursting \cite{dossi2024}.
+These examples motivate examining neuronal readouts alongside K$^+$ dynamics; they are not assigned a measured effective-buffering score in this review.
+
+% [TO VERIFY: 1.3.5-C03] Inherited citation binding; human full-text verification not recorded.
+\noindent Seizure-like events are commonly accompanied by large, slow excursions of extracellular ions, with $[\mathrm{K}^+]_o$ often rising into a range that depolarizes neurons and promotes hypersynchronous firing \cite{Somjen2004,cressman2009}. From a gliocentric standpoint, a key question is how changes in astrocytic K$^+$ handling reshape the \emph{kinetics} and \emph{spatial footprint} of these excursions under strong stimulation or disinhibitory challenge.
+
+% [TO VERIFY: 1.3.5-C04] Inherited citation binding; human full-text verification not recorded.
+\paragraph{Two buffering bottlenecks: capture-limited versus redistribution-limited.}
+The proposed capture/clearance description distinguishes problems of excursion control from problems of recovery. These are functional interpretations, not unique molecular diagnoses.
+\textit{(i) Capture-limited regimes (local uptake deficits).}
+Reduced Kir4.1 conductance and/or reduced Na$^+$/K$^+$-ATPase drive diminishes rapid K$^+$ entry in perisynaptic/perisomatic microdomains, yielding larger $[\mathrm{K}^+]_o$ peaks, longer depolarizing plateaus, and weaker afterhyperpolarization-based termination of bursts \cite{bellot-saez2017,larsen2014a}. In humans, loss-of-function mutations in Kir4.1 are associated with seizure phenotypes \cite{bockenhauer2009}; in animal models, astrocyte-selective Kir4.1 disruption depolarizes astrocytes, impairs K$^+$ clearance, and increases network excitability \cite{chever2010}. In a Fragile~X mouse model, an astroglial Kir4.1 deficit similarly drives neuronal hyperexcitability and is accompanied by impaired glial K$^+$ handling \cite{bataveljic2024}. The degree of compensation by intact coupling must be assessed under the same challenge rather than inferred from the channel perturbation alone.
+\textit{(ii) Redistribution-limited regimes (syncytial bottlenecks).}
+When Cx43/Cx30-mediated coupling is reduced, local uptake can remain initially effective, yet the buffered load cannot be efficiently transferred to less loaded regions and boundary routes. Astrocytes near the source depolarize more strongly, reducing Kir driving force and promoting intracellular ion and water accumulation; with repeated or sustained activity, this manifests as elevated baseline $[\mathrm{K}^+]_o$ and prolonged recovery \cite{wallraff2006,chever2016}. In hippocampal slices, genetic disruption of astrocytic coupling produces layer-dependent failures of K$^+$ buffering, with impaired clearance and prolonged neuronal after-discharges under strong stimulation in regions where the astrocyte network is less favorably organized for redistribution \cite{wallraff2006}. These observations motivate a load-dependent test of redistribution and recovery rather than a fixed, preparation-independent limit.
+\paragraph{Spatial buffering as friend or foe, revisited.}
+The two regimes above help reconcile paradoxical findings.
+Reducing coupling can increase excitability and facilitate seizure \emph{initiation} because local K$^+$ loads are less effectively dispersed \cite{wallraff2006,bedner2023}.
+Yet, during established ictal activity, an intact astrocyte syncytium can influence recruitment by distributing the depolarizing ionic load over distance, thereby maintaining excitability across an expanding territory and shaping seizure spread \cite{chever2016,onodera2021}.
+The net effect of coupling therefore depends on the activity regime and on whether the limiting factor is local capture or long-range clearance.\paragraph{Kinetic signatures and the limits of interpretation.}
+``K$^+$ homeostasis'' is not binary: return toward baseline can accompany different peaks, recovery profiles and residual offsets \cite{Somjen2004,cressman2009}.
+Those features must be related to an explicitly measured neuronal outcome before being interpreted as seizure susceptibility.
+The capture/clearance terminology in Section~\ref{sec:functional-buffering} does not identify a rate-limiting mechanism from a trace alone.
+\textbf{[TO VERIFY: C33]} Bind the retained capture-limited and redistribution-limited examples to the actual stimulus, K$^+$ measurement and neuronal phenotype in each study.
+
+% [TO VERIFY: 1.3.5-C05] Inherited citation binding; human full-text verification not recorded.
+\paragraph{Rethinking loss of function in epilepsy.}
+Epilepsy is clinically defined as a brain disorder characterized by an enduring predisposition to generate epileptic seizures—transient events of signs and/or symptoms arising from abnormal, excessive, or synchronous neuronal activity—and by the associated neurobiological and cognitive consequences \cite{fisher2014}.
+From the regulation-centric perspective developed above, this enduring predisposition is a disorder of excitability control in a degenerate, multi-scale system: circuits that in health support reversible state switches and stable oscillations become liable to enter self-sustaining, hypersynchronous regimes.
+The regulation-centered perspective raises the possibility that repeated events interact with homeostatic and metaplastic mechanisms \cite{lignani2020,marom2023}.
+That interpretation must be distinguished from a demonstrated trajectory of epileptogenesis.
+
+% [TO VERIFY: 1.3.5-C06] Inherited citation binding; human full-text verification not recorded.
+A robust experimental literature further shows that many seizures are accompanied by, and sometimes preceded by, large and relatively slow extracellular potassium transients.
+Ion-selective microelectrode recordings in cortex and hippocampus report $[\mathrm{K}^+]_o$ rising from $\sim$3~mM toward 8--12~mM (or more) during propagated seizures and tonic--clonic activity, and in vitro ``ionic'' models demonstrate that comparable elevations are sufficient to trigger seizure-like discharges \cite{hotson1973,lothman1975,heinemann1977,frohlich2008,cressman2009,zhang2020}.
+These observations do not imply that $K^+$ is the unique cause of epilepsy; rather, they motivate a systems view in which impaired regulation of $[\mathrm{K}^+]_o$ (and the coupled ionic/metabolic milieu) is a major axis along which seizure vulnerability is expressed \cite{zhang2020}.
+
+% [TO VERIFY: 1.3.5-C07] Inherited citation binding; human full-text verification not recorded.
+\paragraph{Astrocytic findings and context dependence.}
+As reviewed in Section~\ref{sec:buffering}, astrocytes sense and shape neuronal activity through the interplay of local and spatial buffering mechanisms ; these same mechanisms are themselves dynamically tuned by neuronal firing, neuromodulators, pH and volume changes, and brain state \cite{kofuji2004,bellot-saez2017,verhoog2020,bedner2023}.
+In epileptic tissue from patients and animal models, astrocytes frequently show hallmarks of dysfunction—reactive astrogliosis, downregulation or mislocalization of Kir4.1, loss of perivascular AQP4 polarization, and impaired connexin43/30-mediated coupling—which compromise both local uptake and spatial buffering of [K$^+$]$_o$ and correlate with heightened seizure propensity \cite{steinhauser2012,zurolo2012,kinboshi2020,ohno2021,henning2023,bedner2023}.
+
+% [TO VERIFY: 1.3.5-C08] Inherited citation binding; human full-text verification not recorded.
+Importantly, astrocytic gap-junction coupling is not uniformly reduced in epilepsy.
+During acute epileptiform activity, rises in extracellular $K^+$ and glutamate can rapidly increase astrocytic gap-junctional communication (e.g.\ enhanced dye coupling and intercellular metabolic spread), consistent with activity- and Ca$^{2+}$/CaMK-dependent facilitation of connexin conductance \cite{enkvist1994,Pina-Benabou2001,giaume2010,claus2018}.
+In chronic epilepsy, however, connexin expression and functional coupling can be increased or decreased depending on region, etiology, and disease stage, and focal ``fragmentation'' of the astrocyte network is commonly reported \cite{bedner2004,bedner2023}.
+This heterogeneity underlies a dual role: coupling can be protective by sharing ionic/metabolic load and supporting spatial $K^+$ buffering, yet it can also facilitate long-range recruitment by dispersing depolarizing ionic signals and synchronizing astrocytic Ca$^{2+}$ activity and gliotransmitter dynamics; in addition, Cx43 hemichannels can provide a non-junctional route for ATP/glutamate release during intense activity \cite{bedner2004,bedner2023}.
+
+% [TO VERIFY: 1.3.5-C09] Inherited citation binding; human full-text verification not recorded.
+\paragraph{Why the neuro--glia perspective is necessary.}
+The observed buffering response is not an intrinsic constant of glia alone: it is jointly determined by the K$^+$ load imposed by neurons and by state-dependent modulation of astrocytic mechanisms.
+This interaction is apparent in two complementary observations.
+First, impairing gap junctions \emph{in vivo} elevates baseline cortical [K$^+$]$_o$  yet can remain electrically silent until neuronal excitability is additionally increased (e.g.\ by 4-AP), at which point large DC shifts and seizure-like events emerge \cite{bazzigaluppi2017}.
+Second, in an in vitro $\mathrm{Mg}^{2+}$-free epileptiform model, burst activity itself reduces astrocytic syncytial isopotentiality and coupling, thereby limiting spatial K$^+$ redistribution and potentially creating a positive-feedback loop between neuronal bursting and impaired buffering \cite{wang2020}.
+Together, these results argue that vulnerability reflects the configuration of the coupled neuro--glia unit: astrocytic impairments can be latent under modest loads yet become limiting when neuronal activity patterns change, and conversely, epileptiform activity can acutely degrade the very glial mechanisms that would otherwise stabilize the extracellular milieu.
+The KCNQ-associated hippocampal example above adds a link to neuronal intrinsic feedback \cite{dossi2024}.
+These observations motivate treating neuronal and astrocytic regulation as interacting contributions rather than separable causes of the observed response.
+
+\paragraph{From buffering efficiency to effective buffering capacity.}
+Here we extend the conceptual description to a proposed \emph{effective buffering capacity} of the neuro--glia unit: the ability to maintain or recover a specified K$^+$ and neuronal response over a declared set of activity loads.
+This distinguishes response features under one challenge from performance across challenges.
+Capacity is not identified with a fitted membrane-potential time constant, a molecular expression level or a distance to a seizure boundary.
+
+\paragraph{Implications for intervention and modeling.}
+The coupled perspective motivates assessing both the neuronal input and the astrocytic response when interpreting a perturbation.
+It does not establish that single-target interventions must fail or that a particular intervention is therapeutic.
+The modeling question is whether distinct configurations meeting a baseline criterion differ under a specified challenge.
+
+% [TO VERIFY: 1.3.5-C12] Inherited citation binding; human full-text verification not recorded.
+Slow--fast seizure models provide one framework for investigating that question \cite{jirsa2014,saggio2020}.
+Their published conceptual background is reviewed in Section~\ref{sec:model-survey}; the proposed mapping from effective buffering capacity to an ultraslow variable is reserved for the Chapter~2 extension.
+No identity between buffering capacity, extracellular K$^+$ and the Epileptor variable is assumed in this introduction.
+
+%% END UNIT 1.3.5
+
+%% BEGIN UNIT 1.4
+\section{Computational Approaches to Astrocyte Function}
+\label{sec:models}
+
+Computational modeling provides a way to formulate the relations between mechanisms, observables and perturbations described above.
+The following survey distinguishes model purposes and levels of description before deriving the requirements for the model used in this thesis.
+
+%% END UNIT 1.4
+
+%% BEGIN UNIT 1.4.1
+\subsection{The Case for Modeling}
+\label{sec:model-rationale}
+
+% [TO VERIFY: 1.4.1-C01] Inherited citation binding; human full-text verification not recorded.
+A comprehensive review of computational glioscience highlights that astrocytes participate in diverse processes such as ionic and metabolic regulation, synaptic modulation, and neurovascular coupling, all of which have begun to be incorporated into in silico studies \cite{manninen2019}.
+The present thesis focuses on the ionic component rather than attempting to reproduce every astrocytic function.
+
+The biological review presents several mechanisms that act together, while experimental recordings provide a restricted set of observables.
+In the supplied minimal-model study, the principal comparison is between modeled and recorded astrocytic membrane-potential traces during calibrated K$^+$ delivery.
+The inferred K$^+$ trajectories remain model outputs rather than an independent measurement of clearance in those same traces.
+
+Parameter exploration is therefore used to ask which configurations reproduce the observation, whether their hidden dynamics differ, and which further observations would constrain the interpretation.
+This is a rationale for a bounded model, not a claim that experiments cannot isolate any mechanism or that models alone establish biological compensation.
+\textbf{[TO VERIFY: C34]} The original computational paragraph also uses the unresolved keys \texttt{search16} and \texttt{academia24}. Those claims are not promoted into the revised survey without bibliographic resolution.
+
+%% END UNIT 1.4.1
+
+%% BEGIN UNIT 1.4.2
+\subsection{Survey of Existing Approaches}
+\label{sec:model-survey}
+
+\paragraph{Detailed biophysical approaches and their foundations.}
+
+% [TO VERIFY: 1.4.2-C02] Inherited citation binding; human full-text verification not recorded.
+A seminal work by Orkand et al. (1966) introduced the idea that glial cells take up excess $K^+$ and distribute it to distant sites, forming the basis of the spatial buffering hypothesis \cite{Orkand1966}. This idea was later cast into mathematical form by Gardner-Medwin (1983), who simulated $K^+$ diffusion and glial uptake in brain tissue, reproducing the clearance of $K^+$ spikes observed in experiments \cite{GardnerMedwin1983}. Gardner-Medwin’s analysis and related models by Nicholson and Chen \cite{GardnerMedwinNicholson1983,ChenNicholson2000} treated the astrocyte network and extracellular space as a coupled reaction–diffusion system, as an early mathematical description of the interaction. They highlighted key features still central to today’s models: passive $K^+$ currents through glial membranes, cytoplasmic $K^+$ diffusion through the syncytium, and $K^+$ removal into sinks (e.g. vasculature or cerebrospinal fluid).
+
+For example, Halnes et al. (2013) developed an electrodiffusive model that solves the Nernst–Planck equations for ion movement in a one-dimensional neuron–astrocyte syncytium.
+
+Their simulations showed how local astrocyte depolarization in response to elevated $K^+$ drives a concerted response: increased local $K^+$ uptake, suppressed passive diffusion in ECS, enhanced internal $K^+$ transfer through astrocyte processes, and facilitated $K^+$ release in distant regions.
+\noindent\textbf{[TO VERIFY]} C35: No BibTeX key accompanies this Halnes description in the supplied source. Verify the paper, compartments and reported simulations before retaining the model-specific claims.
+
+% [TO VERIFY: 1.4.2-C05] Inherited citation binding; human full-text verification not recorded.
+On the other hand, models have probed the role of specific astrocytic channels in $K^+$ buffering. For instance, Sibille et al. (2015) developed a model suggesting that Kir4.1 channels alone could theoretically prevent excessive $K^+$ buildup, provided the astrocyte membrane stays sufficiently hyperpolarized \cite{Sibille2015}. In their model, Kir currents stabilize extracellular $K^+$ even without astrocyte–astrocyte $K^+$ transfer, although achieving this required a fixed hyperpolarizing leak current.
+
+Terman \& Zhou (2019) presented a two-cell (neuron–astrocyte) model with intra- and extracellular $K^+$ and Na\textsuperscript{+} dynamics, explicit Kir4.1 and Na\textsuperscript{+}/K\textsuperscript{+}-ATPase currents, and a lumped astrocyte syncytium connected by gap junctions.
+
+By applying fast–slow dynamical analysis, they reduced this detailed model to a low-dimensional map and identified bifurcations delineating when the astrocyte can maintain $K^+$ homeostasis and prevent neuronal depolarization block.
+
+% [TO VERIFY: 1.4.2-C08] Inherited citation binding; human full-text verification not recorded.
+Such biophysical models, while complex, yield insight into the parameter sensitivities and mechanisms by which astrocytes sustain neuronal firing and network rhythms in the face of $K^+$ challenges \cite{TermanZhou2019}. Another example is a recent model by Du et al. (2018), which included a neuron surrounded by multiple astrocytes endowed with Kir4.1, pumps, and gap junction coupling. Their simulations showed that weakening either Kir4.1 conductance or gap-junction coupling can induce spontaneous epileptic discharges, even without external input.
+\noindent\textbf{[TO VERIFY]} C36: Verify the Terman--Zhou bibliographic identity and its stated reduction. The Du model has no accompanying citation key in this source; identify it before retaining those particular claims.
+
+% [TO VERIFY: 1.4.2-C09] Inherited citation binding; human full-text verification not recorded.
+The Na\textsuperscript{+}/K\textsuperscript{+}-ATPase pump is modeled with Michaelis–Menten or sigmoidal kinetics that depend on $[K^+]_{\text{o}}$ and intracellular Na\textsuperscript{+} levels, representing concentration-dependent pump activity within the model. For instance, in a model by Øyehaug et al. (2012), the authors coupled $K^+$ uptake to astrocyte volume changes, showing that intense $K^+$ influx can cause transient astrocyte swelling which in turn affects $K^+$ clearance efficiency \cite{Oyehaug2012}. Additionally, models have addressed the roles of gap-junctional coupling. Strong coupling (high astrocyte gap-junction conductance) contributes to making the entire astrocyte network behave almost like a single isopotential entity.
+
+% [TO VERIFY: 1.4.2-C10] Inherited citation binding; human full-text verification not recorded.
+Other detailed models have incorporated multi-compartment astrocytes with morphologically realistic structures, reaction–diffusion equations for intracellular $Ca^{2+}$ waves, and coupling to local blood flow (to simulate neurovascular coupling). While our focus here remains on $K^+$ and excitability, it is worth noting that astrocytes influence neurons through many pathways, and models increasingly attempt to capture this multidimensional role. For example, some models include astrocytic glutamate uptake and release, showing how astrocyte-regulated transmitter levels modulate synaptic transmission \cite{Nadkarni2007,DePitt2011}. Others model metabolic interactions, such as lactate shuttling between astrocytes and neurons, which can indirectly affect excitability thresholds. These additional functions provide context for the K$^+$-focused model but are not all included in it.
+
+\paragraph{Phenomenological ion-dynamics models.}
+
+For example, Cressman et al. (2009) introduced a phenomenological astrocyte $K^+$ uptake function into a single-neuron model of epileptiform bursting.
+
+They used a sigmoidal uptake term that increases glial $K^+$ absorption when $[K^+]_{\text{o}}$ rises above baseline, providing a lumped description of glial uptake rather than explicit identification of each astrocytic pathway.
+
+% [TO VERIFY: 1.4.2-C14] Inherited citation binding; human full-text verification not recorded.
+This reduced model reproduced transitions from normal spiking to seizure-like bursts as parameters (like the maximum uptake rate) were varied, highlighting how weakening glial $K^+$ removal can precipitate epileptic dynamics \cite{Cressman2009}. Barreto \& Cressman (2011) further analyzed this model using dynamical systems tools, treating the neuron–glia system as a set of slow–fast ODEs \cite{Barreto2011}. They identified bifurcations leading to state transitions (e.g. from steady firing to bursting) as glial efficacy changed, thereby formally demonstrating that astrocytic $K^+$ buffering modulates the stability of neuronal activity. Similarly, Ullah et al. (2009) developed a two-part model: a detailed Hodgkin–Huxley neuron with activity-dependent $K^+$ and $Na^+$ concentration shifts, and a coupled glial $K^+$ uptake mechanism \cite{Ullah2009}. In their network simulations (part II of that study), they showed that impairing the glial $K^+$ uptake term led to runaway $K^+$ accumulation and seizure-like events, whereas a functional glial buffer maintained homeostasis.
+\noindent\textbf{[TO VERIFY]} C37: The source calls the Cressman uptake term sigmoidal while the mock calls it exponential. Preserve the source role but verify the actual equation and keep the single-neuron and network descriptions distinct.
+
+% [TO VERIFY: 1.4.2-C15] Inherited citation binding; human full-text verification not recorded.
+\paragraph{From etiological diversity to dynamical invariants.}
+Epilepsy poses the complementary question: if the microscopic causes of ictogenesis are diverse, what is \emph{shared} across seizures?
+The cited dynamical-systems frameworks describe seizure onset and termination using slow--fast dynamics and bifurcation classes \cite{jirsa2014,saggio2020}.
+
+% [TO VERIFY: 1.4.2-C16] Inherited citation binding; human full-text verification not recorded.
+\paragraph{Seizures as transitions in a slow--fast landscape.}
+The Epileptor framework uses an ultraslow variable together with faster dynamics to describe transitions between activity regimes \cite{jirsa2014,elHoussaini2020}.
+In this view, apparent variability in ``causes'' is reinterpreted as \emph{multiple ways of driving the same slow drift} toward threshold \cite{jirsa2014,saggio2020}.
+
+% [TO VERIFY: 1.4.2-C17] Inherited citation binding; human full-text verification not recorded.
+\paragraph{Dynamotypes: invariant onset/offset signatures despite mechanistic degeneracy.}
+The Epileptor’s canonical seizure trajectory is organized by a specific onset/offset pair (often discussed in terms of a saddle-node--type onset and a homoclinic-type termination), but a key empirical point is broader: intracranial EEG exhibits a constrained set of onset/offset dynamical patterns that recur across patients and etiologies \cite{perucca2014,saggio2020}.
+This motivates the concept of \emph{dynamotypes}---pairs of onset/offset bifurcations that define a seizure’s dynamical class \cite{saggio2020}.
+A shared dynamotype is a dynamical classification; it does not identify a unique molecular cause or establish identical failure boundaries across different models.
+
+% [TO VERIFY: 1.4.2-C18] Inherited citation binding; human full-text verification not recorded.
+\paragraph{Vulnerability and a specified dynamical model.}
+A distance to a separatrix can be considered only in a model where the relevant basin boundary and a metric are defined.
+It is not identified here with a measured K$^+$ time constant or the proposed effective-buffering description.
+\textbf{[TO VERIFY: C40]} The original critical-slowing/forecasting assertion assigned to \cite{kramer2012,cook2013,saggio2020} requires a model- and evidence-specific treatment; it is not used as a generic prediction for all seizures.
+
+% [TO VERIFY: 1.4.2-C19] Inherited citation binding; human full-text verification not recorded.
+\paragraph{What does the ultraslow variable represent biophysically?}
+The Epileptor formalizes this organization by introducing an ultraslow ``permittivity'' variable $z$ that evolves on seconds--minutes and governs entry into and exit from ictal dynamics \cite{jirsa2014,elHoussaini2020}.
+The physiological interpretation of $z$ is not fixed by its role in the reduced equations.
+Candidate processes include slow ionic drifts (e.g.\ coupled $[\mathrm{K}^+]_o$/$[\mathrm{Na}^+]_i$ dynamics) that reproduce seizure-like transitions and self-termination \cite{cressman2009,ullah2009}, and metabolic/oxygen constraints that modulate the slow envelope of ictal events \cite{wei2014}.
+At larger scale, the ``permittivity coupling'' formalism extends the same idea to networks: regions can recruit each other via slow, non-synaptic coupling through ion/energy milieu \cite{proix2014,proix2017,breakspear2017}.
+
+The proposed effective-buffering--$z$ mapping is not part of this literature description.
+Its equations and evaluation are deferred to the Chapter~2 extension, where sign conventions, dimensional consistency, feedback and the distinction between basin boundaries and bifurcations must be specified.
+
+\paragraph{Network-scale and modular approaches.}
+
+% [TO VERIFY: 1.4.2-C22] Inherited citation binding; human full-text verification not recorded.
+Another class of reduced models considers neuroglial circuits at the mesoscale. For instance, Frohlich \& Bazhenov (2006) incorporated a glial compartment into a cortical network model to investigate slow oscillations \cite{Frohlich2006}. They modeled glia as maintaining $K^+$ balance and showed that including astrocytic $K^+$ uptake could prevent the network from transitioning into epileptiform activity when inhibition was reduced. More recently, Grigorovsky et al. (2021) proposed a hybrid neural–glial mass model in which an astrocyte network was treated as an effective oscillator coupled to a neural population \cite{Grigorovsky2021}. By tuning the phase and frequency of the glial oscillator, they could reproduce EEG abnormalities (high-frequency oscillations) observed in epileptic tissue.
+
+% [TO VERIFY: 1.4.2-C23] Inherited citation binding; human full-text verification not recorded.
+This coarse-grained approach demonstrates that even without micrometer-scale detail, glial dynamics (modeled as an abstract oscillator or a slow negative feedback) can modulate global network rhythms. Similarly, other neural field models have begun to include glial variables – for example, by adding an equation for extracellular $K^+$ diffusion across a cortical tissue and a source/sink term for glial uptake \cite{Ahmed2015,Qiu2015}. These models operate at the tissue or whole-brain scale, treating astrocyte ensembles as a continuum that interacts with neuronal fields. Embedding an astrocytic process in a larger-scale model is a possible extension, not an implementation established by the supplied minimal-model study.
+\noindent\textbf{[TO VERIFY]} C38: Verify the specific Grigorovsky, Ahmed and Qiu model descriptions against their papers; no new example is imported from the mock to fill this category.
+
+% [TO VERIFY: 1.4.2-C24] Inherited citation binding; human full-text verification not recorded.
+One approach is to derive simplified “mean-field” equations from detailed models. For instance, starting from a single-neuron–single-astrocyte model with ions, one can perform timescale separation and obtain an effective equation for the slow extracellular $K^+$ dynamics, which can then be used in a larger network context (this is analogous to what \cite{TermanZhou2019} did in reducing their model to a map). Another approach is modular: using detailed neuron–astrocyte units as building blocks in a network, but limiting each unit to a manageable size. Work by \citeauthor{Dupourche2009} (2009) and others has implemented small neuron–glia modules (one neuron + one astrocyte) and then connected many such modules to study how glial buffering in each unit contributes to global synchrony or seizure propagation \cite{Dupourche2009}.
+\noindent\textbf{[TO VERIFY]} C39: Resolve the supplied key Dupourche2009 and the described module architecture before retaining that example.
+
+\paragraph{The modeling need addressed here.}
+These approaches differ in their represented mechanisms, observables and purposes.
+The thesis combines a bounded astrocytic mechanism set, comparison with membrane-potential recordings and exploration of alternative parameter configurations.
+This defines the contribution without claiming that no earlier model has examined degeneracy or that an entire model class lacks experimental validation.
+
+%% END UNIT 1.4.2
+
+%% BEGIN UNIT 1.4.3
+\subsection{Requirements for a Useful Model}
+\label{sec:model-requirements}
+
+The original comparison between detailed and reduced approaches motivates a bounded model rather than a reproduction of every mechanism in the biological review.
+For this thesis, the requirements are:
+\begin{enumerate}
+\item Explicit representation of the membrane and coupling mechanisms used to interpret the astrocytic response.
+\item An account of extracellular K$^+$ and exchange with the modeled reservoir, so that recovery is not attributed to glial mechanisms by definition.
+\item Quantitative comparison with the measured membrane-potential traces, with measured and simulated quantities identified separately.
+\item Exploration of multiple acceptable parameter configurations rather than reliance on a single best fit.
+\item A distinct analysis of the predicted K$^+$ response and of any proposed functional capture/clearance descriptors.
+\end{enumerate}
+
+Minimality is a modeling choice to be justified against the observations and intended interpretation.
+Reproducing a voltage trace without explicit NKA does not establish that NKA is biologically unimportant; it limits what that model fit can identify.
+
+%% END UNIT 1.4.3
+
+%% BEGIN UNIT 1.4.4
+\subsection{Thesis Objectives and Approach}
+\label{sec:thesis-objectives}
+
+The central question is how astrocytic K$^+$ handling relates mechanistic configurations to functional responses and, ultimately, to neuronal vulnerability.
+The thesis separates the implemented minimal-model study from the proposed extension of its functional interpretation.
+
+\paragraph{Objective 1: model development and comparison with recordings.}
+Develop a minimal astrocyte/ECS model with Kir and other membrane conductances, effective syncytial coupling, K$^+$ exchange with a reservoir, and a phenomenological recruitment function.
+Compare its membrane-potential dynamics with recordings from CA1 astrocytes during iontronic K$^+$ delivery under control, MFA and MFA plus barium conditions.
+This comparison concerns the measured voltage response; simulated K$^+$ trajectories are identified separately.
+
+\paragraph{Objective 2: parameter configurations and simulated homeostasis.}
+Explore alternative parameter sets compatible with the observed membrane dynamics and examine the model's extracellular K$^+$ recovery.
+Keep fit equivalence, parameter non-identifiability, model-internal recovery and biological degeneracy distinct.
+The supplied preprint illustrates fit-family analysis under barium plus MFA; it does not establish the same evidentiary coverage for every experimental condition.
+
+\paragraph{Objective 3: extension of the functional framework.}
+Develop and evaluate the capture/clearance formalism introduced conceptually in Section~\ref{sec:functional-buffering}, retaining the effects of input, compartment geometry and reservoir exchange.
+Use the resulting analysis to examine the relation between baseline response and performance under altered challenge.
+The subsequent effective-capacity and Epileptor interpretation is a proposed theoretical extension, not an already demonstrated neuronal result of the astrocyte-only model.
+\textbf{[TO VERIFY: C41]} Update the completion status of these extension analyses from the actual Chapter~2 results before submission; no completion is inferred from the earlier preprint.
+
+%% END UNIT 1.4.4
+
+%% BEGIN UNIT 1.4.5
+\subsection{Structure of the Thesis}
+\label{sec:thesis-structure}
+
+Chapter~1 combines the biological foundation, the conceptual functional framework, the neuronal degeneracy/perturbation perspective and the computational survey.
+Chapter~2 presents the minimal astrocyte model, its comparison with recordings, the kinetic analysis and the parameter-space/simulated-homeostasis analyses.
+The extension following those results is the designated location for the mathematical capture/clearance framework and its evaluation, followed by the proposed effective-capacity and seizure-model interpretation.
+
+The General Discussion synthesizes the established findings, assumptions, limitations and remaining neuro--glia questions.
+\textbf{[TO VERIFY: C42]} Match the final chapter names and the extension's reported completion to the actual thesis table of contents; no additional empirical chapter is assumed here.
+
+%% END UNIT 1.4.5
+
+%% BEGIN UNIT summary
+\section*{Summary}
+\label{sec:intro-summary}
+
+This chapter has linked the biological machinery of astrocytic K$^+$ handling to a proposed functional description of capture and clearance/release.
+The neuronal perturbation examples then distinguish comparable baseline activity from maintenance and recovery of function under challenge.
+Applying that distinction to astrocytes motivates the central degeneracy hypothesis and a coupled neuro--glia interpretation of vulnerability.
+
+The computational survey identifies the scope of the minimal astrocyte model and the limits of inference from membrane-potential fits.
+Chapter~2 develops that model and its analyses; the subsequent extension is where the functional formalism and its relation to effective capacity are to be evaluated.
+The proposed connection to an ultraslow seizure-control variable is not treated as an established consequence of the biological review or of voltage-fit equivalence.
+
+%% END UNIT summary
+

@@ -1,0 +1,225 @@
+{
+  "Status": "PASS",
+  "AcceptedOriginalInputsIndependentlyCompared": true,
+  "AnimalRegionCurves": 86,
+  "AcceptedGroupMeanCurves": 12,
+  "AnimalResponseCoordinatesCompared": 137686,
+  "AcceptedMeanResponseCoordinatesCompared": 19212,
+  "AnimalResponseAndTimeCoordinatesComparedToOriginalNPZ": 275372,
+  "AllAnimalCurvesExactCopy": true,
+  "AllAcceptedGroupMeansExactCopy": true,
+  "AllPanelAnimalIDsAndNMatch": true,
+  "PointwiseMeanConsistencyMaxAbsError": 0.0,
+  "PhysicalMMAdmission": false,
+  "AdditionalFilterOrFeatureEstimation": false,
+  "FigurePDFSHA256": "2f30d507dc8b3e93fbd0aef0909b9160e5c7bfab2b5426c99794ed188de13878",
+  "FigurePNGSHA256": "282671ed921aeb90b29dcb43a92c6129bd237db7586e29b9bf054952b1819466",
+  "Panels": [
+    {
+      "Condition": "Control",
+      "ZT": 3,
+      "Region": "DH",
+      "NAnimals": 7,
+      "AnimalIDs": [
+        "Control_ZT3_230925",
+        "Control_ZT3_230926",
+        "Control_ZT3_231002",
+        "Control_ZT3_231003",
+        "Control_ZT3_231010",
+        "Control_ZT3_240430",
+        "Control_ZT3_240502"
+      ],
+      "AcceptedMeanExactCopy": true,
+      "AcceptedMeanArithmeticConsistencyMaxAbsError": 0.0
+    },
+    {
+      "Condition": "Control",
+      "ZT": 3,
+      "Region": "VH",
+      "NAnimals": 7,
+      "AnimalIDs": [
+        "Control_ZT3_230925",
+        "Control_ZT3_230926",
+        "Control_ZT3_231002",
+        "Control_ZT3_231003",
+        "Control_ZT3_231010",
+        "Control_ZT3_240430",
+        "Control_ZT3_240502"
+      ],
+      "AcceptedMeanExactCopy": true,
+      "AcceptedMeanArithmeticConsistencyMaxAbsError": 0.0
+    },
+    {
+      "Condition": "Control",
+      "ZT": 8,
+      "Region": "DH",
+      "NAnimals": 8,
+      "AnimalIDs": [
+        "Control_ZT8_240205",
+        "Control_ZT8_240206",
+        "Control_ZT8_240213",
+        "Control_ZT8_240214",
+        "Control_ZT8_240220",
+        "Control_ZT8_240228",
+        "Control_ZT8_240312",
+        "Control_ZT8_250204"
+      ],
+      "AcceptedMeanExactCopy": true,
+      "AcceptedMeanArithmeticConsistencyMaxAbsError": 0.0
+    },
+    {
+      "Condition": "Control",
+      "ZT": 8,
+      "Region": "VH",
+      "NAnimals": 8,
+      "AnimalIDs": [
+        "Control_ZT8_240205",
+        "Control_ZT8_240206",
+        "Control_ZT8_240213",
+        "Control_ZT8_240214",
+        "Control_ZT8_240220",
+        "Control_ZT8_240228",
+        "Control_ZT8_240312",
+        "Control_ZT8_250204"
+      ],
+      "AcceptedMeanExactCopy": true,
+      "AcceptedMeanArithmeticConsistencyMaxAbsError": 0.0
+    },
+    {
+      "Condition": "Control",
+      "ZT": 15,
+      "Region": "DH",
+      "NAnimals": 5,
+      "AnimalIDs": [
+        "Control_ZT15_240222",
+        "Control_ZT15_240226",
+        "Control_ZT15_240227",
+        "Control_ZT15_240326",
+        "Control_ZT15_240411"
+      ],
+      "AcceptedMeanExactCopy": true,
+      "AcceptedMeanArithmeticConsistencyMaxAbsError": 0.0
+    },
+    {
+      "Condition": "Control",
+      "ZT": 15,
+      "Region": "VH",
+      "NAnimals": 5,
+      "AnimalIDs": [
+        "Control_ZT15_240222",
+        "Control_ZT15_240226",
+        "Control_ZT15_240227",
+        "Control_ZT15_240326",
+        "Control_ZT15_240411"
+      ],
+      "AcceptedMeanExactCopy": true,
+      "AcceptedMeanArithmeticConsistencyMaxAbsError": 0.0
+    },
+    {
+      "Condition": "Epileptic",
+      "ZT": 3,
+      "Region": "DH",
+      "NAnimals": 5,
+      "AnimalIDs": [
+        "Epileptic_ZT3_240319",
+        "Epileptic_ZT3_240321",
+        "Epileptic_ZT3_240403",
+        "Epileptic_ZT3_240418",
+        "Epileptic_ZT3_250127"
+      ],
+      "AcceptedMeanExactCopy": true,
+      "AcceptedMeanArithmeticConsistencyMaxAbsError": 0.0
+    },
+    {
+      "Condition": "Epileptic",
+      "ZT": 3,
+      "Region": "VH",
+      "NAnimals": 6,
+      "AnimalIDs": [
+        "Epileptic_ZT3_240319",
+        "Epileptic_ZT3_240321",
+        "Epileptic_ZT3_240403",
+        "Epileptic_ZT3_240418",
+        "Epileptic_ZT3_240516",
+        "Epileptic_ZT3_250127"
+      ],
+      "AcceptedMeanExactCopy": true,
+      "AcceptedMeanArithmeticConsistencyMaxAbsError": 0.0
+    },
+    {
+      "Condition": "Epileptic",
+      "ZT": 8,
+      "Region": "DH",
+      "NAnimals": 8,
+      "AnimalIDs": [
+        "Epileptic_ZT8_240404",
+        "Epileptic_ZT8_240514",
+        "Epileptic_ZT8_250128",
+        "Epileptic_ZT8_250219",
+        "Epileptic_ZT8_250327",
+        "Epileptic_ZT8_250415",
+        "Epileptic_ZT8_250505",
+        "Epileptic_ZT8_250506"
+      ],
+      "AcceptedMeanExactCopy": true,
+      "AcceptedMeanArithmeticConsistencyMaxAbsError": 0.0
+    },
+    {
+      "Condition": "Epileptic",
+      "ZT": 8,
+      "Region": "VH",
+      "NAnimals": 7,
+      "AnimalIDs": [
+        "Epileptic_ZT8_240404",
+        "Epileptic_ZT8_240514",
+        "Epileptic_ZT8_250219",
+        "Epileptic_ZT8_250327",
+        "Epileptic_ZT8_250415",
+        "Epileptic_ZT8_250505",
+        "Epileptic_ZT8_250506"
+      ],
+      "AcceptedMeanExactCopy": true,
+      "AcceptedMeanArithmeticConsistencyMaxAbsError": 0.0
+    },
+    {
+      "Condition": "Epileptic",
+      "ZT": 15,
+      "Region": "DH",
+      "NAnimals": 10,
+      "AnimalIDs": [
+        "Epileptic_ZT15_250121",
+        "Epileptic_ZT15_250122",
+        "Epileptic_ZT15_250211",
+        "Epileptic_ZT15_250226",
+        "Epileptic_ZT15_250402",
+        "Epileptic_ZT15_250403",
+        "Epileptic_ZT15_250422",
+        "Epileptic_ZT15_250424",
+        "Epileptic_ZT15_250429",
+        "Epileptic_ZT15_250430"
+      ],
+      "AcceptedMeanExactCopy": true,
+      "AcceptedMeanArithmeticConsistencyMaxAbsError": 0.0
+    },
+    {
+      "Condition": "Epileptic",
+      "ZT": 15,
+      "Region": "VH",
+      "NAnimals": 10,
+      "AnimalIDs": [
+        "Epileptic_ZT15_250121",
+        "Epileptic_ZT15_250122",
+        "Epileptic_ZT15_250211",
+        "Epileptic_ZT15_250226",
+        "Epileptic_ZT15_250402",
+        "Epileptic_ZT15_250403",
+        "Epileptic_ZT15_250422",
+        "Epileptic_ZT15_250424",
+        "Epileptic_ZT15_250429",
+        "Epileptic_ZT15_250430"
+      ],
+      "AcceptedMeanExactCopy": true,
+      "AcceptedMeanArithmeticConsistencyMaxAbsError": 0.0
+    }
+  ]
+}

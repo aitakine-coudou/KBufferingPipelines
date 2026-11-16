@@ -1,0 +1,9 @@
+{
+  "Command": [
+    "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/.venv-r2/bin/python",
+    "-B",
+    "/tmp/pipeline2_r9_finalize.py"
+  ],
+  "FinalizationScriptSHA256": "e0d4f404f4cbfe33daf11c75f70d289985ab92d9acb933fc38602f5c4060ef5d",
+  "FinishedUTC": "2026-10-17T19:15:41.522094+00:00"
+}

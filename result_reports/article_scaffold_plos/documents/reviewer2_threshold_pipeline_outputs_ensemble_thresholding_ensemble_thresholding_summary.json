@@ -1,0 +1,11 @@
+{
+  "n_dbs": 18,
+  "top_n_per_db": 500,
+  "n_screened": 9000,
+  "n_accepted_q05q95": 2496,
+  "n_accepted_minmax": 2664,
+  "accepted_scores_source": "q05q95",
+  "min_pass_fraction": 0.75,
+  "sim_dt_ms": 5.0,
+  "threshold_csv": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/reviewer2_threshold_pipeline/outputs/experimental_thresholds/experimental_thresholds_condition_current.csv"
+}

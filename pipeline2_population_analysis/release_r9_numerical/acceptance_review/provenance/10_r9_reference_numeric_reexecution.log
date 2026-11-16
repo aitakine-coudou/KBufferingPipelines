@@ -1,0 +1,15 @@
+{
+  "Status": "PASS",
+  "IndependentlyCheckedSupportedResiliencePoints": 327,
+  "MaximumResilienceError": 3.1086244689504383e-15,
+  "MaximumVulnerabilityError": 1.7763568394002505e-15,
+  "ExplicitCloneBootstrapChecks": 12,
+  "MaximumBootstrapPredictionError": 1.7763568394002505e-15,
+  "NestedCovarianceFoldChecks": 382,
+  "MaximumNestedCenterError": 2.6645352591003757e-15,
+  "MaximumNestedCovarianceError": 2.078337502098293e-13,
+  "MaximumNestedDistanceError": 4.476419235288631e-13,
+  "ProductionReferenceOrManifoldFunctionsImported": false,
+  "RawRecordingsRead": false,
+  "PhysicalCertification": false
+}

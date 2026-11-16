@@ -1,0 +1,56 @@
+F.......FF                                                               [100%]
+=================================== FAILURES ===================================
+____ test_exact_observed_allocation_is_counted_real_t50_metadata_regression ____
+
+    def test_exact_observed_allocation_is_counted_real_t50_metadata_regression():
+        # Frozen R9 animal-level scalar metadata only; no recording fixture.
+        control = np.array([26.36953505550456, 23.93872878108603, 26.738438488095053,
+                            25.90960052687482, 27.492359333506826, 28.798055699649694,
+                            25.476819525760888])
+        epileptic = np.array([14.61284437079058, 23.484597359460437, 19.64665749361638,
+                             22.93794182344221, 22.349560993958725, 20.081334076930887])
+        result = label_permutation(epileptic, control)
+        assert result['PermutationDraws'] == 1716
+>       assert result['PValue'] == pytest.approx(1/1716, rel=0, abs=1e-16)
+E       assert 0.0 == 0.00058275058...5828 ± 1.0e-16
+E         
+E         comparison failed
+E         Obtained: 0.0
+E         Expected: 0.0005827505827505828 ± 1.0e-16
+
+pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_population_inference_r9.py:279: AssertionError
+_____ test_exact_label_statistic_is_translation_and_scale_stable[1024.0-0] _____
+
+power = 0, offset = 1024.0
+
+    @pytest.mark.parametrize('power', [-20, 0, 20])
+    @pytest.mark.parametrize('offset', [-1024., 0., 1024.])
+    def test_exact_label_statistic_is_translation_and_scale_stable(power, offset):
+        a = np.array([1., 2., 6.]); b = np.array([8., 10., 14.])
+        for statistic in ['mean', 'variance']:
+            expected = label_permutation(a, b, statistic=statistic)['PValue']
+            result = label_permutation((a+offset)*2.**power, (b+offset)*2.**power, statistic=statistic)
+>           assert result['PValue'] >= 1/result['PermutationDraws']
+E           assert 0.0 >= (1 / 20)
+
+pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_population_inference_r9.py:289: AssertionError
+____ test_exact_label_statistic_is_translation_and_scale_stable[1024.0-20] _____
+
+power = 20, offset = 1024.0
+
+    @pytest.mark.parametrize('power', [-20, 0, 20])
+    @pytest.mark.parametrize('offset', [-1024., 0., 1024.])
+    def test_exact_label_statistic_is_translation_and_scale_stable(power, offset):
+        a = np.array([1., 2., 6.]); b = np.array([8., 10., 14.])
+        for statistic in ['mean', 'variance']:
+            expected = label_permutation(a, b, statistic=statistic)['PValue']
+            result = label_permutation((a+offset)*2.**power, (b+offset)*2.**power, statistic=statistic)
+>           assert result['PValue'] >= 1/result['PermutationDraws']
+E           assert 0.0 >= (1 / 20)
+
+pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_population_inference_r9.py:289: AssertionError
+=========================== short test summary info ============================
+FAILED pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_population_inference_r9.py::test_exact_observed_allocation_is_counted_real_t50_metadata_regression
+FAILED pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_population_inference_r9.py::test_exact_label_statistic_is_translation_and_scale_stable[1024.0-0]
+FAILED pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_population_inference_r9.py::test_exact_label_statistic_is_translation_and_scale_stable[1024.0-20]
+3 failed, 7 passed, 22 deselected in 0.64s

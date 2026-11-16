@@ -1,0 +1,24 @@
+{
+  "DetailedExcelTrials": 32,
+  "FullIntegralComparisons": 32,
+  "PSPOnlyComparisons": 32,
+  "FullIntegralRoundingMatches": 32,
+  "PSPOnlyRoundingMatches": 0,
+  "FullIntegralMismatches": [],
+  "ExactProtocolLabelFullComparisons": 24,
+  "Disputed2p5HzDurationComparisons": 8,
+  "NoFittedScaleFactors": true,
+  "NoIntegrationWindowsEstimated": true,
+  "NoStatisticalInference": true,
+  "Inputs": [
+    {
+      "Path": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/appendix_b_delivery/directional_extension_20261020/lfp_excel_reconstruction_20261020/workbook_audit/lfp_integral_candidates.csv",
+      "SHA256": "dceaf856edffef98952203d0a55c79a5413c531465684b4dbf349a137c8ba8ec"
+    },
+    {
+      "Path": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/appendix_b_delivery/directional_extension_20261020/lfp_excel_reconstruction_20261020/pxp_audit/standard_integral_array_summaries.csv",
+      "SHA256": "ca69c0bb35e9e90cba09387f3c21f9227e540d1cdbf388a8d4aff17038ff6862"
+    }
+  ],
+  "ScriptSHA256": "0dce880f49a16678437f003054eae1a21e982ed1bf1bc5a386d5d2bc2c4de3fb"
+}

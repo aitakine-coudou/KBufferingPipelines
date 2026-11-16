@@ -1,0 +1,14 @@
+accepted_threshold,mechanistic_score_cluster,Ko_compensation_class,n
+False,,delayed_compensated,47
+False,,fast_compensated,3428
+False,,not_compensated,152
+False,,slow_compensated,81
+True,0.0,delayed_compensated,158
+True,0.0,fast_compensated,486
+True,0.0,not_compensated,236
+True,0.0,slow_compensated,132
+True,1.0,delayed_compensated,11
+True,1.0,fast_compensated,174
+True,1.0,not_compensated,33
+True,1.0,slow_compensated,166
+,,,296

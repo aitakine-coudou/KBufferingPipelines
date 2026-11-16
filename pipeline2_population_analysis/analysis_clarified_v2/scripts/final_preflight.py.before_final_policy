@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""Fail-closed validation before the 20,000-bootstrap final analysis."""
+from __future__ import annotations
+import argparse,json
+from pathlib import Path
+import pandas as pd
+
+EXPECTED={('Control',3):7,('Control',8):8,('Control',15):6,('Epileptic',3):6,('Epileptic',8):9,('Epileptic',15):10}
+PRIMARY={'2.5Hz_40s','5Hz_20s','10Hz_10s','10Hz_30s'}
+
+def check(cond:bool,code:str,detail:str,rows:list[dict]):
+    rows.append({'Passed':bool(cond),'Code':code,'Detail':detail})
+
+def main()->int:
+    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--manifest',type=Path,required=True);ap.add_argument('--reconciled',type=Path,required=True);ap.add_argument('--output',type=Path,required=True);args=ap.parse_args();args.output.mkdir(parents=True,exist_ok=True)
+    m=pd.read_csv(args.manifest,dtype={'DateCode':str});m['ZT']=pd.to_numeric(m.ZT).astype(int);m['Include']=m.Include.fillna(False).astype(bool)
+    tr=pd.read_csv(args.reconciled/'all_trace_features.csv',dtype={'DateCode':str});pr=pd.read_csv(args.reconciled/'all_protocol_features.csv',dtype={'DateCode':str});cov=pd.read_csv(args.reconciled/'protocol_coverage_and_robustness_eligibility.csv',dtype={'DateCode':str})
+    rows=[]
+    counts=m[m.Include].groupby(['Condition','ZT']).size().to_dict();check(counts==EXPECTED,'COHORT_COUNTS',f'expected={EXPECTED}; actual={counts}',rows)
+    check(int(((m.Condition=='Control')&(m.ZT==3)&(m.DateCode=='250401')&m.Include).sum())==0,'EXCLUDE_250401','Control ZT3 250401 excluded because absent from final Kabeer ledger',rows)
+    for d in ['240430','240502']:
+        check(int(((m.Condition=='Control')&(m.ZT==3)&(m.DateCode==d)&m.Include).sum())==1,f'INCLUDE_{d}',f'Control ZT3 {d} included',rows)
+    unresolved=m[m.Include&m.PXPSelectionStatus.astype(str).str.contains('AMBIGUOUS',na=False)&m.PXPOverride.fillna('').astype(str).str.strip().eq('')]
+    check(unresolved.empty,'PXP_AMBIGUITIES',f'unresolved rows={len(unresolved)}',rows)
+    check(not pr.ProtocolID.eq('100Hz_1s').any(),'PRIMARY_100HZ_EXCLUDED','100 Hz absent from primary K input',rows)
+    check(set(pr.ProtocolID.dropna().unique()).issubset(PRIMARY),'PRIMARY_PROTOCOL_SET',f'found={sorted(pr.ProtocolID.dropna().unique())}',rows)
+    check(bool((pr.TechnicalRepeatCount>=1).all()),'ONE_TRIAL_ALLOWED','every animal-protocol aggregate has at least one usable trial',rows)
+    # Known missing regions are not failures; all expected regions need primary 10Hz30 and >=3 protocols in both domains.
+    bad_primary=cov[~cov.Primary10Hz30Available.fillna(False)]
+    bad_rob=cov[~cov.RobustnessEligible.fillna(False)]
+    check(bad_primary.empty,'PRIMARY_10HZ30_COVERAGE',f'missing expected animal-regions={len(bad_primary)}',rows)
+    check(bad_rob.empty,'ROBUSTNESS_MIN_3_PROTOCOLS',f'ineligible expected animal-regions={len(bad_rob)}',rows)
+    # Required special fallback results.
+    q=tr[(tr.Condition=='Epileptic')&(tr.ZT==8)&(tr.DateCode=='240515')&(tr.Region=='DH')]
+    for pid in ['5Hz_20s','2.5Hz_40s']:
+        x=q[(q.ProtocolID==pid)&(q.Domain=='ExactHistoricalK')]
+        check(len(x)>=1 and x.SourceType.astype(str).str.contains('DAT_PLUS').all(),f'240515_K1_{pid}',f'rows={len(x)} sources={x.SourceType.astype(str).unique().tolist()}',rows)
+    bad_trial=q[(q.ProtocolID=='10Hz_30s')&(pd.to_numeric(q.Repeat,errors='coerce')==2)&q.ExtensionUsable.fillna(False)]
+    check(bad_trial.empty,'240515_INTERRUPTED_TRIAL_EXCLUDED','DH 10Hz30 repeat2 is not usable',rows)
+    q2=tr[(tr.Condition=='Epileptic')&(tr.ZT==15)&(tr.DateCode=='250424')&(tr.Region=='VH')&(tr.Domain=='ExactHistoricalK')]
+    for pid in ['5Hz_20s','2.5Hz_40s']:
+        x=q2[q2.ProtocolID==pid];check(len(x)>=1,f'250424_CALIBRATED_{pid}',f'rows={len(x)}',rows)
+    # Noise gate: DAT-selected noisy traces must have a passing smoothing sensitivity.
+    noisy=tr[tr.DateCode.isin(['230925','250505','250506'])&tr.SourceType.astype(str).eq('DAT_RAW')&tr.ExtensionUsable.fillna(False)]
+    missing_col='SmoothingStabilityPassed' not in noisy.columns
+    if missing_col:
+        failed = noisy.copy()
+    else:
+        stability = noisy["SmoothingStabilityPassed"].fillna(False).map(
+            lambda x: x if isinstance(x, bool)
+            else str(x).strip().lower() in {"true", "1", "yes", "pass"}
+        ).astype(bool)
+        failed = noisy.loc[~stability].copy()
+    check(not missing_col and failed.empty,'SMOOTHING_STABILITY',f'usable noisy DAT rows failing/missing stability={len(failed)}',rows)
+    # Metadata sensitivity is mandatory, not a reason to exclude.
+    l=m[(m.Condition=='Epileptic')&(m.ZT==8)&(m.DateCode=='250506')]
+    check(len(l)==1 and 'oriens' in str(l.iloc[0].RecordingLayer).lower(),'250506_LAYER_METADATA','VH stratum-oriens metadata retained',rows)
+    check(len(m[(m.Condition=='Epileptic')&(m.ZT==8)&(m.DateCode=='250415')&m.Include])==1,'250415_INCLUDED','present in Kabeer Excel; no-notebook LOO sensitivity required',rows)
+
+    table=pd.DataFrame(rows);table.to_csv(args.output/'FINAL_PREFLIGHT_CHECKS.csv',index=False)
+    bad=table[~table.Passed]
+    # Export exact rows needing review.
+    pd.concat([bad_primary.assign(Gate='PRIMARY_10HZ30'),bad_rob.assign(Gate='ROBUSTNESS_MIN3')],ignore_index=True,sort=False).to_csv(args.output/'AUTOMATED_GATE_FAILURES.csv',index=False)
+    status={'Status':'GO' if bad.empty else 'NO_GO','Checks':len(table),'Passed':int(table.Passed.sum()),'Failed':int((~table.Passed).sum()),'HumanClarificationsRemaining':0,'AutomatedFailures':bad.Code.tolist()}
+    (args.output/'FINAL_PREFLIGHT_STATUS.json').write_text(json.dumps(status,indent=2),encoding='utf-8');print(json.dumps(status,indent=2));return 0 if bad.empty else 2
+if __name__=='__main__':raise SystemExit(main())

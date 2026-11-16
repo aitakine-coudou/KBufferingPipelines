@@ -1,0 +1,56 @@
+stage32 operators pilot/screen: job 1/40 | source 1/2 DH | family 1/20 alphaS_x_Pkgap | rows=4 | expected-pass=4 | failed=0
+stage32 operators pilot/screen: job 2/40 | source 1/2 DH | family 2/20 rhoAlpha_x_Pkgap | rows=4 | expected-pass=4 | failed=0
+stage32 operators pilot/screen: job 3/40 | source 1/2 DH | family 3/20 alphaS_x_Pkgap_x_T50 | rows=4 | expected-pass=4 | failed=0
+stage32 operators pilot/screen: job 4/40 | source 1/2 DH | family 4/20 alphaS_x_Pkgap_x_kappa | rows=4 | expected-pass=4 | failed=0
+stage32 operators pilot/screen: job 5/40 | source 1/2 DH | family 5/20 rhoAlpha_x_Pkgap_x_T50 | rows=4 | expected-pass=4 | failed=0
+stage32 operators pilot/screen: job 6/40 | source 1/2 DH | family 6/20 rhoAlpha_x_Pkgap_x_kappa | rows=4 | expected-pass=4 | failed=0
+stage32 operators pilot/screen: job 7/40 | source 1/2 DH | family 7/20 BARIUM_null_alphaS_x_Pkgap | rows=4 | expected-pass=0 | failed=0
+stage32 operators pilot/screen: job 8/40 | source 1/2 DH | family 8/20 BARIUM_null_rhoAlpha_x_Pkgap | rows=4 | expected-pass=0 | failed=0
+stage32 operators pilot/screen: job 9/40 | source 1/2 DH | family 9/20 BARIUM_null_alphaS_x_Pkgap_x_T50 | rows=4 | expected-pass=0 | failed=0
+stage32 operators pilot/screen: job 10/40 | source 1/2 DH | family 10/20 BARIUM_null_alphaS_x_Pkgap_x_kappa | rows=4 | expected-pass=0 | failed=0
+stage32 operators pilot/screen: job 11/40 | source 1/2 DH | family 11/20 BARIUM_null_rhoAlpha_x_Pkgap_x_T50 | rows=4 | expected-pass=0 | failed=0
+stage32 operators pilot/screen: job 12/40 | source 1/2 DH | family 12/20 BARIUM_null_rhoAlpha_x_Pkgap_x_kappa | rows=4 | expected-pass=0 | failed=0
+stage32 operators pilot/screen: job 13/40 | source 1/2 DH | family 13/20 alphaS_x_Pkgap_x_gki | rows=4 | expected-pass=0 | failed=0
+stage32 operators pilot/screen: job 14/40 | source 1/2 DH | family 14/20 rhoAlpha_x_Pkgap_x_gki | rows=4 | expected-pass=0 | failed=0
+stage32 operators pilot/screen: job 15/40 | source 1/2 DH | family 15/20 alphaS_x_Pkgap_x_T50_x_gki | rows=4 | expected-pass=0 | failed=0
+stage32 operators pilot/screen: job 16/40 | source 1/2 DH | family 16/20 alphaS_x_Pkgap_x_kappa_x_gki | rows=4 | expected-pass=0 | failed=0
+stage32 operators pilot/screen: job 17/40 | source 1/2 DH | family 17/20 rhoAlpha_x_Pkgap_x_T50_x_gki | rows=4 | expected-pass=0 | failed=0
+stage32 operators pilot/screen: job 18/40 | source 1/2 DH | family 18/20 rhoAlpha_x_Pkgap_x_kappa_x_gki | rows=4 | expected-pass=0 | failed=0
+stage32 operators pilot/screen: job 19/40 | source 1/2 DH | family 19/20 alphaS_x_Pkgap_x_T50_x_rectification | rows=4 | expected-pass=0 | failed=0
+stage32 operators pilot/screen: job 20/40 | source 1/2 DH | family 20/20 rhoAlpha_x_Pkgap_x_T50_x_rectification | rows=4 | expected-pass=0 | failed=0
+stage32 operators pilot/screen: job 21/40 | source 2/2 VH | family 1/20 alphaS_x_Pkgap | rows=4 | expected-pass=0 | failed=0
+stage32 operators pilot/screen: job 22/40 | source 2/2 VH | family 2/20 rhoAlpha_x_Pkgap | rows=4 | expected-pass=0 | failed=0
+stage32 operators pilot/screen: job 23/40 | source 2/2 VH | family 3/20 alphaS_x_Pkgap_x_T50 | rows=4 | expected-pass=0 | failed=0
+stage32 operators pilot/screen: job 24/40 | source 2/2 VH | family 4/20 alphaS_x_Pkgap_x_kappa | rows=4 | expected-pass=0 | failed=0
+stage32 operators pilot/screen: job 25/40 | source 2/2 VH | family 5/20 rhoAlpha_x_Pkgap_x_T50 | rows=4 | expected-pass=0 | failed=0
+stage32 operators pilot/screen: job 26/40 | source 2/2 VH | family 6/20 rhoAlpha_x_Pkgap_x_kappa | rows=4 | expected-pass=0 | failed=0
+stage32 operators pilot/screen: job 27/40 | source 2/2 VH | family 7/20 BARIUM_null_alphaS_x_Pkgap | rows=4 | expected-pass=0 | failed=0
+stage32 operators pilot/screen: job 28/40 | source 2/2 VH | family 8/20 BARIUM_null_rhoAlpha_x_Pkgap | rows=4 | expected-pass=0 | failed=0
+stage32 operators pilot/screen: job 29/40 | source 2/2 VH | family 9/20 BARIUM_null_alphaS_x_Pkgap_x_T50 | rows=4 | expected-pass=0 | failed=0
+stage32 operators pilot/screen: job 30/40 | source 2/2 VH | family 10/20 BARIUM_null_alphaS_x_Pkgap_x_kappa | rows=4 | expected-pass=0 | failed=0
+stage32 operators pilot/screen: job 31/40 | source 2/2 VH | family 11/20 BARIUM_null_rhoAlpha_x_Pkgap_x_T50 | rows=4 | expected-pass=0 | failed=0
+stage32 operators pilot/screen: job 32/40 | source 2/2 VH | family 12/20 BARIUM_null_rhoAlpha_x_Pkgap_x_kappa | rows=4 | expected-pass=0 | failed=0
+stage32 operators pilot/screen: job 33/40 | source 2/2 VH | family 13/20 alphaS_x_Pkgap_x_gki | rows=4 | expected-pass=0 | failed=0
+stage32 operators pilot/screen: job 34/40 | source 2/2 VH | family 14/20 rhoAlpha_x_Pkgap_x_gki | rows=4 | expected-pass=0 | failed=0
+stage32 operators pilot/screen: job 35/40 | source 2/2 VH | family 15/20 alphaS_x_Pkgap_x_T50_x_gki | rows=4 | expected-pass=0 | failed=0
+stage32 operators pilot/screen: job 36/40 | source 2/2 VH | family 16/20 alphaS_x_Pkgap_x_kappa_x_gki | rows=4 | expected-pass=0 | failed=0
+stage32 operators pilot/screen: job 37/40 | source 2/2 VH | family 17/20 rhoAlpha_x_Pkgap_x_T50_x_gki | rows=4 | expected-pass=0 | failed=0
+stage32 operators pilot/screen: job 38/40 | source 2/2 VH | family 18/20 rhoAlpha_x_Pkgap_x_kappa_x_gki | rows=4 | expected-pass=0 | failed=0
+stage32 operators pilot/screen: job 39/40 | source 2/2 VH | family 19/20 alphaS_x_Pkgap_x_T50_x_rectification | rows=4 | expected-pass=0 | failed=0
+stage32 operators pilot/screen: job 40/40 | source 2/2 VH | family 20/20 rhoAlpha_x_Pkgap_x_T50_x_rectification | rows=4 | expected-pass=0 | failed=0
+{
+  "pipeline_version": "3.2.0-shared-regional-operators",
+  "stage": "operators",
+  "run_profile": "pilot",
+  "operator_phase": "screen",
+  "runtime_seconds": 7.397668838500977,
+  "n_sources": 2,
+  "n_DH_like_sources": 1,
+  "n_VH_like_sources": 1,
+  "n_families": 20,
+  "n_source_family_jobs": 40,
+  "n_prediction_rows": 160,
+  "n_new_simulation_failures": 0,
+  "same_operator_is_applied_to_both_source_phenotypes": true,
+  "state_dependent_regression_operator_is_not_primary": true
+}

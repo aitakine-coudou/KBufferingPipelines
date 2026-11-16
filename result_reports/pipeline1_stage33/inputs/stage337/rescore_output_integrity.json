@@ -1,0 +1,25 @@
+{
+  "label": "rescore",
+  "outputs": [
+    {
+      "path": "scan_audit.json",
+      "sha256": "e6cfb843ef1cc1bd3e2530c00924d6bf02357e199c8f0d045fa89920284198c1"
+    },
+    {
+      "path": "convergence_point_regions.csv.gz",
+      "sha256": "e198462986535117e4429d3acbfa196fc68a0456f27ffe52d4411a322f0bc8f2"
+    },
+    {
+      "path": "mfa_ray_point_regions.csv.gz",
+      "sha256": "40b0912c727693f0c86e60dac797439442a7d489a0e2390eef29737dbef2b8e4"
+    },
+    {
+      "path": "old_mfa_point_regions.csv.gz",
+      "sha256": "043caa9d68550fc967bb102ca500c92fb19bf93ccb6f67501dc29677b3640b3a"
+    },
+    {
+      "path": "pilot_point_regions.csv.gz",
+      "sha256": "53ee505712633c56f7c0137b6c7ff2661de7a3ba66e4a22451d3d0dd8d9f11fe"
+    }
+  ]
+}

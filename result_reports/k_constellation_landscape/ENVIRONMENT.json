@@ -1,0 +1,12 @@
+{
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "scipy": "1.17.0",
+  "scikit-learn": "1.8.0",
+  "matplotlib": "3.10.8",
+  "plotly": "6.5.2",
+  "PyMuPDF": "1.26.7",
+  "reportlab": "4.4.9",
+  "pytest": "9.0.2"
+}

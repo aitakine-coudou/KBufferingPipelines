@@ -1,0 +1,4 @@
+component,contrast,feature,estimate,bootstrap_ci_low,bootstrap_ci_high,bootstrap_sd,status,supported_sign,n_valid_draws,units
+delta_DH,MFA_to_BARIUM,peak_depolarization_mV,-0.7166277619047627,-1.5826074816666664,0.1372486571428565,0.4508847893492692,AVAILABLE,0,2000,feature_units_per_sweep
+delta_VH,MFA_to_BARIUM,peak_depolarization_mV,-0.91090382367347,-1.5447922653877562,-0.2864531861224514,0.3231391558953872,AVAILABLE,-1,2000,feature_units_per_sweep
+delta_DH_minus_VH,MFA_to_BARIUM,peak_depolarization_mV,0.1942760617687073,-0.9342990095510196,1.2562787114353742,0.5553694041834735,AVAILABLE,0,2000,feature_units_per_sweep

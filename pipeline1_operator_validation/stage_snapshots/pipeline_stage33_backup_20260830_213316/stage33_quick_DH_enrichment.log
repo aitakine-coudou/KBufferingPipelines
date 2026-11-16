@@ -1,0 +1,15 @@
+{
+  "pipeline_version": "3.3.1-corrected",
+  "stage": "DH_enrichment",
+  "profile": "pilot",
+  "n_predictions": 72,
+  "n_simulation_failures": 0,
+  "n_origin_accepted": 65,
+  "n_shortlist": 9,
+  "challenge_currents": [
+    150,
+    175
+  ],
+  "gate_end_max": 0.25,
+  "activation_max": 0.25
+}

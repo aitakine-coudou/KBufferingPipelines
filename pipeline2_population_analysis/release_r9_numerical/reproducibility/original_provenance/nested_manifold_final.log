@@ -1,0 +1,33 @@
+{
+  "RunID": "pipeline2_full_advanced_r9_20261017T183242Z",
+  "Status": "EXECUTED_WITH_EXPLICIT_IDENTIFIABILITY_AND_SUPPORT_STATES",
+  "Rows": 176,
+  "Animals": 45,
+  "EstimatedDistances": 32,
+  "StatusCounts": {
+    "NOT_ESTIMABLE_NESTED_REFERENCE_LOAD_OUTSIDE_SUPPORT": 120,
+    "ESTIMATED_EXPLORATORY_NESTED_REFERENCE_DISTANCE": 32,
+    "NOT_ESTIMABLE_TARGET_FEATURE_MISSING": 13,
+    "NOT_ESTIMABLE_FEWER_THAN_4_COMPLETE_TRAINING_VECTORS": 11
+  },
+  "CovarianceFoldStatusCounts": {
+    "ESTIMATED": 382,
+    "NOT_ESTIMABLE_FEWER_THAN_4_COMPLETE_TRAINING_VECTORS": 265
+  },
+  "AnalysisInputs": {
+    "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/05_corrected_database/animal_protocol_metrics.csv": "982730da2f41514a01311f320dc7af261c531ce76b6679376760a2025f5e5cac",
+    "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/07_matched_reference/final/protocol_resilience_residuals.csv": "d8ffcb1f16b066c83cb0b4eddab8ea2f1323565f00a9571c4362db95a761fd78"
+  },
+  "Estimator": "Original median/MAD robust scaling plus LedoitWolf Mahalanobis distance",
+  "Features": [
+    "LogEF",
+    "NestedResilienceResidual",
+    "LogExposurePerPeak"
+  ],
+  "NestedResidualDefinition": "Outer animal removed entirely; healthy training own-inner-LOO; target mean inner-LOO prediction",
+  "RecoveryTrainingSize": "NControl-2 in every inner model",
+  "Eligibility": "all required outer fits; no extrapolation; at least4 independent complete vectors; full3D empirical rank",
+  "GroupInference": "NOT_PERFORMED; exploratory point distances with insufficient justified total uncertainty model",
+  "Uncertainty": "Outer fold spread is a diagnostic, not a confidence interval",
+  "PhysicalCalibrationCertification": false
+}

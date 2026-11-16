@@ -1,0 +1,8 @@
+{
+  "stage": "profile-structural",
+  "profile": "full",
+  "status": "PASS",
+  "n_sources": 24,
+  "n_all_six": 24,
+  "n_errors": 0
+}

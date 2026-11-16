@@ -1,0 +1,5 @@
+Stage 3.3 publication-orchestrated gate-aware confirmatory extension
+Version: 3.3.3-publication-orchestrated
+Date: 2026-08-30
+Supersedes: 3.3.2-empty-safe and all earlier Stage-3.3 overlays
+Upstream authority: completed Stage 2, Stage 3, Stage 3.1, Stage 3.2 results remain read-only

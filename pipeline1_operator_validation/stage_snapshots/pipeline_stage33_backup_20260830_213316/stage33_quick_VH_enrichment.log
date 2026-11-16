@@ -1,0 +1,9 @@
+{
+  "stage": "VH_low_current_enrichment",
+  "profile": "pilot",
+  "skipped": false,
+  "n_predictions": 8,
+  "n_eligible": 0,
+  "n_shortlist": 0,
+  "n_failures": 0
+}

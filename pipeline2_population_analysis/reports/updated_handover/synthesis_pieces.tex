@@ -1,0 +1,223 @@
+% =====================================================================
+% SYNTHESIS PIECES -- ready-to-use text for the thesis, the articles and
+% the defence. Each piece states where it belongs and whether it is
+% already in intro.tex. Citation keys refer to My_Library4_cleaned.bib
+% and intro_1-4_addendum.bib. Items marked [CHECK] need your input.
+% =====================================================================
+\section*{How to use this file}
+
+Each piece below is written to be pasted into the place named in its header. Pieces 1--3 and 6 are the conceptual frame of the thesis; pieces 4--5 belong to Appendix~B and the Chapter~2 extension; piece~7 belongs to Chapter~2; pieces 8--10 are working material (provenance, wording, defence). Shorter versions of pieces 1, 2, 3, 6 and 7 are already in \texttt{intro.tex}; the versions here are longer and meant for the Discussion and for Chapter~2.
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{3.6cm}}
+\hline
+\textbf{Piece} & \textbf{Where to use it} & \textbf{Already in the introduction?} \\
+\hline
+1. Two roles of astrocytic K$^+$ buffering & Discussion (biological significance); defence & Short form in 1.3.5 and Summary \\
+2. The causal chain and where each link is tested & Discussion opening; Chapter~2 introduction; defence & Short form in 1.4.4 + Fig.~1.9 \\
+3. Physiological reference and definition of pathology & Discussion; Appendix~A introduction & Short form in 1.3.5 \\
+4. Effective buffering: definitions and rationale of the metrics & Appendix~B (Methods); Chapter~2 extension (Methods) & Definitions in 1.2.4 \\
+5. Matched challenges, the state map and attribution & Appendix~B (design and Results framing); Chapter~2 extension (perspective); article~2 & One sentence in 1.2.4 \\
+6. Capture as supported containment; scale invariance & Chapter~2 (model rationale, Discussion) & Short form in 1.2.4 \\
+7. The model as a single-site mean-field reduction; benchmark against \textcite{ma2016} & Chapter~2 (Methods, Results, Discussion) & One sentence in 1.4.2 and Objective~1 \\
+8. Data provenance and status of model descriptors & Chapter~2 Methods; Appendix~B Methods & Objective~5 \\
+9. Wording guide & Everywhere & --- \\
+10. Defence statements and anticipated questions & Defence & --- \\
+\hline
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{Two roles of astrocytic K$^+$ buffering}
+\noindent\textit{Target: Discussion, section on the biological significance of the results; defence. Short form already in Introduction 1.3.5 and Summary.}
+
+Astrocytic K$^+$ buffering is usually described as a homeostatic sink: K$^+$ released by neurons is removed from the extracellular space, and $[\mathrm{K}^+]_o$ returns to its resting level. This description is correct but incomplete. Several studies show that the way astrocytes handle K$^+$ also determines which activity patterns neurons express, and whether these patterns are sustained. Astrocytic K$^+$ buffering therefore has two roles: \emph{homeostatic restoration}, the return of $[\mathrm{K}^+]_o$ to baseline after a load, and \emph{gain control}, the state-dependent shaping of neuronal excitability by the level and the time course of $[\mathrm{K}^+]_o$.
+
+Two forms of gain control can be distinguished. \emph{Set-point control} acts on the resting or slowly varying level of $[\mathrm{K}^+]_o$. In the lateral habenula, the level of astrocytic Kir4.1 set the hyperpolarization of neurons and the amount of bursting, and its bidirectional manipulation bidirectionally regulated bursting and depression-like behavior \parencite{cui2018}. In the cerebellum, Ca$^{2+}$-dependent K$^+$ uptake by Bergmann glia modulates the bistability of Purkinje cells \parencite{wang2012bergmann}. Astrocytic Ca$^{2+}$ signals stimulated the NKA, lowered $[\mathrm{K}^+]_o$ and reduced spontaneous excitatory transmission, which improved the signal-to-noise ratio of synaptic transmission \parencite{wang2012signal}. \emph{Kinetic control} acts on the K$^+$ transients that accompany activity. The Kir4.1 level of individual astrocytes sets the kinetics of their K$^+$ uptake current, and within the territory of Kir4.1-overexpressing astrocytes, rises in $[\mathrm{K}^+]_o$ no longer boost presynaptic release \parencite{tyurikova2025}. Up-regulation of Kir4.1 in hippocampal astrocytes attenuated the frequency and duration of neuronal bursts \parencite{oudart2023}, and knockdown of astrocytic Kir4.1 progressively prevented neuronal oscillations in the spinal locomotor network \parencite{barbay2023}. At the network level, astroglial gap-junction networks strengthen hippocampal population bursts by sustaining the K$^+$-dependent, KCNQ-mediated afterhyperpolarization, and promote delta--theta activity in vivo \parencite{dossi2024}; they also promote the coordination of population activity \parencite{chever2016}.
+
+Both forms of control are themselves regulated. Neuromodulators act preferentially on Kir-mediated uptake or on coupling \parencite{bellot-saez2021}, astrocytic Ca$^{2+}$ signals act on the NKA \parencite{wang2012signal}, and in the hippocampus, Ba$^{2+}$-sensitive Kir currents, dye coupling and evoked $[\mathrm{K}^+]_o$ transients differ between dorsal and ventral regions, with coupling also varying with time of day \parencite{kiani2026}. The relevant question is therefore not only whether $[\mathrm{K}^+]_o$ returns to baseline, but how fast, how far and where it does so in a given state. In this view, a buffering phenotype is a state of the tissue: a configuration of astrocytic mechanisms that sets both the restoration of $[\mathrm{K}^+]_o$ and the range over which $[\mathrm{K}^+]_o$ can serve as a handle on neuronal excitability. A disease process may then leave restoration intact while narrowing this range---a possibility that the reserve phenotype (piece~4) is designed to detect.
+
+% =====================================================================
+\section{The causal chain and where each link is tested}
+\noindent\textit{Target: opening of the Discussion; introduction of Chapter~2; defence (one slide). Short form and Fig.~1.9 already in Introduction 1.4.4.}
+
+The work of this thesis can be placed on one causal chain from astrocytic mechanisms to neuronal function.
+\begin{enumerate}
+\item An astrocytic configuration---Kir conductance, coupling and the engagement of spatial buffering, each tuned by state and neuromodulation---determines the astrocytic membrane response to a K$^+$ load.
+\item The same configuration shapes the K$^+$ transient, summarized by its effective-buffering phenotype.
+\item The set point and the kinetics of $[\mathrm{K}^+]_o$ shape neuronal firing patterns.
+\item Because $[\mathrm{K}^+]_o$ acts as a slow variable of excitability \parencite{depannemaecker2022,jirsa2014}, the firing regime determines how close a circuit operates to transitions between activity regimes.
+\end{enumerate}
+Neurons also release the K$^+$ that astrocytes buffer, so links 2 and 3 form a loop in tissue. This loop is the reason for the order of the work. Because a tissue K$^+$ transient is a product of neuron--glia interaction, the astrocytic contribution cannot be read from it directly. Chapter~2 therefore starts with link~1 in a preparation in which neuronal activity is absent: K$^+$ is delivered by an iontronic pump, and the astrocytic membrane response is recorded under control conditions, after gap-junction block and after combined gap-junction and Kir block. Knowing the membrane mechanisms of these astrocytes from independent measurements \parencite{kiani2026}, the model connects membrane kinetics to membrane mechanisms and then predicts the K$^+$ transient that these mechanisms, together with extracellular diffusion, would produce (link~2). Appendix~B measures the tissue counterpart of link~2. The comparison of the two requires an input that represents neuronal K$^+$ release, derived from field-potential recordings, and is the subject of a subsequent article. Link~3 rests on the literature (piece~1) and is explored with the neuron--glia unit of Appendix~A. Link~4 is left to future work; a non-parametric measure of distance to criticality (Shew et al.; [ADD REF: not in the \texttt{.bib}]) would allow the effective-buffering metrics to be related to it.
+
+Degeneracy concerns links~1 and~2: different configurations may produce the same membrane response (link~1) and even the same baseline effective buffering (link~2), while differing in their reserve.
+
+% =====================================================================
+\section{Physiological reference and the definition of pathology}
+\noindent\textit{Target: Discussion; introduction of Appendix~A. Short form already in Introduction 1.3.5.}
+
+Rhythmic bursts and oscillations are functional readouts of neuronal networks, associated for example with the coordination of population activity and with sleep-related oscillations, not symptoms of pathology \parencite{chever2016,dossi2024,amzica2002}. The studies reviewed in piece~1 show that such patterns can be evoked in vitro and in vivo and that their expression depends on astrocytic K$^+$ handling: when Kir4.1, coupling or the Ca$^{2+}$-dependent regulation of uptake is altered, the patterns change or are no longer sustained \parencite{cui2018,barbay2023,oudart2023,dossi2024}. This provides a physiological reference against which buffering configurations can be compared.
+
+Against this reference, pathology is better described as the failure to sustain a physiological pattern when an astrocytic mechanism is altered than as an elevated $[\mathrm{K}^+]_o$. Elevated $[\mathrm{K}^+]_o$ is not sufficient for seizures: in mouse neocortex in vivo, connexin blockade raised $[\mathrm{K}^+]_o$ to about 9--11~mM without seizures, whereas 4-aminopyridine induced seizures at a comparable $[\mathrm{K}^+]_o$ \parencite{bazzigaluppi2017}. Conversely, astroglial connexin deficiency shortened population bursts and reduced the severity of evoked seizures \parencite{dossi2024}: the same astrocytic mechanism that sustains a physiological pattern can also support a pathological one. The effect of an astrocytic alteration must therefore be judged by its consequence for a specified neuronal pattern under a specified challenge. In the terms of piece~4, a pathological configuration may preserve the baseline phenotype of effective buffering but lose reserve, so that physiological patterns are sustained at moderate loads and fail at higher ones.
+
+% =====================================================================
+\section{Effective buffering: definitions and rationale of the metrics}
+\noindent\textit{Target: Appendix~B (Methods, ``Descriptors of the K$^+$ response''); Chapter~2 extension (Methods). Definitions already in Introduction 1.2.4.}
+
+\paragraph{Capture, clearance and effective buffering.}
+During a K$^+$ load, $[\mathrm{K}^+]_o$ rises at a rate set by the balance between the input and its removal from the extracellular space; we call the removal that limits the rise \emph{capture}. After the load, $[\mathrm{K}^+]_o$ returns toward baseline; we call this phase \emph{clearance}. A transient remains bounded only if clearance keeps pace with accumulation, and we call the degree to which it does so for a given load \emph{effective buffering}. Effective buffering is a property of the tissue: neuronal release sets the input, and neuronal NKA activity and extracellular diffusion contribute to clearance alongside astrocytic mechanisms.
+
+\paragraph{EF.}
+For a transient of peak excess amplitude $A$ above baseline, let $T_\mathrm{rise}$ be the time taken to rise from 25\% to 75\% of $A$, and $T_\mathrm{decay}$ the time taken to fall from 75\% to 25\% of $A$. The accumulation and clearance rates over the same amplitude band are $R_\mathrm{rise}=0.5A/T_\mathrm{rise}$ and $R_\mathrm{clear}=0.5A/T_\mathrm{decay}$, and
+\begin{equation*}
+\mathrm{EF}=\frac{R_\mathrm{rise}}{R_\mathrm{clear}}=\frac{T_\mathrm{decay}}{T_\mathrm{rise}}.
+\end{equation*}
+A high EF indicates that accumulation outpaces clearance; a low EF, that clearance keeps pace with, or outpaces, accumulation. Statistical analyses use $\log\mathrm{EF}$, which is symmetric for the two directions of imbalance. EF is reported together with the peak, the absolute clearance rate, the time to $1/e$ recovery, the cumulative exposure (area above baseline) and the undershoot. [CHECK: names of the two analysis domains, voltage-derived and calibrated $[\mathrm{K}^+]_o$, as used in Appendix~B.]
+
+\paragraph{Why a ratio.}
+Transients in different states differ in amplitude because the input differs. A ratio of rates measured over the same fraction of the amplitude is dimensionless and independent of amplitude, so it can be compared between states, regions and protocols. EF is also unchanged by a uniform rescaling of time; it therefore isolates the \emph{balance} of the two phases from their absolute speed. This is the intended property---it asks whether clearance matches accumulation, which is the homeostatic question---but it means that EF never stands alone: absolute speed is carried by the clearance rate and $t_{1/e}$.
+
+\paragraph{Reserve: robustness, resilience and vulnerability.}
+Because every descriptor depends on the load, effective buffering is characterized by its load dependence. These definitions are specific forms, for K$^+$ buffering, of the general notions used in the degeneracy literature \parencite{goaillard2021,Marom2023}.
+\begin{itemize}
+\item \emph{Robustness} is the stability of EF as the load increases, measured by the elasticity $\rho=\left|\,d\log\mathrm{EF}/d\log L\,\right|$, where $L$ is the load (estimated as a slope across stimulation protocols or delivery intensities). A small $\rho$ means a robust balance. The log--log form makes $\rho$ independent of the units and of the baseline level of EF.
+\item \emph{Resilience} is recovery at a given K$^+$ load relative to that of a healthy reference: for example, the residual of $\log t_{1/e}$ (or of the clearance rate) with respect to the reference relation between recovery and peak amplitude. Conditioning on the load removes the trivial dependence of recovery on the size of the input.
+\item \emph{Vulnerability} is the deterioration of resilience as the load increases, i.e.\ the slope of the resilience residual against load.
+\end{itemize}
+The descriptors measured at a given load define the \emph{baseline phenotype} of effective buffering; their load dependence defines the \emph{reserve phenotype}.
+
+\paragraph{Link to degeneracy.}
+In neurons, configurations that are equivalent at baseline differ when the system is perturbed \parencite{marder2006,goaillard2021}. The baseline/reserve distinction applies this logic to K$^+$ buffering: two regions, two times of day or a healthy and a pathological state may share a baseline phenotype yet differ in robustness, resilience or vulnerability. Equivalence must therefore be tested under a graded challenge, not at a single load.
+
+\paragraph{Complementary analyses.} [For Appendix~B.]
+The same dataset supports three complementary analyses: the load dependence of clearance in the manner of \textcite{wallraff2006} (decay time against peak $[\mathrm{K}^+]_o$); the concentration-based clearance analysis of the Buskila laboratory [CHECK: add the reference you use]; and the scaling between accumulation and clearance, $R_\mathrm{clear}=\kappa\,R_\mathrm{rise}^{\beta}$, whose exponent $\beta$ indicates whether clearance scales proportionally with accumulation ($\beta=1$, constant EF) or lags behind it ($\beta<1$).
+
+\paragraph{Limits.}
+A decline of $[\mathrm{K}^+]_o$ is the net outcome of uptake, release and exchange, not a measure of astrocytic uptake. EF depends on the amplitude, duration and temporal profile of the input. In the model, with the intrinsic parameters fixed and the same total prescribed input delivered over 30~s, front-loaded, uniform and back-loaded inputs gave EF values of about 15, 1.1 and 0.26 in one DH-like configuration, and about 5.3, 0.84 and 0.44 in a VH-like configuration (Chapter~2 extension, input-timing analysis). EF alone cannot separate intrinsic buffering from the timing of an unknown input. Comparisons are therefore made only between matched challenges (piece~5).
+
+% =====================================================================
+\section{Matched challenges, the state map and attribution}
+\noindent\textit{Target: Appendix~B (design and framing of Results); Chapter~2 extension (perspective); article~2. One sentence already in Introduction 1.2.4.}
+
+\paragraph{Why matched challenges.}
+Because astrocytic buffering is state-dependent, the tissue K$^+$ transient depends on the input as well as on the buffering, and the input itself depends on the state of the neurons. A buffering descriptor is interpretable only when the challenge is matched. The experimental design meets this requirement: within each time of day, the same Schaffer-collateral stimulation protocol is applied in both regions and evokes a similar field-potential integral in each \parencite{kiani2026}. Differences in the descriptors can then be related to differences in the astrocytes, whose Ba$^{2+}$-sensitive currents and dye coupling were measured in the same regions and at the same times of day \parencite{kiani2026}. A matched integral does not imply a matched time course: the K$^+$ released by neurons may follow different waveforms in the two regions with the same total, which is why the temporal structure of the field potential is also compared and why the model input must be derived for each state (see Limits in piece~4). Residual differences in the temporal structure of neuronal activity are assessed with the field-potential power spectrum, and factors outside the astrocyte that vary with state, such as extracellular volume \parencite{sriram2024}, are acknowledged as confounds.
+
+\paragraph{The state map.}
+The core of the dataset consists of twelve windows recorded at ZT3: two regions (dorsal and ventral hippocampus) $\times$ two conditions (control and pilocarpine-treated) $\times$ three stimulation protocols that deliver the same total number of pulses at increasing frequency, hence over decreasing durations. Control recordings at the two other times of day \parencite{kiani2026} extend the map along the axis of time of day, which is associated with different behavioral states (sleep, early inactive wake and active wake) [CHECK: exact protocols, and whether any pilocarpine recordings exist at other times of day]. Computing the descriptors in every window yields a map of how the buffering phenotype transforms between states. Four types of comparison are possible:
+\begin{itemize}
+\item same region, different condition (control versus pilocarpine): the transformation associated with pathology;
+\item different regions, same condition and time of day: the regional phenotype;
+\item same state, different protocols: the load dependence, i.e.\ the reserve phenotype;
+\item same region and condition, different times of day: the state-dependent transformation.
+\end{itemize}
+Because K$^+$ recordings vary between slices, the descriptors are treated as distributions, and transformations are expressed as shifts of whole descriptor profiles rather than of single features, in the same way as the membrane-response profiles of Chapter~2.
+
+\paragraph{Attribution.}
+The aim of the model at the tissue level is not to reproduce each recorded transient but to determine how much of an observed transformation an astrocytic change can account for. Given an input that represents neuronal K$^+$ release in each state, derived from the field potentials, the model is first placed in the configurations that reproduce the regional phenotypes; one then searches for the displacement in parameter space---the perturbation vector---that reproduces an observed transformation of the descriptors with the neuronal input held fixed. A successful search shows that the astrocytic change is \emph{sufficient} to produce the transformation; it does not show that it is necessary. If several displacements reproduce the same transformation, this is itself a result: degeneracy at the tissue level, which the membrane-level degeneracy of Chapter~2 predicts. The part of a transformation that no astrocytic displacement can produce points to a neuronal or extracellular contribution. In this way the model provides an analysis complementary to the account of \textcite{kiani2026}, which relates astrocytic mechanisms at the molecular, cellular and syncytial levels to population recordings: it asks which of these mechanisms could, by themselves, produce the regional and pathological differences in K$^+$ handling [CHECK: if you wish to connect this to the seizure susceptibility of the ventral hippocampus, match the wording to the Discussion of \textcite{kiani2026}].
+
+% =====================================================================
+\section{Capture as supported containment; scale invariance}
+\noindent\textit{Target: Chapter~2, rationale of the model formulation and Discussion. Short form already in Introduction 1.2.4.}
+
+We use \emph{capture} rather than \emph{uptake} because limiting the rise of $[\mathrm{K}^+]_o$ near a source is not the work of a single cell. The astrocytes near the source take up K$^+$ through Kir channels and the NKA, but they can sustain uptake only with support from the coupled network: electrical support, because coupling limits their depolarization and so maintains the driving force for K$^+$ entry \parencite{ma2016,kiyoshi2018}; and metabolic support, because the network delivers the substrates that sustain activity \parencite{rouach2008}. The K$^+$ contained near the source is then redistributed by coupled astrocytes away from the source. Capture thus denotes local containment supported by the network, and redistribution is its continuation, not a separate mechanism.
+
+The same organization appears at two scales. Within one astrocyte domain, a brief puff of 23.5~mM K$^+$ that affected an area of about 26~$\mu$m, smaller than a typical astrocytic domain, depolarized coupled astrocytes by about 4~mV, against about 12~mV in uncoupled NG2 glia and the 43~mV predicted by the GHK equation; \textcite{ma2016} conclude that the syncytium turns a ``restricted local K$^+$ uptake'' into a ``sustained local K$^+$ uptake''. Across the network, \textcite{herreras2020} discuss, for spreading depolarization, a closed-sheet configuration in which astrocytes inside a uniformly depolarized zone cannot generate currents, whereas coupled astrocytes at the rim can. Both pictures describe a contained hot zone whose K$^+$ is siphoned toward a periphery. If the same organization holds at physiological loads---a working hypothesis of this thesis---astrocytic K$^+$ buffering would show approximately scale-invariant dynamics, and a reduced model formulated for one astrocyte in its network could also describe a volume of tissue (piece~7). The rim argument of \textcite{herreras2020} was made for spreading depolarization, where astrocytes inside the zone depolarize uniformly; its extension to physiological loads must be tested, not assumed.
+
+The regional data show that the extent of the coupled network does not by itself predict the K$^+$ transient. At ZT3, ventral astrocytes were more extensively dye-coupled than dorsal astrocytes and had smaller Ba$^{2+}$-sensitive currents, and the transients evoked under matched field potentials were about twice as large and peaked earlier, whereas their decay did not differ robustly \parencite{kiani2026}. What determines capture is therefore not the anatomical extent of the network alone but how much of it a given load engages, together with local uptake. This is the biological motivation for treating the engaged portion of the syncytium as a dynamic quantity---the recruitment function of the model.
+
+% =====================================================================
+\section{The model as a single-site mean-field reduction; benchmark against \textcite{ma2016}}
+\noindent\textit{Target: Chapter~2 (Methods: model formulation; Results: benchmark; Discussion: validity). One sentence already in Introduction 1.4.2 and Objective~1.}
+
+\paragraph{Statement.}
+The model describes one astrocyte and its adjacent extracellular space. The astrocyte exchanges current and K$^+$ with an effective syncytial reference through a gap-junction-associated current whose strength scales with a coupling parameter and with the available, recruited portion of the network. The recorded cell therefore interacts with the network only through aggregate quantities: the reference potential, the coupling strength and the recruited fraction. In the language of statistical physics, this is a single-site mean-field, or effective-medium, approximation of a coupled astrocyte network: one explicitly modeled site embedded in a medium that represents all other sites by their average.
+
+\paragraph{Why the benchmark is \textcite{ma2016}.}
+The network model of \textcite{ma2016} is the explicit counterpart of this reduction: a central astrocyte is coupled to $n$ nearest neighbors with coupling strength $s$ (each hippocampal astrocyte couples directly with about 11 nearest neighbors). The number and the strength of couplings are related but distinct determinants: in their simulations, with $n$ fixed, $s$ set how fast a high $[\mathrm{K}^+]_e$ was brought back toward physiological levels, whereas with $s$ fixed, $n$ set how close the final $[\mathrm{K}^+]_e$ came to the physiological level; with $s$ at the value estimated experimentally, the capacity for K$^+$ uptake no longer increased beyond about 11 neighbors \parencite{ma2016}. The experiments of Chapter~2 have the same geometry as the K$^+$-puff experiments of \textcite{ma2016}: a local source of K$^+$ near one recorded astrocyte embedded in an otherwise unperturbed network. The benchmark therefore tests the regime in which the reduction is expected to hold.
+
+This distinction parallels the two kinds of gain control of piece~1: coupling strength acts mainly on the kinetics of the return, and network size on the level that is reached. If the correspondence below holds, the coupling parameter of the reduced model should mainly change the clearance rate, and the recruited portion of the network the level reached---a testable prediction of the mean-field reading.
+
+\paragraph{Parameter correspondence.}
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.6cm}}
+\hline
+\textbf{\textcite{ma2016}} & \textbf{Reduced model (Chapter~2)} & \textbf{Experimental counterpart} \\
+\hline
+Coupling strength $s$ & Gap-junction coupling parameter $d$ ($P_\mathrm{Kgap}=d\,P_\mathrm{K}$) & Coupling coefficient; MFA sensitivity \\
+Number of coupled neighbors $n$ & Available/recruited portion of the syncytium ($g_s$; recruitment $S$) & Biocytin spread (number of coupled cells) \parencite{kiani2026} \\
+Electrical vs ionic coupling & Electrical support (reference potential) vs K$^+$ transfer (distal term) & Membrane conductance vs K$^+$ redistribution \\
+Neighbors held near rest & Fixed (or slowly varying) syncytial reference & Unperturbed network around a point load \\
+\hline
+\end{tabular}
+\end{center}
+[CHECK: symbol names against the final Chapter~2 equations.]
+
+\paragraph{Signatures to reproduce.}
+The benchmark consists of reproducing, with an explicit error measure, the following results of \textcite{ma2016}: (i) the maintenance of a quasi-physiological membrane potential when a Na$^+$-based or K$^+$-free pipette solution shifts the recorded cell's K$^+$ equilibrium potential, which fails in isolated cells and improves as the number of coupled cells increases; (ii) the depolarization produced by gap-junction block with MFA and the hyperpolarization produced by subsequent Kir block with Ba$^{2+}$ under these conditions; (iii) the small depolarization (about 5~mV predicted, about 4~mV measured) produced by a local 23.5~mM K$^+$ puff in a coupled astrocyte, against the GHK prediction of 43~mV; and (iv) the dependence of the recovery of a local K$^+$ elevation on $s$ (rate) and $n$ (level), including saturation beyond about 11 neighbors. In the Chapter~2 data, the corresponding signature is regional: ventral astrocytes, which are more extensively coupled \parencite{kiani2026}, depolarized less than dorsal astrocytes after MFA, particularly at low K$^+$ delivery [CHECK: against the final Chapter~2 results]. For the recruitment function, the model is run with the gate frozen open, frozen closed and dynamic, and maps of baseline recovery and decay rate are computed over the coupling parameter and the recruitment threshold.
+
+\paragraph{Validity and failure.}
+A single-site reduction is accurate when the load is local and the network is large and homogeneous enough that the reference is not perturbed by the recorded cell. It fails when the load is uniform over a region: the neighbors then depolarize together, the reference must move with the recorded cell, and spatial buffering can only occur at the edge of the loaded region---the configuration discussed by \textcite{herreras2020}. The recruitment function can be read as the closure that approximates this moving boundary: it sets how much of the network a load engages. Stating this regime of validity is what makes the mean-field interpretation defensible.
+
+\paragraph{Consequence for the generic form.}
+If the reduction holds, the same formulation can describe a volume of tissue in which a population of astrocytes buffers K$^+$ released by neurons, with the reference representing the surrounding network. This is the basis of the generic form of the model used for tissue-level predictions (article~2) and of its coupling to a single-neuron model of comparable level of description in Appendix~A \parencite{depannemaecker2022}.
+
+% =====================================================================
+\section{Data provenance and status of model descriptors}
+\noindent\textit{Target: Chapter~2 Methods; Appendix~B Methods. The model-side statement is already in Objective~5.}
+
+\paragraph{Chapter~2 (astrocytic recordings).} Whole-cell recordings of dorsal and ventral hippocampal astrocytes during iontronic K$^+$ delivery \parencite{arbringsjostrom2025}, in independent groups of cells under control conditions, after MFA and after MFA with Ba$^{2+}$, were made by N.~Kiani. [CHECK: species, age, CA1 sublayer, temperature, time of day, $n$ per group.]
+
+\paragraph{Appendix~B (tissue recordings).} Extracellular K$^+$ and field potentials were recorded in CA1 stratum radiatum of the dorsal and ventral hippocampus during Schaffer-collateral stimulation, at three times of day in control mice \parencite{kiani2026}; recordings from pilocarpine-treated mice were made by K.~Abubakar (unpublished). [CHECK: stimulation protocols, $n$.]
+
+\paragraph{Status of model descriptors.} Tissue $[\mathrm{K}^+]_o$ was recorded at the population level and not at the patched astrocytes, and the astrocytic recordings were made without neuronal activity. The effective-buffering descriptors computed from the model are therefore predictions of the contribution of astrocytes and extracellular diffusion, not fits to tissue data; comparing them with the tissue phenotypes requires an input that represents neuronal K$^+$ release.
+
+% =====================================================================
+\section{Wording guide}
+\noindent\textit{Target: everywhere.}
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{4.2cm}}
+\hline
+\textbf{Avoid} & \textbf{Use} & \textbf{Why} \\
+\hline
+``allosteric'' role of buffering & state-dependent gain control; tunable boundary condition for neuronal dynamics & ``allosteric'' is a molecular term \\
+``subtract the astrocytic role'' & attribute the share of a transformation that an astrocytic change is sufficient to produce & the model gives sufficiency, not necessity \\
+EF as ``efficiency'' or ``quality'' & EF, the effective-buffering metric: a balance between accumulation and clearance & a low EF can coexist with slow absolute clearance \\
+``uptake'' for the rising phase & capture (local containment supported by the network) & capture is not the work of one cell \\
+``clearance'' for the whole process & clearance for the post-load phase; K$^+$ removal for the whole process & avoids two meanings of one term \\
+``mean-field model'' without qualification & single-site mean-field (effective-medium) reduction, valid for local loads & states the regime of validity \\
+``seizure'' for any burst & physiological pattern; pathology as failure to sustain it & bursts and oscillations are functional readouts \\
+``degenerate'' for any set of fits & degenerate only when distinct mechanisms support a specified function; otherwise non-identifiable & see Introduction 1.4.2 \\
+\hline
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{Defence statements and anticipated questions}
+\noindent\textit{Target: defence slides and answers.}
+
+\paragraph{One-sentence statements.}
+\begin{enumerate}
+\item Astrocytic K$^+$ buffering is not only a sink that restores $[\mathrm{K}^+]_o$; its set point and kinetics tune neuronal excitability in a state-dependent way.
+\item Effective buffering is the degree to which clearance keeps pace with accumulation; its stability across loads is the reserve.
+\item The same baseline buffering can hide different reserves; differences between degenerate configurations appear under challenge.
+\item To isolate the astrocytic contribution, we first studied astrocytes without neuronal activity, then predicted the K$^+$ transients their mechanisms would produce.
+\item The model is a single-site mean-field reduction of the astrocytic network, valid for local loads, and benchmarked against an explicit network model.
+\item Pathology is better described as the failure to sustain a physiological pattern than as a high $[\mathrm{K}^+]_o$.
+\end{enumerate}
+
+\paragraph{Anticipated questions.}
+\begin{itemize}
+\item \textbf{Is EF not just a shape factor?}\\
+Yes, deliberately: it is the dimensionless balance between accumulation and clearance, comparable across states with different amplitudes. Absolute speed is carried by the clearance rate and $t_{1/e}$, which are always reported with it.
+\item \textbf{Why not measure astrocytic uptake directly?}\\
+A decline of $[\mathrm{K}^+]_o$ is the net result of uptake, release and exchange, and fine processes are not accessible to electrodes. The model makes pathway-specific fluxes explicit, under its assumptions, and its predictions are tested against matched tissue phenotypes.
+\item \textbf{How do you separate degeneracy from non-identifiability?}\\
+Compatible parameterizations are compared by their realized currents, K$^+$ transfer and predicted $[\mathrm{K}^+]_o$, not by parameter values; degeneracy is claimed only when distinct mechanisms support the specified function (Chapter~2).
+\item \textbf{Your tissue K$^+$ data are neuron--glia data; your model is glia-only.}\\
+That is why the model is used for attribution with the neuronal input held fixed, and why its descriptors are labeled as predictions until a neuronal input is supplied.
+\item \textbf{Why is a single-cell model relevant to tissue?}\\
+Because it is a mean-field reduction of the network, benchmarked against an explicit network model; its limits (uniform loads) are stated, and the recruitment function approximates the extent of network engagement.
+\end{itemize}

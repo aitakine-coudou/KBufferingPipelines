@@ -1,0 +1,584 @@
+% \chapter{Degeneracy, Resilience and Vulnerability in a Minimal Neuro--Glia Unit}
+\label{ch:ngu}
+
+\section{Introduction}
+% [TO VERIFY] Existing Chapter 3 draft note commented for pdfLaTeX. Kept verbatim below.
+% \textcolor{red}{in terms of the regulation taxonomy what regulation type we are studying with neuroglia model?
+% •	Automatic/biophysical buffers → Family 1: delayed rectifier (I_Kir), and channel kinetic interactions that damp excitability on fast/medium timescales. (this can be the rectification of the kir that can change and be a parameter of the model, but also the gating of gap junctionsn that we added, so it is a form of kenetics change based on K we also have that for kir chanel; we also have this with the gating of neuronal currents(check with damien that his reduction fixed what aspect of automatic kenetic adaptation in neuron);however by finding different zth,zs;we show the same type of change that could be built into the model, same for changing kir rectification, equivalent of adding a dynamic gating for astrocyte as du et al did )\cite{marom2023}, this could also be the fast time scale over which the gap junction communication changes(mechanistic path mentioned in ), it is part of 
+% •	Adaptive/homeostatic buffers → Family 4: activity dependent transcriptional and translational control of channel densities, with characteristic ion channel covariation across cells.\cite{schulz2007}
+% this is equivalent of what GM did by sweeping the neuron conductances, and what we do in the second experiment by changing the astrocyte conductances}
+In Chapters~\ref{ch:intro} and \ref{ch:astrocyte} we established two complementary pieces of the story.
+First, building on the potassium–sensitive neuron model of Depannemaecker \emph{et al.}, we saw that a single neuron coupled to an extracellular potassium reservoir can reproduce a rich repertoire of activity patterns---rest, spike trains, seizure-like events (SLE), sustained ictal activity (SIA) and depolarization block (DB)---as the bath potassium concentration $[K^+]_{\mathrm{bath}}$ is varied.\cite{Depannemaecker2022}
+In this framework, $[K^+]_{\mathrm{ext}}$ acts as a slow variable that drives the fast neuronal subsystem across onset/offset bifurcations, in close analogy to the Epileptor model.\cite{Jirsa2014,Saggio2024}
+
+Second, we developed and validated a minimal but biophysically grounded astrocyte model that captures the interplay between local potassium uptake and spatial buffering via gap junction coupling.\cite{EzzatiAstrocyte2025}
+Using patch–clamp recordings combined with iontronic potassium injection, we showed that different combinations of inward rectifier (Kir4.1) conductance and gap–junction strength can reproduce the same experimental traces and $\mathrm{K}^+$ kinetics, revealing substantial \emph{degeneracy} in astrocytic potassium buffering.
+
+So far, these two models have been considered largely in isolation.
+However, in the brain neurons and astrocytes form tightly coupled units: neurons release potassium into the extracellular space (ECS) during spiking, while astrocytes regulate extracellular concentrations by local uptake and spatial redistribution.
+The dynamics of $[K^+]_{\mathrm{ext}}$ therefore emerge from the \emph{interaction} between neuronal activity and astrocytic regulation, not from either subsystem alone.
+
+This chapter brings these elements together by constructing and analysing a minimal \emph{Neuron--Glia Unit} (NGU), obtained by coupling the potassium–sensitive neuron model to the validated astrocyte model via a shared ECS.\cite{EzzatiNGU2025}
+The NGU explicitly incorporates three time–scales:
+(i) a fast neuronal and astrocytic membrane potential scale (milliseconds),
+(ii) a slow local ionic scale (seconds), and
+(iii) an ultra–slow scale (tens of seconds to minutes) governed by bath diffusion and the recruitment of spatial buffering.
+This three–tier structure mirrors the fast/intermediate/slow decomposition used in the Epileptor and provides a physiological implementation of its slow permittivity variable.\cite{Jirsa2014,Saggio2024}
+
+\subsection{From neuronal to astrocytic homeostasis}
+
+We start from a neuron that exhibits a given activity pattern under baseline conditions (e.g.\ $[K^+]_{\mathrm{bath}}\approx 4.5$~mM, physiological temperature).
+Increasing $[K^+]_{\mathrm{bath}}$ in the neuron–only model leads to a sequence of bifurcation-induced transitions through tonic spiking, bursting (SLE), SIA and DB.\cite{Depannemaecker2022}
+In the companion study on degeneracy at the single–neuron level, a broad parameter survey showed that many different combinations of intrinsic conductances $(g_{\mathrm{Na}}, g_{\mathrm{K}}, g_{\mathrm{Cl}})$ can reproduce the same pattern at a fixed $[K^+]_{\mathrm{bath}}$.\cite{AlonsoMarder2025}
+This constitutes a first route to homeostasis: a neuron can \emph{retune its own conductances} in order to preserve a target activity pattern under altered external conditions.
+
+The astrocyte model introduced in Chapter~\ref{ch:astrocyte} demonstrates a second route.
+There, we identified a continuum of astrocytic configurations---balancing local Kir4.1 uptake, passive potassium permeability and gap-junction mediated spatial buffering---that maintain similar extracellular potassium transients despite large variations in individual parameters.\cite{EzzatiAstrocyte2025}
+This is a form of \emph{homeostatic degeneracy} at the glial level: different structural solutions give rise to similar functional buffering capacity.
+
+The NGU allows us to ask what happens when these two families of solutions interact.
+A given neuron could, in principle, recover its preferred firing pattern under elevated $[K^+]_{\mathrm{bath}}$ through at least two broad strategies:
+\begin{enumerate}
+    \item \textbf{Intrinsic compensation:} retuning its ionic conductances so that the neuron alone remains in the desired dynamical regime;
+    \item \textbf{Extrinsic compensation:} relying on astrocytic buffering to clamp $[K^+]_{\mathrm{ext}}$ and thus indirectly restore the original pattern.
+\end{enumerate}
+In reality both strategies likely coexist, modulated by neuromodulators that affect neuronal and astrocytic mechanisms differently.\cite{MarderGoaillard2006}
+This raises a central question: when combined, do neuronal and astrocytic resilience mechanisms simply add up to produce a more robust system, or can they interact in counterintuitive ways, creating new \emph{vulnerabilities}?
+
+\subsection{Objectives of this chapter}
+
+The goals of this chapter are threefold:
+\begin{enumerate}
+    \item \textbf{Formulation of the Neuro--Glia Unit.} 
+    We derive the coupled NGU equations by linking the validated astrocyte model from Chapter~\ref{ch:astrocyte} to the potassium–sensitive neuron.\cite{Depannemaecker2022,EzzatiNGU2025}
+    We highlight the fast, slow and ultra–slow variables and their physiological interpretation.
+
+    \item \textbf{Rescue dynamics and resilience.}
+    We show, by simulation, how astrocytic buffering can rescue a neuron from pathological regimes (e.g.\ SIA or DB) that would occur in the neuron–only model at elevated $[K^+]_{\mathrm{bath}}$.
+    Using an automated classification pipeline grounded in bifurcation phenomenology, we quantify how different glial configurations shift the potassium threshold for pathological activity, thereby shaping the \emph{resilience} of the NGU.
+
+    \item \textbf{Degeneracy and latent vulnerability.}
+    Building on the degeneracy analysis developed for astrocytes alone, we construct a visualization pipeline that reveals how distinct astrocytic parameter sets---with different balances of local versus spatial buffering---can produce similar resting states yet display markedly different responses to potassium challenges.
+    Inspired by the work of Alonso and Marder on neuronal degeneracy,\cite{AlonsoMarder2019,AlonsoMarder2020} we show that such glial degeneracy can conceal \emph{latent vulnerabilities}, in the sense that seemingly equivalent homeostatic solutions break down at different perturbation levels or via different failure modes.
+
+    \item \textbf{Resilience-based ground truth for buffering efficiency.}
+     Building on the heuristic effective buffering efficiency introduced in Chapter~\ref{ch:intro},
+     we design a final NGU experiment in which, for a fixed potassium–sensitive neuron and selected bath concentrations,
+     we vary astrocytic parameters $(g_{\mathrm{Kir}}, P_K, \gamma_t)$, quantify resilience as the minimal stimulation needed to elicit a seizure–like event,
+    and relate this resilience score to features of the accompanying extracellular potassium transients (amplitude, decay and undershoot).
+
+\end{enumerate}
+
+The chapter is structured as follows.
+Section~\ref{sec:ngu_methods} details the NGU model, simulation protocols and classification/optimization procedures.
+Section~\ref{sec:ngu_results} presents results on rescue dynamics, degeneracy in neuron--astrocyte coupling, resilience to potassium ramps, and a final proof--of--concept analysis that derives a resilience--based ground truth for effective buffering efficiency from potassium transients.
+Section~\ref{sec:astro_degeneracy_vis} describes and applies the astrocyte degeneracy visualization pipeline, culminating in an Alonso--Marder–style comparison of ionic currents.
+Section~\ref{sec:ngu_discussion} discusses the implications for seizure dynamics, homeostatic regulation and future model extensions.
+
+% ============================================================
+\section{Methods}
+\label{sec:ngu_methods}
+
+\subsection{Model architecture}
+
+The NGU consists of four coupled compartments (Fig.~\ref{fig:ngu_schematic}):
+\begin{enumerate}
+    \item A single–compartment Hodgkin--Huxley–like neuron with voltage–gated sodium and potassium currents, chloride leak and a Na$^+$/K$^+$--ATPase pump;
+    \item A single astrocyte compartment, connected via gap junctions to a lumped syncytium and endowed with Kir4.1, passive potassium and leak currents;
+    \item A shared extracellular space (ECS) into which both neuron and astrocyte exchange potassium;
+    \item A distal potassium reservoir (\emph{bath}) that mimics lateral diffusion through tissue or ACSF in slice experiments.\cite{Depannemaecker2022,EzzatiAstrocyte2025,EzzatiNGU2025}
+\end{enumerate}
+
+Potassium exchange between the ECS and bath is modeled as a diffusive flux proportional to $[K^+]_{\mathrm{bath}} - [K^+]_{\mathrm{ext}}$, with rate constant $\epsilon$.
+Mass conservation couples intra– and extracellular potassium and sodium concentrations across all compartments.\cite{Depannemaecker2022,EzzatiAstrocyte2025}
+
+\begin{figure}[ht]
+    \centering
+    \ThesisFigureOrNotice[width=0.8\textwidth]{figures/ngu_schematic}
+    \caption[Neuron--Glia Unit schematic]{Schematic of the Neuron--Glia Unit (NGU). 
+    A potassium–sensitive neuron (N) and a validated astrocyte model (A) exchange potassium with a shared extracellular space (ECS), which in turn is connected to a potassium bath.
+    The astrocyte is coupled to a syncytium (SYNC) via gap junctions.
+    Arrows indicate principal ionic fluxes and the Na$^+$/K$^+$--ATPase pump.}
+    \label{fig:ngu_schematic}
+\end{figure}
+
+\subsection{Neuron dynamics (fast subsystem)}
+
+The neuronal membrane potential $V$ and potassium activation variable $n$ follow the reduced Hodgkin–Huxley formulation from Depannemaecker \emph{et al.}:\cite{Depannemaecker2022}
+\begin{align}
+    C_m \frac{dV}{dt} &= - \left( I_{\mathrm{Na}} + I_{\mathrm{K}} + I_{\mathrm{Cl}} + I_{\mathrm{pump}} \right), \label{eq:neuron_V}\\
+    \frac{dn}{dt} &= \frac{n_\infty(V) - n}{\tau_n}, \label{eq:neuron_n}
+\end{align}
+with
+\begin{align}
+    n_\infty(V) &= \frac{1}{1 + \exp\left(\frac{C_{n,k} - V}{D_{C_{n,k}}}\right)}, \\
+    m_\infty(V) &= \frac{1}{1 + \exp\left(\frac{C_{m,a} - V}{D_{C_{m,a}}}\right)}, \\
+    I_{\mathrm{K}} &= (g_{\mathrm{K,l}} + g_{\mathrm{K}} n) \left( V - E_{\mathrm{K}} \right), \\
+    I_{\mathrm{Na}} &= (g_{\mathrm{Na,l}} + g_{\mathrm{Na}} m_\infty(V)) \left( V - E_{\mathrm{Na}} \right), \\
+    I_{\mathrm{Cl}} &= g_{\mathrm{Cl}} \left( V - E_{\mathrm{Cl}} \right).
+\end{align}
+The reversal potentials depend on intra– and extracellular concentrations via the Nernst equation, for instance
+\begin{equation}
+    E_{\mathrm{K}} = \frac{RT}{F} \ln \frac{[K^+]_{\mathrm{ext}}}{[K^+]_{\mathrm{int}}},
+\end{equation}
+and similarly for sodium and chloride.
+Ion concentrations are governed by mass conservation:
+\begin{align}
+    \frac{d \Delta [K^+]_{\mathrm{int}}}{dt} &= -\frac{\gamma}{\omega_i}\left( I_{\mathrm{K}} - 2 I_{\mathrm{pump}} \right), \\
+    \Delta [\mathrm{Na}^+]_{\mathrm{int}} &= - \Delta [K^+]_{\mathrm{int}}, \\
+    \Delta [K^+]_{\mathrm{ext}} &= -\beta\, \Delta [K^+]_{\mathrm{int}}, \\
+    [K^+]_{\mathrm{int}} &= K_{i,0} + \Delta [K^+]_{\mathrm{int}}, \quad
+    [K^+]_{\mathrm{ext}} = K_{o,0} + \Delta [K^+]_{\mathrm{ext}},
+\end{align}
+where $\beta$ accounts for the ratio of intra– to extracellular volumes.\cite{Depannemaecker2022}
+
+The Na$^+$/K$^+$--ATPase pump current $I_{\mathrm{pump}}$ depends sigmoïdally on intra–neuronal sodium and extracellular potassium:
+\begin{equation}
+    I_{\mathrm{pump}} = \rho \; 
+    \frac{1}{1 + \exp\left( \frac{C_{Na,p}-[Na^+]_{\mathrm{int}}}{D_{C_{Na,p}}} \right)} \;
+    \frac{1}{1 + \exp\left( \frac{C_{K,p}-[K^+]_{\mathrm{ext}}}{D_{C_{K,p}}} \right)}.
+\end{equation}
+
+\subsection{Astrocyte dynamics (buffer subsystem)}
+
+The astrocyte membrane potential $V_a$ is modeled as:
+\begin{equation}
+    C_{m,a} \frac{dV_a}{dt} = -\left( I_{\mathrm{Kir}} + I_{\mathrm{K,rev}} + I_{\mathrm{leak,a}} + I_{\mathrm{K,gap}} \right),
+\end{equation}
+where $I_{\mathrm{Kir}}$ represents Kir4.1-mediated inward rectifier current, $I_{\mathrm{K,rev}}$ the passive potassium permeability, $I_{\mathrm{leak,a}}$ a generic leak and $I_{\mathrm{K,gap}}$ the gap junction current towards a lumped syncytium.\cite{EzzatiAstrocyte2025}
+
+The Kir current is given by:
+\begin{align}
+    I_{\mathrm{Kir}} &= A g_{\mathrm{Kir}} p([K^+]_{\mathrm{ext}}) \frac{V_a - E_{K,a}}{1 + \exp\left(\frac{V_a - E_{K,a}}{19.2}\right)}, \\
+    E_{K,a} &= \frac{RT}{F} \ln \frac{[K^+]_{\mathrm{ext}}}{[K^+]_{a}},
+\end{align}
+with $[K^+]_{a}$ the astrocytic intracellular potassium concentration.
+
+The gap junction current uses a Goldman–Hodgkin–Katz formulation:
+\begin{align}
+    I_{\mathrm{K,gap}} &= P_{K,\mathrm{gap}} F \Phi_a 
+    \frac{[K^+]_{a} \exp(-\Phi_a) - [K^+]_{a,0}}{\exp(-\Phi_a) - 1},\\
+    \Phi_a &= \frac{F}{RT} (V_a - V_{a,S}), \\
+    P_{K,\mathrm{gap}} &= d_{\mathrm{gap}} P_{K},
+\end{align}
+where $d_{\mathrm{gap}}$ is a dimensionless coupling strength summarizing the number and permeability of connected astrocytes.\cite{EzzatiAstrocyte2025}
+
+Two astrocytic potassium pools are tracked: a local transient deviation $\Delta [K^+]_{a,t}$ and a spatial/syncytial pool $[K^+]_{a,s}$:
+\begin{align}
+    \frac{d \Delta [K^+]_{a,t}}{dt} &= -\frac{\gamma_t}{\omega_a} \left( I_{\mathrm{Kir}} + I_{\mathrm{K,rev}} \right),\\
+    \frac{d [K^+]_{a,s}}{dt} &= -\frac{\Theta(\Delta [K^+]_{a,t}) \gamma_s}{\omega_a} I_{\mathrm{K,gap}},
+\end{align}
+with $\omega_a$ the astrocyte volume and $\Theta$ a sigmoïdal gating function that regulates recruitment of spatial buffering:
+\begin{equation}
+    \Theta(\Delta [K^+]_{a,t}) = 
+    \frac{\Delta [K^+]_{a,t}}{1 + \exp\left[(Z_{\mathrm{th}} - \Delta [K^+]_{a,t}) Z_s\right]}.
+    \label{eq:sync_gate}
+\end{equation}
+Here $Z_{\mathrm{th}}$ sets the threshold for syncytial recruitment and $Z_s$ its sensitivity; these parameters will play a central role in the degeneracy and resilience analyses.
+
+\subsection{Bath and extracellular potassium dynamics (ultra--slow subsystem)}
+
+The ECS potassium concentration obeys:
+\begin{equation}
+    \frac{d[K^+]_{g}}{dt} = \epsilon \left( [K^+]_{\mathrm{bath}} - [K^+]_{\mathrm{ext}} \right),
+    \label{eq:Kg}
+\end{equation}
+where we denote by $[K^+]_{g}$ the bath variable as in Depannemaecker \emph{et al.}\cite{Depannemaecker2022}
+Together with mass conservation, Eq.~\eqref{eq:Kg} ensures that neuronal and astrocytic fluxes, plus bath diffusion, determine the ultra–slow drift of $[K^+]_{\mathrm{ext}}$.
+
+\subsection{Simulation protocols}
+
+All models were implemented in Python and integrated using an explicit Euler scheme with fixed step $\Delta t = 0.01$~ms, which was sufficient to resolve the fast spiking dynamics while capturing ultra–slow drifts over tens of seconds.
+Unless stated otherwise, we simulated 150--250~s of model time to allow transients to decay.
+
+\subsubsection{Single–neuron reference simulations}
+
+To provide a baseline, we reproduced key simulations from Depannemaecker \emph{et al.}\cite{Depannemaecker2022}
+The neuron–only model was initialized at physiological ion concentrations and simulated under slowly increasing $[K^+]_{\mathrm{bath}}$ ramps (typically 4.5 to 20~mM in steps of 0.5--1~mM).
+For each conductance triplet $(g_{\mathrm{Na}}, g_{\mathrm{K}}, g_{\mathrm{Cl}})$ we recorded the membrane potential $V(t)$ and the associated pattern class (rest, spike train, SLE, SIA, DB), as identified by the algorithm described below.
+These simulations both validate our implementation and provide a reference for evaluating glial effects.
+
+\subsubsection{Neuron--astrocyte coupling and rescue scenarios}
+
+In NGU simulations, we initialized the system at an elevated $[K^+]_{\mathrm{bath}}$ for which the neuron–only model displays pathological dynamics (e.g.\ long SLEs, SIA or DB).
+Astrocytic parameters $(g_{\mathrm{Kir}}, P_k, d_{\mathrm{gap}}, Z_{\mathrm{th}}, Z_s)$ were chosen either from previously validated fits to astrocyte patch–clamp data\cite{EzzatiAstrocyte2025} or from systematic parameter sweeps (see below).
+We then simulated the full NGU and tracked the time course of $V(t)$, $V_a(t)$, $[K^+]_{\mathrm{ext}}(t)$ and the main ionic currents.
+Rescue was defined as a return to a resting or low–frequency spiking regime without depolarization block, despite $[K^+]_{\mathrm{bath}}$ remaining elevated.
+
+\subsubsection{Parameter exploration and optimization}
+
+To systematically explore degeneracy and resilience in the NGU we combined grid–based sweeps with Bayesian optimization via Optuna.\cite{Akiba2019}
+Two main studies were performed:
+
+\paragraph{Study 1: Astrocytic degeneracy at fixed neuron and $[K^+]_{\mathrm{bath}}$.}
+
+We fixed neuronal parameters to a reference set that produces realistic bursting under potassium elevation.\cite{Depannemaecker2022}
+For a fixed moderate bath concentration (typically $[K^+]_{\mathrm{bath}} = 6$--8~mM) we sampled astrocytic parameters over broad ranges:
+\begin{equation*} % REFINE: some elements are wrong
+    Z_s \in [0.005,5],\quad
+    Z_{\mathrm{th}} \in [20,300],
+\end{equation*}
+using logarithmic or linear scaling as appropriate.\cite{CSI2025}
+For each parameter set we simulated the NGU and classified the \emph{end state} as healthy (resting or low–rate spiking) or pathological (SLE, SIA, DB), based on the last event in the time series (see below).
+Optuna was used to locate parameter sets that maximize a composite objective
+\begin{equation}
+    J = 10 \cdot \mathrm{healthy\_score} + \alpha \cdot K_{\mathrm{margin}} - \beta \langle [K^+]_{\mathrm{ext}} - 4.5 \rangle_+ - \gamma\, T_{\mathrm{path}},
+\end{equation}
+where $\mathrm{healthy\_score}=1$ for healthy end states and 0 otherwise, $K_{\mathrm{margin}}$ is the largest bath concentration at which the system remains healthy (resilience), $\langle\cdot\rangle_+$ denotes rectification, and $T_{\mathrm{path}}$ the time spent in pathological regimes.\cite{NGUOptunaPlan}
+
+\paragraph{Study 2: Resilience curves for degenerate NGU configurations.}
+
+For each high–scoring astrocyte configuration from Study~1 we swept $[K^+]_{\mathrm{bath}}$ over 6--18~mM in increments of 0.5~mM.
+The minimal $[K^+]_{\mathrm{bath}}$ at which the final pattern became pathological was defined as a resilience threshold $K^*_{\mathrm{bath}}$.
+We then computed local sensitivity vectors by perturbing selected ion channel and astrocytic parameters (e.g.\ $\pm 5\%$ changes in $g_{\mathrm{Na}}, g_{\mathrm{K}}, g_{\mathrm{Kir}}, d_{\mathrm{gap}}, Z_{\mathrm{th}}, Z_s, \epsilon$) and recomputing $K^*_{\mathrm{bath}}$.
+These gradients summarize how resilience depends on each mechanism, in analogy with directional sensitivity vectors used in the single–neuron degeneracy study.\cite{AlonsoMarder2025,NGUOptunaPlan}
+
+\subsection{Pattern classification and ``healthy vs pathological'' criteria}
+\label{subsec:classification}
+
+To compare NGU dynamics with the neuron–only studies we adopted the membrane–potential–based classifier of Alonso and Marder, adapted to the longer, sequential transitions produced by the NGU.\cite{AlonsoMarder2025}
+
+Briefly, spikes in $V(t)$ are detected and grouped into bursts based on interspike interval thresholds.
+Onset and offset bifurcations of each burst are then classified using a set of hand–crafted features:
+\begin{itemize}
+    \item \textbf{SupH onset/offset:} amplitude ramping detection via the ratio of initial spike amplitude to maximum within the burst (SupH if $< 0.8$);
+    \item \textbf{Infinity offsets:} comparison of spike counts in the last two bursts (Infinity if the last burst does not terminate);
+    \item \textbf{SN/SNIC/SH discrimination:} baseline jumps across onset and ratios of the first two interspike intervals.\cite{AlonsoMarder2025}
+\end{itemize}
+A decision tree maps these features to onset/offset pairs such as SN–SH, SN–SupH, SupH–SH, SNIC–SNIC, and so on.
+DB is identified as a burst followed by a sustained depolarized plateau.
+For NGU simulations displaying multiple events, we applied this classifier event–wise and used the \emph{last} event as the end–state label (healthy vs pathological), reflecting whether the system settles in a stable regime or not.
+
+\subsection{Astrocyte degeneracy visualization pipeline}
+\label{sec:astro_degeneracy_vis}
+
+To analyse degeneracy in the astrocyte model and its interaction with bath potassium we developed a dedicated visualization toolkit (\texttt{AstroSim Visualization Tools}) that operates on large libraries of simulated time series.\footnote{Code archived together with the astrocyte and NGU models.}
+The methodology is inspired by the degeneracy visualizations of Alonso and Marder,\cite{AlonsoMarder2019,AlonsoMarder2020} but adapted to astrocytic dynamics and resting–state behavior.
+
+\subsubsection{Parameter sweep and feature extraction}
+
+We performed a three–dimensional grid search over bath and gating parameters:
+\begin{equation}
+    K_{\mathrm{bath}} \in [12.5, 20]~\mathrm{mM},\quad
+    Z_{\mathrm{th}} \in [0.7, 1.3] Z_{\mathrm{th}}^{\mathrm{cent}},\quad
+    Z_s \in [0.7, 1.3] Z_s^{\mathrm{cent}},
+\end{equation}
+with $Z_{\mathrm{th}}^{\mathrm{cent}} = 250$ and $Z_s^{\mathrm{cent}} = 0.03$ as central values, each sampled at 10 linearly spaced points (for a total of $10^3$ simulations at fixed $g_{\mathrm{K}}$).\cite{AstroVisCode}
+For each parameter triple $(K_{\mathrm{bath}}, Z_{\mathrm{th}}, Z_s)$ we integrated the astrocyte model (with or without coupling to the neuron, depending on the analysis) and computed a rich set of time–series features:
+\begin{itemize}
+    \item Peak–related features: value after the last peak, last value, relative position of the last peak;
+    \item Temporal statistics: mean and variance of interspike intervals (if any), jump magnitudes at burst start and end;
+    \item Amplitude–based features: mean amplitude ratio and variance.\cite{AstroVisCode}
+\end{itemize}
+These features were saved to text files together with the parameter values to enable offline analyses.
+
+\subsubsection{Simple features and automatic resting--state detection}
+
+For degeneracy in resting states we relied on a simpler feature set computed over the final 20\% of each trace $z(t)$:
+\begin{align}
+    \mathrm{final\_gradient} &= \bigl\langle \,|\Delta z|\, \bigr\rangle_{\text{last 20\%}}, \\
+    \mathrm{final\_std}      &= \mathrm{std}\left( z_{\text{last 20\%}} \right), \\
+    \mathrm{final\_value}    &= z(T).
+\end{align}
+Automatic resting–state detection used a multi–criterion rule:
+\begin{equation}
+    \mathrm{is\_resting} =
+    \begin{cases}
+        1,& \mathrm{final\_gradient} < 0.01,\ -75 < \mathrm{final\_value} < -65,\ \mathrm{final\_std} < 0.7,\\
+        0,& \text{otherwise},
+    \end{cases}
+    \label{eq:is_resting}
+\end{equation}
+which selects traces converging to a stable membrane potential near the expected astrocytic resting range and excludes both oscillatory and depolarized endings.\cite{AstroVisCode}
+Unit tests confirmed that this rule accepts true resting states and rejects both low–amplitude and high–amplitude bursts as well as flat but non–physiological voltages.
+
+\subsubsection{Similarity metrics and grouping}
+
+Resting simulations were then analysed in feature space using several similarity measures:
+
+\paragraph{All–feature similarity.}
+We normalized each selected feature (mean, standard deviation, min, max, final value, mean gradient) and computed Euclidean distances between simulations.
+A clustering function \texttt{find\_similar\_simulations} searched for groups of simulations with pairwise distances below a threshold (typically 0.2), returning a set of similarity groups for visualization.\cite{AstroVisCode}
+
+\paragraph{Single– and two–feature similarity.}
+To highlight specific aspects (e.g.\ resting potential, variance) we also formed groups based on individual features or feature pairs.
+For each feature we either used exact matching (for discrete values) or threshold–based similarity and then overlaid the corresponding time series, labelled by $(K_{\mathrm{bath}}, Z_{\mathrm{th}}, Z_s)$.\cite{AstroVisCode}
+
+\subsubsection{Degenerate representative selection}
+
+To illustrate degeneracy---different parameters, same function---we defined a procedure \texttt{select\_degenerate\_representatives}:
+\begin{enumerate}
+    \item \emph{Iso–potential grouping:} We identified the resting voltage $V^*$ that occurred most frequently among resting simulations and selected all traces with $|\mathrm{final\_value} - V^*| < v_{\mathrm{tol}}$ (typically $v_{\mathrm{tol}} = 1$~mV).
+    \item \emph{Parameter normalization:} For these candidates we normalized $(Z_{\mathrm{th}}, Z_s)$ to $[0,1]^2$.
+    \item \emph{Farthest–first diversity selection:} Starting from the candidate with smallest parameter norm, we iteratively added the simulation whose normalized parameter vector was farthest from the already selected set.
+\end{enumerate}
+This greedy farthest–first strategy yields a small set (e.g.\ $n=4$) of representative simulations that share virtually identical resting voltages but are maximally separated in parameter space.
+They thus exemplify structural degeneracy within the astrocyte model.\cite{AstroVisCode}
+
+\subsubsection{Currents overlay and Alonso--Marder–style visualization}
+
+For each selected degenerate representative we recomputed the full time series, including ionic currents ($I_{\mathrm{Na}}$, $I_{\mathrm{K}}$, leak and $I_{\mathrm{pump}}$ when the neuron was present).
+Currents were then overlaid either individually or aggregated across $K_{\mathrm{bath}}$ values, producing composite plots such as Fig.~\ref{fig:astro_degeneracy_currents}.
+These visualizations mirror the approach of Alonso and Marder, who compared ionic current waveforms across parameter sets yielding the same firing pattern.\cite{AlonsoMarder2019,AlonsoMarder2020}
+Here we adapt it to resting astrocytes, emphasizing that nearly identical steady–state potentials can arise from different balances of Kir conductance, spatial buffering and bath diffusion.
+
+\begin{figure}[t]
+    \centering
+    \ThesisFigureOrNotice[width=\textwidth]{figures/degeneracy_currents_combined}
+    \caption[Astrocytic degeneracy in ionic currents]{Example of astrocytic degeneracy visualization across $K_{\mathrm{bath}}$.
+    Each column corresponds to a bath concentration (12.5--17~mM) and each coloured trace to a different astrocyte parameter set $(Z_{\mathrm{th}}, Z_s)$ selected as degenerate representatives.
+    Top three rows: overlaid ionic currents (e.g.\ $I_{\mathrm{Na}}$, $I_{\mathrm{K}}$, $I_{\mathrm{Cl}}$) converging to similar steady–state values despite different kinetics.
+    Bottom row: Na$^+$/K$^+$--ATPase load.
+    All traces end in a resting state according to Eq.~\eqref{eq:is_resting}, illustrating that multiple structural configurations can maintain homeostasis with distinct underlying currents.}
+    \label{fig:astro_degeneracy_currents}
+\end{figure}
+
+\subsection{Resilience-based ground truth for effective buffering efficiency}
+\label{sec:ngu_groundtruth}
+
+In Chapter~\ref{ch:intro} we introduced a heuristic notion of effective buffering efficiency $E_{\mathrm{buf}}$ based on the amplitude and time–course of extracellular potassium transients.
+That construction was deliberately phenomenological and was used to motivate the astrocyte model design in Chapter~\ref{ch:astrocyte}.
+Here we design a proof–of–concept experiment that anchors this heuristic in the NGU:
+for a fixed neuron and bath concentration we sample astrocyte parameters,
+measure how strongly the neuron has to be driven to generate a seizure–like event,\cite{chever2016}
+and relate this resilience score to quantitative features of the associated $[K^+]_{\mathrm{ext}}(t)$ transients,
+in line with classical analyses of activity-evoked potassium signals in hippocampus and cortex.%Validate correctness of the citations
+\cite{Somjen2002,Balestrino1986,Dietzel1980,Ding2016}
+ 
+% REFINE: avoid repitition; 
+To keep the analysis tractable we focused on a single potassium–sensitive neuron (the reference parameter set used in Study~1 and Study~2) and varied three astrocytic parameters that strongly affect the balance of local versus spatial buffering in our model: the Kir4.1 conductance $g_{\mathrm{Kir}}$, the passive potassium permeability $P_K$ and the local uptake conversion factor $\gamma_t$.\cite{ezzati2025}
+
+
+For a given bath concentration $[K^+]_{\mathrm{bath}}$ (low, moderate or high)
+we scanned this three–dimensional space using the same sampling and Optuna–based selection strategy as in Study~1,
+and we retained only combinations that (i) converged to a resting state classified as healthy
+and (ii) matched a target range of membrane potentials and extracellular potassium around physiological baseline.\cite{akiba2019}
+In this way, each $[K^+]_{\mathrm{bath}}$ yields a set of NGU configurations that are \emph{degenerate at rest} for that neuron but differ in their underlying astrocytic machinery.
+
+For each such configuration we then probed resilience to brief, strong perturbations at fixed $[K^+]_{\mathrm{bath}}$.
+Unless stated otherwise, the perturbation consisted of a train of square current pulses of duration $T_{\mathrm{pulse}}$ and fixed inter–pulse interval applied to the neuron.
+We varied the pulse amplitude $I_{\mathrm{stim}}$ over a predefined range and the number of pulses $N$ over a small set of values, and for each protocol $(I_{\mathrm{stim}},N)$ we simulated the NGU over a baseline–stimulus–recovery window.
+The classification pipeline of Section~\ref{subsec:classification} was used to determine whether the response remained healthy or contained a seizure–like event (SLE).
+
+We define the resilience score $R$ of a given NGU configuration as
+the minimal stimulation \emph{strength} required to elicit a pathological event.
+Operationally, when $T_{\mathrm{pulse}}$ and $N$ are fixed this reduces to the minimal current amplitude $I_{\min}$ that produces a SLE.
+More generally we work with the integrated charge
+\begin{equation}
+    Q(I_{\mathrm{stim}},N) = I_{\mathrm{stim}} N T_{\mathrm{pulse}},
+\end{equation}
+and set
+\begin{equation}
+    R = \min_{(I_{\mathrm{stim}},N)\in\mathcal{P}} Q(I_{\mathrm{stim}},N),
+    \label{eq:ngu_resilience_groundtruth}
+\end{equation}
+where $\mathcal{P}$ denotes the discrete set of tested protocols.
+Configurations that do not seize within the explored range are treated as right–censored with $R > Q_{\max}$.
+
+To link this resilience score to the potassium signal, we extracted features from $[K^+]_{\mathrm{ext}}(t)$ before, during/after stimulation
+
+For each simulation we defined:
+\begin{itemize}
+    \item Baseline mean values $V_{n,0}$, $V_{a,0}$ and $K_{o,0}$ over a prestimulus window of duration $T_{\mathrm{base}}$;
+    \item Peak amplitude $A = K_{o,\max} - K_{o,0}$ of the potassium transient;
+    \item Time–to–peak $T_{\mathrm{peak}}$ from stimulus onset to $K_{o,\max}$;
+    \item Undershoot depth $U = K_{o,\min} - K_{o,0}$ during the recovery phase;
+    \item Decay times $T_{\mathrm{decay,max\rightarrow min}}$ and $T_{\mathrm{decay,min\rightarrow base}}$,
+    from $K_{o,\max}$ to $K_{o,\min}$ and from $K_{o,\min}$ back to a tolerance band around $K_{o,0}$, respectively;
+    \item Post–stimulus baseline $K_{o,1}$, averaged over a late recovery window, to quantify any residual offset.
+\end{itemize}
+For each astrocyte configuration and bath concentration we recorded these features
+for the largest subthreshold stimulus (just below $R$) and for the threshold stimulus associated with $R$.
+
+Finally, we mapped resilience, features and parameters onto each other.
+For each $[K^+]_{\mathrm{bath}}$ we ordered all configurations by increasing $R$
+and computed rank–based correlations between $R$ and each feature,
+separately for pre– and post–threshold responses.
+%REFINE; THIS CAN BE OMITTED LATER; CAN BE DEEMED UNNESSACERAY 
+To obtain a compact proxy for effective buffering efficiency we selected at most three features with the strongest monotonic dependence on $R$ (typically a combination of peak amplitude, decay times and undershoot depth $U$) and defined a combined feature score $F$ by normalizing and summing these features with signs chosen so that larger $F$ corresponds to smaller, faster potassium transients and minimal baseline drift.
+We then generated two sets of visualizations:
+two–dimensional plots of $R$ versus individual features and versus $F$, and three–dimensional scatter plots of the astrocyte parameter space $(g_{\mathrm{Kir}},P_K,\gamma_t)$ colored either by $R$ or by $F$.
+These plots allow us to ask whether the \emph{topology} of high– and low–resilience regions
+in parameter space is mirrored by the feature–based proxy,
+and thus whether $F$ provides a practical ground truth for $E_{\mathrm{buf}}$ in the NGU.
+ 
+\section{Results}
+\label{sec:ngu_results}
+
+\subsection{The NGU stabilizes neuronal excitability and rescues pathological states}
+
+We first compared the neuron–only model with the NGU under identical potassium challenges.
+Without astrocytes, increasing $[K^+]_{\mathrm{bath}}$ from 4.5 to 20~mM reproduced the sequence of transitions described previously: Rest $\rightarrow$ spike trains $\rightarrow$ SLE (typically SN–SH) $\rightarrow$ SIA or DB depending on the pump rate $\rho$ and diffusion $\epsilon$.\cite{Depannemaecker2022}
+The classification pipeline correctly identified onset and offset bifurcations, enabling direct comparison with prior dynamotype maps.
+
+When the astrocyte was coupled to the neuron, the same bath ramps produced qualitatively different behavior.
+For parameter sets with strong local uptake ($g_{\mathrm{Kir}}$ large) and moderate spatial buffering, $[K^+]_{\mathrm{ext}}$ rose more slowly and to lower peaks; the neuron entered brief SLEs but returned to rest without DB, even at bath levels that were catastrophic in the neuron–only case.
+Other regimes, with weaker Kir but more aggressive spatial buffering (large $d_{\mathrm{gap}}$ and low $Z_{\mathrm{th}}$), delayed the transition to SIA and DB by spreading the potassium load into the syncytium.
+Figure~\ref{fig:ngu_rescue} illustrates a typical rescue scenario.
+
+\begin{figure}[ht]
+    \centering
+    \ThesisFigureOrNotice[width=\textwidth]{figures/ngu_rescue_example}
+    \caption[Rescue of a neuron by astrocytic buffering]{Example of NGU rescue at elevated $[K^+]_{\mathrm{bath}}$.
+    Top: membrane potential $V(t)$ of the neuron in the neuron–only model (gray) and when coupled to a strongly buffering astrocyte (blue).
+    Middle: extracellular potassium $[K^+]_{\mathrm{ext}}(t)$.
+    Bottom: astrocytic variables (e.g.\ $\Delta[K^+]_{a,t}$, activation of spatial buffering gate $\Theta$).
+    In the neuron–only case the system evolves from SLEs into DB, whereas with astrocytic buffering it returns to a stable resting state despite unchanged $[K^+]_{\mathrm{bath}}$.}
+    \label{fig:ngu_rescue}
+\end{figure}
+
+Across parameter sweeps, we quantified rescue by the fraction of simulations whose final event was classified as healthy.
+Astrocyte–free conditions yielded near–zero rescue for $[K^+]_{\mathrm{bath}} \geq 12.5$~mM, whereas including astrocytes produced broad domains in parameter space with high rescue probability, especially when Kir4.1 conductance and spatial buffering were balanced.
+
+\subsection{Degeneracy in neuron--astrocyte configurations at rest}
+
+We next examined degeneracy in the coupled NGU at a fixed bath concentration close to physiological (6--8~mM).
+Using the Optuna objective $J$, we identified many parameter combinations for which the NGU ended in a healthy resting state with low $[K^+]_{\mathrm{ext}}$.
+Projecting these solutions onto astrocytic parameter axes revealed at least two qualitatively distinct regimes:
+\begin{description}
+    \item[Local dominance:] high $g_{\mathrm{Kir}}$, relatively low $d_{\mathrm{gap}}$ and high $Z_{\mathrm{th}}$, where local uptake removes most extracellular potassium and spatial buffering is recruited only under strong load;
+    \item[Spatial dominance:] moderate $g_{\mathrm{Kir}}$, high $d_{\mathrm{gap}}$ and low $Z_{\mathrm{th}}$, where spatial buffering is engaged early and redistributes potassium into the syncytium.
+\end{description}
+Despite these structural differences, neuronal firing patterns and $[K^+]_{\mathrm{ext}}(t)$ were nearly indistinguishable under baseline conditions.
+This confirms that the NGU inherits and extends the degeneracy observed separately in neurons and astrocytes.
+
+\begin{figure}[t]
+    \centering
+    \ThesisFigureOrNotice[width=\textwidth]{figures/ngu_degeneracy_rest}
+    \caption[Degenerate NGU configurations at rest]{Representative degenerate NGU configurations at baseline $[K^+]_{\mathrm{bath}}$.
+    (A) Projection of high–scoring Optuna solutions onto $(g_{\mathrm{Kir}}, d_{\mathrm{gap}})$ revealing clusters corresponding to local– and spatial–dominant regimes.
+    (B) Membrane potential and $[K^+]_{\mathrm{ext}}$ traces for two representative solutions with contrasting parameter values but nearly identical resting behavior.
+    (C) Astrocytic variables showing different distributions of potassium between local and syncytial pools.}
+    \label{fig:ngu_degeneracy_rest}
+\end{figure}
+
+\subsection{From degeneracy to vulnerability: resilience under potassium ramps}
+
+To probe latent vulnerabilities, we subjected degenerate NGU configurations to incrementally increasing $[K^+]_{\mathrm{bath}}$.
+For each solution we determined the resilience threshold $K^*_{\mathrm{bath}}$, defined as the lowest bath concentration at which the final state became pathological (SLE, SIA or DB) according to the classifier.
+
+Local–dominant astrocytes tended to fail at comparatively low bath concentrations: once local gradients saturated, the astrocyte could no longer keep pace with potassium influx, and $[K^+]_{\mathrm{ext}}$ surged rapidly toward DB.
+Spatial–dominant astrocytes, by contrast, withstood higher bath levels by spreading the load, but when failure occurred it often manifested as prolonged SIA with Infinity offsets, consistent with gap–junction roles in seizure propagation.\cite{Wallraff2006,Carlen2002}
+Thus, degeneracy at rest masks divergent vulnerability profiles under stress.
+
+Sensitivity vectors around each solution confirmed these trends.
+Increasing $g_{\mathrm{Kir}}$ or mildly increasing $d_{\mathrm{gap}}$ typically shifted $K^*_{\mathrm{bath}}$ to higher values (enhanced resilience), whereas excessively strong $d_{\mathrm{gap}}$ sometimes lowered $K^*_{\mathrm{bath}}$ by promoting network–like synchronization and sustained ictal activity.
+Bath diffusion $\epsilon$ and pump rate $\rho$ acted as global modulators, altering resilience across all solutions in ways consistent with single–neuron results.\cite{Depannemaecker2022}
+
+\begin{figure}[t]
+    \centering
+    \ThesisFigureOrNotice[width=\textwidth]{figures/ngu_resilience_curves}
+    \caption[Resilience curves for degenerate NGU configurations]{Resilience curves for four degenerate NGU configurations identified in Fig.~\ref{fig:ngu_degeneracy_rest}.
+    Top: final pattern class as a function of $[K^+]_{\mathrm{bath}}$.
+    Bottom: resilience thresholds $K^*_{\mathrm{bath}}$ and local sensitivity vectors showing how small parameter changes affect resilience.
+    Local–dominant astrocytes (blue) fail via rapid DB at moderate $[K^+]_{\mathrm{bath}}$, whereas spatial–dominant astrocytes (orange) tolerate higher baths but are prone to SIA.}
+    \label{fig:ngu_resilience}
+\end{figure}
+
+\subsection{Astrocytic degeneracy in resting states across bath concentrations}
+
+Applying the astrocyte degeneracy visualization pipeline (Section~\ref{sec:astro_degeneracy_vis}) to the large parameter sweep revealed robust manifolds of resting solutions across $K_{\mathrm{bath}}$ values.
+For each bath level, a substantial fraction of simulations (typically 20--40\%) satisfied the resting criteria of Eq.~\eqref{eq:is_resting}; among these, iso–potential grouping and farthest–first selection yielded diverse parameter sets sharing nearly identical resting potentials.
+
+The combined currents plot of Fig.~\ref{fig:astro_degeneracy_currents} illustrates how these degenerate solutions differ at the mechanistic level.
+At lower $K_{\mathrm{bath}}$ values, Kir currents dominate the steady–state balance, whereas at higher baths, spatial buffering and altered pump loads contribute more strongly.
+Yet the net effect on the astrocyte membrane potential is the same: a stable hyperpolarized state that maintains $[K^+]_{\mathrm{ext}}$ within a narrow physiological window.
+
+This pattern closely parallels neuronal degeneracy: just as many combinations of $g_{\mathrm{Na}},g_{\mathrm{K}},g_{\mathrm{Cl}}$ can yield the same firing pattern but different current compositions,\cite{AlonsoMarder2019} many combinations of $(Z_{\mathrm{th}}, Z_s)$ and $g_{\mathrm{Kir}}$ can maintain the same resting potential with different balances of Kir, leak, pump and gap–junction currents.
+The NGU results in the previous section show that these differences become functionally important when the system is challenged, as they shape resilience thresholds and failure modes.
+
+\subsection{Feature-based ground truth for effective buffering efficiency}
+\label{sec:ngu_groundtruth_results}
+We next applied the protocol of Section~\ref{sec:ngu_groundtruth} to the sets
+of NGU configurations that were degenerate at rest for a fixed neuron and $[K^+]_{\mathrm{bath}}$,
+using the resilience score $R$ from Eq.~\eqref{eq:ngu_resilience_groundtruth} to rank configurations from fragile (small $R$) to robust (large $R$).
+%REFINE: THIS IS WRONG, WE CAN FIND DIFFERENT BASELINES IN THIS EXPERIMENT; iLL PROVIDE THE REFINED DESCRIPTION OF FIRST AND SECOND EXPERIMENT AND THE PROSPECTIVE RESULTS OF SECOND EXPERIMENT, MODIFY ACCORDINGLY.
+By construction, all members of a given family share very similar baseline values of $V$, $V_a$ and $[K^+]_{\mathrm{ext}}$, whereas their resilience scores $R$ can differ substantially.
+Projecting $R$ back onto the $(g_{\mathrm{Kir}},P_K,\gamma_t)$ grid will allow us to test whether resilience varies smoothly or abruptly across astrocytic parameter space and, in particular, whether combinations with stronger Kir conductance and appropriately recruited spatial buffering (intermediate $P_K$ and $\gamma_t$) are associated with higher $R$ than combinations with weaker Kir or ineffective coupling to the syncytium.\cite{Wallraff2006,BellotSaez2021,EbrahimAmini2021}.
+We then analyse how this resilience ordering relates to the potassium features extracted in Section~\ref{sec:ngu_groundtruth}.
+The working hypothesis, grounded in classical measurements of activity-evoked potassium transients, is that configurations with higher $R$ will show smaller K$^+$ transient amplitudes $A$ for a given subthreshold stimulus, faster return of $[K^+]_{\mathrm{ext}}$ to baseline (shorter $T_{\mathrm{decay,max\rightarrow min}}$ and $T_{\mathrm{decay,min\rightarrow base}}$) and minimal drift of the post–stimulus baseline $K_{o,1}$ relative to $K_{o,0}$, whereas low–resilience configurations will display larger, longer–lasting K$^+$ excursions and a more pronounced upward shift of $K_{o,1}$.\cite{Somjen2002,Balestrino1986,Dietzel1980,Ding2016}
+If confirmed, such trends would mirror experimental observations that robust glial uptake and spatial buffering confine activity–evoked K$^+$ transients in both amplitude and duration.
+
+To obtain a practical proxy for effective buffering efficiency,
+we will quantify the relationship between $R$ and each feature using rank–based correlations.(will see if there is a monotonic relation exist or not)
+A small subset of features—typically a combination of peak amplitude $A$,
+decay times and undershoot depth $U$—is expected to show the clearest monotonic dependence on $R$ across $[K^+]_{\mathrm{bath}}$.
+By normalizing these features and summing them with signs chosen so that larger values correspond to smaller,
+faster K$^+$ transients and minimal baseline drift, we define a combined feature score $F$.
+Two–dimensional plots of $R$ versus $F$ will then indicate how well this composite score preserves the resilience ordering.
+
+Finally, we will compare the topology of the astrocyte parameter space when colored by $R$ versus when colored by $F$.
+If high–resilience/high–$F$ configurations occupy similar regions in $(g_{\mathrm{Kir}},P_K,\gamma_t)$ space
+and low–resilience/low–$F$ configurations cluster in complementary regions,
+this would suggest that manifolds of approximately constant $R$ and approximately constant $F$ overlap to a large extent,
+analogous to how families of neurons with similar firing patterns occupy contiguous regions in conductance space.\cite{AlonsoMarder2019,AlonsoMarder2020}
+Within the NGU, such a feature–based analysis would then provide an empirical ``ground truth'' for the heuristic buffering efficiency $E_{\mathrm{buf}}$: astrocyte configurations with high resilience $R$ would also score highly on the composite K$^+$ feature score $F$,
+linking astrocyte parameters, K$^+$ dynamics and resilience in a single framework.
+\section{Discussion}
+\label{sec:ngu_discussion}
+
+\subsection{Astrocytic buffering as a slow controller of seizure dynamics}
+
+The NGU provides a biophysical instantiation of the slow permittivity variable in the Epileptor.
+In the neuron–only model, extracellular potassium $[K^+]_{\mathrm{ext}}$ acts as a slow drive that moves the fast subsystem across saddle–node (SN), supercritical Hopf (SupH) and saddle–homoclinic (SH) bifurcations, reproducing a variety of seizure dynamotypes.\cite{Jirsa2014,Depannemaecker2022}
+By adding astrocytic buffering and spatial redistribution, we show that the trajectory of $[K^+]_{\mathrm{ext}}$ through this slow space is not imposed externally but emerges from the interplay between neuronal release, glial uptake and bath diffusion.
+Astrocytes therefore modulate not only the \emph{timing} of seizure onset and offset but potentially the \emph{type} of dynamotype encountered, for example by converting SN onsets into SNIC through changes in effective diffusion.\cite{Depannemaecker2022,EzzatiNGU2025}
+
+\subsection{Degeneracy, robustness and latent vulnerability}
+
+The combination of NGU simulations, Optuna optimization and degeneracy visualization highlights a key theme: degeneracy supports robustness under normal conditions but conceals fragility under stress.\cite{MarderGoaillard2006,AlonsoMarder2020}
+At baseline $[K^+]_{\mathrm{bath}}$, many neuron–astrocyte configurations produce indistinguishable activity and extracellular potassium traces.
+However, when $[K^+]_{\mathrm{bath}}$ is ramped up, these configurations diverge: some fail abruptly via DB, others transition to prolonged SIA, and their resilience thresholds differ by several millimoles.
+
+This suggests that patients with similar interictal potassium levels and ``normal'' oscillatory patterns could nevertheless harbour very different latent vulnerabilities, depending on the balance of intrinsic neuronal conductances and astrocytic buffering mechanisms.
+In particular, up–regulation of Kir4.1 or moderate strengthening of spatial buffering appears protective up to a point, whereas excessive gap–junction coupling may facilitate seizure propagation, consistent with experimental observations.\cite{Wallraff2006,Carlen2002}
+
+\subsection{Methodological contributions}
+
+Beyond the specific NGU results, this chapter contributes three methodological advances:
+
+\begin{enumerate}
+    \item A pipeline for classifying NGU time series into dynamotypes using only neuronal membrane potentials, compatible with the taxonomy used in neuron–only studies.
+    This enables direct comparison of resilience and bifurcation structure across neuron–only, astrocyte–only and neuron–astrocyte models.
+
+    \item A general toolkit for visualizing degeneracy in astrocytic models, combining automated resting–state detection, feature–based similarity, farthest–first selection of degenerate representatives and Alonso--Marder–style current overlays.
+    The same concepts can be extended to NGU configurations, neural mass models and, ultimately, network simulations.
+
+    \item A resilience-based ground-truth framework for effective buffering efficiency.
+    By fixing a single potassium–sensitive neuron and scanning a low-dimensional astrocyte parameter space at given $[K^+]_{\mathrm{bath}}$,
+    we define a quantitative resilience score based on the minimal stimulation strength required to elicit a seizure–like event
+    and relate this score to a compact set of extracellular potassium features extracted from NGU simulations,following the experimental literature on activity-evoked potassium transients.\cite{Somjen2002,Balestrino1986,Dietzel1980,Ding2016,BellotSaez2021}
+    This provides a concrete procedure for mapping astrocyte parameters to both a dynamical vulnerability measure
+    and experimentally accessible K$^+$ observables, thereby operationalizing the heuristic buffering efficiency $E_{\mathrm{buf}}$
+    introduced in Chapter~\ref{ch:intro} and connecting it to degeneracy-based analyses of intrinsic neuronal conductances.\cite{MarderGoaillard2006,AlonsoMarder2019,AlonsoMarder2020,Rue2021,Rue2022}
+\end{enumerate}
+
+\subsection{Limitations and future directions}
+
+The present NGU is deliberately minimal.
+Spatial structure is reduced to a single astrocyte plus a lumped syncytium and bath; neurons are single–compartment; neurotransmitter–mediated gliotransmission and vascular coupling are omitted \cite{EzzatiNGU2025}.
+While this affords analytical tractability and eases parameter exploration, it limits the ability to model wave propagation, spatial gradients and neuromodulation.
+
+Future work will extend the NGU to multi–cell systems and derive a biophysically informed neural mass model that incorporates astrocytic variables, building on mean–field approaches developed for the neuron–only model.\cite{Rabuffo2021,EzzatiNGU2025}
+Embedding such glia–aware nodes into connectome–based whole–brain simulations (e.g.\ The Virtual Brain) would enable the study of how regional astrocytic dysfunction shapes seizure onset zones and propagation pathways.\cite{Saggio2024}
+From a methodological perspective, richer machine–learning approaches could refine the classification of NGU dynamics and map parameter landscapes with higher resolution, building on the foundations laid here.
+
+\section{Conclusion}
+%TODO: 
+In this chapter we introduced and analysed a minimal Neuron--Glia Unit that couples a potassium–sensitive neuron to a validated astrocyte model via a shared extracellular space.
+We showed that astrocytic potassium buffering can rescue neurons from pathological regimes and substantially shift resilience thresholds to potassium elevation.
+At the same time, the NGU exhibits extensive degeneracy: many distinct combinations of neuronal and astrocytic parameters maintain similar activity patterns and extracellular potassium levels at rest.
+
+Using an astrocyte–specific degeneracy visualization pipeline inspired by Alonso and Marder, we demonstrated that these degenerate solutions rely on different balances of local Kir4.1 uptake, spatial buffering and bath diffusion, which become functionally important under stress.
+Thus, degeneracy supports robustness in normal conditions while shaping distinct vulnerability profiles to seizures.
+
+In a final step, we outlined how the NGU can be used to derive a resilience-based ground truth for effective buffering efficiency.
+By ordering degenerate neuron--astrocyte configurations according to the minimal stimulation needed to provoke a seizure--like event
+and relating this ordering to a small set of extracellular potassium features,
+
+the planned analysis aims to construct a composite feature score that both predicts resilience and reflects the structure of the astrocyte parameter manifold.
+This would provide an experimentally accessible link between the heuristic $E_{\mathrm{buf}}$
+of Chapter~\ref{ch:intro}, experimental characterizations of activity-evoked potassium transients, and the slow permittivity variable in phenomenological seizure models.\cite{Somjen2002,Balestrino1986,Dietzel1980,Ding2016,Jirsa2014,Depannemaecker2022}
+ 
+These findings motivate a view of epilepsy as a disorder not merely of neuronal excitability but of \emph{homeostatic regulation} across neuron–glia units.
+In the next chapter we will scale up this framework to population models, exploring how astrocytic mechanisms influence seizure initiation and propagation at the network and whole–brain levels.

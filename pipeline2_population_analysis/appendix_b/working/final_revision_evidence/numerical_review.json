@@ -1,0 +1,1674 @@
+{
+  "Status": "PASS",
+  "Purpose": "Read-only extraction and transcription checks; no scientific estimation or rerun",
+  "PairedRegionalRows": 12,
+  "CompactRegionalStrata": 6,
+  "FieldChecks": 268,
+  "FieldChecksPassed": 268,
+  "ExistingSourceManifestFiles": 31,
+  "AllOriginalManifestHashesMatch": true,
+  "Checks": [
+    {
+      "Check": "3 DH EF_AccumulationOverClearance N_Control",
+      "Pass": true,
+      "Accepted": 7.0,
+      "AppendixCopy": 7.0
+    },
+    {
+      "Check": "3 DH EF_AccumulationOverClearance N_Pilocarpine",
+      "Pass": true,
+      "Accepted": 5.0,
+      "AppendixCopy": 5.0
+    },
+    {
+      "Check": "3 DH EF_AccumulationOverClearance RawP",
+      "Pass": true,
+      "Accepted": 0.7878787878787878,
+      "AppendixCopy": 0.7878787878787878
+    },
+    {
+      "Check": "3 DH EF_AccumulationOverClearance AdjustedP",
+      "Pass": true,
+      "Accepted": 1.0,
+      "AppendixCopy": 1.0
+    },
+    {
+      "Check": "3 DH EF_AccumulationOverClearance Effect",
+      "Pass": true,
+      "Accepted": 0.902423614062932,
+      "AppendixCopy": 0.902423614062932
+    },
+    {
+      "Check": "3 DH EF_AccumulationOverClearance CI95Low",
+      "Pass": true,
+      "Accepted": 0.4939744092871302,
+      "AppendixCopy": 0.4939744092871302
+    },
+    {
+      "Check": "3 DH EF_AccumulationOverClearance CI95High",
+      "Pass": true,
+      "Accepted": 1.7090513152108822,
+      "AppendixCopy": 1.7090513152108822
+    },
+    {
+      "Check": "3 DH EF_AccumulationOverClearance Control center",
+      "Pass": true,
+      "Accepted": 3.553880858959515,
+      "AppendixCopy": 3.553880858959515
+    },
+    {
+      "Check": "3 DH EF_AccumulationOverClearance Pilocarpine center",
+      "Pass": true,
+      "Accepted": 3.2071060086913223,
+      "AppendixCopy": 3.2071060086913223
+    },
+    {
+      "Check": "3 DH T1e_Direct_s N_Control",
+      "Pass": true,
+      "Accepted": 7.0,
+      "AppendixCopy": 7.0
+    },
+    {
+      "Check": "3 DH T1e_Direct_s N_Pilocarpine",
+      "Pass": true,
+      "Accepted": 5.0,
+      "AppendixCopy": 5.0
+    },
+    {
+      "Check": "3 DH T1e_Direct_s RawP",
+      "Pass": true,
+      "Accepted": 0.1704545454545454,
+      "AppendixCopy": 0.1704545454545453
+    },
+    {
+      "Check": "3 DH T1e_Direct_s AdjustedP",
+      "Pass": true,
+      "Accepted": 0.5890889358860196,
+      "AppendixCopy": 0.5890889358860196
+    },
+    {
+      "Check": "3 DH T1e_Direct_s Effect",
+      "Pass": true,
+      "Accepted": -4.578218243630182,
+      "AppendixCopy": -4.578218243630182
+    },
+    {
+      "Check": "3 DH T1e_Direct_s CI95Low",
+      "Pass": true,
+      "Accepted": -9.219732517014393,
+      "AppendixCopy": -9.219732517014393
+    },
+    {
+      "Check": "3 DH T1e_Direct_s CI95High",
+      "Pass": true,
+      "Accepted": 0.604620317426744,
+      "AppendixCopy": 0.604620317426744
+    },
+    {
+      "Check": "3 DH T1e_Direct_s Control center",
+      "Pass": true,
+      "Accepted": 19.78902195496291,
+      "AppendixCopy": 19.78902195496291
+    },
+    {
+      "Check": "3 DH T1e_Direct_s Pilocarpine center",
+      "Pass": true,
+      "Accepted": 15.210803711332726,
+      "AppendixCopy": 15.210803711332726
+    },
+    {
+      "Check": "3 VH EF_AccumulationOverClearance N_Control",
+      "Pass": true,
+      "Accepted": 7.0,
+      "AppendixCopy": 7.0
+    },
+    {
+      "Check": "3 VH EF_AccumulationOverClearance N_Pilocarpine",
+      "Pass": true,
+      "Accepted": 6.0,
+      "AppendixCopy": 6.0
+    },
+    {
+      "Check": "3 VH EF_AccumulationOverClearance RawP",
+      "Pass": true,
+      "Accepted": 0.0151515151515151,
+      "AppendixCopy": 0.0151515151515151
+    },
+    {
+      "Check": "3 VH EF_AccumulationOverClearance AdjustedP",
+      "Pass": true,
+      "Accepted": 0.2272727272727273,
+      "AppendixCopy": 0.2272727272727272
+    },
+    {
+      "Check": "3 VH EF_AccumulationOverClearance Effect",
+      "Pass": true,
+      "Accepted": 0.3886370492980394,
+      "AppendixCopy": 0.3886370492980393
+    },
+    {
+      "Check": "3 VH EF_AccumulationOverClearance CI95Low",
+      "Pass": true,
+      "Accepted": 0.2204117731066644,
+      "AppendixCopy": 0.2204117731066644
+    },
+    {
+      "Check": "3 VH EF_AccumulationOverClearance CI95High",
+      "Pass": true,
+      "Accepted": 0.6841397389018792,
+      "AppendixCopy": 0.684139738901879
+    },
+    {
+      "Check": "3 VH EF_AccumulationOverClearance Control center",
+      "Pass": true,
+      "Accepted": 8.416251573418936,
+      "AppendixCopy": 8.416251573418936
+    },
+    {
+      "Check": "3 VH EF_AccumulationOverClearance Pilocarpine center",
+      "Pass": true,
+      "Accepted": 3.2708671776435168,
+      "AppendixCopy": 3.2708671776435168
+    },
+    {
+      "Check": "3 VH T1e_Direct_s N_Control",
+      "Pass": true,
+      "Accepted": 7.0,
+      "AppendixCopy": 7.0
+    },
+    {
+      "Check": "3 VH T1e_Direct_s N_Pilocarpine",
+      "Pass": true,
+      "Accepted": 6.0,
+      "AppendixCopy": 6.0
+    },
+    {
+      "Check": "3 VH T1e_Direct_s RawP",
+      "Pass": true,
+      "Accepted": 0.0023310023310023,
+      "AppendixCopy": 0.0023310023310023
+    },
+    {
+      "Check": "3 VH T1e_Direct_s AdjustedP",
+      "Pass": true,
+      "Accepted": 0.2848262848262848,
+      "AppendixCopy": 0.2848262848262848
+    },
+    {
+      "Check": "3 VH T1e_Direct_s Effect",
+      "Pass": true,
+      "Accepted": -4.362358073417727,
+      "AppendixCopy": -4.362358073417727
+    },
+    {
+      "Check": "3 VH T1e_Direct_s CI95Low",
+      "Pass": true,
+      "Accepted": -6.749304436451654,
+      "AppendixCopy": -6.749304436451654
+    },
+    {
+      "Check": "3 VH T1e_Direct_s CI95High",
+      "Pass": true,
+      "Accepted": -2.311585634752998,
+      "AppendixCopy": -2.3115856347529986
+    },
+    {
+      "Check": "3 VH T1e_Direct_s Control center",
+      "Pass": true,
+      "Accepted": 26.192423476435465,
+      "AppendixCopy": 26.192423476435465
+    },
+    {
+      "Check": "3 VH T1e_Direct_s Pilocarpine center",
+      "Pass": true,
+      "Accepted": 21.830065403017738,
+      "AppendixCopy": 21.830065403017738
+    },
+    {
+      "Check": "8 DH EF_AccumulationOverClearance N_Control",
+      "Pass": true,
+      "Accepted": 8.0,
+      "AppendixCopy": 8.0
+    },
+    {
+      "Check": "8 DH EF_AccumulationOverClearance N_Pilocarpine",
+      "Pass": true,
+      "Accepted": 8.0,
+      "AppendixCopy": 8.0
+    },
+    {
+      "Check": "8 DH EF_AccumulationOverClearance RawP",
+      "Pass": true,
+      "Accepted": 0.831080031080031,
+      "AppendixCopy": 0.831080031080031
+    },
+    {
+      "Check": "8 DH EF_AccumulationOverClearance AdjustedP",
+      "Pass": true,
+      "Accepted": 1.0,
+      "AppendixCopy": 1.0
+    },
+    {
+      "Check": "8 DH EF_AccumulationOverClearance Effect",
+      "Pass": true,
+      "Accepted": 0.9499701605784926,
+      "AppendixCopy": 0.9499701605784926
+    },
+    {
+      "Check": "8 DH EF_AccumulationOverClearance CI95Low",
+      "Pass": true,
+      "Accepted": 0.6135190811707301,
+      "AppendixCopy": 0.61351908117073
+    },
+    {
+      "Check": "8 DH EF_AccumulationOverClearance CI95High",
+      "Pass": true,
+      "Accepted": 1.444127380340177,
+      "AppendixCopy": 1.4441273803401773
+    },
+    {
+      "Check": "8 DH EF_AccumulationOverClearance Control center",
+      "Pass": true,
+      "Accepted": 2.7052328404973194,
+      "AppendixCopy": 2.7052328404973194
+    },
+    {
+      "Check": "8 DH EF_AccumulationOverClearance Pilocarpine center",
+      "Pass": true,
+      "Accepted": 2.56989047588945,
+      "AppendixCopy": 2.56989047588945
+    },
+    {
+      "Check": "8 DH T1e_Direct_s N_Control",
+      "Pass": true,
+      "Accepted": 8.0,
+      "AppendixCopy": 8.0
+    },
+    {
+      "Check": "8 DH T1e_Direct_s N_Pilocarpine",
+      "Pass": true,
+      "Accepted": 8.0,
+      "AppendixCopy": 8.0
+    },
+    {
+      "Check": "8 DH T1e_Direct_s RawP",
+      "Pass": true,
+      "Accepted": 0.2344988344988345,
+      "AppendixCopy": 0.2344988344988344
+    },
+    {
+      "Check": "8 DH T1e_Direct_s AdjustedP",
+      "Pass": true,
+      "Accepted": 0.6590362364907819,
+      "AppendixCopy": 0.6590362364907819
+    },
+    {
+      "Check": "8 DH T1e_Direct_s Effect",
+      "Pass": true,
+      "Accepted": -4.1851268009082645,
+      "AppendixCopy": -4.1851268009082645
+    },
+    {
+      "Check": "8 DH T1e_Direct_s CI95Low",
+      "Pass": true,
+      "Accepted": -11.181437942637682,
+      "AppendixCopy": -11.181437942637682
+    },
+    {
+      "Check": "8 DH T1e_Direct_s CI95High",
+      "Pass": true,
+      "Accepted": 0.8587914782055002,
+      "AppendixCopy": 0.8587914782055
+    },
+    {
+      "Check": "8 DH T1e_Direct_s Control center",
+      "Pass": true,
+      "Accepted": 22.77210427190495,
+      "AppendixCopy": 22.77210427190495
+    },
+    {
+      "Check": "8 DH T1e_Direct_s Pilocarpine center",
+      "Pass": true,
+      "Accepted": 18.58697747099669,
+      "AppendixCopy": 18.58697747099669
+    },
+    {
+      "Check": "8 VH EF_AccumulationOverClearance N_Control",
+      "Pass": true,
+      "Accepted": 8.0,
+      "AppendixCopy": 8.0
+    },
+    {
+      "Check": "8 VH EF_AccumulationOverClearance N_Pilocarpine",
+      "Pass": true,
+      "Accepted": 7.0,
+      "AppendixCopy": 7.0
+    },
+    {
+      "Check": "8 VH EF_AccumulationOverClearance RawP",
+      "Pass": true,
+      "Accepted": 0.1871017871017871,
+      "AppendixCopy": 0.1871017871017871
+    },
+    {
+      "Check": "8 VH EF_AccumulationOverClearance AdjustedP",
+      "Pass": true,
+      "Accepted": 1.0,
+      "AppendixCopy": 1.0
+    },
+    {
+      "Check": "8 VH EF_AccumulationOverClearance Effect",
+      "Pass": true,
+      "Accepted": 0.6336685263229873,
+      "AppendixCopy": 0.6336685263229873
+    },
+    {
+      "Check": "8 VH EF_AccumulationOverClearance CI95Low",
+      "Pass": true,
+      "Accepted": 0.3593775242104671,
+      "AppendixCopy": 0.3593775242104669
+    },
+    {
+      "Check": "8 VH EF_AccumulationOverClearance CI95High",
+      "Pass": true,
+      "Accepted": 1.1422796949191614,
+      "AppendixCopy": 1.1422796949191614
+    },
+    {
+      "Check": "8 VH EF_AccumulationOverClearance Control center",
+      "Pass": true,
+      "Accepted": 2.734446557477418,
+      "AppendixCopy": 2.7344465574774186
+    },
+    {
+      "Check": "8 VH EF_AccumulationOverClearance Pilocarpine center",
+      "Pass": true,
+      "Accepted": 1.7327327203856813,
+      "AppendixCopy": 1.7327327203856813
+    },
+    {
+      "Check": "8 VH T1e_Direct_s N_Control",
+      "Pass": true,
+      "Accepted": 8.0,
+      "AppendixCopy": 8.0
+    },
+    {
+      "Check": "8 VH T1e_Direct_s N_Pilocarpine",
+      "Pass": true,
+      "Accepted": 7.0,
+      "AppendixCopy": 7.0
+    },
+    {
+      "Check": "8 VH T1e_Direct_s RawP",
+      "Pass": true,
+      "Accepted": 0.192074592074592,
+      "AppendixCopy": 0.1920745920745919
+    },
+    {
+      "Check": "8 VH T1e_Direct_s AdjustedP",
+      "Pass": true,
+      "Accepted": 0.6096594195278405,
+      "AppendixCopy": 0.6096594195278405
+    },
+    {
+      "Check": "8 VH T1e_Direct_s Effect",
+      "Pass": true,
+      "Accepted": -3.440017821370681,
+      "AppendixCopy": -3.440017821370681
+    },
+    {
+      "Check": "8 VH T1e_Direct_s CI95Low",
+      "Pass": true,
+      "Accepted": -7.853737319389469,
+      "AppendixCopy": -7.853737319389468
+    },
+    {
+      "Check": "8 VH T1e_Direct_s CI95High",
+      "Pass": true,
+      "Accepted": 1.3892737779152289,
+      "AppendixCopy": 1.3892737779152289
+    },
+    {
+      "Check": "8 VH T1e_Direct_s Control center",
+      "Pass": true,
+      "Accepted": 21.57107999009432,
+      "AppendixCopy": 21.57107999009432
+    },
+    {
+      "Check": "8 VH T1e_Direct_s Pilocarpine center",
+      "Pass": true,
+      "Accepted": 18.13106216872364,
+      "AppendixCopy": 18.13106216872364
+    },
+    {
+      "Check": "15 DH EF_AccumulationOverClearance N_Control",
+      "Pass": true,
+      "Accepted": 5.0,
+      "AppendixCopy": 5.0
+    },
+    {
+      "Check": "15 DH EF_AccumulationOverClearance N_Pilocarpine",
+      "Pass": true,
+      "Accepted": 10.0,
+      "AppendixCopy": 10.0
+    },
+    {
+      "Check": "15 DH EF_AccumulationOverClearance RawP",
+      "Pass": true,
+      "Accepted": 0.0336330336330336,
+      "AppendixCopy": 0.0336330336330335
+    },
+    {
+      "Check": "15 DH EF_AccumulationOverClearance AdjustedP",
+      "Pass": true,
+      "Accepted": 0.4708624708624708,
+      "AppendixCopy": 0.4708624708624706
+    },
+    {
+      "Check": "15 DH EF_AccumulationOverClearance Effect",
+      "Pass": true,
+      "Accepted": 0.5075946590536802,
+      "AppendixCopy": 0.50759465905368
+    },
+    {
+      "Check": "15 DH EF_AccumulationOverClearance CI95Low",
+      "Pass": true,
+      "Accepted": 0.3476124252046921,
+      "AppendixCopy": 0.3476124252046921
+    },
+    {
+      "Check": "15 DH EF_AccumulationOverClearance CI95High",
+      "Pass": true,
+      "Accepted": 0.7717219813825608,
+      "AppendixCopy": 0.7717219813825607
+    },
+    {
+      "Check": "15 DH EF_AccumulationOverClearance Control center",
+      "Pass": true,
+      "Accepted": 6.894398433473344,
+      "AppendixCopy": 6.894398433473344
+    },
+    {
+      "Check": "15 DH EF_AccumulationOverClearance Pilocarpine center",
+      "Pass": true,
+      "Accepted": 3.499559822219129,
+      "AppendixCopy": 3.499559822219129
+    },
+    {
+      "Check": "15 DH T1e_Direct_s N_Control",
+      "Pass": true,
+      "Accepted": 5.0,
+      "AppendixCopy": 5.0
+    },
+    {
+      "Check": "15 DH T1e_Direct_s N_Pilocarpine",
+      "Pass": true,
+      "Accepted": 10.0,
+      "AppendixCopy": 10.0
+    },
+    {
+      "Check": "15 DH T1e_Direct_s RawP",
+      "Pass": true,
+      "Accepted": 0.2327672327672327,
+      "AppendixCopy": 0.2327672327672327
+    },
+    {
+      "Check": "15 DH T1e_Direct_s AdjustedP",
+      "Pass": true,
+      "Accepted": 0.6590362364907819,
+      "AppendixCopy": 0.6590362364907819
+    },
+    {
+      "Check": "15 DH T1e_Direct_s Effect",
+      "Pass": true,
+      "Accepted": -2.529206571192592,
+      "AppendixCopy": -2.529206571192592
+    },
+    {
+      "Check": "15 DH T1e_Direct_s CI95Low",
+      "Pass": true,
+      "Accepted": -6.227883123106028,
+      "AppendixCopy": -6.227883123106028
+    },
+    {
+      "Check": "15 DH T1e_Direct_s CI95High",
+      "Pass": true,
+      "Accepted": 2.241430079906522,
+      "AppendixCopy": 2.241430079906522
+    },
+    {
+      "Check": "15 DH T1e_Direct_s Control center",
+      "Pass": true,
+      "Accepted": 20.44701593804258,
+      "AppendixCopy": 20.44701593804258
+    },
+    {
+      "Check": "15 DH T1e_Direct_s Pilocarpine center",
+      "Pass": true,
+      "Accepted": 17.917809366849987,
+      "AppendixCopy": 17.917809366849987
+    },
+    {
+      "Check": "15 VH EF_AccumulationOverClearance N_Control",
+      "Pass": true,
+      "Accepted": 5.0,
+      "AppendixCopy": 5.0
+    },
+    {
+      "Check": "15 VH EF_AccumulationOverClearance N_Pilocarpine",
+      "Pass": true,
+      "Accepted": 10.0,
+      "AppendixCopy": 10.0
+    },
+    {
+      "Check": "15 VH EF_AccumulationOverClearance RawP",
+      "Pass": true,
+      "Accepted": 0.1535131535131535,
+      "AppendixCopy": 0.1535131535131535
+    },
+    {
+      "Check": "15 VH EF_AccumulationOverClearance AdjustedP",
+      "Pass": true,
+      "Accepted": 1.0,
+      "AppendixCopy": 1.0
+    },
+    {
+      "Check": "15 VH EF_AccumulationOverClearance Effect",
+      "Pass": true,
+      "Accepted": 0.5775416179665014,
+      "AppendixCopy": 0.5775416179665012
+    },
+    {
+      "Check": "15 VH EF_AccumulationOverClearance CI95Low",
+      "Pass": true,
+      "Accepted": 0.277402049276496,
+      "AppendixCopy": 0.2774020492764959
+    },
+    {
+      "Check": "15 VH EF_AccumulationOverClearance CI95High",
+      "Pass": true,
+      "Accepted": 1.0677244201479528,
+      "AppendixCopy": 1.0677244201479528
+    },
+    {
+      "Check": "15 VH EF_AccumulationOverClearance Control center",
+      "Pass": true,
+      "Accepted": 3.7905238157522065,
+      "AppendixCopy": 3.7905238157522065
+    },
+    {
+      "Check": "15 VH EF_AccumulationOverClearance Pilocarpine center",
+      "Pass": true,
+      "Accepted": 2.189185257490086,
+      "AppendixCopy": 2.189185257490086
+    },
+    {
+      "Check": "15 VH T1e_Direct_s N_Control",
+      "Pass": true,
+      "Accepted": 5.0,
+      "AppendixCopy": 5.0
+    },
+    {
+      "Check": "15 VH T1e_Direct_s N_Pilocarpine",
+      "Pass": true,
+      "Accepted": 10.0,
+      "AppendixCopy": 10.0
+    },
+    {
+      "Check": "15 VH T1e_Direct_s RawP",
+      "Pass": true,
+      "Accepted": 0.0219780219780219,
+      "AppendixCopy": 0.0219780219780219
+    },
+    {
+      "Check": "15 VH T1e_Direct_s AdjustedP",
+      "Pass": true,
+      "Accepted": 0.3464103464103464,
+      "AppendixCopy": 0.3464103464103464
+    },
+    {
+      "Check": "15 VH T1e_Direct_s Effect",
+      "Pass": true,
+      "Accepted": -5.159908943831315,
+      "AppendixCopy": -5.159908943831315
+    },
+    {
+      "Check": "15 VH T1e_Direct_s CI95Low",
+      "Pass": true,
+      "Accepted": -8.544615506360103,
+      "AppendixCopy": -8.544615506360103
+    },
+    {
+      "Check": "15 VH T1e_Direct_s CI95High",
+      "Pass": true,
+      "Accepted": -1.988925037475752,
+      "AppendixCopy": -1.988925037475752
+    },
+    {
+      "Check": "15 VH T1e_Direct_s Control center",
+      "Pass": true,
+      "Accepted": 23.563712984284837,
+      "AppendixCopy": 23.563712984284837
+    },
+    {
+      "Check": "15 VH T1e_Direct_s Pilocarpine center",
+      "Pass": true,
+      "Accepted": 18.40380404045352,
+      "AppendixCopy": 18.40380404045352
+    },
+    {
+      "Check": "3 DH Control EF_AccumulationOverClearance center",
+      "Pass": true,
+      "Accepted": 3.553880858959515,
+      "AppendixCopy": 3.553880858959515
+    },
+    {
+      "Check": "3 DH Control EF_AccumulationOverClearance n",
+      "Pass": true,
+      "Accepted": 7.0,
+      "AppendixCopy": 7.0
+    },
+    {
+      "Check": "3 DH Control PeakAmplitude center",
+      "Pass": true,
+      "Accepted": 2.263155802608254,
+      "AppendixCopy": 2.263155802608254
+    },
+    {
+      "Check": "3 DH Control PeakAmplitude n",
+      "Pass": true,
+      "Accepted": 7.0,
+      "AppendixCopy": 7.0
+    },
+    {
+      "Check": "3 DH Control PositiveExposure center",
+      "Pass": true,
+      "Accepted": 56.65698828885506,
+      "AppendixCopy": 56.65698828885506
+    },
+    {
+      "Check": "3 DH Control PositiveExposure n",
+      "Pass": true,
+      "Accepted": 7.0,
+      "AppendixCopy": 7.0
+    },
+    {
+      "Check": "3 DH Control PositiveExposurePerPeak_s center",
+      "Pass": true,
+      "Accepted": 24.616902886343247,
+      "AppendixCopy": 24.616902886343247
+    },
+    {
+      "Check": "3 DH Control PositiveExposurePerPeak_s n",
+      "Pass": true,
+      "Accepted": 7.0,
+      "AppendixCopy": 7.0
+    },
+    {
+      "Check": "3 DH Control T1e_Direct_s center",
+      "Pass": true,
+      "Accepted": 19.78902195496291,
+      "AppendixCopy": 19.78902195496291
+    },
+    {
+      "Check": "3 DH Control T1e_Direct_s n",
+      "Pass": true,
+      "Accepted": 7.0,
+      "AppendixCopy": 7.0
+    },
+    {
+      "Check": "3 VH Control EF_AccumulationOverClearance center",
+      "Pass": true,
+      "Accepted": 8.416251573418936,
+      "AppendixCopy": 8.416251573418936
+    },
+    {
+      "Check": "3 VH Control EF_AccumulationOverClearance n",
+      "Pass": true,
+      "Accepted": 7.0,
+      "AppendixCopy": 7.0
+    },
+    {
+      "Check": "3 VH Control PeakAmplitude center",
+      "Pass": true,
+      "Accepted": 4.305684082278024,
+      "AppendixCopy": 4.305684082278024
+    },
+    {
+      "Check": "3 VH Control PeakAmplitude n",
+      "Pass": true,
+      "Accepted": 7.0,
+      "AppendixCopy": 7.0
+    },
+    {
+      "Check": "3 VH Control PositiveExposure center",
+      "Pass": true,
+      "Accepted": 119.72212498753656,
+      "AppendixCopy": 119.72212498753656
+    },
+    {
+      "Check": "3 VH Control PositiveExposure n",
+      "Pass": true,
+      "Accepted": 7.0,
+      "AppendixCopy": 7.0
+    },
+    {
+      "Check": "3 VH Control PositiveExposurePerPeak_s center",
+      "Pass": true,
+      "Accepted": 28.273345941432297,
+      "AppendixCopy": 28.273345941432297
+    },
+    {
+      "Check": "3 VH Control PositiveExposurePerPeak_s n",
+      "Pass": true,
+      "Accepted": 7.0,
+      "AppendixCopy": 7.0
+    },
+    {
+      "Check": "3 VH Control T1e_Direct_s center",
+      "Pass": true,
+      "Accepted": 26.192423476435465,
+      "AppendixCopy": 26.192423476435465
+    },
+    {
+      "Check": "3 VH Control T1e_Direct_s n",
+      "Pass": true,
+      "Accepted": 7.0,
+      "AppendixCopy": 7.0
+    },
+    {
+      "Check": "8 DH Control EF_AccumulationOverClearance center",
+      "Pass": true,
+      "Accepted": 2.7052328404973194,
+      "AppendixCopy": 2.7052328404973194
+    },
+    {
+      "Check": "8 DH Control EF_AccumulationOverClearance n",
+      "Pass": true,
+      "Accepted": 8.0,
+      "AppendixCopy": 8.0
+    },
+    {
+      "Check": "8 DH Control PeakAmplitude center",
+      "Pass": true,
+      "Accepted": 2.2705199364386583,
+      "AppendixCopy": 2.2705199364386583
+    },
+    {
+      "Check": "8 DH Control PeakAmplitude n",
+      "Pass": true,
+      "Accepted": 8.0,
+      "AppendixCopy": 8.0
+    },
+    {
+      "Check": "8 DH Control PositiveExposure center",
+      "Pass": true,
+      "Accepted": 63.82684396907147,
+      "AppendixCopy": 63.82684396907147
+    },
+    {
+      "Check": "8 DH Control PositiveExposure n",
+      "Pass": true,
+      "Accepted": 7.0,
+      "AppendixCopy": 7.0
+    },
+    {
+      "Check": "8 DH Control PositiveExposurePerPeak_s center",
+      "Pass": true,
+      "Accepted": 24.233400056402267,
+      "AppendixCopy": 24.233400056402267
+    },
+    {
+      "Check": "8 DH Control PositiveExposurePerPeak_s n",
+      "Pass": true,
+      "Accepted": 7.0,
+      "AppendixCopy": 7.0
+    },
+    {
+      "Check": "8 DH Control T1e_Direct_s center",
+      "Pass": true,
+      "Accepted": 22.77210427190495,
+      "AppendixCopy": 22.77210427190495
+    },
+    {
+      "Check": "8 DH Control T1e_Direct_s n",
+      "Pass": true,
+      "Accepted": 8.0,
+      "AppendixCopy": 8.0
+    },
+    {
+      "Check": "8 VH Control EF_AccumulationOverClearance center",
+      "Pass": true,
+      "Accepted": 2.734446557477418,
+      "AppendixCopy": 2.7344465574774186
+    },
+    {
+      "Check": "8 VH Control EF_AccumulationOverClearance n",
+      "Pass": true,
+      "Accepted": 8.0,
+      "AppendixCopy": 8.0
+    },
+    {
+      "Check": "8 VH Control PeakAmplitude center",
+      "Pass": true,
+      "Accepted": 2.8977432969873655,
+      "AppendixCopy": 2.8977432969873655
+    },
+    {
+      "Check": "8 VH Control PeakAmplitude n",
+      "Pass": true,
+      "Accepted": 8.0,
+      "AppendixCopy": 8.0
+    },
+    {
+      "Check": "8 VH Control PositiveExposure center",
+      "Pass": true,
+      "Accepted": 80.83243383876439,
+      "AppendixCopy": 80.83243383876439
+    },
+    {
+      "Check": "8 VH Control PositiveExposure n",
+      "Pass": true,
+      "Accepted": 8.0,
+      "AppendixCopy": 8.0
+    },
+    {
+      "Check": "8 VH Control PositiveExposurePerPeak_s center",
+      "Pass": true,
+      "Accepted": 27.499242028544288,
+      "AppendixCopy": 27.499242028544288
+    },
+    {
+      "Check": "8 VH Control PositiveExposurePerPeak_s n",
+      "Pass": true,
+      "Accepted": 8.0,
+      "AppendixCopy": 8.0
+    },
+    {
+      "Check": "8 VH Control T1e_Direct_s center",
+      "Pass": true,
+      "Accepted": 21.57107999009432,
+      "AppendixCopy": 21.57107999009432
+    },
+    {
+      "Check": "8 VH Control T1e_Direct_s n",
+      "Pass": true,
+      "Accepted": 8.0,
+      "AppendixCopy": 8.0
+    },
+    {
+      "Check": "15 DH Control EF_AccumulationOverClearance center",
+      "Pass": true,
+      "Accepted": 6.894398433473344,
+      "AppendixCopy": 6.894398433473344
+    },
+    {
+      "Check": "15 DH Control EF_AccumulationOverClearance n",
+      "Pass": true,
+      "Accepted": 5.0,
+      "AppendixCopy": 5.0
+    },
+    {
+      "Check": "15 DH Control PeakAmplitude center",
+      "Pass": true,
+      "Accepted": 4.127692728802555,
+      "AppendixCopy": 4.127692728802555
+    },
+    {
+      "Check": "15 DH Control PeakAmplitude n",
+      "Pass": true,
+      "Accepted": 5.0,
+      "AppendixCopy": 5.0
+    },
+    {
+      "Check": "15 DH Control PositiveExposure center",
+      "Pass": true,
+      "Accepted": 89.65617939571902,
+      "AppendixCopy": 89.65617939571902
+    },
+    {
+      "Check": "15 DH Control PositiveExposure n",
+      "Pass": true,
+      "Accepted": 5.0,
+      "AppendixCopy": 5.0
+    },
+    {
+      "Check": "15 DH Control PositiveExposurePerPeak_s center",
+      "Pass": true,
+      "Accepted": 20.588323566512265,
+      "AppendixCopy": 20.588323566512265
+    },
+    {
+      "Check": "15 DH Control PositiveExposurePerPeak_s n",
+      "Pass": true,
+      "Accepted": 5.0,
+      "AppendixCopy": 5.0
+    },
+    {
+      "Check": "15 DH Control T1e_Direct_s center",
+      "Pass": true,
+      "Accepted": 20.44701593804258,
+      "AppendixCopy": 20.44701593804258
+    },
+    {
+      "Check": "15 DH Control T1e_Direct_s n",
+      "Pass": true,
+      "Accepted": 5.0,
+      "AppendixCopy": 5.0
+    },
+    {
+      "Check": "15 VH Control EF_AccumulationOverClearance center",
+      "Pass": true,
+      "Accepted": 3.7905238157522065,
+      "AppendixCopy": 3.7905238157522065
+    },
+    {
+      "Check": "15 VH Control EF_AccumulationOverClearance n",
+      "Pass": true,
+      "Accepted": 5.0,
+      "AppendixCopy": 5.0
+    },
+    {
+      "Check": "15 VH Control PeakAmplitude center",
+      "Pass": true,
+      "Accepted": 3.362913939103069,
+      "AppendixCopy": 3.362913939103069
+    },
+    {
+      "Check": "15 VH Control PeakAmplitude n",
+      "Pass": true,
+      "Accepted": 5.0,
+      "AppendixCopy": 5.0
+    },
+    {
+      "Check": "15 VH Control PositiveExposure center",
+      "Pass": true,
+      "Accepted": 105.38293282729414,
+      "AppendixCopy": 105.38293282729414
+    },
+    {
+      "Check": "15 VH Control PositiveExposure n",
+      "Pass": true,
+      "Accepted": 5.0,
+      "AppendixCopy": 5.0
+    },
+    {
+      "Check": "15 VH Control PositiveExposurePerPeak_s center",
+      "Pass": true,
+      "Accepted": 34.61367936273359,
+      "AppendixCopy": 34.61367936273359
+    },
+    {
+      "Check": "15 VH Control PositiveExposurePerPeak_s n",
+      "Pass": true,
+      "Accepted": 5.0,
+      "AppendixCopy": 5.0
+    },
+    {
+      "Check": "15 VH Control T1e_Direct_s center",
+      "Pass": true,
+      "Accepted": 23.563712984284837,
+      "AppendixCopy": 23.563712984284837
+    },
+    {
+      "Check": "15 VH Control T1e_Direct_s n",
+      "Pass": true,
+      "Accepted": 5.0,
+      "AppendixCopy": 5.0
+    },
+    {
+      "Check": "3 DH Epileptic EF_AccumulationOverClearance center",
+      "Pass": true,
+      "Accepted": 3.2071060086913223,
+      "AppendixCopy": 3.2071060086913223
+    },
+    {
+      "Check": "3 DH Epileptic EF_AccumulationOverClearance n",
+      "Pass": true,
+      "Accepted": 5.0,
+      "AppendixCopy": 5.0
+    },
+    {
+      "Check": "3 DH Epileptic PeakAmplitude center",
+      "Pass": true,
+      "Accepted": 2.7684944296784795,
+      "AppendixCopy": 2.7684944296784795
+    },
+    {
+      "Check": "3 DH Epileptic PeakAmplitude n",
+      "Pass": true,
+      "Accepted": 5.0,
+      "AppendixCopy": 5.0
+    },
+    {
+      "Check": "3 DH Epileptic PositiveExposure center",
+      "Pass": true,
+      "Accepted": 56.52280935913617,
+      "AppendixCopy": 56.52280935913617
+    },
+    {
+      "Check": "3 DH Epileptic PositiveExposure n",
+      "Pass": true,
+      "Accepted": 5.0,
+      "AppendixCopy": 5.0
+    },
+    {
+      "Check": "3 DH Epileptic PositiveExposurePerPeak_s center",
+      "Pass": true,
+      "Accepted": 20.013779460321743,
+      "AppendixCopy": 20.013779460321743
+    },
+    {
+      "Check": "3 DH Epileptic PositiveExposurePerPeak_s n",
+      "Pass": true,
+      "Accepted": 5.0,
+      "AppendixCopy": 5.0
+    },
+    {
+      "Check": "3 DH Epileptic T1e_Direct_s center",
+      "Pass": true,
+      "Accepted": 15.210803711332726,
+      "AppendixCopy": 15.210803711332726
+    },
+    {
+      "Check": "3 DH Epileptic T1e_Direct_s n",
+      "Pass": true,
+      "Accepted": 5.0,
+      "AppendixCopy": 5.0
+    },
+    {
+      "Check": "3 VH Epileptic EF_AccumulationOverClearance center",
+      "Pass": true,
+      "Accepted": 3.2708671776435168,
+      "AppendixCopy": 3.2708671776435168
+    },
+    {
+      "Check": "3 VH Epileptic EF_AccumulationOverClearance n",
+      "Pass": true,
+      "Accepted": 6.0,
+      "AppendixCopy": 6.0
+    },
+    {
+      "Check": "3 VH Epileptic PeakAmplitude center",
+      "Pass": true,
+      "Accepted": 3.250636116793858,
+      "AppendixCopy": 3.250636116793858
+    },
+    {
+      "Check": "3 VH Epileptic PeakAmplitude n",
+      "Pass": true,
+      "Accepted": 6.0,
+      "AppendixCopy": 6.0
+    },
+    {
+      "Check": "3 VH Epileptic PositiveExposure center",
+      "Pass": true,
+      "Accepted": 81.30354686251135,
+      "AppendixCopy": 81.30354686251135
+    },
+    {
+      "Check": "3 VH Epileptic PositiveExposure n",
+      "Pass": true,
+      "Accepted": 5.0,
+      "AppendixCopy": 5.0
+    },
+    {
+      "Check": "3 VH Epileptic PositiveExposurePerPeak_s center",
+      "Pass": true,
+      "Accepted": 26.139904980724843,
+      "AppendixCopy": 26.139904980724843
+    },
+    {
+      "Check": "3 VH Epileptic PositiveExposurePerPeak_s n",
+      "Pass": true,
+      "Accepted": 5.0,
+      "AppendixCopy": 5.0
+    },
+    {
+      "Check": "3 VH Epileptic T1e_Direct_s center",
+      "Pass": true,
+      "Accepted": 21.830065403017738,
+      "AppendixCopy": 21.830065403017738
+    },
+    {
+      "Check": "3 VH Epileptic T1e_Direct_s n",
+      "Pass": true,
+      "Accepted": 6.0,
+      "AppendixCopy": 6.0
+    },
+    {
+      "Check": "8 DH Epileptic EF_AccumulationOverClearance center",
+      "Pass": true,
+      "Accepted": 2.56989047588945,
+      "AppendixCopy": 2.56989047588945
+    },
+    {
+      "Check": "8 DH Epileptic EF_AccumulationOverClearance n",
+      "Pass": true,
+      "Accepted": 8.0,
+      "AppendixCopy": 8.0
+    },
+    {
+      "Check": "8 DH Epileptic PeakAmplitude center",
+      "Pass": true,
+      "Accepted": 2.2055683913559614,
+      "AppendixCopy": 2.2055683913559614
+    },
+    {
+      "Check": "8 DH Epileptic PeakAmplitude n",
+      "Pass": true,
+      "Accepted": 8.0,
+      "AppendixCopy": 8.0
+    },
+    {
+      "Check": "8 DH Epileptic PositiveExposure center",
+      "Pass": true,
+      "Accepted": 62.79626724402953,
+      "AppendixCopy": 62.79626724402953
+    },
+    {
+      "Check": "8 DH Epileptic PositiveExposure n",
+      "Pass": true,
+      "Accepted": 8.0,
+      "AppendixCopy": 8.0
+    },
+    {
+      "Check": "8 DH Epileptic PositiveExposurePerPeak_s center",
+      "Pass": true,
+      "Accepted": 33.350325530208735,
+      "AppendixCopy": 33.350325530208735
+    },
+    {
+      "Check": "8 DH Epileptic PositiveExposurePerPeak_s n",
+      "Pass": true,
+      "Accepted": 8.0,
+      "AppendixCopy": 8.0
+    },
+    {
+      "Check": "8 DH Epileptic T1e_Direct_s center",
+      "Pass": true,
+      "Accepted": 18.58697747099669,
+      "AppendixCopy": 18.58697747099669
+    },
+    {
+      "Check": "8 DH Epileptic T1e_Direct_s n",
+      "Pass": true,
+      "Accepted": 8.0,
+      "AppendixCopy": 8.0
+    },
+    {
+      "Check": "8 VH Epileptic EF_AccumulationOverClearance center",
+      "Pass": true,
+      "Accepted": 1.7327327203856813,
+      "AppendixCopy": 1.7327327203856813
+    },
+    {
+      "Check": "8 VH Epileptic EF_AccumulationOverClearance n",
+      "Pass": true,
+      "Accepted": 7.0,
+      "AppendixCopy": 7.0
+    },
+    {
+      "Check": "8 VH Epileptic PeakAmplitude center",
+      "Pass": true,
+      "Accepted": 1.6726540429466514,
+      "AppendixCopy": 1.6726540429466514
+    },
+    {
+      "Check": "8 VH Epileptic PeakAmplitude n",
+      "Pass": true,
+      "Accepted": 7.0,
+      "AppendixCopy": 7.0
+    },
+    {
+      "Check": "8 VH Epileptic PositiveExposure center",
+      "Pass": true,
+      "Accepted": 66.16303509504833,
+      "AppendixCopy": 66.16303509504833
+    },
+    {
+      "Check": "8 VH Epileptic PositiveExposure n",
+      "Pass": true,
+      "Accepted": 6.0,
+      "AppendixCopy": 6.0
+    },
+    {
+      "Check": "8 VH Epileptic PositiveExposurePerPeak_s center",
+      "Pass": true,
+      "Accepted": 36.164795898832885,
+      "AppendixCopy": 36.164795898832885
+    },
+    {
+      "Check": "8 VH Epileptic PositiveExposurePerPeak_s n",
+      "Pass": true,
+      "Accepted": 6.0,
+      "AppendixCopy": 6.0
+    },
+    {
+      "Check": "8 VH Epileptic T1e_Direct_s center",
+      "Pass": true,
+      "Accepted": 18.13106216872364,
+      "AppendixCopy": 18.13106216872364
+    },
+    {
+      "Check": "8 VH Epileptic T1e_Direct_s n",
+      "Pass": true,
+      "Accepted": 7.0,
+      "AppendixCopy": 7.0
+    },
+    {
+      "Check": "15 DH Epileptic EF_AccumulationOverClearance center",
+      "Pass": true,
+      "Accepted": 3.499559822219129,
+      "AppendixCopy": 3.499559822219129
+    },
+    {
+      "Check": "15 DH Epileptic EF_AccumulationOverClearance n",
+      "Pass": true,
+      "Accepted": 10.0,
+      "AppendixCopy": 10.0
+    },
+    {
+      "Check": "15 DH Epileptic PeakAmplitude center",
+      "Pass": true,
+      "Accepted": 2.2719445401253777,
+      "AppendixCopy": 2.2719445401253777
+    },
+    {
+      "Check": "15 DH Epileptic PeakAmplitude n",
+      "Pass": true,
+      "Accepted": 10.0,
+      "AppendixCopy": 10.0
+    },
+    {
+      "Check": "15 DH Epileptic PositiveExposure center",
+      "Pass": true,
+      "Accepted": 53.5775263721124,
+      "AppendixCopy": 53.5775263721124
+    },
+    {
+      "Check": "15 DH Epileptic PositiveExposure n",
+      "Pass": true,
+      "Accepted": 10.0,
+      "AppendixCopy": 10.0
+    },
+    {
+      "Check": "15 DH Epileptic PositiveExposurePerPeak_s center",
+      "Pass": true,
+      "Accepted": 27.418535688755277,
+      "AppendixCopy": 27.418535688755277
+    },
+    {
+      "Check": "15 DH Epileptic PositiveExposurePerPeak_s n",
+      "Pass": true,
+      "Accepted": 10.0,
+      "AppendixCopy": 10.0
+    },
+    {
+      "Check": "15 DH Epileptic T1e_Direct_s center",
+      "Pass": true,
+      "Accepted": 17.917809366849987,
+      "AppendixCopy": 17.917809366849987
+    },
+    {
+      "Check": "15 DH Epileptic T1e_Direct_s n",
+      "Pass": true,
+      "Accepted": 10.0,
+      "AppendixCopy": 10.0
+    },
+    {
+      "Check": "15 VH Epileptic EF_AccumulationOverClearance center",
+      "Pass": true,
+      "Accepted": 2.189185257490086,
+      "AppendixCopy": 2.189185257490086
+    },
+    {
+      "Check": "15 VH Epileptic EF_AccumulationOverClearance n",
+      "Pass": true,
+      "Accepted": 10.0,
+      "AppendixCopy": 10.0
+    },
+    {
+      "Check": "15 VH Epileptic PeakAmplitude center",
+      "Pass": true,
+      "Accepted": 1.6641954831405126,
+      "AppendixCopy": 1.6641954831405126
+    },
+    {
+      "Check": "15 VH Epileptic PeakAmplitude n",
+      "Pass": true,
+      "Accepted": 10.0,
+      "AppendixCopy": 10.0
+    },
+    {
+      "Check": "15 VH Epileptic PositiveExposure center",
+      "Pass": true,
+      "Accepted": 51.9244286753688,
+      "AppendixCopy": 51.9244286753688
+    },
+    {
+      "Check": "15 VH Epileptic PositiveExposure n",
+      "Pass": true,
+      "Accepted": 10.0,
+      "AppendixCopy": 10.0
+    },
+    {
+      "Check": "15 VH Epileptic PositiveExposurePerPeak_s center",
+      "Pass": true,
+      "Accepted": 36.01945350971713,
+      "AppendixCopy": 36.01945350971713
+    },
+    {
+      "Check": "15 VH Epileptic PositiveExposurePerPeak_s n",
+      "Pass": true,
+      "Accepted": 10.0,
+      "AppendixCopy": 10.0
+    },
+    {
+      "Check": "15 VH Epileptic T1e_Direct_s center",
+      "Pass": true,
+      "Accepted": 18.40380404045352,
+      "AppendixCopy": 18.40380404045352
+    },
+    {
+      "Check": "15 VH Epileptic T1e_Direct_s n",
+      "Pass": true,
+      "Accepted": 10.0,
+      "AppendixCopy": 10.0
+    },
+    {
+      "Check": "Mixed Control NAnimals",
+      "Pass": true,
+      "Accepted": 7.0,
+      "AppendixCopy": 7.0
+    },
+    {
+      "Check": "Mixed Control AbsSlopeMean",
+      "Pass": true,
+      "Accepted": 0.4225106236153785,
+      "AppendixCopy": 0.4225106236153785
+    },
+    {
+      "Check": "Mixed Control CI95Low",
+      "Pass": true,
+      "Accepted": 0.1610201815455169,
+      "AppendixCopy": 0.1610201815455168
+    },
+    {
+      "Check": "Mixed Control CI95High",
+      "Pass": true,
+      "Accepted": 0.7305441844144169,
+      "AppendixCopy": 0.7305441844144169
+    },
+    {
+      "Check": "Mixed Epileptic NAnimals",
+      "Pass": true,
+      "Accepted": 6.0,
+      "AppendixCopy": 6.0
+    },
+    {
+      "Check": "Mixed Epileptic AbsSlopeMean",
+      "Pass": true,
+      "Accepted": 0.643388262901643,
+      "AppendixCopy": 0.6433882629016429
+    },
+    {
+      "Check": "Mixed Epileptic CI95Low",
+      "Pass": true,
+      "Accepted": 0.4019976945804235,
+      "AppendixCopy": 0.4019976945804235
+    },
+    {
+      "Check": "Mixed Epileptic CI95High",
+      "Pass": true,
+      "Accepted": 0.9105499618148112,
+      "AppendixCopy": 0.9105499618148112
+    },
+    {
+      "Check": "Equal100 Control NAnimals",
+      "Pass": true,
+      "Accepted": 7.0,
+      "AppendixCopy": 7.0
+    },
+    {
+      "Check": "Equal100 Control AbsSlopeMean",
+      "Pass": true,
+      "Accepted": 0.9626442030124406,
+      "AppendixCopy": 0.9626442030124404
+    },
+    {
+      "Check": "Equal100 Control CI95Low",
+      "Pass": true,
+      "Accepted": 0.616999136406222,
+      "AppendixCopy": 0.616999136406222
+    },
+    {
+      "Check": "Equal100 Control CI95High",
+      "Pass": true,
+      "Accepted": 1.3515877799963716,
+      "AppendixCopy": 1.3515877799963716
+    },
+    {
+      "Check": "Equal100 Epileptic NAnimals",
+      "Pass": true,
+      "Accepted": 6.0,
+      "AppendixCopy": 6.0
+    },
+    {
+      "Check": "Equal100 Epileptic AbsSlopeMean",
+      "Pass": true,
+      "Accepted": 0.4570211743082796,
+      "AppendixCopy": 0.4570211743082796
+    },
+    {
+      "Check": "Equal100 Epileptic CI95Low",
+      "Pass": true,
+      "Accepted": 0.259925136989893,
+      "AppendixCopy": 0.259925136989893
+    },
+    {
+      "Check": "Equal100 Epileptic CI95High",
+      "Pass": true,
+      "Accepted": 0.6417390691289064,
+      "AppendixCopy": 0.6417390691289064
+    },
+    {
+      "Check": "Vulnerability Difference",
+      "Pass": true,
+      "Accepted": -0.1704998866898048,
+      "AppendixCopy": -0.1704998866898048
+    },
+    {
+      "Check": "Vulnerability CI95Low",
+      "Pass": true,
+      "Accepted": -0.4885343326963883,
+      "AppendixCopy": -0.4885343326963883
+    },
+    {
+      "Check": "Vulnerability CI95High",
+      "Pass": true,
+      "Accepted": 0.089199991377253,
+      "AppendixCopy": 0.0891999913772529
+    },
+    {
+      "Check": "Vulnerability ConditionalEmpiricalBootstrapCI95Low",
+      "Pass": true,
+      "Accepted": -0.4885343326963883,
+      "AppendixCopy": -0.4885343326963883
+    },
+    {
+      "Check": "Vulnerability ConditionalEmpiricalBootstrapCI95High",
+      "Pass": true,
+      "Accepted": 0.089199991377253,
+      "AppendixCopy": 0.0891999913772529
+    },
+    {
+      "Check": "Vulnerability N_Control",
+      "Pass": true,
+      "Accepted": 4.0,
+      "AppendixCopy": 4.0
+    },
+    {
+      "Check": "Vulnerability N_Epileptic",
+      "Pass": true,
+      "Accepted": 2.0,
+      "AppendixCopy": 2.0
+    },
+    {
+      "Check": "Vulnerability BootstrapValidDraws",
+      "Pass": true,
+      "Accepted": 16781.0,
+      "AppendixCopy": 16781.0
+    },
+    {
+      "Check": "Vulnerability BootstrapRequestedDraws",
+      "Pass": true,
+      "Accepted": 20000.0,
+      "AppendixCopy": 20000.0
+    },
+    {
+      "Check": "Vulnerability BootstrapValidFraction",
+      "Pass": true,
+      "Accepted": 0.83905,
+      "AppendixCopy": 0.8390499999999999
+    },
+    {
+      "Check": "Vulnerability display PilocarpineMinusControl",
+      "Pass": true,
+      "Accepted": -0.1704998866898048,
+      "AppendixCopy": -0.1704998866898048
+    },
+    {
+      "Check": "Vulnerability display ConditionalCI95Low",
+      "Pass": true,
+      "Accepted": -0.4885343326963883,
+      "AppendixCopy": -0.4885343326963883
+    },
+    {
+      "Check": "Vulnerability display ConditionalCI95High",
+      "Pass": true,
+      "Accepted": 0.089199991377253,
+      "AppendixCopy": 0.0891999913772529
+    },
+    {
+      "Check": "Vulnerability display N_Control",
+      "Pass": true,
+      "Accepted": 4.0,
+      "AppendixCopy": 4.0
+    },
+    {
+      "Check": "Vulnerability display N_Pilocarpine",
+      "Pass": true,
+      "Accepted": 2.0,
+      "AppendixCopy": 2.0
+    },
+    {
+      "Check": "Vulnerability display BootstrapValidDraws",
+      "Pass": true,
+      "Accepted": 16781.0,
+      "AppendixCopy": 16781.0
+    },
+    {
+      "Check": "Vulnerability display BootstrapRequestedDraws",
+      "Pass": true,
+      "Accepted": 20000.0,
+      "AppendixCopy": 20000.0
+    },
+    {
+      "Check": "Vulnerability display BootstrapValidFraction",
+      "Pass": true,
+      "Accepted": 0.83905,
+      "AppendixCopy": 0.8390499999999999
+    },
+    {
+      "Check": "Protocol residual eligible coverage",
+      "Pass": true,
+      "Accepted": 170.0,
+      "AppendixCopy": 170.0
+    },
+    {
+      "Check": "Protocol residual potential coverage",
+      "Pass": true,
+      "Accepted": 352.0,
+      "AppendixCopy": 352.0
+    },
+    {
+      "Check": "Equal100 vulnerability eligible coverage",
+      "Pass": true,
+      "Accepted": 33.0,
+      "AppendixCopy": 33.0
+    },
+    {
+      "Check": "Equal100 vulnerability potential coverage",
+      "Pass": true,
+      "Accepted": 88.0,
+      "AppendixCopy": 88.0
+    },
+    {
+      "Check": "Train-extension recovery residual difference eligible coverage",
+      "Pass": true,
+      "Accepted": 41.0,
+      "AppendixCopy": 41.0
+    },
+    {
+      "Check": "Train-extension recovery residual difference potential coverage",
+      "Pass": true,
+      "Accepted": 88.0,
+      "AppendixCopy": 88.0
+    }
+  ],
+  "Sources": [
+    {
+      "Path": "releases/PIPELINE2_R9_NUMERICAL_RELEASE_20261018/statistics/protocol/contrasts.csv",
+      "SHA256": "7d2c9ffd41625de29fe2aa1468449c38ebcfeb39d90c423a4fe64cd6b8335f47"
+    },
+    {
+      "Path": "releases/PIPELINE2_R9_NUMERICAL_RELEASE_20261018/statistics/protocol/group_summaries.csv",
+      "SHA256": "e9172cdfb52c540fc60638cbe480ed67738b17b970baa4f7d11398fa1f2ba129"
+    },
+    {
+      "Path": "appendix_b_delivery/tables/essential_sustained_results.csv",
+      "SHA256": "b6f47c773209ffd9d5445f2c509736d1350179e269d7097c5110807b0e091c6d"
+    },
+    {
+      "Path": "appendix_b_delivery/tables/selected_group_claims.csv",
+      "SHA256": "556e2677331cc2cda8c50011ff2944d5b3e817cb471d7cf60dc1193c3bd347ad"
+    },
+    {
+      "Path": "releases/PIPELINE2_R9_NUMERICAL_RELEASE_20261018/statistics/challenge/group_summaries.csv",
+      "SHA256": "cb7d2b6de9b73d60f9149fe95e8423b905c17d6c36539e57853e4eadc60ba7c7"
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_protocol_family_r9a_20261018T202122Z/equal100/population_inference/group_summaries.csv",
+      "SHA256": "43ffdfa9ba9d126dfcc7050acc4c0ff2e107a1d94a90c88335657e84bedcce8c"
+    },
+    {
+      "Path": "appendix_b_delivery/tables/challenge_example.csv",
+      "SHA256": "e719731e5dca4508aa137d439eebd99d4c2cbc2c1ec6999b1f72cf2784cbc4a0"
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_protocol_family_r9a_20261018T202122Z/reference/protocol_reference_group_contrasts.csv",
+      "SHA256": "d8c51769abbeb23064449d918c9315edfe91909d3f3fbf861dd8401f7b84ae78"
+    },
+    {
+      "Path": "appendix_b_delivery/tables/reference_example_condition_contrast.csv",
+      "SHA256": "9531bce417ec2caf901b5e5b3448ef582e67cc89e36c329306e494c8a604be5b"
+    },
+    {
+      "Path": "appendix_b_delivery/tables/reference_example.csv",
+      "SHA256": "730f6d496bf0fb1837ccd53e973633e29d760af9d495877a5c1fc2829c5b5101"
+    },
+    {
+      "Path": "releases/PIPELINE2_R9_NUMERICAL_RELEASE_20261018/reference/matched/reference_actual_sample_sizes.csv",
+      "SHA256": "90db553abde1469b7bbf33b403945ed8f7f8d2ccf8d31301ccbd257c90ce76c3"
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_protocol_family_r9a_20261018T202122Z/reference/protocol_reference_actual_sample_sizes.csv",
+      "SHA256": "1606b9676ca2b988c6bdb04f8b3a7694962c3dc1fcb5c0193eef5450a5bdc1b9"
+    },
+    {
+      "Path": "appendix_b_delivery/tables/reference_availability.csv",
+      "SHA256": "0af829de736691211fe05ba75f21e821553c2b10ebcf6ee1e2549177de8f0f36"
+    }
+  ]
+}

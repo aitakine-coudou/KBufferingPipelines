@@ -1,0 +1,1219 @@
+{
+  "InputDatabase": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/05_corrected_database",
+  "PhysicalCalibrationCertified": false,
+  "Domains": [
+    "VoltagePXP",
+    "HistoricalAppliedK"
+  ],
+  "SourceInputs": [
+    {
+      "Path": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/05_corrected_database/animal_protocol_metrics.csv",
+      "SHA256": "982730da2f41514a01311f320dc7af261c531ce76b6679376760a2025f5e5cac"
+    },
+    {
+      "Path": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/05_corrected_database/animal_challenge_fits.csv",
+      "SHA256": "b49570677c0225dd08a0e10ff1fc00a80cda87f947a8bcb8ab3682652aeb29dc"
+    },
+    {
+      "Path": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/05_corrected_database/protocol_inference/group_summaries.csv",
+      "SHA256": "e9172cdfb52c540fc60638cbe480ed67738b17b970baa4f7d11398fa1f2ba129"
+    },
+    {
+      "Path": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/05_corrected_database/protocol_inference/technical_repeatability.csv",
+      "SHA256": "1e60b8d841d051256a0c7d41e57300d7e4a67fd77d8083da3ffa3aec96745de9"
+    },
+    {
+      "Path": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/05_corrected_database/protocol_inference/contrasts.csv",
+      "SHA256": "7d2c9ffd41625de29fe2aa1468449c38ebcfeb39d90c423a4fe64cd6b8335f47"
+    },
+    {
+      "Path": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/05_corrected_database/challenge_inference/group_summaries.csv",
+      "SHA256": "cb7d2b6de9b73d60f9149fe95e8423b905c17d6c36539e57853e4eadc60ba7c7"
+    }
+  ],
+  "ExpectedAnimalCounts": {
+    "HistoricalAppliedK": 45,
+    "VoltagePXP": 45
+  },
+  "AnimalsWithAnyEligibleMetric": {
+    "HistoricalAppliedK": 44,
+    "VoltagePXP": 45
+  },
+  "ExpectedAnimalRegionCounts": {
+    "HistoricalAppliedK": 88,
+    "VoltagePXP": 88
+  },
+  "AnimalRegionsWithAnyEligibleMetric": {
+    "HistoricalAppliedK": 86,
+    "VoltagePXP": 88
+  },
+  "Metrics": [
+    "AUC_NegativePositive_Ratio_Fixed",
+    "AccumulationRate_25_75",
+    "BuskilaAccumulationRate_10_90",
+    "BuskilaClearanceRate_90_10",
+    "ClearanceRate_75_25",
+    "DecayTime_75_25_s",
+    "EBF_AccumulationDominance",
+    "EF_AccumulationOverClearance",
+    "LogEF_AccumulationOverClearance",
+    "NegativeExposureMagnitude",
+    "PeakAmplitude",
+    "PeakOverTau_ClearanceRate",
+    "PositiveExposure",
+    "PositiveExposurePerPeak_s",
+    "ReturnDelayFromPeak_s",
+    "RiseTime_25_75_s",
+    "T1e_Direct_s",
+    "T50_Direct_s",
+    "TauDecay_s",
+    "TimeToPeakFromStim_s",
+    "UndershootMagnitude",
+    "UndershootPerPeak",
+    "UndershootPresence"
+  ],
+  "NMetricSlots": 16192,
+  "NEligibleMetricSlots": 15183,
+  "PrimaryEF": [
+    {
+      "Domain": "HistoricalAppliedK",
+      "ZT": 3,
+      "Condition": "Control",
+      "Region": "DH",
+      "NAnimals": 7,
+      "GeometricMean": 3.553880858959515,
+      "CenterCI95Low": 2.260068564628302,
+      "CenterCI95High": 5.648439788768442,
+      "InferenceScaleSD": 0.6792341361855617
+    },
+    {
+      "Domain": "HistoricalAppliedK",
+      "ZT": 3,
+      "Condition": "Control",
+      "Region": "VH",
+      "NAnimals": 7,
+      "GeometricMean": 8.416251573418936,
+      "CenterCI95Low": 5.7774638324222085,
+      "CenterCI95High": 13.354326214287225,
+      "InferenceScaleSD": 0.612387563499016
+    },
+    {
+      "Domain": "HistoricalAppliedK",
+      "ZT": 8,
+      "Condition": "Control",
+      "Region": "DH",
+      "NAnimals": 8,
+      "GeometricMean": 2.7052328404973194,
+      "CenterCI95Low": 1.9280946873438427,
+      "CenterCI95High": 3.953896429934899,
+      "InferenceScaleSD": 0.5607602066152295
+    },
+    {
+      "Domain": "HistoricalAppliedK",
+      "ZT": 8,
+      "Condition": "Control",
+      "Region": "VH",
+      "NAnimals": 8,
+      "GeometricMean": 2.734446557477418,
+      "CenterCI95Low": 1.6681505565546748,
+      "CenterCI95High": 4.461821100612735,
+      "InferenceScaleSD": 0.756916928326243
+    },
+    {
+      "Domain": "HistoricalAppliedK",
+      "ZT": 15,
+      "Condition": "Control",
+      "Region": "DH",
+      "NAnimals": 5,
+      "GeometricMean": 6.894398433473344,
+      "CenterCI95Low": 5.704017998857715,
+      "CenterCI95High": 8.287572241929361,
+      "InferenceScaleSD": 0.2436610517003024
+    },
+    {
+      "Domain": "HistoricalAppliedK",
+      "ZT": 15,
+      "Condition": "Control",
+      "Region": "VH",
+      "NAnimals": 5,
+      "GeometricMean": 3.7905238157522065,
+      "CenterCI95Low": 2.3233727452943445,
+      "CenterCI95High": 6.9022605011034965,
+      "InferenceScaleSD": 0.722600658513524
+    },
+    {
+      "Domain": "HistoricalAppliedK",
+      "ZT": 3,
+      "Condition": "Epileptic",
+      "Region": "DH",
+      "NAnimals": 5,
+      "GeometricMean": 3.2071060086913223,
+      "CenterCI95Low": 2.262084929913295,
+      "CenterCI95High": 5.129713757426806,
+      "InferenceScaleSD": 0.5234095986974816
+    },
+    {
+      "Domain": "HistoricalAppliedK",
+      "ZT": 3,
+      "Condition": "Epileptic",
+      "Region": "VH",
+      "NAnimals": 6,
+      "GeometricMean": 3.2708671776435168,
+      "CenterCI95Low": 2.3226228958193853,
+      "CenterCI95High": 4.95444489889412,
+      "InferenceScaleSD": 0.5262105354138084
+    },
+    {
+      "Domain": "HistoricalAppliedK",
+      "ZT": 8,
+      "Condition": "Epileptic",
+      "Region": "DH",
+      "NAnimals": 8,
+      "GeometricMean": 2.56989047588945,
+      "CenterCI95Low": 2.0460286514842783,
+      "CenterCI95High": 3.2470480545541176,
+      "InferenceScaleSD": 0.3593161372881388
+    },
+    {
+      "Domain": "HistoricalAppliedK",
+      "ZT": 8,
+      "Condition": "Epileptic",
+      "Region": "VH",
+      "NAnimals": 7,
+      "GeometricMean": 1.7327327203856813,
+      "CenterCI95Low": 1.2722211537550936,
+      "CenterCI95High": 2.329271542145754,
+      "InferenceScaleSD": 0.4455163404812115
+    },
+    {
+      "Domain": "HistoricalAppliedK",
+      "ZT": 15,
+      "Condition": "Epileptic",
+      "Region": "DH",
+      "NAnimals": 10,
+      "GeometricMean": 3.499559822219129,
+      "CenterCI95Low": 2.540872378786648,
+      "CenterCI95High": 5.065368000854457,
+      "InferenceScaleSD": 0.5930278851423211
+    },
+    {
+      "Domain": "HistoricalAppliedK",
+      "ZT": 15,
+      "Condition": "Epileptic",
+      "Region": "VH",
+      "NAnimals": 10,
+      "GeometricMean": 2.189185257490086,
+      "CenterCI95Low": 1.502084697229079,
+      "CenterCI95High": 3.1105172182356844,
+      "InferenceScaleSD": 0.6175150817869822
+    },
+    {
+      "Domain": "VoltagePXP",
+      "ZT": 3,
+      "Condition": "Control",
+      "Region": "DH",
+      "NAnimals": 7,
+      "GeometricMean": 4.136584460500058,
+      "CenterCI95Low": 3.0471158534337857,
+      "CenterCI95High": 5.642565115050249,
+      "InferenceScaleSD": 0.4525170651880453
+    },
+    {
+      "Domain": "VoltagePXP",
+      "ZT": 3,
+      "Condition": "Control",
+      "Region": "VH",
+      "NAnimals": 7,
+      "GeometricMean": 8.759046154904302,
+      "CenterCI95Low": 5.481154642638286,
+      "CenterCI95High": 14.92711970183221,
+      "InferenceScaleSD": 0.7388215835852324
+    },
+    {
+      "Domain": "VoltagePXP",
+      "ZT": 8,
+      "Condition": "Control",
+      "Region": "DH",
+      "NAnimals": 8,
+      "GeometricMean": 2.9516309028247556,
+      "CenterCI95Low": 2.1052400237290496,
+      "CenterCI95High": 4.2518465905435825,
+      "InferenceScaleSD": 0.5433137334125828
+    },
+    {
+      "Domain": "VoltagePXP",
+      "ZT": 8,
+      "Condition": "Control",
+      "Region": "VH",
+      "NAnimals": 8,
+      "GeometricMean": 2.999563599575105,
+      "CenterCI95Low": 2.166709238254575,
+      "CenterCI95High": 4.062316978304537,
+      "InferenceScaleSD": 0.4864987396360925
+    },
+    {
+      "Domain": "VoltagePXP",
+      "ZT": 15,
+      "Condition": "Control",
+      "Region": "DH",
+      "NAnimals": 6,
+      "GeometricMean": 7.607344712095912,
+      "CenterCI95Low": 5.8907722512929395,
+      "CenterCI95High": 9.87329388844116,
+      "InferenceScaleSD": 0.3562829640390672
+    },
+    {
+      "Domain": "VoltagePXP",
+      "ZT": 15,
+      "Condition": "Control",
+      "Region": "VH",
+      "NAnimals": 6,
+      "GeometricMean": 4.204782078089537,
+      "CenterCI95Low": 2.7605146446782074,
+      "CenterCI95High": 7.198598990839401,
+      "InferenceScaleSD": 0.6624440111392487
+    },
+    {
+      "Domain": "VoltagePXP",
+      "ZT": 3,
+      "Condition": "Epileptic",
+      "Region": "DH",
+      "NAnimals": 5,
+      "GeometricMean": 3.5551785385302255,
+      "CenterCI95Low": 2.6719594219958847,
+      "CenterCI95High": 5.572473948209744,
+      "InferenceScaleSD": 0.4957159193756306
+    },
+    {
+      "Domain": "VoltagePXP",
+      "ZT": 3,
+      "Condition": "Epileptic",
+      "Region": "VH",
+      "NAnimals": 6,
+      "GeometricMean": 3.703766843931836,
+      "CenterCI95Low": 2.623513586075934,
+      "CenterCI95High": 5.535891031931563,
+      "InferenceScaleSD": 0.5097263003061064
+    },
+    {
+      "Domain": "VoltagePXP",
+      "ZT": 8,
+      "Condition": "Epileptic",
+      "Region": "DH",
+      "NAnimals": 8,
+      "GeometricMean": 2.59962348203962,
+      "CenterCI95Low": 2.0666716238381824,
+      "CenterCI95High": 3.33474137214009,
+      "InferenceScaleSD": 0.3716158570741877
+    },
+    {
+      "Domain": "VoltagePXP",
+      "ZT": 8,
+      "Condition": "Epileptic",
+      "Region": "VH",
+      "NAnimals": 7,
+      "GeometricMean": 1.8754448235175072,
+      "CenterCI95Low": 1.3528794058446207,
+      "CenterCI95High": 2.484300400097966,
+      "InferenceScaleSD": 0.4490177393798146
+    },
+    {
+      "Domain": "VoltagePXP",
+      "ZT": 15,
+      "Condition": "Epileptic",
+      "Region": "DH",
+      "NAnimals": 10,
+      "GeometricMean": 3.6169468070970368,
+      "CenterCI95Low": 2.6700687212374428,
+      "CenterCI95High": 5.167571103181837,
+      "InferenceScaleSD": 0.5677570852132445
+    },
+    {
+      "Domain": "VoltagePXP",
+      "ZT": 15,
+      "Condition": "Epileptic",
+      "Region": "VH",
+      "NAnimals": 9,
+      "GeometricMean": 2.2235668741150576,
+      "CenterCI95Low": 1.525164584430833,
+      "CenterCI95High": 3.183493641980629,
+      "InferenceScaleSD": 0.5994149954458544
+    }
+  ],
+  "PrimaryEFContrasts": [
+    {
+      "Domain": "HistoricalAppliedK",
+      "ZT": 3.0,
+      "Contrast": "Epileptic-Control within DH",
+      "InferenceScale": "LOG_EF",
+      "Estimate": -0.102671230514528,
+      "CI95Low": -0.7052715661985288,
+      "CI95High": 0.5359384301372517,
+      "Ratio": 0.902423614062932,
+      "RatioCI95Low": 0.4939744092871302,
+      "RatioCI95High": 1.7090513152108822,
+      "N_A": 5,
+      "N_B": 7,
+      "CellN_JSON": "{\"Epileptic@ZT3\": 5, \"Control@ZT3\": 7}",
+      "PValue": 0.7878787878787878,
+      "AdjustedP": 1.0,
+      "FamilySizeDeclared": 15.0
+    },
+    {
+      "Domain": "HistoricalAppliedK",
+      "ZT": 3.0,
+      "Contrast": "Epileptic-Control within VH",
+      "InferenceScale": "LOG_EF",
+      "Estimate": -0.9451094061355464,
+      "CI95Low": -1.51225778613063,
+      "CI95High": -0.3795930855851291,
+      "Ratio": 0.3886370492980394,
+      "RatioCI95Low": 0.2204117731066644,
+      "RatioCI95High": 0.6841397389018792,
+      "N_A": 6,
+      "N_B": 7,
+      "CellN_JSON": "{\"Epileptic@ZT3\": 6, \"Control@ZT3\": 7}",
+      "PValue": 0.0151515151515151,
+      "AdjustedP": 0.2272727272727273,
+      "FamilySizeDeclared": 15.0
+    },
+    {
+      "Domain": "HistoricalAppliedK",
+      "ZT": 3.0,
+      "Contrast": "VH-DH within Control",
+      "InferenceScale": "LOG_EF",
+      "Estimate": 0.8621243417408916,
+      "CI95Low": 0.2485046153705682,
+      "CI95High": 1.51890242483325,
+      "Ratio": 2.3681861906544035,
+      "RatioCI95Low": 1.2821067397533663,
+      "RatioCI95High": 4.567209587317993,
+      "N_A": 7,
+      "N_B": 0,
+      "CellN_JSON": "{\"Control@ZT3\": 7}",
+      "PValue": 0.0625,
+      "AdjustedP": 0.8125,
+      "FamilySizeDeclared": 15.0
+    },
+    {
+      "Domain": "HistoricalAppliedK",
+      "ZT": 3.0,
+      "Contrast": "VH-DH within Epileptic",
+      "InferenceScale": "LOG_EF",
+      "Estimate": 0.0987233305631688,
+      "CI95Low": -0.6192685800907693,
+      "CI95High": 0.8826294189983775,
+      "Ratio": 1.1037608804095789,
+      "RatioCI95Low": 0.538338044794915,
+      "RatioCI95High": 2.4172473135105923,
+      "N_A": 5,
+      "N_B": 0,
+      "CellN_JSON": "{\"Epileptic@ZT3\": 5}",
+      "PValue": 0.8125,
+      "AdjustedP": 1.0,
+      "FamilySizeDeclared": 15.0
+    },
+    {
+      "Domain": "HistoricalAppliedK",
+      "ZT": 3.0,
+      "Contrast": "Condition x Region difference-in-differences",
+      "InferenceScale": "LOG_EF",
+      "Estimate": -0.7634010111777227,
+      "CI95Low": -1.7562504938086063,
+      "CI95High": 0.2104441816662293,
+      "Ratio": 0.4660785899205735,
+      "RatioCI95Low": 0.1726911579899663,
+      "RatioCI95High": 1.2342261588517345,
+      "N_A": 5,
+      "N_B": 7,
+      "CellN_JSON": "{\"Epileptic@ZT3\": 5, \"Control@ZT3\": 7}",
+      "PValue": 0.1856060606060606,
+      "AdjustedP": 1.0,
+      "FamilySizeDeclared": 15.0
+    },
+    {
+      "Domain": "HistoricalAppliedK",
+      "ZT": 8.0,
+      "Contrast": "Epileptic-Control within DH",
+      "InferenceScale": "LOG_EF",
+      "Estimate": -0.0513247047982284,
+      "CI95Low": -0.4885439131620537,
+      "CI95High": 0.3675052501120282,
+      "Ratio": 0.9499701605784926,
+      "RatioCI95Low": 0.6135190811707301,
+      "RatioCI95High": 1.444127380340177,
+      "N_A": 8,
+      "N_B": 8,
+      "CellN_JSON": "{\"Epileptic@ZT8\": 8, \"Control@ZT8\": 8}",
+      "PValue": 0.831080031080031,
+      "AdjustedP": 1.0,
+      "FamilySizeDeclared": 15.0
+    },
+    {
+      "Domain": "HistoricalAppliedK",
+      "ZT": 8.0,
+      "Contrast": "Epileptic-Control within VH",
+      "InferenceScale": "LOG_EF",
+      "Estimate": -0.4562292904112781,
+      "CI95Low": -1.0233818435651942,
+      "CI95High": 0.133025997988432,
+      "Ratio": 0.6336685263229873,
+      "RatioCI95Low": 0.3593775242104671,
+      "RatioCI95High": 1.1422796949191614,
+      "N_A": 7,
+      "N_B": 8,
+      "CellN_JSON": "{\"Epileptic@ZT8\": 7, \"Control@ZT8\": 8}",
+      "PValue": 0.1871017871017871,
+      "AdjustedP": 1.0,
+      "FamilySizeDeclared": 15.0
+    },
+    {
+      "Domain": "HistoricalAppliedK",
+      "ZT": 8.0,
+      "Contrast": "VH-DH within Control",
+      "InferenceScale": "LOG_EF",
+      "Estimate": 0.0107410734013407,
+      "CI95Low": -0.4433451443960889,
+      "CI95High": 0.5213774545280242,
+      "Ratio": 1.0107989658201575,
+      "RatioCI95Low": 0.6418856256245804,
+      "RatioCI95High": 1.6843461627577898,
+      "N_A": 8,
+      "N_B": 0,
+      "CellN_JSON": "{\"Control@ZT8\": 8}",
+      "PValue": 0.953125,
+      "AdjustedP": 1.0,
+      "FamilySizeDeclared": 15.0
+    },
+    {
+      "Domain": "HistoricalAppliedK",
+      "ZT": 8.0,
+      "Contrast": "VH-DH within Epileptic",
+      "InferenceScale": "LOG_EF",
+      "Estimate": -0.4079089847790668,
+      "CI95Low": -0.9000821228072178,
+      "CI95High": 0.0611970301671816,
+      "Ratio": 0.6650394047763236,
+      "RatioCI95Low": 0.4065362724697586,
+      "RatioCI95High": 1.063108357970649,
+      "N_A": 7,
+      "N_B": 0,
+      "CellN_JSON": "{\"Epileptic@ZT8\": 7}",
+      "PValue": 0.171875,
+      "AdjustedP": 1.0,
+      "FamilySizeDeclared": 15.0
+    },
+    {
+      "Domain": "HistoricalAppliedK",
+      "ZT": 8.0,
+      "Contrast": "Condition x Region difference-in-differences",
+      "InferenceScale": "LOG_EF",
+      "Estimate": -0.4186500581804075,
+      "CI95Low": -1.1208511581766851,
+      "CI95High": 0.2502350510626561,
+      "Ratio": 0.6579343937463505,
+      "RatioCI95Low": 0.3260021970644341,
+      "RatioCI95High": 1.284327263699752,
+      "N_A": 7,
+      "N_B": 8,
+      "CellN_JSON": "{\"Epileptic@ZT8\": 7, \"Control@ZT8\": 8}",
+      "PValue": 0.2888888888888888,
+      "AdjustedP": 1.0,
+      "FamilySizeDeclared": 15.0
+    },
+    {
+      "Domain": "HistoricalAppliedK",
+      "ZT": 15.0,
+      "Contrast": "Epileptic-Control within DH",
+      "InferenceScale": "LOG_EF",
+      "Estimate": -0.6780720651561256,
+      "CI95Low": -1.0566671405315686,
+      "CI95High": -0.2591309215617261,
+      "Ratio": 0.5075946590536802,
+      "RatioCI95Low": 0.3476124252046921,
+      "RatioCI95High": 0.7717219813825608,
+      "N_A": 10,
+      "N_B": 5,
+      "CellN_JSON": "{\"Epileptic@ZT15\": 10, \"Control@ZT15\": 5}",
+      "PValue": 0.0336330336330336,
+      "AdjustedP": 0.4708624708624708,
+      "FamilySizeDeclared": 15.0
+    },
+    {
+      "Domain": "HistoricalAppliedK",
+      "ZT": 15.0,
+      "Contrast": "Epileptic-Control within VH",
+      "InferenceScale": "LOG_EF",
+      "Estimate": -0.5489747734399397,
+      "CI95Low": -1.2822873836863855,
+      "CI95High": 0.0655296736722811,
+      "Ratio": 0.5775416179665014,
+      "RatioCI95Low": 0.277402049276496,
+      "RatioCI95High": 1.0677244201479528,
+      "N_A": 10,
+      "N_B": 5,
+      "CellN_JSON": "{\"Epileptic@ZT15\": 10, \"Control@ZT15\": 5}",
+      "PValue": 0.1535131535131535,
+      "AdjustedP": 1.0,
+      "FamilySizeDeclared": 15.0
+    },
+    {
+      "Domain": "HistoricalAppliedK",
+      "ZT": 15.0,
+      "Contrast": "VH-DH within Control",
+      "InferenceScale": "LOG_EF",
+      "Estimate": -0.5982050411569313,
+      "CI95Low": -1.0771712304134016,
+      "CI95High": 0.0401531351853973,
+      "Ratio": 0.5497976150244873,
+      "RatioCI95Low": 0.3405575231327595,
+      "RatioCI95High": 1.0409701711475874,
+      "N_A": 5,
+      "N_B": 0,
+      "CellN_JSON": "{\"Control@ZT15\": 5}",
+      "PValue": 0.1875,
+      "AdjustedP": 1.0,
+      "FamilySizeDeclared": 15.0
+    },
+    {
+      "Domain": "HistoricalAppliedK",
+      "ZT": 15.0,
+      "Contrast": "VH-DH within Epileptic",
+      "InferenceScale": "LOG_EF",
+      "Estimate": -0.4691077494407453,
+      "CI95Low": -1.0308434308668606,
+      "CI95High": 0.0003973117781423,
+      "Ratio": 0.6255601757657303,
+      "RatioCI95Low": 0.3567059768262515,
+      "RatioCI95High": 1.000397390716921,
+      "N_A": 10,
+      "N_B": 0,
+      "CellN_JSON": "{\"Epileptic@ZT15\": 10}",
+      "PValue": 0.12890625,
+      "AdjustedP": 1.0,
+      "FamilySizeDeclared": 15.0
+    },
+    {
+      "Domain": "HistoricalAppliedK",
+      "ZT": 15.0,
+      "Contrast": "Condition x Region difference-in-differences",
+      "InferenceScale": "LOG_EF",
+      "Estimate": 0.129097291716186,
+      "CI95Low": -0.6764341644198975,
+      "CI95High": 0.8272564017291565,
+      "Ratio": 1.1378008173750784,
+      "RatioCI95Low": 0.5084267299582055,
+      "RatioCI95High": 2.2870354183308836,
+      "N_A": 10,
+      "N_B": 5,
+      "CellN_JSON": "{\"Epileptic@ZT15\": 10, \"Control@ZT15\": 5}",
+      "PValue": 0.7882117882117882,
+      "AdjustedP": 1.0,
+      "FamilySizeDeclared": 15.0
+    },
+    {
+      "Domain": "VoltagePXP",
+      "ZT": 3.0,
+      "Contrast": "Epileptic-Control within DH",
+      "InferenceScale": "LOG_EF",
+      "Estimate": -0.1514651539855935,
+      "CI95Low": -0.6109976659659653,
+      "CI95High": 0.3716566942792728,
+      "Ratio": 0.8594478300826116,
+      "RatioCI95Low": 0.5428090567236582,
+      "RatioCI95High": 1.4501350561671678,
+      "N_A": 5,
+      "N_B": 7,
+      "CellN_JSON": "{\"Epileptic@ZT3\": 5, \"Control@ZT3\": 7}",
+      "PValue": 0.5896464646464646,
+      "AdjustedP": 1.0,
+      "FamilySizeDeclared": 15.0
+    },
+    {
+      "Domain": "VoltagePXP",
+      "ZT": 3.0,
+      "Contrast": "Epileptic-Control within VH",
+      "InferenceScale": "LOG_EF",
+      "Estimate": -0.8607366448932483,
+      "CI95Low": -1.508882927063372,
+      "CI95High": -0.2428197434826756,
+      "Ratio": 0.4228504769161479,
+      "RatioCI95Low": 0.2211568883999976,
+      "RatioCI95High": 0.7844128965654679,
+      "N_A": 6,
+      "N_B": 7,
+      "CellN_JSON": "{\"Epileptic@ZT3\": 6, \"Control@ZT3\": 7}",
+      "PValue": 0.0367132867132867,
+      "AdjustedP": 0.513986013986014,
+      "FamilySizeDeclared": 15.0
+    },
+    {
+      "Domain": "VoltagePXP",
+      "ZT": 3.0,
+      "Contrast": "VH-DH within Control",
+      "InferenceScale": "LOG_EF",
+      "Estimate": 0.7502165748047844,
+      "CI95Low": 0.247811670884327,
+      "CI95High": 1.3837988925854567,
+      "Ratio": 2.117458555130154,
+      "RatioCI95Low": 1.2812186187021122,
+      "RatioCI95High": 3.990030570235011,
+      "N_A": 7,
+      "N_B": 0,
+      "CellN_JSON": "{\"Control@ZT3\": 7}",
+      "PValue": 0.046875,
+      "AdjustedP": 0.609375,
+      "FamilySizeDeclared": 15.0
+    },
+    {
+      "Domain": "VoltagePXP",
+      "ZT": 3.0,
+      "Contrast": "VH-DH within Epileptic",
+      "InferenceScale": "LOG_EF",
+      "Estimate": 0.0745764341884875,
+      "CI95Low": -0.5165798429214993,
+      "CI95High": 0.7681789717156761,
+      "Ratio": 1.0774276926864137,
+      "RatioCI95Low": 0.5965573827926818,
+      "RatioCI95High": 2.1558368372244687,
+      "N_A": 5,
+      "N_B": 0,
+      "CellN_JSON": "{\"Epileptic@ZT3\": 5}",
+      "PValue": 0.8125,
+      "AdjustedP": 1.0,
+      "FamilySizeDeclared": 15.0
+    },
+    {
+      "Domain": "VoltagePXP",
+      "ZT": 3.0,
+      "Contrast": "Condition x Region difference-in-differences",
+      "InferenceScale": "LOG_EF",
+      "Estimate": -0.6756401406162968,
+      "CI95Low": -1.5286444563080657,
+      "CI95High": 0.1583855949632941,
+      "Ratio": 0.5088305932014747,
+      "RatioCI95Low": 0.2168293899058417,
+      "RatioCI95High": 1.1716178775712511,
+      "N_A": 5,
+      "N_B": 7,
+      "CellN_JSON": "{\"Epileptic@ZT3\": 5, \"Control@ZT3\": 7}",
+      "PValue": 0.2032828282828283,
+      "AdjustedP": 1.0,
+      "FamilySizeDeclared": 15.0
+    },
+    {
+      "Domain": "VoltagePXP",
+      "ZT": 8.0,
+      "Contrast": "Epileptic-Control within DH",
+      "InferenceScale": "LOG_EF",
+      "Estimate": -0.1269912460618724,
+      "CI95Low": -0.5541050199964107,
+      "CI95High": 0.2908404645684593,
+      "Ratio": 0.8807413825189798,
+      "RatioCI95Low": 0.5745862743722692,
+      "RatioCI95High": 1.337551180123023,
+      "N_A": 8,
+      "N_B": 8,
+      "CellN_JSON": "{\"Epileptic@ZT8\": 8, \"Control@ZT8\": 8}",
+      "PValue": 0.595027195027195,
+      "AdjustedP": 1.0,
+      "FamilySizeDeclared": 15.0
+    },
+    {
+      "Domain": "VoltagePXP",
+      "ZT": 8.0,
+      "Contrast": "Epileptic-Control within VH",
+      "InferenceScale": "LOG_EF",
+      "Estimate": -0.4696209407835487,
+      "CI95Low": -0.9050852051698824,
+      "CI95High": -0.0357101246185027,
+      "Ratio": 0.6252392260604738,
+      "RatioCI95Low": 0.4045074175114034,
+      "RatioCI95High": 0.9649199594883908,
+      "N_A": 7,
+      "N_B": 8,
+      "CellN_JSON": "{\"Epileptic@ZT8\": 7, \"Control@ZT8\": 8}",
+      "PValue": 0.0767676767676767,
+      "AdjustedP": 0.9110889110889112,
+      "FamilySizeDeclared": 15.0
+    },
+    {
+      "Domain": "VoltagePXP",
+      "ZT": 8.0,
+      "Contrast": "VH-DH within Control",
+      "InferenceScale": "LOG_EF",
+      "Estimate": 0.016108945275973,
+      "CI95Low": -0.4424554426110911,
+      "CI95High": 0.5378963861023524,
+      "Ratio": 1.0162393938566223,
+      "RatioCI95Low": 0.642456966535289,
+      "RatioCI95High": 1.7124008404695834,
+      "N_A": 8,
+      "N_B": 0,
+      "CellN_JSON": "{\"Control@ZT8\": 8}",
+      "PValue": 0.953125,
+      "AdjustedP": 1.0,
+      "FamilySizeDeclared": 15.0
+    },
+    {
+      "Domain": "VoltagePXP",
+      "ZT": 8.0,
+      "Contrast": "VH-DH within Epileptic",
+      "InferenceScale": "LOG_EF",
+      "Estimate": -0.3416463211269929,
+      "CI95Low": -0.8511753757609629,
+      "CI95High": 0.132004373501617,
+      "Ratio": 0.7105994842951824,
+      "RatioCI95Low": 0.4269128539208147,
+      "RatioCI95High": 1.141113309917228,
+      "N_A": 7,
+      "N_B": 0,
+      "CellN_JSON": "{\"Epileptic@ZT8\": 7}",
+      "PValue": 0.265625,
+      "AdjustedP": 1.0,
+      "FamilySizeDeclared": 15.0
+    },
+    {
+      "Domain": "VoltagePXP",
+      "ZT": 8.0,
+      "Contrast": "Condition x Region difference-in-differences",
+      "InferenceScale": "LOG_EF",
+      "Estimate": -0.357755266402966,
+      "CI95Low": -1.0735970348897073,
+      "CI95High": 0.307990592008858,
+      "Ratio": 0.6992441826117974,
+      "RatioCI95Low": 0.3417769201911182,
+      "RatioCI95High": 1.3606881875345171,
+      "N_A": 7,
+      "N_B": 8,
+      "CellN_JSON": "{\"Epileptic@ZT8\": 7, \"Control@ZT8\": 8}",
+      "PValue": 0.3642579642579642,
+      "AdjustedP": 1.0,
+      "FamilySizeDeclared": 15.0
+    },
+    {
+      "Domain": "VoltagePXP",
+      "ZT": 15.0,
+      "Contrast": "Epileptic-Control within DH",
+      "InferenceScale": "LOG_EF",
+      "Estimate": -0.7434839436034415,
+      "CI95Low": -1.1529810178074376,
+      "CI95High": -0.3097379958534863,
+      "Ratio": 0.4754545697588779,
+      "RatioCI95Low": 0.3156942750252245,
+      "RatioCI95High": 0.7336391475444298,
+      "N_A": 10,
+      "N_B": 6,
+      "CellN_JSON": "{\"Epileptic@ZT15\": 10, \"Control@ZT15\": 6}",
+      "PValue": 0.0143606393606393,
+      "AdjustedP": 0.2154095904095904,
+      "FamilySizeDeclared": 15.0
+    },
+    {
+      "Domain": "VoltagePXP",
+      "ZT": 15.0,
+      "Contrast": "Epileptic-Control within VH",
+      "InferenceScale": "LOG_EF",
+      "Estimate": -0.6371098610342398,
+      "CI95Low": -1.273108004436571,
+      "CI95High": -0.0749269977932166,
+      "Ratio": 0.5288185767585238,
+      "RatioCI95Low": 0.2799601508212752,
+      "RatioCI95High": 0.927811216122566,
+      "N_A": 9,
+      "N_B": 6,
+      "CellN_JSON": "{\"Epileptic@ZT15\": 9, \"Control@ZT15\": 6}",
+      "PValue": 0.0759240759240759,
+      "AdjustedP": 0.9110889110889112,
+      "FamilySizeDeclared": 15.0
+    },
+    {
+      "Domain": "VoltagePXP",
+      "ZT": 15.0,
+      "Contrast": "VH-DH within Control",
+      "InferenceScale": "LOG_EF",
+      "Estimate": -0.5928917224969618,
+      "CI95Low": -1.1366799581666616,
+      "CI95High": 0.0413299599162998,
+      "Ratio": 0.552726639480896,
+      "RatioCI95Low": 0.320882598931133,
+      "RatioCI95High": 1.042195931700327,
+      "N_A": 6,
+      "N_B": 0,
+      "CellN_JSON": "{\"Control@ZT15\": 6}",
+      "PValue": 0.15625,
+      "AdjustedP": 1.0,
+      "FamilySizeDeclared": 15.0
+    },
+    {
+      "Domain": "VoltagePXP",
+      "ZT": 15.0,
+      "Contrast": "VH-DH within Epileptic",
+      "InferenceScale": "LOG_EF",
+      "Estimate": -0.5575545142581898,
+      "CI95Low": -1.1458876919169585,
+      "CI95High": -0.0869209294235404,
+      "Ratio": 0.5726076568927115,
+      "RatioCI95Low": 0.3179415583334591,
+      "RatioCI95High": 0.916749580685211,
+      "N_A": 9,
+      "N_B": 0,
+      "CellN_JSON": "{\"Epileptic@ZT15\": 9}",
+      "PValue": 0.08203125,
+      "AdjustedP": 0.9110889110889112,
+      "FamilySizeDeclared": 15.0
+    },
+    {
+      "Domain": "VoltagePXP",
+      "ZT": 15.0,
+      "Contrast": "Condition x Region difference-in-differences",
+      "InferenceScale": "LOG_EF",
+      "Estimate": 0.0353372082387719,
+      "CI95Low": -0.8111886823867619,
+      "CI95High": 0.782516954396284,
+      "Ratio": 1.0359689871841298,
+      "RatioCI95Low": 0.4443295854351421,
+      "RatioCI95High": 2.1869698473863775,
+      "N_A": 9,
+      "N_B": 6,
+      "CellN_JSON": "{\"Epileptic@ZT15\": 9, \"Control@ZT15\": 6}",
+      "PValue": 0.9436563436563437,
+      "AdjustedP": 1.0,
+      "FamilySizeDeclared": 15.0
+    }
+  ],
+  "ChallengeFitCounts": [
+    {
+      "Domain": "HistoricalAppliedK",
+      "Model": "AccumulationClearance_10_90",
+      "FitStatus": "ESTIMATED",
+      "N": 82
+    },
+    {
+      "Domain": "HistoricalAppliedK",
+      "Model": "AccumulationClearance_10_90",
+      "FitStatus": "NOT_ESTIMABLE_FEWER_THAN_3_PROTOCOLS",
+      "N": 4
+    },
+    {
+      "Domain": "HistoricalAppliedK",
+      "Model": "AccumulationClearance_10_90",
+      "FitStatus": "NOT_ESTIMABLE_SOURCE_SCALE_UNKNOWN",
+      "N": 2
+    },
+    {
+      "Domain": "HistoricalAppliedK",
+      "Model": "BuskilaClearanceAmplitude_90_10",
+      "FitStatus": "ESTIMATED",
+      "N": 82
+    },
+    {
+      "Domain": "HistoricalAppliedK",
+      "Model": "BuskilaClearanceAmplitude_90_10",
+      "FitStatus": "NOT_ESTIMABLE_FEWER_THAN_3_PROTOCOLS",
+      "N": 4
+    },
+    {
+      "Domain": "HistoricalAppliedK",
+      "Model": "BuskilaClearanceAmplitude_90_10",
+      "FitStatus": "NOT_ESTIMABLE_SOURCE_SCALE_UNKNOWN",
+      "N": 2
+    },
+    {
+      "Domain": "HistoricalAppliedK",
+      "Model": "ClearanceAmplitude",
+      "FitStatus": "ESTIMATED",
+      "N": 85
+    },
+    {
+      "Domain": "HistoricalAppliedK",
+      "Model": "ClearanceAmplitude",
+      "FitStatus": "NOT_ESTIMABLE_FEWER_THAN_3_PROTOCOLS",
+      "N": 1
+    },
+    {
+      "Domain": "HistoricalAppliedK",
+      "Model": "ClearanceAmplitude",
+      "FitStatus": "NOT_ESTIMABLE_SOURCE_SCALE_UNKNOWN",
+      "N": 2
+    },
+    {
+      "Domain": "HistoricalAppliedK",
+      "Model": "ClearanceRise",
+      "FitStatus": "ESTIMATED",
+      "N": 85
+    },
+    {
+      "Domain": "HistoricalAppliedK",
+      "Model": "ClearanceRise",
+      "FitStatus": "NOT_ESTIMABLE_FEWER_THAN_3_PROTOCOLS",
+      "N": 1
+    },
+    {
+      "Domain": "HistoricalAppliedK",
+      "Model": "ClearanceRise",
+      "FitStatus": "NOT_ESTIMABLE_SOURCE_SCALE_UNKNOWN",
+      "N": 2
+    },
+    {
+      "Domain": "HistoricalAppliedK",
+      "Model": "Robustness",
+      "FitStatus": "ESTIMATED",
+      "N": 85
+    },
+    {
+      "Domain": "HistoricalAppliedK",
+      "Model": "Robustness",
+      "FitStatus": "NOT_ESTIMABLE_FEWER_THAN_3_PROTOCOLS",
+      "N": 1
+    },
+    {
+      "Domain": "HistoricalAppliedK",
+      "Model": "Robustness",
+      "FitStatus": "NOT_ESTIMABLE_SOURCE_SCALE_UNKNOWN",
+      "N": 2
+    },
+    {
+      "Domain": "HistoricalAppliedK",
+      "Model": "WallraffRecoveryAmplitude",
+      "FitStatus": "ESTIMATED",
+      "N": 85
+    },
+    {
+      "Domain": "HistoricalAppliedK",
+      "Model": "WallraffRecoveryAmplitude",
+      "FitStatus": "NOT_ESTIMABLE_FEWER_THAN_3_PROTOCOLS",
+      "N": 1
+    },
+    {
+      "Domain": "HistoricalAppliedK",
+      "Model": "WallraffRecoveryAmplitude",
+      "FitStatus": "NOT_ESTIMABLE_SOURCE_SCALE_UNKNOWN",
+      "N": 2
+    },
+    {
+      "Domain": "VoltagePXP",
+      "Model": "AccumulationClearance_10_90",
+      "FitStatus": "ESTIMATED",
+      "N": 83
+    },
+    {
+      "Domain": "VoltagePXP",
+      "Model": "AccumulationClearance_10_90",
+      "FitStatus": "NOT_ESTIMABLE_FEWER_THAN_3_PROTOCOLS",
+      "N": 5
+    },
+    {
+      "Domain": "VoltagePXP",
+      "Model": "BuskilaClearanceAmplitude_90_10",
+      "FitStatus": "ESTIMATED",
+      "N": 83
+    },
+    {
+      "Domain": "VoltagePXP",
+      "Model": "BuskilaClearanceAmplitude_90_10",
+      "FitStatus": "NOT_ESTIMABLE_FEWER_THAN_3_PROTOCOLS",
+      "N": 5
+    },
+    {
+      "Domain": "VoltagePXP",
+      "Model": "ClearanceAmplitude",
+      "FitStatus": "ESTIMATED",
+      "N": 88
+    },
+    {
+      "Domain": "VoltagePXP",
+      "Model": "ClearanceRise",
+      "FitStatus": "ESTIMATED",
+      "N": 88
+    },
+    {
+      "Domain": "VoltagePXP",
+      "Model": "Robustness",
+      "FitStatus": "ESTIMATED",
+      "N": 88
+    },
+    {
+      "Domain": "VoltagePXP",
+      "Model": "WallraffRecoveryAmplitude",
+      "FitStatus": "ESTIMATED",
+      "N": 88
+    }
+  ],
+  "PrimaryMultiplicity": "FIVE_WITHIN_ZT_CONTRASTS_TIMES_THREE_ZTS_HOLM_15_PER_DOMAIN",
+  "ReferenceStatusCounts": null,
+  "Figures": [
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/09_figures/main/animal_n_VoltagePXP.png",
+      "SHA256": "1dcd8a281fa98353e4e123fb73255010956c60a6f4a8e0812ecc86dc986387e7",
+      "Figure": "animal_n_VoltagePXP",
+      "Format": "png",
+      "Caption": "C = Control; E = Epileptic. Missing metrics remain explicit. Technical trials are not independent animals.\n352 possible animal\u2013region\u2013protocol slots per domain; an individual metric has its own QC denominator."
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/09_figures/main/animal_n_VoltagePXP.pdf",
+      "SHA256": "719dae2f1744eca356bfd7f5c89f2ada51fbaa78d0c0c73887945c267f76f12b",
+      "Figure": "animal_n_VoltagePXP",
+      "Format": "pdf",
+      "Caption": "C = Control; E = Epileptic. Missing metrics remain explicit. Technical trials are not independent animals.\n352 possible animal\u2013region\u2013protocol slots per domain; an individual metric has its own QC denominator."
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/09_figures/main/animal_n_HistoricalAppliedK.png",
+      "SHA256": "f427a2ee53022423e38ed6cd823480022e0bf3b3029c4a9cf332cd284f07b040",
+      "Figure": "animal_n_HistoricalAppliedK",
+      "Format": "png",
+      "Caption": "C = Control; E = Epileptic. Missing metrics remain explicit. Technical trials are not independent animals.\n352 possible animal\u2013region\u2013protocol slots per domain; an individual metric has its own QC denominator."
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/09_figures/main/animal_n_HistoricalAppliedK.pdf",
+      "SHA256": "8920ddbcdc106f73324a6a570205e3ba2fa3f0f24c3cdca461d1404e52e2813b",
+      "Figure": "animal_n_HistoricalAppliedK",
+      "Format": "pdf",
+      "Caption": "C = Control; E = Epileptic. Missing metrics remain explicit. Technical trials are not independent animals.\n352 possible animal\u2013region\u2013protocol slots per domain; an individual metric has its own QC denominator."
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/09_figures/main/primary_EF_VoltagePXP.png",
+      "SHA256": "89ea2924aa8c56f31c98a6506363006d757fd4e7ec4eba1a01a208d81aba18b3",
+      "Figure": "primary_EF_VoltagePXP",
+      "Format": "png",
+      "Caption": "Dots: one animal\u2013region estimate; diamonds: geometric mean; bars: pointwise 95% animal-bootstrap CI.\nEF is a rise-to-clearance balance. Its direction alone is not a ranking of homeostatic quality."
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/09_figures/main/primary_EF_VoltagePXP.pdf",
+      "SHA256": "4578a84d03770bda0cb3503294733f8d7383e76fe60594d199e9060ac0c1ad9b",
+      "Figure": "primary_EF_VoltagePXP",
+      "Format": "pdf",
+      "Caption": "Dots: one animal\u2013region estimate; diamonds: geometric mean; bars: pointwise 95% animal-bootstrap CI.\nEF is a rise-to-clearance balance. Its direction alone is not a ranking of homeostatic quality."
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/09_figures/main/paired_DH_VH_EF_VoltagePXP.png",
+      "SHA256": "51641f486a07ed80efd57dc002acb6a0543bb5586344ed84a15cca2da1739977",
+      "Figure": "paired_DH_VH_EF_VoltagePXP",
+      "Format": "png",
+      "Caption": "Lines connect DH and VH only within the same identified animal. Single-region observations retain dots.\nControl/Epileptic cohorts and different ZT cohorts are independent."
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/09_figures/main/paired_DH_VH_EF_VoltagePXP.pdf",
+      "SHA256": "4b4e35ed6aab03163df0ce45f8b26567fff815e0a06c513e8f96c78c2af28495",
+      "Figure": "paired_DH_VH_EF_VoltagePXP",
+      "Format": "pdf",
+      "Caption": "Lines connect DH and VH only within the same identified animal. Single-region observations retain dots.\nControl/Epileptic cohorts and different ZT cohorts are independent."
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/09_figures/main/primary_EF_HistoricalAppliedK.png",
+      "SHA256": "36b2ed284345518e337ac9bcd2b8ca0d8ef29b087492bf4337854ef7ec9dd660",
+      "Figure": "primary_EF_HistoricalAppliedK",
+      "Format": "png",
+      "Caption": "Dots: one animal\u2013region estimate; diamonds: geometric mean; bars: pointwise 95% animal-bootstrap CI.\nEF is a rise-to-clearance balance. Its direction alone is not a ranking of homeostatic quality."
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/09_figures/main/primary_EF_HistoricalAppliedK.pdf",
+      "SHA256": "d844acaaaf970c839ef5b405eb8576a16f7064079ea26980205d16fa5581b939",
+      "Figure": "primary_EF_HistoricalAppliedK",
+      "Format": "pdf",
+      "Caption": "Dots: one animal\u2013region estimate; diamonds: geometric mean; bars: pointwise 95% animal-bootstrap CI.\nEF is a rise-to-clearance balance. Its direction alone is not a ranking of homeostatic quality."
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/09_figures/main/paired_DH_VH_EF_HistoricalAppliedK.png",
+      "SHA256": "dfd605f0d7f64b6965b5ff0d22fb2bc2b25ac008f6073e16b97589b93e8aa677",
+      "Figure": "paired_DH_VH_EF_HistoricalAppliedK",
+      "Format": "png",
+      "Caption": "Lines connect DH and VH only within the same identified animal. Single-region observations retain dots.\nControl/Epileptic cohorts and different ZT cohorts are independent."
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/09_figures/main/paired_DH_VH_EF_HistoricalAppliedK.pdf",
+      "SHA256": "fb528f80beb0bba3b94a5c7d30d2786d01b216514a378ac85f16a73a6e6b7e1f",
+      "Figure": "paired_DH_VH_EF_HistoricalAppliedK",
+      "Format": "pdf",
+      "Caption": "Lines connect DH and VH only within the same identified animal. Single-region observations retain dots.\nControl/Epileptic cohorts and different ZT cohorts are independent."
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/09_figures/main/challenge_phenotypes_VoltagePXP.png",
+      "SHA256": "4db29ebd057524b76172a2d1081c66843691b64d070e5d45959b43c65a09a67d",
+      "Figure": "challenge_phenotypes_VoltagePXP",
+      "Format": "png",
+      "Caption": "Each dot is one animal\u2013region fit using \u22653 distinct primary protocols. Diamonds/bars: arithmetic center/pointwise animal-bootstrap CI.\nBlue: Control; red: Epileptic. Counts below each stratum are Control/Epileptic animals. Load is observed baseline-relative peak.\nThree or four challenge points give limited within-animal slope precision; signed and absolute slopes answer different questions."
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/09_figures/main/challenge_phenotypes_VoltagePXP.pdf",
+      "SHA256": "66c6097fc80901e7d9ce9f88daa5be34e67a84e0f2bd2ce3e273acede4ce07f4",
+      "Figure": "challenge_phenotypes_VoltagePXP",
+      "Format": "pdf",
+      "Caption": "Each dot is one animal\u2013region fit using \u22653 distinct primary protocols. Diamonds/bars: arithmetic center/pointwise animal-bootstrap CI.\nBlue: Control; red: Epileptic. Counts below each stratum are Control/Epileptic animals. Load is observed baseline-relative peak.\nThree or four challenge points give limited within-animal slope precision; signed and absolute slopes answer different questions."
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/09_figures/main/challenge_phenotypes_HistoricalAppliedK.png",
+      "SHA256": "321f8c76160a6f6e3cc5800ddbe03d30c2488a193467676387adb096a66efd4f",
+      "Figure": "challenge_phenotypes_HistoricalAppliedK",
+      "Format": "png",
+      "Caption": "Each dot is one animal\u2013region fit using \u22653 distinct primary protocols. Diamonds/bars: arithmetic center/pointwise animal-bootstrap CI.\nBlue: Control; red: Epileptic. Counts below each stratum are Control/Epileptic animals. Load is observed baseline-relative peak.\nThree or four challenge points give limited within-animal slope precision; signed and absolute slopes answer different questions."
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/09_figures/main/challenge_phenotypes_HistoricalAppliedK.pdf",
+      "SHA256": "fafd73bebe6535a098d7c5d1820f34f160ad21234311a094920da299a771c4d7",
+      "Figure": "challenge_phenotypes_HistoricalAppliedK",
+      "Format": "pdf",
+      "Caption": "Each dot is one animal\u2013region fit using \u22653 distinct primary protocols. Diamonds/bars: arithmetic center/pointwise animal-bootstrap CI.\nBlue: Control; red: Epileptic. Counts below each stratum are Control/Epileptic animals. Load is observed baseline-relative peak.\nThree or four challenge points give limited within-animal slope precision; signed and absolute slopes answer different questions."
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/09_figures/main/challenge_protocol_coverage_VoltagePXP.png",
+      "SHA256": "6ca6d2cdadb3fef5586fa5e58cf228d2eb9e549f735a1f14b0c7d3f7aab3fb00",
+      "Figure": "challenge_protocol_coverage_VoltagePXP",
+      "Format": "png",
+      "Caption": "Stacked bars: animals with 0, 1, 2 eligible protocols (light to dark grey), 3 protocols (gold), or 4 protocols (teal).\nBlack triangle: estimable fits after source/scale and predictor-variation gates. C = Control; E = Epileptic.\nA protocol point is a within-animal challenge, not an independent biological replicate."
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/09_figures/main/challenge_protocol_coverage_VoltagePXP.pdf",
+      "SHA256": "4f16ca73f947cb439b90ec9fd48440afd5810ad06b23e1009da68605912b7d00",
+      "Figure": "challenge_protocol_coverage_VoltagePXP",
+      "Format": "pdf",
+      "Caption": "Stacked bars: animals with 0, 1, 2 eligible protocols (light to dark grey), 3 protocols (gold), or 4 protocols (teal).\nBlack triangle: estimable fits after source/scale and predictor-variation gates. C = Control; E = Epileptic.\nA protocol point is a within-animal challenge, not an independent biological replicate."
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/09_figures/main/challenge_protocol_coverage_HistoricalAppliedK.png",
+      "SHA256": "be6a7ef0846a8d3e06402b328a8b87bfaddb21294fbbe8e69b0cdfe1cfd670f2",
+      "Figure": "challenge_protocol_coverage_HistoricalAppliedK",
+      "Format": "png",
+      "Caption": "Stacked bars: animals with 0, 1, 2 eligible protocols (light to dark grey), 3 protocols (gold), or 4 protocols (teal).\nBlack triangle: estimable fits after source/scale and predictor-variation gates. C = Control; E = Epileptic.\nA protocol point is a within-animal challenge, not an independent biological replicate."
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/09_figures/main/challenge_protocol_coverage_HistoricalAppliedK.pdf",
+      "SHA256": "d160c2aef35d7eed56db05880a0d6c8de3fc6673189d341185aba857a266cadc",
+      "Figure": "challenge_protocol_coverage_HistoricalAppliedK",
+      "Format": "pdf",
+      "Caption": "Stacked bars: animals with 0, 1, 2 eligible protocols (light to dark grey), 3 protocols (gold), or 4 protocols (teal).\nBlack triangle: estimable fits after source/scale and predictor-variation gates. C = Control; E = Epileptic.\nA protocol point is a within-animal challenge, not an independent biological replicate."
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/09_figures/main/variability_repeatability_VoltagePXP.png",
+      "SHA256": "82a9038c63f84ef95a264f98bf250bbfcd86e32c19c79eccb5b83811a8bf2c65",
+      "Figure": "variability_repeatability_VoltagePXP",
+      "Format": "png",
+      "Caption": "Biological and technical SD are separate; all repeatability estimates use exact ZT \u00d7 condition \u00d7 region \u00d7 protocol strata.\nBlue: Control; red: Epileptic. Numbers: valid animals or animals with \u22652 valid repeats (technical SD/ICC). ICC requires \u22653 repeated animals.\nNegative ICC is retained. ICC bars are animal-repeat-block bootstrap intervals; SD panels do not show a mismatched raw-EF CI."
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/09_figures/main/variability_repeatability_VoltagePXP.pdf",
+      "SHA256": "931abac8bb7b606db59d254d8071feef61df9c04d4186476918dbe20a478723f",
+      "Figure": "variability_repeatability_VoltagePXP",
+      "Format": "pdf",
+      "Caption": "Biological and technical SD are separate; all repeatability estimates use exact ZT \u00d7 condition \u00d7 region \u00d7 protocol strata.\nBlue: Control; red: Epileptic. Numbers: valid animals or animals with \u22652 valid repeats (technical SD/ICC). ICC requires \u22653 repeated animals.\nNegative ICC is retained. ICC bars are animal-repeat-block bootstrap intervals; SD panels do not show a mismatched raw-EF CI."
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/09_figures/main/variability_repeatability_HistoricalAppliedK.png",
+      "SHA256": "590c47c1e7403401a3f218a5045db055bc042446b802fa3393b2263d972de17b",
+      "Figure": "variability_repeatability_HistoricalAppliedK",
+      "Format": "png",
+      "Caption": "Biological and technical SD are separate; all repeatability estimates use exact ZT \u00d7 condition \u00d7 region \u00d7 protocol strata.\nBlue: Control; red: Epileptic. Numbers: valid animals or animals with \u22652 valid repeats (technical SD/ICC). ICC requires \u22653 repeated animals.\nNegative ICC is retained. ICC bars are animal-repeat-block bootstrap intervals; SD panels do not show a mismatched raw-EF CI."
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/09_figures/main/variability_repeatability_HistoricalAppliedK.pdf",
+      "SHA256": "131a95be995de5ca81ed07aa0a062354be1f1385e1dd195ddc3fa5cba00dfb26",
+      "Figure": "variability_repeatability_HistoricalAppliedK",
+      "Format": "pdf",
+      "Caption": "Biological and technical SD are separate; all repeatability estimates use exact ZT \u00d7 condition \u00d7 region \u00d7 protocol strata.\nBlue: Control; red: Epileptic. Numbers: valid animals or animals with \u22652 valid repeats (technical SD/ICC). ICC requires \u22653 repeated animals.\nNegative ICC is retained. ICC bars are animal-repeat-block bootstrap intervals; SD panels do not show a mismatched raw-EF CI."
+    }
+  ],
+  "NoNewInferenceComputed": true,
+  "AllDotsAreAnimalLevel": true,
+  "PredictionIntervalsUsedInFigures": false,
+  "BoundedEBFNormalPredictionIntervalsUsed": false
+}

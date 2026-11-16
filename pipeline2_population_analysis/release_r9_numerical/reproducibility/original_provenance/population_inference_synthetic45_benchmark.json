@@ -1,0 +1,18 @@
+{
+  "Fixture": "SYNTHETIC_VALUES_REAL_45_ANIMAL_DESIGN_METADATA_NO_RECORDINGS",
+  "AnimalRows": 352,
+  "UniqueAnimals": 45,
+  "Contrasts": 168,
+  "Seconds": 1.1692177089862525,
+  "Bootstrap": 20000,
+  "Permutations": 100000,
+  "Seed": 20261017,
+  "GroupRows": 48,
+  "ExpectedAll14MetricsSecondsEstimate": 16.369047925807536,
+  "EstimableContrasts": 168,
+  "PermutationModes": {
+    "EXACT_ALL_LABEL_ALLOCATIONS": 108,
+    "NOT_APPLICABLE_INTERACTION_NULL_IS_NOT_RAW_LABEL_EXCHANGEABILITY": 36,
+    "EXACT_ALL_PAIRED_SIGNFLIPS": 24
+  }
+}

@@ -1,0 +1,390 @@
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+check return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+check return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+check return slope
+check return slope
+no return slope
+check return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+check return slope
+no return slope
+no return slope
+check return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+no return slope
+/opt/anaconda3/lib/python3.12/site-packages/statsmodels/regression/mixed_linear_model.py:1634: UserWarning: Random effects covariance is singular
+  warnings.warn(msg)
+/opt/anaconda3/lib/python3.12/site-packages/statsmodels/regression/mixed_linear_model.py:2237: ConvergenceWarning: The MLE may be on the boundary of the parameter space.
+  warnings.warn(msg, ConvergenceWarning)
+/opt/anaconda3/lib/python3.12/site-packages/statsmodels/regression/mixed_linear_model.py:2237: ConvergenceWarning: The MLE may be on the boundary of the parameter space.
+  warnings.warn(msg, ConvergenceWarning)
+/opt/anaconda3/lib/python3.12/site-packages/statsmodels/regression/mixed_linear_model.py:1634: UserWarning: Random effects covariance is singular
+  warnings.warn(msg)
+/opt/anaconda3/lib/python3.12/site-packages/statsmodels/regression/mixed_linear_model.py:2237: ConvergenceWarning: The MLE may be on the boundary of the parameter space.
+  warnings.warn(msg, ConvergenceWarning)
+
+Loaded Stage 1 raw screen successfully:
+  rows: 5400
+  databases: 18
+  successful simulations: 5400
+
+rescore 20 / 5400
+rescore 40 / 5400
+rescore 60 / 5400
+rescore 80 / 5400
+rescore 100 / 5400
+rescore 120 / 5400
+rescore 140 / 5400
+rescore 160 / 5400
+rescore 180 / 5400
+rescore 200 / 5400
+rescore 220 / 5400
+rescore 240 / 5400
+rescore 260 / 5400
+rescore 280 / 5400
+rescore 300 / 5400
+rescore 320 / 5400
+rescore 340 / 5400
+rescore 360 / 5400
+rescore 380 / 5400
+rescore 400 / 5400
+rescore 420 / 5400
+rescore 440 / 5400
+rescore 460 / 5400
+rescore 480 / 5400
+rescore 500 / 5400
+rescore 520 / 5400
+rescore 540 / 5400
+rescore 560 / 5400
+rescore 580 / 5400
+rescore 600 / 5400
+rescore 620 / 5400
+rescore 640 / 5400
+rescore 660 / 5400
+rescore 680 / 5400
+rescore 700 / 5400
+rescore 720 / 5400
+rescore 740 / 5400
+rescore 760 / 5400
+rescore 780 / 5400
+rescore 800 / 5400
+rescore 820 / 5400
+rescore 840 / 5400
+rescore 860 / 5400
+rescore 880 / 5400
+rescore 900 / 5400
+rescore 920 / 5400
+rescore 940 / 5400
+rescore 960 / 5400
+rescore 980 / 5400
+rescore 1000 / 5400
+rescore 1020 / 5400
+rescore 1040 / 5400
+rescore 1060 / 5400
+rescore 1080 / 5400
+rescore 1100 / 5400
+rescore 1120 / 5400
+rescore 1140 / 5400
+rescore 1160 / 5400
+rescore 1180 / 5400
+rescore 1200 / 5400
+rescore 1220 / 5400
+rescore 1240 / 5400
+rescore 1260 / 5400
+rescore 1280 / 5400
+rescore 1300 / 5400
+rescore 1320 / 5400
+rescore 1340 / 5400
+rescore 1360 / 5400
+rescore 1380 / 5400
+rescore 1400 / 5400
+rescore 1420 / 5400
+rescore 1440 / 5400
+rescore 1460 / 5400
+rescore 1480 / 5400
+rescore 1500 / 5400
+rescore 1520 / 5400
+rescore 1540 / 5400
+rescore 1560 / 5400
+rescore 1580 / 5400
+rescore 1600 / 5400
+rescore 1620 / 5400
+rescore 1640 / 5400
+rescore 1660 / 5400
+rescore 1680 / 5400
+rescore 1700 / 5400
+rescore 1720 / 5400
+rescore 1740 / 5400
+rescore 1760 / 5400
+rescore 1780 / 5400
+rescore 1800 / 5400
+rescore 1820 / 5400
+rescore 1840 / 5400
+rescore 1860 / 5400
+rescore 1880 / 5400
+rescore 1900 / 5400
+rescore 1920 / 5400
+rescore 1940 / 5400
+rescore 1960 / 5400
+rescore 1980 / 5400
+rescore 2000 / 5400
+rescore 2020 / 5400
+rescore 2040 / 5400
+rescore 2060 / 5400
+rescore 2080 / 5400
+rescore 2100 / 5400
+rescore 2120 / 5400
+rescore 2140 / 5400
+rescore 2160 / 5400
+rescore 2180 / 5400
+rescore 2200 / 5400
+rescore 2220 / 5400
+rescore 2240 / 5400
+rescore 2260 / 5400
+rescore 2280 / 5400
+rescore 2300 / 5400
+rescore 2320 / 5400
+rescore 2340 / 5400
+rescore 2360 / 5400
+rescore 2380 / 5400
+rescore 2400 / 5400
+rescore 2420 / 5400
+rescore 2440 / 5400
+rescore 2460 / 5400
+rescore 2480 / 5400
+rescore 2500 / 5400
+rescore 2520 / 5400
+rescore 2540 / 5400
+rescore 2560 / 5400
+rescore 2580 / 5400
+rescore 2600 / 5400
+rescore 2620 / 5400
+rescore 2640 / 5400
+rescore 2660 / 5400
+rescore 2680 / 5400
+rescore 2700 / 5400
+rescore 2720 / 5400
+rescore 2740 / 5400
+rescore 2760 / 5400
+rescore 2780 / 5400
+rescore 2800 / 5400
+rescore 2820 / 5400
+rescore 2840 / 5400
+rescore 2860 / 5400
+rescore 2880 / 5400
+rescore 2900 / 5400
+rescore 2920 / 5400
+rescore 2940 / 5400
+rescore 2960 / 5400
+rescore 2980 / 5400
+rescore 3000 / 5400
+rescore 3020 / 5400
+rescore 3040 / 5400
+rescore 3060 / 5400
+rescore 3080 / 5400
+rescore 3100 / 5400
+rescore 3120 / 5400
+rescore 3140 / 5400
+rescore 3160 / 5400
+rescore 3180 / 5400
+rescore 3200 / 5400
+rescore 3220 / 5400
+rescore 3240 / 5400
+rescore 3260 / 5400
+rescore 3280 / 5400
+rescore 3300 / 5400
+rescore 3320 / 5400
+rescore 3340 / 5400
+rescore 3360 / 5400
+rescore 3380 / 5400
+rescore 3400 / 5400
+rescore 3420 / 5400
+rescore 3440 / 5400
+rescore 3460 / 5400
+rescore 3480 / 5400
+rescore 3500 / 5400
+rescore 3520 / 5400
+rescore 3540 / 5400
+rescore 3560 / 5400
+rescore 3580 / 5400
+rescore 3600 / 5400
+rescore 3620 / 5400
+rescore 3640 / 5400
+rescore 3660 / 5400
+rescore 3680 / 5400
+rescore 3700 / 5400
+rescore 3720 / 5400
+rescore 3740 / 5400
+rescore 3760 / 5400
+rescore 3780 / 5400
+rescore 3800 / 5400
+rescore 3820 / 5400
+rescore 3840 / 5400
+rescore 3860 / 5400
+rescore 3880 / 5400
+rescore 3900 / 5400
+rescore 3920 / 5400
+rescore 3940 / 5400
+rescore 3960 / 5400
+rescore 3980 / 5400
+rescore 4000 / 5400
+rescore 4020 / 5400
+rescore 4040 / 5400
+rescore 4060 / 5400
+rescore 4080 / 5400
+rescore 4100 / 5400
+rescore 4120 / 5400
+rescore 4140 / 5400
+rescore 4160 / 5400
+rescore 4180 / 5400
+rescore 4200 / 5400
+rescore 4220 / 5400
+rescore 4240 / 5400
+rescore 4260 / 5400
+rescore 4280 / 5400
+rescore 4300 / 5400
+rescore 4320 / 5400
+rescore 4340 / 5400
+rescore 4360 / 5400
+rescore 4380 / 5400
+rescore 4400 / 5400
+rescore 4420 / 5400
+rescore 4440 / 5400
+rescore 4460 / 5400
+rescore 4480 / 5400
+rescore 4500 / 5400
+rescore 4520 / 5400
+rescore 4540 / 5400
+rescore 4560 / 5400
+rescore 4580 / 5400
+rescore 4600 / 5400
+rescore 4620 / 5400
+rescore 4640 / 5400
+rescore 4660 / 5400
+rescore 4680 / 5400
+rescore 4700 / 5400
+rescore 4720 / 5400
+rescore 4740 / 5400
+rescore 4760 / 5400
+rescore 4780 / 5400
+rescore 4800 / 5400
+rescore 4820 / 5400
+rescore 4840 / 5400
+rescore 4860 / 5400
+rescore 4880 / 5400
+rescore 4900 / 5400
+rescore 4920 / 5400
+rescore 4940 / 5400
+rescore 4960 / 5400
+rescore 4980 / 5400
+rescore 5000 / 5400
+rescore 5020 / 5400
+rescore 5040 / 5400
+rescore 5060 / 5400
+rescore 5080 / 5400
+rescore 5100 / 5400
+rescore 5120 / 5400
+rescore 5140 / 5400
+rescore 5160 / 5400
+rescore 5180 / 5400
+rescore 5200 / 5400
+rescore 5220 / 5400
+rescore 5240 / 5400
+rescore 5260 / 5400
+rescore 5280 / 5400
+rescore 5300 / 5400
+rescore 5320 / 5400
+rescore 5340 / 5400
+rescore 5360 / 5400
+rescore 5380 / 5400
+rescore 5400 / 5400
+
+Complete-data rescoring finished:
+  rescore rows: 5400
+  unique configurations: 5400
+
+{
+  "pipeline_version": "2.1.0-complete-data-reclassification",
+  "mode": "reclassify_only",
+  "runtime_seconds": 1299.9136309623718,
+  "n_stage1_configurations": 5400,
+  "n_unique_configurations_rescored": 5400,
+  "n_rescore_rows": 5400,
+  "n_atf_files_processed": 37,
+  "n_independent_cells": 37,
+  "cell_counts": {
+    "BARIUM_DH": 6,
+    "BARIUM_VH": 7,
+    "CONTROL_DH": 7,
+    "CONTROL_VH": 4,
+    "MFA_DH": 6,
+    "MFA_VH": 7
+  }
+}
+
+Reclassification-only mode complete. Operator and stimulation grids were not run.

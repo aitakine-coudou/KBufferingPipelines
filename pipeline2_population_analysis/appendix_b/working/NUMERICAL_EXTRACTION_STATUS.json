@@ -1,0 +1,26 @@
+{
+  "Status": "PASS",
+  "Purpose": "Read-only selection/reformatting of accepted tables for Appendix B",
+  "SelectedStrata": 6,
+  "SelectedScalarContrastRows": 30,
+  "SelectedGroupRows": 60,
+  "PrimaryEFContrasts": 15,
+  "MatchedChallengeAnimals": {
+    "Control": 7,
+    "Epileptic": 6
+  },
+  "SourcesHashed": 31,
+  "NewScientificAnalysis": false,
+  "RawRecordingsRead": false,
+  "PhysicalCertification": false,
+  "StackedEssentialResultRows": 12,
+  "ThesisRecoverySignChecked": "ch2k:resilience",
+  "FixedReferenceExample": {
+    "ZT": 3,
+    "Region": "VH",
+    "NControl": 4,
+    "NPilocarpine": 2,
+    "ValidRefitFraction": 0.83905,
+    "PValueAvailable": false
+  }
+}

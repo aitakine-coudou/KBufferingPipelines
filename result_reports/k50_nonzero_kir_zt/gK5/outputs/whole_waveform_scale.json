@@ -1,0 +1,14 @@
+{
+  "common": {
+    "K_scale_mM": 0.3561935841260249,
+    "time_grid_points": 721,
+    "horizon_s": 180.0,
+    "definition": "CONTROL equal-region/load mean pointwise variance, time-averaged; one frozen scalar per arm"
+  },
+  "calibrated": {
+    "K_scale_mM": 0.21701664139132446,
+    "time_grid_points": 721,
+    "horizon_s": 38.857,
+    "definition": "CONTROL equal-region/load mean pointwise variance, time-averaged; one frozen scalar per arm"
+  }
+}

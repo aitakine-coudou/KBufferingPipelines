@@ -1,0 +1,57 @@
+{
+  "version": "3.3.6-differential-sensitivity-profile-audit",
+  "stages": [
+    "preflight"
+  ],
+  "no_new_ODE_phases": [
+    "preflight",
+    "rescore",
+    "profile-bootstrap",
+    "bootstrap-candidates",
+    "bootstrap-targeted",
+    "review",
+    "figures",
+    "bootstrap-barium",
+    "final-review",
+    "final-figures"
+  ],
+  "targeted_ODE_phases": [
+    "old-mfa",
+    "mfa-ray",
+    "barium-zero"
+  ],
+  "strict_acceptance": "fixed 7-D chi-square radius",
+  "predictive_diagnostic": "current/region-specific empirical LOO-CV radius",
+  "whole_profile_primary": "equal-current regional Gaussian log-likelihood margin",
+  "whole_profile_sensitivity": "inverse empirical LOO-CV radius-squared weighting",
+  "hypotheses": [
+    "H0 identical point",
+    "H1 shared direction/different magnitude",
+    "H2 shared family/separate points",
+    "H3 independent family/point"
+  ]
+}
+
+=== preflight ===
+{
+  "stage": "differential_sensitivity_preflight",
+  "version": "3.3.6-differential-sensitivity-profile-audit",
+  "status": "PASS",
+  "n_primary_sources": 20,
+  "n_DH_sources": 12,
+  "n_VH_sources": 8,
+  "n_source_current_profiles": 120,
+  "currents_per_source": [
+    6
+  ],
+  "n_checkpoint_files": 48,
+  "n_families": 12,
+  "n_scrambles": 4,
+  "checkpoint_namespace": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/sobol_convergence_d693aff2d68d3263",
+  "classifier_bootstrap_reps_min": 1000,
+  "classifier_bootstrap_reps_max": 1000,
+  "primary_acceptance_policy": "fixed_7D_chi_square_radius",
+  "predictive_diagnostic_policy": "current_region_specific_empirical_leave_one_cell_out_radius",
+  "whole_profile_policy": "aggregate current-specific discriminant evidence; no 42D covariance",
+  "new_ODE_simulations": 0
+}

@@ -1,0 +1,95 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{longtable}
+\usepackage{booktabs}
+\title{Response to Reviewers\\PCOMPBIOL-D-25-01995}
+\date{}
+\begin{document}
+\maketitle
+\noindent Manuscript title: \textit{Degeneracy in astrocytic potassium buffering: A minimal model capturing the interplay between local and long-range mechanisms}
+
+\bigskip
+\noindent Dear Dr. Panzeri, Dr. Martin, and Reviewers,
+
+\medskip
+\noindent We thank the editors and reviewers for their detailed and constructive evaluation. We agree that the original submission did not sufficiently distinguish biological degeneracy from practical non-identifiability, did not quantify model performance rigorously enough, and did not clearly define the model's level of description. We have therefore reorganized the manuscript around a falsifiable validation framework rather than around a purely qualitative trace-matching argument.
+
+\section*{Summary of major revisions}
+\begin{enumerate}[leftmargin=*]
+\item We reduced the central claim: the revised manuscript presents a reduced latent-mechanism framework for K-pump membrane-potential kinetics, not proof of full physiological K$^+$ homeostasis.
+\item We added an experimental feature-envelope analysis using the complete K-pump dataset and the original feature-extraction logic, including the existing plateau-slope feature.
+\item We added fit-performance metrics: RMSE, normalized RMSE, MAE, $R^2$, feature-pass fraction, feature z-error, and slope/overshoot diagnostics.
+\item We replaced UMAP-only interpretation with source-space analyses in original parameter space, effective parameter space, and mechanistic-score space.
+\item We added mechanistic-score definitions based on local/spatial fluxes, Kir/gap-junction current fractions, sigmoid recruitment, $dK_s$ activation, and model-internal $K_o$ recovery.
+\item We added $K_o$ compensation classes and linked them to input current, parameter clusters, and model phenotypes.
+\item We added local Jacobian/eigenmode analysis, approximate equilibria, frozen-gate ablations, and recruitment maps.
+\end{enumerate}
+
+\section*{Editorial and journal requirements}
+\paragraph{Required revised files.} We will provide this response letter, a marked-up manuscript, a clean manuscript, and a LaTeX source file. Main figures will be uploaded separately as TIFF/EPS files, and the figure names will match their in-text labels.
+
+\paragraph{CRediT.} We will complete the CRediT contribution fields for all authors in Editorial Manager.
+
+\paragraph{Figure 3A copyright.} [AUTHOR TO CONFIRM: either confirm author-generated photograph and CC BY 4.0 compatibility, or provide written permission.]
+
+\section*{Reviewer 1}
+\subsection*{Major 1: Control slope and rise-phase overshoot}
+We agree that this required direct quantification. Plateau slope was already part of our original feature extraction. We retained the original calculation of \texttt{plateau\_slope\_mV\_per\_s} and added downstream diagnostic summaries. Across the complete K-pump dataset, control recordings were not uniformly stationary. In the present analysis, control recordings had median plateau slope approximately $-0.0208$ mV/s and negative plateau slopes in approximately 74.2\% of control sweeps. We now interpret the model's slow negative drift as an effective leak/drift component, potentially compatible with patch-induced leak or recording drift, but not as a core buffering mechanism. Early overshoot is quantified separately and treated as a residual/artifact signature unless it lies within the empirical distribution.
+
+\textbf{Changes:} Results subsection ``Plateau drift and overshoot diagnostics''; revised Fig 2, Fig 3, Tables 1--2; outputs \texttt{experimental\_plateau\_slope\_by\_condition.csv}, \texttt{reviewer\_slope\_overshoot\_summary\_by\_condition\_region\_sweep.csv}, and \texttt{model\_slope\_overshoot\_fit\_metrics.csv}.
+
+\subsection*{Major 2: Fit-performance metrics}
+We added RMSE, NRMSE, MAE, $R^2$, feature-pass fraction, mean absolute feature z-error, and slope/overshoot residuals. These enable comparison with future model variants.
+
+\textbf{Changes:} Methods subsection ``Fit performance metrics''; revised Fig 3; Table 2; output \texttt{fit\_performance\_by\_trial.csv}.
+
+\subsection*{Major 3: Replication and numerosity}
+We now distinguish representative traces from population feature analyses. We added a dataset ledger with files, sweeps, conditions, regions, and currents. Exact animal age and animal/cell counts must be inserted from experimental records before submission.
+
+\textbf{Changes:} Table 1; revised Methods 2.1--2.3.
+
+\subsection*{Major 4: UMAP and multimodality}
+We no longer use a two-dimensional UMAP/k-means plot as standalone evidence for multimodality. We analyze original parameter space, effective parameter space, and mechanistic-score space separately, and report silhouette, Calinski--Harabasz, Davies--Bouldin, and seed-stability metrics. UMAP/PCA is used only for visualization.
+
+\textbf{Changes:} Revised Fig 5--6; Tables 6--7; outputs \texttt{cluster\_validation\_metrics.csv} and \texttt{cluster\_validation\_metrics\_loaded\_original\_effective.csv}.
+
+\subsection*{Major 5: Local/spatial interaction analysis}
+We now define and analyze effective local/spatial parameters across conditions: $g_{\mathrm{Kir}}$, $P_{\mathrm{gap}}=p_k d$, $\alpha_s$, $\alpha_s P_{\mathrm{gap}}$, effective load, and sigmoid recruitment. We also report all-condition source-space analyses before and after threshold filtering.
+
+\textbf{Changes:} Revised Fig 5--6; outputs \texttt{parameter\_ranges\_before\_after\_thresholding.csv} and local/spatial parameter maps.
+
+\subsection*{Major 6: $K_o$ trajectory classes}
+We added fast-compensated, slow-compensated, delayed-compensated, and not-compensated classes for model-internal $K_o$ trajectories. These classes are cross-tabulated against input current, parameter clusters, and mechanistic phenotypes.
+
+\textbf{Changes:} Revised Fig 7; outputs \texttt{Ko\_compensation\_classes\_by\_trial\_with\_clusters.csv} and \texttt{Ko\_class\_vs\_mechanistic\_phenotype.csv}.
+
+\subsection*{Reviewer 1 minor and text/figure comments}
+We added animal age placeholders, clarified absolute versus relative voltage display, added pump-on shading and current legends, defined all rise/decay/plateau features in Methods, corrected typographical and unit issues, expanded the Optuna explanation, corrected the epsilon unit/interpretation, and replaced the previous Fig 8 with validated source-space analyses.
+
+\section*{Reviewer 2}
+\subsection*{Conceptual precision and reduced claims}
+We agree that the original manuscript did not sufficiently distinguish degeneracy from non-identifiability. We now separate practical non-identifiability, parameter compensation, and candidate mechanistic degeneracy. Degeneracy is only invoked when accepted membrane-feature behavior is accompanied by distinct hidden mechanisms and, where possible, distinct perturbation behavior.
+
+\subsection*{Introduction and experimental validation}
+The Introduction has been rewritten around a falsifiable question: can a reduced K$^+$-dominant astrocyte model reproduce K-pump membrane kinetics, and can the accepted solutions be separated into local/spatial latent mechanisms? Experimental data now constrain the model through a feature vector and empirical threshold envelopes, not only through visual trace matching.
+
+\subsection*{Model formulation and assumptions}
+The model section is reorganized around four state variables, reconstructed concentrations, current equations, current-to-concentration conversion, the bath/source term, and the sigmoid recruitment term. We explicitly state that $K_t$, $K_s$, $K_g$, and $\chi_K$ are latent reduced coordinates rather than directly measured compartments.
+
+\subsection*{Sigmoid gate and intracellular K-load proxy}
+The sigmoid is now described as a phenomenological recruitment function, not a first-principles gate law. We added frozen-gate controls ($\chi=0$, dynamic $\chi$, $\chi=1$) to quantify what depends on this nonlinear term.
+
+\subsection*{Degeneracy and homeostasis}
+We no longer claim that degeneracy ensures extracellular K$^+$ homeostasis. We state that distinct accepted latent mechanisms can restore model-internal $K_o$ under the iontronic K-pump boundary condition. The model is framed as a lower-dimensional projection of a richer system containing Na/K-ATPase, Ca$^{2+}$ pathways, pH regulation, volume changes, and explicit spatial gradients.
+
+\subsection*{Figures and data presentation}
+The figure set has been reorganized into composite grids with consistent units, labels, and captions: model/protocol, experimental feature envelopes, fit diagnostics, threshold filtering, source-space clustering, mechanistic-score modes, $K_o$ classes, dynamical atlas, and virtual perturbation.
+
+\section*{Closing}
+We thank both reviewers for identifying the central weakness of the original submission. The revised version is now framed as a quantitative, falsifiable, reduced-mechanism analysis rather than a qualitative proof of homeostatic degeneracy.
+
+\end{document}

@@ -1,0 +1,22 @@
+{
+  "version": "3.3.5-realized-core-crossvalidated",
+  "stages": [
+    "prior"
+  ],
+  "primary_weighting": "source_equal",
+  "lineage": "secondary_sensitivity_only",
+  "dimension_total_sobol_points": {
+    "2": 256,
+    "3": 512,
+    "4": 1024
+  },
+  "identity_anchor_points_per_family": 2,
+  "max_convergence_budget": 1024
+}
+
+=== prior ===
+{
+  "stage": "prior",
+  "n_old_scores": 2328,
+  "n_focused_bounds": 38
+}

@@ -1,0 +1,8 @@
+{
+  "stage": "VH_enrichment_structural",
+  "profile": "full",
+  "n_candidates": 80,
+  "n_robust": 80,
+  "n_errors": 0,
+  "skipped": false
+}

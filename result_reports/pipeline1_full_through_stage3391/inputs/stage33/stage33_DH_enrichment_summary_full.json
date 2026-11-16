@@ -1,0 +1,18 @@
+{
+  "pipeline_version": "3.3.3-publication-orchestrated",
+  "stage": "DH_enrichment",
+  "profile": "full",
+  "n_predictions": 41904,
+  "n_simulation_failures": 0,
+  "n_origin_accepted": 35358,
+  "n_shortlist": 480,
+  "challenge_currents": [
+    150,
+    175
+  ],
+  "challenge_stimulation_policy": "common_current_specific_nominal",
+  "gate_end_max": 0.25,
+  "activation_max": 0.25,
+  "design_signature": "a1cdfa595a34c900356301db8a1ce6443740ae69e46ee313f8d0c6eb7a51ec1a",
+  "checkpoint_namespace": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/dh_enrichment_full_a1cdfa595a34c900"
+}

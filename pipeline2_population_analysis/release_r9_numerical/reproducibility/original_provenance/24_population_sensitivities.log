@@ -1,0 +1,6 @@
+{"Sensitivity": "omit_250506_VH_recording_layer", "AnimalsWithAnyMetric": 45, "EligibleAnimalProtocolMetricRows": 15017, "EstimableChallengeFits": 1010}
+{"Sensitivity": "omit_250415_no_notebook_animal", "AnimalsWithAnyMetric": 44, "EligibleAnimalProtocolMetricRows": 14835, "EstimableChallengeFits": 998}
+{"Sensitivity": "230925_DH2p5_repeat1_only", "AnimalsWithAnyMetric": 45, "EligibleAnimalProtocolMetricRows": 15183, "EstimableChallengeFits": 1022}
+{"Sensitivity": "230925_DH10_repeat1_only", "AnimalsWithAnyMetric": 45, "EligibleAnimalProtocolMetricRows": 15182, "EstimableChallengeFits": 1022}
+{"Sensitivity": "matched_domain_same_trials", "AnimalsWithAnyMetric": 44, "EligibleAnimalProtocolMetricRows": 14754, "EstimableChallengeFits": 1000}
+{"Sensitivity": "noisy_voltage_binomial100", "AnimalsWithAnyMetric": 45, "EligibleAnimalProtocolMetricRows": 15183, "EstimableChallengeFits": 1022}

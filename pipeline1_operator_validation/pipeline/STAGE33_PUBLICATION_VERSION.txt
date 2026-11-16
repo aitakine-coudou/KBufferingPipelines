@@ -1,0 +1,6 @@
+Stage 3.3 publication-orchestrated gate-aware confirmatory extension
+Version: 3.3.4-publication-seed-feasibility
+Date: 2026-08-31
+Supersedes: 3.3.3-publication-orchestrated and all earlier Stage-3.3 overlays
+Upstream authority: completed Stage 2, Stage 3, Stage 3.1, Stage 3.2 results remain read-only
+Key correction: per-origin-current DH seed counts are coverage targets; pooled source feasibility is checked before multicurrent qualification, while the 30-DH-Core freeze remains the hard publication gate.

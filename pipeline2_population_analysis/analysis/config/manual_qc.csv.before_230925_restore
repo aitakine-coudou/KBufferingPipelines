@@ -1,0 +1,2 @@
+Condition,ZT,DateCode,Region,ProtocolID,Repeat,Action,Reason
+Control,3,230925,VH,10Hz_30s,*,EXCLUDE,Notebook documents K-sensor oscillation during/end of the primary VH response

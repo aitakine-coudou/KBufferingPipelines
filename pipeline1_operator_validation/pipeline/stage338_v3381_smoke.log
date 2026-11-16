@@ -1,0 +1,14 @@
+  1/2 P1758eb5845bd675818397b: rows=24, errors=0
+  2/2 P6297d1100e2efe1fc9148c: rows=24, errors=0
+Traceback (most recent call last):
+  File "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/run_stage338_final_search.py", line 64, in <module>
+    if __name__=="__main__":raise SystemExit(main())
+                                             ^^^^^^
+  File "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/run_stage338_final_search.py", line 36, in main
+    elif a.stage=="smoke":r=e.smoke(c,cp,out)
+                            ^^^^^^^^^^^^^^^^^
+  File "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/stage338/engine.py", line 234, in smoke
+    require(check and all(check),"Current runtime is not deterministic against the fresh full-panel replay reference. Audit before proceeding.")
+  File "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/stage337/common.py", line 35, in require
+    raise ContractError(message)
+stage337.common.ContractError: Current runtime is not deterministic against the fresh full-panel replay reference. Audit before proceeding.

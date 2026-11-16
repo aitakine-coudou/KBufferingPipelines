@@ -1,0 +1,15 @@
+{
+  "02_population_adjudicated/expected_trial_slots.csv": "d2d7ab183a734bb3ebb93a838afdbad02006b6b20b482ad23a3b9372304ad195",
+  "02_population_adjudicated/voltage_trial_features.csv": "34fa0a34f225af6956b7aa5ae36e6431b8d027a27de15dd095af60900d84c1ba",
+  "02_population_adjudicated/source_decision_ledger.csv": "516a02294af86fe664d857f52db969e4a8bc264f309e120ec926c83d57295cf0",
+  "02_population_adjudicated/included_manifest.csv": "48671e3b4267d954dd68136a56781b3b06ed7afec3d6b6f6b748976788c75b3a",
+  "02_population_adjudicated/input_sha256.csv": "d9a6e0caba2a9ae2f2dd3c1965955c86a370d76f9cecaed13a5c6759cd9e96d1",
+  "02_population_adjudicated/expected_protocol_metric_slots.csv": "144ae91034974795ae7b8385738a0425d4896cbb6307cb0b8e2c065cc8e80a74",
+  "02_population_adjudicated/per_trial_metric_eligibility.csv": "2cd6476e1b36ba53eb6f2772ec2b1a39c04369027953c6e80213f2e41c5b1c1c",
+  "02_population_adjudicated/historical_per_trial_metric_eligibility.csv": "2c1733a5b2154fc25a689b45860167f7591dcf03f1ecff37a946b427b1359dd7",
+  "02_population_adjudicated/historical_trial_features.csv": "6be9a2a20610dbc192186359cc48d53e9f298c1b38e2e66d61ba5460d191c0ca",
+  "02_population_adjudicated/voltage_per_trial_metric_eligibility.csv": "9aa90424111b65fcf640b015800785b0ba58157fcc5fa2041716cc46b624d4f1",
+  "02_population_adjudicated/expected_protocol_slots.csv": "7f3c3f9b82d21bd1f6810876eb5e93cd6897a25dbec7602a28a1b25756c8b868",
+  "02_population_adjudicated/per_wave_reconstruction.csv": "c013a80f045a0c823e16f2c2eca374d0ab045b50ffad603caf22a64922e74236",
+  "02_population_adjudicated/wave_candidates.csv": "cc8824fb520ec07789c4fa73ab2f788c7f4ca8205ac0688b1b5f3011a0b29431"
+}

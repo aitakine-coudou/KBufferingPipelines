@@ -1,0 +1,26 @@
+enrichment pilot: job 1/10 | parent 1/2 | family 1/5 alphaS_Pkgap_gate | rows=3 | accepted=3 | failed=0
+enrichment pilot: job 2/10 | parent 1/2 | family 2/5 rhoAlpha_Pkgap_gate | rows=3 | accepted=3 | failed=0
+enrichment pilot: job 3/10 | parent 1/2 | family 3/5 alphaS_Pkgap_gate_rectification | rows=3 | accepted=3 | failed=0
+enrichment pilot: job 4/10 | parent 1/2 | family 4/5 rhoAlpha_Pkgap_gate_rectification | rows=3 | accepted=3 | failed=0
+enrichment pilot: job 5/10 | parent 1/2 | family 5/5 alphaS_Pkgap_gate_gki_test | rows=3 | accepted=3 | failed=0
+enrichment pilot: job 6/10 | parent 2/2 | family 1/5 alphaS_Pkgap_gate | rows=3 | accepted=2 | failed=0
+enrichment pilot: job 7/10 | parent 2/2 | family 2/5 rhoAlpha_Pkgap_gate | rows=3 | accepted=3 | failed=0
+enrichment pilot: job 8/10 | parent 2/2 | family 3/5 alphaS_Pkgap_gate_rectification | rows=3 | accepted=2 | failed=0
+enrichment pilot: job 9/10 | parent 2/2 | family 4/5 rhoAlpha_Pkgap_gate_rectification | rows=3 | accepted=2 | failed=0
+enrichment pilot: job 10/10 | parent 2/2 | family 5/5 alphaS_Pkgap_gate_gki_test | rows=3 | accepted=2 | failed=0
+{
+  "pipeline_version": "3.1.0-source-phenotype-completion",
+  "stage": "enrichment",
+  "run_profile": "pilot",
+  "runtime_seconds": 1.91215181350708,
+  "n_parents": 2,
+  "n_families": 5,
+  "n_prediction_rows": 30,
+  "n_CONTROL_accepted": 26,
+  "n_structural_shortlist": 2,
+  "n_new_simulation_failures": 0,
+  "shortlist_phenotype_counts": {
+    "AMBIGUOUS": 1,
+    "VH_PROXIMAL": 1
+  }
+}

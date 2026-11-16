@@ -1,0 +1,29 @@
+{
+  "label": "experiment",
+  "outputs": [
+    {
+      "path": "experimental_cells.csv.gz",
+      "sha256": "462c49842deddf1a30adc4d19dfbfdf1aea8e5fd9c5e35cf47bd1f74cae4184a"
+    },
+    {
+      "path": "experimental_bootstrap.npz",
+      "sha256": "84913dd0b126d80294b9542b2847a080451b57e8fb94d5ac796557eb822d1bfd"
+    },
+    {
+      "path": "experimental_signature_targets.csv",
+      "sha256": "3249548572b287b676b54a5d25243529ebd8960430963bcba2c117d2564f85f1"
+    },
+    {
+      "path": "experimental_multivariate_sensitivity.json",
+      "sha256": "e31687abf3dc051dfda42c8203829b96f00bfdd65412d0deb3bbbc30ded0ffe5"
+    },
+    {
+      "path": "experimental_slopes.csv",
+      "sha256": "b51a799b5c330357235509ab0b08cbd5007dca2c98e33f83f2d184f6fb52241b"
+    },
+    {
+      "path": "experimental_GEE_contrasts.csv",
+      "sha256": "fd4c3496071aec11273d4c496ff3500401b4f4cf3132948d6366c94a4aacd8fb"
+    }
+  ]
+}

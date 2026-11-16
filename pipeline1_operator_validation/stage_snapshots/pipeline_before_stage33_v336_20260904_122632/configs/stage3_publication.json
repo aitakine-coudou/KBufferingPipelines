@@ -1,0 +1,48 @@
+{
+  "stage2_results": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage2",
+  "output_dir": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage3_generalized_operator",
+  "random_seed": 20260816,
+
+  "sensitivity_dt_ms": 25.0,
+  "sensitivity_relative_step": 0.02,
+  "identifiability_per_db": 20,
+  "identifiability_max_total": null,
+  "identifiability_weights": {
+    "mechanism": 0.50,
+    "parameter": 0.30,
+    "Ko": 0.20
+  },
+
+  "parameter_radii": [0.5, 1.0, 1.5, 2.0, 3.0],
+  "parameter_near_quantile": 0.95,
+  "parameter_far_quantile": 0.75,
+
+  "mechanism_neighbourhoods_per_current": 5,
+  "sources_per_neighbourhood": 10,
+
+  "operator_dt_ms": 50.0,
+  "operator_timeout_s": 8.0,
+  "operator_safe_integrator": false,
+  "operator_sobol_points_pilot": 32,
+  "operator_sobol_points_full": 256,
+  "operator_local_refine_points": 32,
+  "operator_pilot_current_na": 100,
+  "operator_pilot_sources_per_neighbourhood": 2,
+
+  "pkgap_factor_bounds": [0.10, 1.00],
+  "alpha_s_factor_bounds": [0.30, 1.00],
+  "rho_alpha_factor_bounds": [0.30, 1.00],
+  "gate_midpoint_shift_bounds_mM": [0.0, 50.0],
+  "gate_slope_factor_bounds": [0.25, 1.00],
+  "gkir_factor_bounds": [0.00, 1.00],
+
+  "anchor_pkgap_factor": 0.30,
+  "anchor_alpha_s_factor": 0.30,
+  "anchor_rho_alpha_factor": 0.30,
+  "anchor_gate_midpoint_shift_mM": 20.0,
+  "anchor_gate_slope_factor": 0.50,
+  "anchor_gkir_factor": 0.10,
+
+  "mechanism_distance_threshold": 2.0,
+  "Ko_distance_threshold": 2.0
+}

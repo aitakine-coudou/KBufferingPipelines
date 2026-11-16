@@ -1,0 +1,9 @@
+AnimalID,Wave,Units,Dims,N,Notes,Formula,Kind
+Control_ZT3_231003,root:Integral:VH_10Hz30_1_lfp_PSP integral,,"(300, 0, 0, 0)",300,,,HISTORICAL_PER_PULSE_INTEGRAL
+Control_ZT3_231003,root:Integral:VH_10Hz30_1_lfp integral,,"(300, 0, 0, 0)",300,,,HISTORICAL_PER_PULSE_INTEGRAL
+Control_ZT3_231003,root:Integral:VH_10Hz30_2_lfp_PSP integral,,"(300, 0, 0, 0)",300,,,HISTORICAL_PER_PULSE_INTEGRAL
+Control_ZT3_231003,root:Integral:VH_10Hz30_2_lfp integral,,"(300, 0, 0, 0)",300,,,HISTORICAL_PER_PULSE_INTEGRAL
+Control_ZT3_231003,root:Integral:DH_10Hz30_1_lfp_PSP integral,,"(300, 0, 0, 0)",300,,,HISTORICAL_PER_PULSE_INTEGRAL
+Control_ZT3_231003,root:Integral:DH_10Hz30_1_lfp integral,,"(300, 0, 0, 0)",300,,,HISTORICAL_PER_PULSE_INTEGRAL
+Control_ZT3_231003,root:Integral:DH_10Hz30_2_lfp_PSP integral,,"(300, 0, 0, 0)",300,,,HISTORICAL_PER_PULSE_INTEGRAL
+Control_ZT3_231003,root:Integral:DH_10Hz30_2_lfp integral,,"(300, 0, 0, 0)",300,,,HISTORICAL_PER_PULSE_INTEGRAL

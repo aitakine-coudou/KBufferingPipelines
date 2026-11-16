@@ -1,0 +1,56 @@
+{"AnimalID": "Control_ZT8_240205", "TrialRows": 32, "Voltage": 16, "Historical": 16, "Reproduced": 16, "DuplicatedTrialIdentities": 0}
+{"AnimalID": "Control_ZT8_240206", "R9InitialExtractionReused": true}
+{"AnimalID": "Control_ZT8_240213", "R9InitialExtractionReused": true}
+{"AnimalID": "Control_ZT8_240214", "R9InitialExtractionReused": true}
+{"AnimalID": "Control_ZT8_240220", "TrialRows": 32, "Voltage": 16, "Historical": 16, "Reproduced": 16, "DuplicatedTrialIdentities": 0}
+{"AnimalID": "Control_ZT8_240228", "R9InitialExtractionReused": true}
+{"AnimalID": "Control_ZT8_240312", "TrialRows": 32, "Voltage": 16, "Historical": 16, "Reproduced": 16, "DuplicatedTrialIdentities": 0}
+{"AnimalID": "Control_ZT8_250204", "R9InitialExtractionReused": true}
+{"AnimalID": "Control_ZT15_240222", "R9InitialExtractionReused": true}
+{"AnimalID": "Control_ZT15_240226", "R9InitialExtractionReused": true}
+{"AnimalID": "Control_ZT15_240227", "R9InitialExtractionReused": true}
+{"AnimalID": "Control_ZT15_240325", "R9InitialExtractionReused": true}
+{"AnimalID": "Control_ZT15_240326", "R9InitialExtractionReused": true}
+{"AnimalID": "Control_ZT15_240411", "R9InitialExtractionReused": true}
+{"AnimalID": "Epileptic_ZT8_240404", "TrialRows": 32, "Voltage": 16, "Historical": 16, "Reproduced": 16, "DuplicatedTrialIdentities": 0}
+{"AnimalID": "Epileptic_ZT8_240514", "R9InitialExtractionReused": true}
+{"AnimalID": "Epileptic_ZT8_250128", "TrialRows": 16, "Voltage": 8, "Historical": 8, "Reproduced": 8, "DuplicatedTrialIdentities": 0}
+{"AnimalID": "Epileptic_ZT8_250219", "R9InitialExtractionReused": true}
+{"AnimalID": "Epileptic_ZT8_250327", "R9InitialExtractionReused": true}
+{"AnimalID": "Epileptic_ZT8_250415", "R9InitialExtractionReused": true}
+{"AnimalID": "Epileptic_ZT8_250505", "R9InitialExtractionReused": true}
+{"AnimalID": "Epileptic_ZT8_250506", "R9InitialExtractionReused": true}
+{"AnimalID": "Epileptic_ZT15_250121", "R9InitialExtractionReused": true}
+{"AnimalID": "Epileptic_ZT15_250122", "R9InitialExtractionReused": true}
+{"AnimalID": "Epileptic_ZT15_250211", "R9InitialExtractionReused": true}
+{"AnimalID": "Epileptic_ZT15_250226", "R9InitialExtractionReused": true}
+{"AnimalID": "Epileptic_ZT15_250402", "R9InitialExtractionReused": true}
+{"AnimalID": "Epileptic_ZT15_250403", "R9InitialExtractionReused": true}
+{"AnimalID": "Epileptic_ZT15_250422", "R9InitialExtractionReused": true}
+{"AnimalID": "Epileptic_ZT15_250424", "R9InitialExtractionReused": true}
+{"AnimalID": "Epileptic_ZT15_250429", "R9InitialExtractionReused": true}
+{"AnimalID": "Epileptic_ZT15_250430", "R9InitialExtractionReused": true}
+{
+  "Animals": 45,
+  "AnimalRegions": 88,
+  "PotentialProtocolsPerDomain": 352,
+  "PrimaryProtocols": [
+    "2.5Hz_40s",
+    "5Hz_20s",
+    "10Hz_10s",
+    "10Hz_30s"
+  ],
+  "VoltageTrialRows": 704,
+  "HistoricalTrialRows": 700,
+  "R7RowsReusedPerDomain": 200,
+  "NewHistoricalReproduced": 479,
+  "NewHistoricalIdentityCorrect": 498,
+  "PXPParseErrors": 59,
+  "PhysicalCalibrationAdmitted": false,
+  "ExistingR7FeaturesAndEligibilityRecomputed": false,
+  "CalibrationTolerance": {
+    "rtol": 3e-06,
+    "atol": 3e-06
+  },
+  "AnalysisFilterUnchanged": true
+}

@@ -1,0 +1,7 @@
+{
+  "Status": "FAIL",
+  "ErrorType": "AssertionError",
+  "Error": "independent multiplicity adjustment: numerical mismatch",
+  "Database": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/05_corrected_database",
+  "Sources": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/03_supported_extension"
+}

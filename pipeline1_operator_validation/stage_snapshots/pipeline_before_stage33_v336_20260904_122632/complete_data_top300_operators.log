@@ -1,0 +1,449 @@
+
+Loaded Stage 1 raw screen successfully:
+  rows: 5400
+  databases: 18
+  successful simulations: 5400
+
+
+Complete-data rescoring finished:
+  rescore rows: 5400
+  unique configurations: 5400
+
+
+Loaded Step 8 mechanism-diverse operator sources:
+  manifest: /Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage2/tables/operator_source_manifest.csv
+  total sources: 30
+  sources per current:
+current_na
+50     5
+75     5
+100    5
+125    5
+150    5
+175    5
+
+MFA source 1/30: 25/60 grid points
+MFA source 1/30: 50/60 grid points
+MFA source 1/30: 60/60 grid points
+MFA source 2/30: 25/60 grid points
+MFA source 2/30: 50/60 grid points
+MFA source 2/30: 60/60 grid points
+MFA source 3/30: 25/60 grid points
+MFA source 3/30: 50/60 grid points
+MFA source 3/30: 60/60 grid points
+MFA source 4/30: 25/60 grid points
+MFA source 4/30: 50/60 grid points
+MFA source 4/30: 60/60 grid points
+MFA source 5/30: 25/60 grid points
+MFA source 5/30: 50/60 grid points
+MFA source 5/30: 60/60 grid points
+MFA source 6/30: 25/60 grid points
+MFA source 6/30: 50/60 grid points
+MFA source 6/30: 60/60 grid points
+MFA source 7/30: 25/60 grid points
+MFA source 7/30: 50/60 grid points
+MFA source 7/30: 60/60 grid points
+MFA source 8/30: 25/60 grid points
+MFA source 8/30: 50/60 grid points
+MFA source 8/30: 60/60 grid points
+MFA source 9/30: 25/60 grid points
+MFA source 9/30: 50/60 grid points
+MFA source 9/30: 60/60 grid points
+MFA source 10/30: 25/60 grid points
+MFA source 10/30: 50/60 grid points
+MFA source 10/30: 60/60 grid points
+MFA source 11/30: 25/60 grid points
+MFA source 11/30: 50/60 grid points
+MFA source 11/30: 60/60 grid points
+MFA source 12/30: 25/60 grid points
+MFA source 12/30: 50/60 grid points
+MFA source 12/30: 60/60 grid points
+MFA source 13/30: 25/60 grid points
+MFA source 13/30: 50/60 grid points
+MFA source 13/30: 60/60 grid points
+MFA source 14/30: 25/60 grid points
+MFA source 14/30: 50/60 grid points
+MFA source 14/30: 60/60 grid points
+MFA source 15/30: 25/60 grid points
+MFA source 15/30: 50/60 grid points
+MFA source 15/30: 60/60 grid points
+MFA source 16/30: 25/60 grid points
+MFA source 16/30: 50/60 grid points
+MFA source 16/30: 60/60 grid points
+MFA source 17/30: 25/60 grid points
+MFA source 17/30: 50/60 grid points
+MFA source 17/30: 60/60 grid points
+MFA source 18/30: 25/60 grid points
+MFA source 18/30: 50/60 grid points
+MFA source 18/30: 60/60 grid points
+MFA source 19/30: 25/60 grid points
+MFA source 19/30: 50/60 grid points
+MFA source 19/30: 60/60 grid points
+MFA source 20/30: 25/60 grid points
+MFA source 20/30: 50/60 grid points
+MFA source 20/30: 60/60 grid points
+MFA source 21/30: 25/60 grid points
+MFA source 21/30: 50/60 grid points
+MFA source 21/30: 60/60 grid points
+MFA source 22/30: 25/60 grid points
+MFA source 22/30: 50/60 grid points
+MFA source 22/30: 60/60 grid points
+MFA source 23/30: 25/60 grid points
+MFA source 23/30: 50/60 grid points
+MFA source 23/30: 60/60 grid points
+MFA source 24/30: 25/60 grid points
+MFA source 24/30: 50/60 grid points
+MFA source 24/30: 60/60 grid points
+MFA source 25/30: 25/60 grid points
+MFA source 25/30: 50/60 grid points
+MFA source 25/30: 60/60 grid points
+MFA source 26/30: 25/60 grid points
+MFA source 26/30: 50/60 grid points
+MFA source 26/30: 60/60 grid points
+MFA source 27/30: 25/60 grid points
+MFA source 27/30: 50/60 grid points
+MFA source 27/30: 60/60 grid points
+MFA source 28/30: 25/60 grid points
+MFA source 28/30: 50/60 grid points
+MFA source 28/30: 60/60 grid points
+MFA source 29/30: 25/60 grid points
+MFA source 29/30: 50/60 grid points
+MFA source 29/30: 60/60 grid points
+MFA source 30/30: 25/60 grid points
+MFA source 30/30: 50/60 grid points
+MFA source 30/30: 60/60 grid points
+BARIUM source 1/30: 50/360 grid points
+BARIUM source 1/30: 100/360 grid points
+BARIUM source 1/30: 150/360 grid points
+BARIUM source 1/30: 200/360 grid points
+BARIUM source 1/30: 250/360 grid points
+BARIUM source 1/30: 300/360 grid points
+BARIUM source 1/30: 350/360 grid points
+BARIUM source 1/30: 360/360 grid points
+BARIUM source 2/30: 50/360 grid points
+BARIUM source 2/30: 100/360 grid points
+BARIUM source 2/30: 150/360 grid points
+BARIUM source 2/30: 200/360 grid points
+BARIUM source 2/30: 250/360 grid points
+BARIUM source 2/30: 300/360 grid points
+BARIUM source 2/30: 350/360 grid points
+BARIUM source 2/30: 360/360 grid points
+BARIUM source 3/30: 50/360 grid points
+BARIUM source 3/30: 100/360 grid points
+BARIUM source 3/30: 150/360 grid points
+BARIUM source 3/30: 200/360 grid points
+BARIUM source 3/30: 250/360 grid points
+BARIUM source 3/30: 300/360 grid points
+BARIUM source 3/30: 350/360 grid points
+BARIUM source 3/30: 360/360 grid points
+BARIUM source 4/30: 50/360 grid points
+BARIUM source 4/30: 100/360 grid points
+BARIUM source 4/30: 150/360 grid points
+BARIUM source 4/30: 200/360 grid points
+BARIUM source 4/30: 250/360 grid points
+BARIUM source 4/30: 300/360 grid points
+BARIUM source 4/30: 350/360 grid points
+BARIUM source 4/30: 360/360 grid points
+BARIUM source 5/30: 50/360 grid points
+BARIUM source 5/30: 100/360 grid points
+BARIUM source 5/30: 150/360 grid points
+BARIUM source 5/30: 200/360 grid points
+BARIUM source 5/30: 250/360 grid points
+BARIUM source 5/30: 300/360 grid points
+BARIUM source 5/30: 350/360 grid points
+BARIUM source 5/30: 360/360 grid points
+BARIUM source 6/30: 50/360 grid points
+BARIUM source 6/30: 100/360 grid points
+BARIUM source 6/30: 150/360 grid points
+BARIUM source 6/30: 200/360 grid points
+BARIUM source 6/30: 250/360 grid points
+BARIUM source 6/30: 300/360 grid points
+BARIUM source 6/30: 350/360 grid points
+BARIUM source 6/30: 360/360 grid points
+BARIUM source 7/30: 50/360 grid points
+BARIUM source 7/30: 100/360 grid points
+BARIUM source 7/30: 150/360 grid points
+BARIUM source 7/30: 200/360 grid points
+BARIUM source 7/30: 250/360 grid points
+BARIUM source 7/30: 300/360 grid points
+BARIUM source 7/30: 350/360 grid points
+BARIUM source 7/30: 360/360 grid points
+BARIUM source 8/30: 50/360 grid points
+BARIUM source 8/30: 100/360 grid points
+BARIUM source 8/30: 150/360 grid points
+BARIUM source 8/30: 200/360 grid points
+BARIUM source 8/30: 250/360 grid points
+BARIUM source 8/30: 300/360 grid points
+BARIUM source 8/30: 350/360 grid points
+BARIUM source 8/30: 360/360 grid points
+BARIUM source 9/30: 50/360 grid points
+BARIUM source 9/30: 100/360 grid points
+BARIUM source 9/30: 150/360 grid points
+BARIUM source 9/30: 200/360 grid points
+BARIUM source 9/30: 250/360 grid points
+BARIUM source 9/30: 300/360 grid points
+BARIUM source 9/30: 350/360 grid points
+BARIUM source 9/30: 360/360 grid points
+BARIUM source 10/30: 50/360 grid points
+BARIUM source 10/30: 100/360 grid points
+BARIUM source 10/30: 150/360 grid points
+BARIUM source 10/30: 200/360 grid points
+BARIUM source 10/30: 250/360 grid points
+BARIUM source 10/30: 300/360 grid points
+BARIUM source 10/30: 350/360 grid points
+BARIUM source 10/30: 360/360 grid points
+BARIUM source 11/30: 50/360 grid points
+BARIUM source 11/30: 100/360 grid points
+BARIUM source 11/30: 150/360 grid points
+BARIUM source 11/30: 200/360 grid points
+BARIUM source 11/30: 250/360 grid points
+BARIUM source 11/30: 300/360 grid points
+BARIUM source 11/30: 350/360 grid points
+BARIUM source 11/30: 360/360 grid points
+BARIUM source 12/30: 50/360 grid points
+BARIUM source 12/30: 100/360 grid points
+BARIUM source 12/30: 150/360 grid points
+BARIUM source 12/30: 200/360 grid points
+BARIUM source 12/30: 250/360 grid points
+BARIUM source 12/30: 300/360 grid points
+BARIUM source 12/30: 350/360 grid points
+BARIUM source 12/30: 360/360 grid points
+BARIUM source 13/30: 50/360 grid points
+BARIUM source 13/30: 100/360 grid points
+BARIUM source 13/30: 150/360 grid points
+BARIUM source 13/30: 200/360 grid points
+BARIUM source 13/30: 250/360 grid points
+BARIUM source 13/30: 300/360 grid points
+BARIUM source 13/30: 350/360 grid points
+BARIUM source 13/30: 360/360 grid points
+BARIUM source 14/30: 50/360 grid points
+BARIUM source 14/30: 100/360 grid points
+BARIUM source 14/30: 150/360 grid points
+BARIUM source 14/30: 200/360 grid points
+BARIUM source 14/30: 250/360 grid points
+BARIUM source 14/30: 300/360 grid points
+BARIUM source 14/30: 350/360 grid points
+BARIUM source 14/30: 360/360 grid points
+BARIUM source 15/30: 50/360 grid points
+BARIUM source 15/30: 100/360 grid points
+BARIUM source 15/30: 150/360 grid points
+BARIUM source 15/30: 200/360 grid points
+BARIUM source 15/30: 250/360 grid points
+BARIUM source 15/30: 300/360 grid points
+BARIUM source 15/30: 350/360 grid points
+BARIUM source 15/30: 360/360 grid points
+BARIUM source 16/30: 50/360 grid points
+BARIUM source 16/30: 100/360 grid points
+BARIUM source 16/30: 150/360 grid points
+BARIUM source 16/30: 200/360 grid points
+BARIUM source 16/30: 250/360 grid points
+BARIUM source 16/30: 300/360 grid points
+BARIUM source 16/30: 350/360 grid points
+BARIUM source 16/30: 360/360 grid points
+BARIUM source 17/30: 50/360 grid points
+BARIUM source 17/30: 100/360 grid points
+BARIUM source 17/30: 150/360 grid points
+BARIUM source 17/30: 200/360 grid points
+BARIUM source 17/30: 250/360 grid points
+BARIUM source 17/30: 300/360 grid points
+BARIUM source 17/30: 350/360 grid points
+BARIUM source 17/30: 360/360 grid points
+BARIUM source 18/30: 50/360 grid points
+BARIUM source 18/30: 100/360 grid points
+BARIUM source 18/30: 150/360 grid points
+BARIUM source 18/30: 200/360 grid points
+BARIUM source 18/30: 250/360 grid points
+BARIUM source 18/30: 300/360 grid points
+BARIUM source 18/30: 350/360 grid points
+BARIUM source 18/30: 360/360 grid points
+BARIUM source 19/30: 50/360 grid points
+BARIUM source 19/30: 100/360 grid points
+BARIUM source 19/30: 150/360 grid points
+BARIUM source 19/30: 200/360 grid points
+BARIUM source 19/30: 250/360 grid points
+BARIUM source 19/30: 300/360 grid points
+BARIUM source 19/30: 350/360 grid points
+BARIUM source 19/30: 360/360 grid points
+BARIUM source 20/30: 50/360 grid points
+BARIUM source 20/30: 100/360 grid points
+BARIUM source 20/30: 150/360 grid points
+BARIUM source 20/30: 200/360 grid points
+BARIUM source 20/30: 250/360 grid points
+BARIUM source 20/30: 300/360 grid points
+BARIUM source 20/30: 350/360 grid points
+BARIUM source 20/30: 360/360 grid points
+BARIUM source 21/30: 50/360 grid points
+BARIUM source 21/30: 100/360 grid points
+BARIUM source 21/30: 150/360 grid points
+BARIUM source 21/30: 200/360 grid points
+BARIUM source 21/30: 250/360 grid points
+BARIUM source 21/30: 300/360 grid points
+BARIUM source 21/30: 350/360 grid points
+BARIUM source 21/30: 360/360 grid points
+BARIUM source 22/30: 50/360 grid points
+BARIUM source 22/30: 100/360 grid points
+BARIUM source 22/30: 150/360 grid points
+BARIUM source 22/30: 200/360 grid points
+BARIUM source 22/30: 250/360 grid points
+BARIUM source 22/30: 300/360 grid points
+BARIUM source 22/30: 350/360 grid points
+BARIUM source 22/30: 360/360 grid points
+BARIUM source 23/30: 50/360 grid points
+BARIUM source 23/30: 100/360 grid points
+BARIUM source 23/30: 150/360 grid points
+BARIUM source 23/30: 200/360 grid points
+BARIUM source 23/30: 250/360 grid points
+BARIUM source 23/30: 300/360 grid points
+BARIUM source 23/30: 350/360 grid points
+BARIUM source 23/30: 360/360 grid points
+BARIUM source 24/30: 50/360 grid points
+BARIUM source 24/30: 100/360 grid points
+BARIUM source 24/30: 150/360 grid points
+BARIUM source 24/30: 200/360 grid points
+BARIUM source 24/30: 250/360 grid points
+BARIUM source 24/30: 300/360 grid points
+BARIUM source 24/30: 350/360 grid points
+BARIUM source 24/30: 360/360 grid points
+BARIUM source 25/30: 50/360 grid points
+BARIUM source 25/30: 100/360 grid points
+BARIUM source 25/30: 150/360 grid points
+BARIUM source 25/30: 200/360 grid points
+BARIUM source 25/30: 250/360 grid points
+BARIUM source 25/30: 300/360 grid points
+BARIUM source 25/30: 350/360 grid points
+BARIUM source 25/30: 360/360 grid points
+BARIUM source 26/30: 50/360 grid points
+BARIUM source 26/30: 100/360 grid points
+BARIUM source 26/30: 150/360 grid points
+BARIUM source 26/30: 200/360 grid points
+BARIUM source 26/30: 250/360 grid points
+BARIUM source 26/30: 300/360 grid points
+BARIUM source 26/30: 350/360 grid points
+BARIUM source 26/30: 360/360 grid points
+BARIUM source 27/30: 50/360 grid points
+BARIUM source 27/30: 100/360 grid points
+BARIUM source 27/30: 150/360 grid points
+BARIUM source 27/30: 200/360 grid points
+BARIUM source 27/30: 250/360 grid points
+BARIUM source 27/30: 300/360 grid points
+BARIUM source 27/30: 350/360 grid points
+BARIUM source 27/30: 360/360 grid points
+BARIUM source 28/30: 50/360 grid points
+BARIUM source 28/30: 100/360 grid points
+BARIUM source 28/30: 150/360 grid points
+BARIUM source 28/30: 200/360 grid points
+BARIUM source 28/30: 250/360 grid points
+BARIUM source 28/30: 300/360 grid points
+BARIUM source 28/30: 350/360 grid points
+BARIUM source 28/30: 360/360 grid points
+BARIUM source 29/30: 50/360 grid points
+BARIUM source 29/30: 100/360 grid points
+BARIUM source 29/30: 150/360 grid points
+BARIUM source 29/30: 200/360 grid points
+BARIUM source 29/30: 250/360 grid points
+BARIUM source 29/30: 300/360 grid points
+BARIUM source 29/30: 350/360 grid points
+BARIUM source 29/30: 360/360 grid points
+BARIUM source 30/30: 50/360 grid points
+BARIUM source 30/30: 100/360 grid points
+BARIUM source 30/30: 150/360 grid points
+BARIUM source 30/30: 200/360 grid points
+BARIUM source 30/30: 250/360 grid points
+BARIUM source 30/30: 300/360 grid points
+BARIUM source 30/30: 350/360 grid points
+BARIUM source 30/30: 360/360 grid points
+{
+  "pipeline_version": "2.2.0-complete-data-operators-only",
+  "mode": "operators_only",
+  "runtime_seconds": 1712.9238948822021,
+  "profile": "full",
+  "n_control_operator_sources": 30,
+  "n_unique_operator_sources": 30,
+  "sources_per_current": {
+    "50": 5,
+    "75": 5,
+    "100": 5,
+    "125": 5,
+    "150": 5,
+    "175": 5
+  },
+  "n_MFA_grid_simulations": 1800,
+  "n_MFA_Ba_grid_simulations": 10800,
+  "n_total_operator_grid_simulations": 12600,
+  "MFA_operator_grid_config": {
+    "gs_factors": [
+      0.3,
+      0.5,
+      0.7,
+      0.85,
+      1.0
+    ],
+    "gs_over_gt_factors": [
+      0.3,
+      0.5,
+      0.7,
+      0.85,
+      1.0
+    ],
+    "pkgap_factors": [
+      0.1,
+      0.3,
+      0.5,
+      0.7,
+      0.85,
+      1.0
+    ],
+    "gkir_factors": [
+      0.0,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "mfa_anchor_gs": 0.3,
+    "mfa_anchor_pkgap": 0.3,
+    "barium_anchor_gkir": 0.1,
+    "ratio_preserve_geometric_mean": true
+  },
+  "MFA_Ba_operator_grid_config": {
+    "gs_factors": [
+      0.3,
+      0.5,
+      0.7,
+      0.85,
+      1.0
+    ],
+    "gs_over_gt_factors": [
+      0.3,
+      0.5,
+      0.7,
+      0.85,
+      1.0
+    ],
+    "pkgap_factors": [
+      0.1,
+      0.3,
+      0.5,
+      0.7,
+      0.85,
+      1.0
+    ],
+    "gkir_factors": [
+      0.0,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "mfa_anchor_gs": 0.3,
+    "mfa_anchor_pkgap": 0.3,
+    "barium_anchor_gkir": 0.1,
+    "ratio_preserve_geometric_mean": true
+  },
+  "source_manifest": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage2/tables/operator_source_manifest.csv",
+  "stimulation_grids_run": false
+}
+
+Operator-only mode complete. Stimulation grids were not run.

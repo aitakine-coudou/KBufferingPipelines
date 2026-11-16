@@ -1,0 +1,19 @@
+.......F                                                                 [100%]
+=================================== FAILURES ===================================
+____ test_final_voltage_lineage_cannot_use_original_rename_after_overwrite _____
+
+    def test_final_voltage_lineage_cannot_use_original_rename_after_overwrite():
+        from extract_population_r9 import voltage_source_evidence
+        from kbuffer_full.applied_calibration import Journal
+        from kbuffer_full.protocols import WaveKey
+        h="waves: VH_10Hz10s_1_1_6_1_2\nRename VH_10Hz10s_1_1_6_1_2,VH_10Hz10s_1_K\nwaves: VH_10Hz10s_2_1_12_1_2\nRename VH_10Hz10s_2_1_12_1_2,VH_10Hz10s_2_K\nVH_10Hz10s_1_K=VH_10Hz10s_2_K/10"
+        j=Journal(h)
+        key=WaveKey('VoltagePXP','VH','10Hz_10s',1)
+        md={'root:VH_10Hz10s_1_K':dict(Units='V',AxisUnits='s',SamplingHz=100)}
+>       assert not voltage_source_evidence('root:VH_10Hz10s_1_K',key,md,h,j)['SourceVerified']
+E       assert not True
+
+pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_population_extraction_r9.py:76: AssertionError
+=========================== short test summary info ============================
+FAILED pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_population_extraction_r9.py::test_final_voltage_lineage_cannot_use_original_rename_after_overwrite
+1 failed, 7 passed in 1.28s

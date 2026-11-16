@@ -1,0 +1,14 @@
+{
+  "n_atf_files": 37,
+  "n_feature_rows": 222,
+  "n_threshold_rows": 576,
+  "n_detection_rows": 222,
+  "n_fallback_windows": 0,
+  "command_signal_counts": {
+    "IP_curr": 216,
+    "IP_volt": 6
+  },
+  "feature_extractor": "shared_trace_features.extract_trace_features_shared",
+  "stimulus_detection": "abs(command-baseline), sign-agnostic, longest valid run",
+  "threshold_schema": "condition/experiment/group/sweep/current_na/feature plus minmax/q05q95/q1q3/ci95 bands"
+}

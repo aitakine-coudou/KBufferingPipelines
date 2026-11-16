@@ -1,0 +1,11 @@
+Scope,Condition,ZT,DateCode,Region,ProtocolID,Repeat,Action,Reason
+GLOBAL,*,*,*,*,*,*,ALLOW_ONE_VALID_TRIAL,Technical repeats estimate measurement variability; one valid trial is sufficient for the animal-protocol value.
+GLOBAL,*,*,*,*,100Hz_1s,*,EXCLUDE_PRIMARY_K_KEEP_LFP_SENSITIVITY,"Conditioning/LFP protocol, not part of primary K robustness."
+GLOBAL,*,*,*,*,*,*,PRE_BARIUM_ONLY,Primary homeostatic comparison uses pre-barium trials.
+GLOBAL,*,*,*,*,*,*,ROBUST_ZERO_AND_DRIFT_CORRECT,PXP zeroing is provenance; raw DAT/ABF use robust pre-stimulus median and linear drift correction when needed.
+NOISE,Control,3,230925,VH,*,*,SMOOTH_AND_VALIDATE_NOT_AUTOEXCLUDE,Oscillation is acquisition noise; apply standard denoising and Igor binomial-100 sensitivity. Exclude only if kinetic landmarks remain unstable.
+NOISE,Epileptic,8,250505,DH;VH,*,*,SMOOTH_AND_VALIDATE_NOT_AUTOEXCLUDE,Kabeer identified oscillatory component as noise removed by Igor binomial smoothing.
+NOISE,Epileptic,8,250506,DH;VH,*,*,SMOOTH_AND_VALIDATE_NOT_AUTOEXCLUDE,K-channel noise; no 50-Hz filter. Require smoothing-method concordance.
+ANATOMY,Epileptic,8,250506,VH,*,*,INCLUDE_WITH_LAYER_SENSITIVITY,K electrode located in stratum oriens near CA2 rather than usual CA1 stratum radiatum.
+TRIAL,Epileptic,8,240515,DH,10Hz_30s,2,EXCLUDE_TRIAL,Interrupted due to sensor malformation; repeat 1 remains valid.
+MISSING_METADATA,Epileptic,8,250415,DH;VH,*,*,INCLUDE_WITH_PROVENANCE_AND_LOO,Included in Kabeer Excel; no notebook. Use raw/PXP/RLT evidence and leave-one-animal-out sensitivity.

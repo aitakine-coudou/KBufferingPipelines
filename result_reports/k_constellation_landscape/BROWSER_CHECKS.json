@@ -1,0 +1,32 @@
+{
+  "page_errors": [],
+  "checks": [
+    {
+      "state": "default four",
+      "table_rows": 4,
+      "plot_points": 4
+    },
+    {
+      "state": "all twenty",
+      "table_rows": 20,
+      "plot_points": 20
+    },
+    {
+      "state": "tau table",
+      "grey_squares": 18
+    },
+    {
+      "state": "sustained tau missing",
+      "epsilon": "1",
+      "grey_squares": 100
+    },
+    {
+      "state": "generic sustained endpoints",
+      "grey_squares": 0
+    },
+    {
+      "state": "clicked D3",
+      "detail_contains_D3": true
+    }
+  ]
+}

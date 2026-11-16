@@ -1,0 +1,9 @@
+{
+  "BootstrapDraws": 20000,
+  "Seed": 20261017,
+  "PrimaryPointEstimatesOverwritten": false,
+  "PrimaryFailedMetricsRescued": false,
+  "NoiseProcessing": "separate empirical binomial100 sensitivity on voltage; original historical Smooth never applied twice",
+  "PhenotypeInterpretation": "actual sample sizes and preserved missingness; adjusted p values belong to declared sensitivity families, not discovery evidence",
+  "HistoricalPhysicalAdmission": false
+}

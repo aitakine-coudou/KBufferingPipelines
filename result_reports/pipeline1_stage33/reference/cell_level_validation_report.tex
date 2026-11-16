@@ -1,0 +1,660 @@
+\documentclass[11pt,oneside,openany]{scrreprt}
+\usepackage[a4paper,margin=22mm,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif}
+\setsansfont{Lato}
+\setmonofont{DejaVu Sans Mono}[Scale=0.86]
+\usepackage{microtype,setspace}
+\setstretch{1.06}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx,booktabs,longtable,tabularx,array,multirow}
+\usepackage{siunitx}
+\sisetup{detect-all,group-separator={,},group-minimum-digits=4}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{caption,subcaption,float,placeins,enumitem,fancyhdr}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{pdflscape,ragged2e}
+\definecolor{navy}{HTML}{234E70}
+\definecolor{steel}{HTML}{4B7896}
+\definecolor{pale}{HTML}{EDF4F8}
+\definecolor{resultgreen}{HTML}{2F6B4F}
+\definecolor{caution}{HTML}{8A5A00}
+\hypersetup{colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=steel,
+  pdftitle={Corrected Cell-Level Validation of a Minimal Astrocytic Potassium-Buffering Model}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small Corrected cell-level validation pipeline}
+\fancyhead[R]{\sffamily\small \leftmark}\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setkomafont{chapter}{\sffamily\bfseries\color{navy}}
+\setkomafont{section}{\sffamily\bfseries\color{navy}}
+\setkomafont{subsection}{\sffamily\bfseries\color{steel}}
+\setkomafont{caption}{\small}\setkomafont{captionlabel}{\sffamily\bfseries}
+\newtcolorbox{analysisbox}[1]{enhanced,breakable,colback=pale,colframe=steel,boxrule=0.6pt,arc=1.5mm,title={#1},fonttitle=\sffamily\bfseries,coltitle=navy,left=2.5mm,right=2.5mm,top=1.5mm,bottom=1.5mm}
+\newtcolorbox{messagebox}[1]{enhanced,breakable,colback=white,colframe=resultgreen,boxrule=0.8pt,arc=1.5mm,title={#1},fonttitle=\sffamily\bfseries,coltitle=resultgreen}
+\newtcolorbox{boundarybox}[1]{enhanced,breakable,colback=white,colframe=caution,boxrule=0.8pt,arc=1.5mm,title={#1},fonttitle=\sffamily\bfseries,coltitle=caution}
+\newcommand{\Ko}{K_{o}}\newcommand{\Ka}{K_{a}}\newcommand{\Va}{V_{a}}
+\newcommand{\EKa}{E_{K,a}}\newcommand{\IKir}{I_{\mathrm{Kir}}}
+\newcommand{\Igap}{I_{K,\mathrm{gap}}}\newcommand{\Jt}{J_{t}}\newcommand{\Js}{J_{s}}
+\newcommand{\Pkgap}{P_{K,\mathrm{gap}}}\newcommand{\DKt}{\Delta K_{a,t}}
+\newcommand{\DKs}{\Delta K_{a,s}}\newcommand{\DKa}{\Delta K_{a}}
+\newcommand{\code}[1]{\texttt{#1}}
+\graphicspath{{main_figures/}{figures_atlas/}}
+\title{\sffamily\bfseries Corrected Cell-Level Validation of a Minimal Astrocytic Potassium-Buffering Model\\[4mm]
+\Large A figure-mapped scientific report for Results and Methods development}
+\author{\parbox{0.86\textwidth}{\centering Prepared from the complete DH/VH K-pump dataset,\\the 5,400-candidate top-300 Optuna screen,\\and corrected dynamical, degeneracy, identifiability, pharmacology, and stimulation analyses}}
+\date{\today}
+\begin{document}
+\maketitle
+\begin{abstract}
+This report documents the corrected cell-level validation pipeline developed for a minimal biophysical model of astrocytic potassium buffering. The pipeline was designed to test a deductive sequence of claims rather than to treat a large set of good parameter fits as direct evidence of biological degeneracy. Thirty-seven independent astrocyte recordings, comprising 222 current-step traces across CONTROL, meclofenamic-acid (MFA), and MFA plus barium conditions in dorsal and ventral hippocampus, were converted into a seven-dimensional membrane-kinetic feature space. Condition-, current-, and region-aware covariance models were then used to rescore 5,400 previously optimized model configurations. Of these, 3,231 configurations satisfied the corrected experimental and physical-sanity criteria; 3,230 were structurally resolved and 3,077 passed all five structural-robustness tests. The robust ensemble was used to distinguish observable equivalence, parameter non-identifiability, model-internal functional-degeneracy candidates, and divergent hidden extracellular-potassium predictions. Local sensitivity and Fisher-information analyses showed marked sloppiness, with a median positive eigenspectrum span of approximately 10.2 decades. Mechanism-diverse CONTROL configurations were next subjected to multidimensional virtual MFA and MFA-plus-barium operators and to two-dimensional stimulation-vector tests. The pharmacological analysis yielded partial dorsal compatibility but no general ventral or joint mapping under the tested reduced operators, whereas stimulation uncertainty explained a substantial but incomplete fraction of cross-current generalization. Throughout, experimentally measured membrane kinetics are separated from latent model-predicted extracellular potassium and from qualitative population-level phenotype analogues. The report is organized as publication-style Results sections, each linked to source tables, technical calculations, a composite figure, an interpretive paragraph, and a result conclusion, followed by detailed Methods and a complete atlas of all 88 corrected figures.
+\end{abstract}
+\begin{center}\begin{minipage}{0.92\textwidth}\small
+\textbf{Intended use.} This document is a scientific drafting resource for the cell-level validation component of the article. Numerical statements are derived from the final corrected pipeline outputs. The report does not convert latent \(\Ko\) predictions into measured cell-level function, and it does not treat a qualitative Kiani-inspired classifier as external validation.
+\end{minipage}\end{center}
+\tableofcontents\listoffigures\listoftables\clearpage
+
+\chapter{Deductive architecture and inferential boundary}
+\section{Why the pipeline was built as a sequence of increasingly demanding tests}
+The central scientific question is not whether the model admits many parameter vectors with low optimization loss. That observation establishes only non-uniqueness of inference. Biological degeneracy is a stronger claim: distinct underlying mechanisms must produce a common, explicitly defined function \cite{edelman2001,marder2004}. For a partially observed astrocyte model, this distinction is especially important because membrane voltage is a low-dimensional projection of ionic concentrations, electrochemical gradients, local membrane currents, electrical coupling, and long-range redistribution. The pipeline was therefore constructed to prevent four common inferential collapses: parameter spread into mechanism diversity, mechanism diversity into functional equivalence, latent \(\Ko\) prediction into measured homeostasis, and grid-screened perturbation compatibility into pharmacological identification.
+
+The deductive sequence begins with experimental membrane kinetics, translates their cell-to-cell variability into an observable acceptance geometry, and then asks which old optimized configurations remain compatible with that geometry. Only after physical-sanity and structural audits are the surviving configurations interpreted mechanistically. Pairwise comparisons distinguish five evidence categories. Identifiability analysis quantifies whether the raw parameter vector is recoverable from measured features. Finally, virtual perturbation and stimulation operators are evaluated at progressively stricter evidence levels---configuration-specific best, globally shared, biologically anchored, and held-out generalization. This ordering follows the principle that a useful mechanistic model should support falsifiable predictions even when its individual parameters are sloppy \cite{gutenkunst2007,raue2009}.
+\begin{analysisbox}{Data products and calculations}
+\textbf{Primary products:} \code{complete\_kpump\_file\_ledger.csv}, \code{complete\_kpump\_features\_by\_cell\_sweep.csv}, \code{evaluation\_ensemble\_complete\_data\_rescore.csv}, \code{accepted\_unique\_top300\_manifest.csv}, \code{structural\_robustness\_and\_NESS\_unique\_final.csv}, and the corrected downstream tables.\\
+\textbf{Architecture:} experimental features \(\rightarrow\) covariance rescoring \(\rightarrow\) structural audit \(\rightarrow\) mechanism analysis \(\rightarrow\) degeneracy and identifiability \(\rightarrow\) falsification tests.\\
+\textbf{Boundary:} voltage features are primary experimental targets; \(\Ko\), pathway decompositions, and external phenotype tags remain latent or qualitative unless paired measurements are available.
+\end{analysisbox}
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{main_figures/Figure00_pipeline_architecture.png}
+\caption[Deductive architecture of the corrected pipeline]{\textbf{Deductive architecture of the corrected cell-level validation pipeline.} The analysis begins with 37 independent cells and 222 current-step traces and constructs a seven-feature observable space. A total of 5,400 old Optuna candidates are rescored against complete-data covariance models, producing 3,231 unique accepted configurations. Structural auditing resolves 3,230 configurations and identifies 3,077 as robust. The robust set supports mechanistic inference, explicit discrimination among degeneracy categories, and scope-aware identifiability analysis. A mechanism-diverse panel of 30 CONTROL configurations is then used for pharmacological and stimulation-vector falsification tests. The final evidence boundary preserves cell-level voltage validation while treating \(\Ko\) as latent and external phenotype analogues as qualitative.}\label{fig:architecture}
+\end{figure}
+\begin{messagebox}{Main message}
+The architecture is intentionally asymmetric: experimental variability constrains the model, but model-internal variables do not retroactively redefine the experimental target. Each downstream claim requires the preceding validation level to have passed.
+\end{messagebox}
+
+\chapter{Results}
+\section{The complete K-pump dataset defines the observable cell-level response}
+\subsection*{Aim and inferential role}
+The first objective was to define the experimental phenomenon independently of model fitting. Each ATF file was treated as one independent cell, and the six current steps within that file were treated as repeated measurements. This produced 37 cells: 11 CONTROL, 13 MFA, and 13 MFA-plus-barium recordings, split across dorsal and ventral hippocampus. The experimental layer provides the only direct cell-level targets used for model acceptance.
+\begin{analysisbox}{Data products and calculations}
+\textbf{Source tables:} \code{complete\_kpump\_file\_ledger.csv}, \code{complete\_kpump\_downsampled\_traces.csv.gz}, \code{complete\_kpump\_features\_by\_cell\_sweep.csv}, and \code{complete\_kpump\_preprocess\_qc.csv}.\\
+\textbf{Calculations:} ATF parsing; condition and region extraction; stimulus-edge detection; conservative artifact masking; baseline subtraction; cell-level aggregation; mean and standard-deviation trace envelopes.\\
+\textbf{Units:} independent cells are the inferential units; current steps are repeated measurements within cells.
+\end{analysisbox}
+\begin{table}[H]\centering\caption{Complete experimental ledger used for cell-level validation.}\input{tables/dataset_ledger.tex}\label{tab:ledger}\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{main_figures/Figure01_experimental_traces.png}
+\caption[Complete experimental K-pump responses]{\textbf{Complete experimental K-pump responses across condition and hippocampal region.} Mean baseline-relative membrane-potential traces are shown with across-cell standard-deviation envelopes for six pump currents. Panels A--B show CONTROL dorsal (DH) and ventral (VH) responses; C--D show MFA responses; E--F show combined MFA-plus-barium responses. CONTROL and MFA traces exhibit rapid depolarization and repolarization, whereas combined Kir and gap-junction perturbation produces slower, non-plateaued rises and prolonged recovery. Regional divergence is modest in CONTROL but visually prominent under perturbation, particularly in the barium condition. Source: \code{complete\_kpump\_downsampled\_traces.csv.gz}.}\label{fig:traces}
+\end{figure}
+\subsection*{What the figure shows and what it means}
+The six current levels produce ordered response families in every group, demonstrating that the iontronic-pump protocol supplies a monotone experimental load. CONTROL displays the fastest membrane kinetics and a post-stimulus undershoot. MFA preserves relatively rapid kinetics but changes plateau and recovery structure. Combined MFA and barium slows depolarization and repolarization, consistent with a major reduction in effective potassium conductance. These differences justify separate covariance models for perturbation conditions rather than a single pooled envelope.
+\subsection*{Result conclusion}
+The complete dataset supplies cell-level variability in all three conditions. Regional structure is condition dependent: pooling is a defensible primary CONTROL policy, but perturbation conditions require explicit DH/VH treatment.
+
+\section{Kinetic features reveal perturbation-dependent regional structure}
+\subsection*{Aim and inferential role}
+The second objective was to convert traces into reproducible kinetic coordinates and determine whether dorsal and ventral responses could share an experimental acceptance model. Seven features summarize amplitude, approach to the stimulated state, plateau behavior, recovery, and undershoot and are measurable in experiments and simulations.
+\begin{analysisbox}{Data products and calculations}
+\textbf{Source tables:} \code{complete\_kpump\_features\_by\_cell\_sweep.csv}, \code{regional\_mixed\_model\_terms.csv}, and \code{regional\_multivariate\_permutation\_by\_current.csv}.\\
+\textbf{Feature vector:} peak depolarization, rise slope, rise time constant, plateau slope, decay slope, decay time constant, and undershoot magnitude.\\
+\textbf{Statistics:} cell-random-intercept mixed models with region, centered current, and region-by-current terms; Benjamini--Hochberg correction; current-specific multivariate DH--VH permutation distances.
+\end{analysisbox}
+\begin{table}[H]\centering\caption{BH-significant regional mixed-model terms in the complete dataset.}\small\resizebox{\textwidth}{!}{\input{tables/regional_evidence.tex}}\label{tab:regional}\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{main_figures/Figure02_features_regions.png}
+\caption[Experimental kinetic features and regional statistics]{\textbf{Experimental kinetic features and regional statistical structure.} Panels A--D show mean \(\pm\) SEM peak depolarization, rise slope, rise time constant, and decay time constant across current for CONTROL, MFA, and MFA-plus-barium in DH and VH. Panel E summarizes BH-adjusted evidence for regional main effects; panel F shows current-specific multivariate DH--VH separation. CONTROL has no BH-significant regional main effect, although rise-slope current dependence differs by region. MFA shows regional structure in peak depolarization and selected current-dependent terms. MFA-plus-barium exhibits the broadest regional divergence, including peak, rise, plateau, decay-time, and undershoot interactions.}\label{fig:features}
+\end{figure}
+\subsection*{What the figure shows and what it means}
+CONTROL has the steepest rise and shortest rise/decay times, MFA is intermediate, and MFA-plus-barium is slowest. Combined perturbation exposes strong regional effects: DH cells retain larger and faster depolarizations than VH cells. The multivariate test confirms comparatively close CONTROL profiles, whereas the barium condition is regionally separated at all six currents. MFA is intermediate, with strongest multivariate evidence at 50 nA and feature-specific interactions at higher currents.
+\subsection*{Result conclusion}
+The statistical result dictates the downstream acceptance architecture: CONTROL is evaluated with a pooled covariance, whereas MFA and barium use DH- and VH-specific covariance models.
+
+\section{Complete-data covariance rescoring converts old fits into a corrected accepted ensemble}
+\subsection*{Aim and inferential role}
+The old Optuna databases contained many objective-ranked candidates, but objective rank alone did not establish compatibility with observed cell-to-cell variability. The third objective was to rescore the first 300 completed, non-penalty trials from each of 18 condition/current databases using the complete experimental covariance geometry.
+\begin{analysisbox}{Data products and calculations}
+\textbf{Source tables:} \code{complete\_uncertainty\_registry.csv/.pkl}, \code{evaluation\_ensemble\_complete\_data\_rescore.csv}, and \code{accepted\_unique\_top300\_manifest.csv}.\\
+\textbf{Calculation:} Ledoit--Wolf shrinkage covariance; seven-feature Mahalanobis distance; primary boundary \(d_M\leq\sqrt{\chi^2_{7,0.95}}=3.7506\); independent physical-sanity checks.\\
+\textbf{Policy:} pooled CONTROL acceptance; regional DH/VH acceptance for MFA and barium; a perturbation configuration is retained if accepted in at least one region.
+\end{analysisbox}
+\begin{table}[H]\centering\caption{Corrected acceptance counts among 300 candidates per condition and current.}\small\resizebox{\textwidth}{!}{\input{tables/acceptance_counts.tex}}\label{tab:acceptance}\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{main_figures/Figure03_acceptance.png}
+\caption[Corrected complete-data candidate acceptance]{\textbf{Corrected complete-data candidate acceptance.} Panel A shows the common seven-dimensional threshold. Panel B reports accepted fractions by current and scope. Panel C partitions all 5,400 candidates into pooled CONTROL, both-region, single-region, and rejected classes. Panels D--F show normalized distance distributions, with unity denoting the acceptance boundary. CONTROL acceptance varies across current, MFA acceptance is sparse and concentrated at 150--175 nA, and barium acceptance is broad.}\label{fig:acceptance}
+\end{figure}
+\subsection*{What the figure shows and what it means}
+CONTROL candidates are abundant at 75--150 nA but less common at 50 and 175 nA. MFA candidates are rare at low/intermediate currents and become more numerous at 150 and 175 nA, particularly for VH. Barium candidates are broadly accepted. These differences reflect experimental covariance, search spaces, condition-specific optimization, and model flexibility; they should not be interpreted solely as biology.
+\subsection*{Result conclusion}
+The corrected rescore retains 3,231 unique configurations. This is the experimentally and physically admissible set, not yet evidence of mechanistic degeneracy.
+
+\section{Structural auditing separates valid model diversity from coordinate degeneracy}
+\subsection*{Aim and inferential role}
+The original cumulative-state formulation contains a neutral allocation direction among local, spatial, and bath-accounting variables. The fourth objective was to determine whether accepted configurations remain meaningful after this structural issue is made explicit. Each configuration was tested under a coordinate transformation, slow memory regularization, perturbations along the former neutral direction, and alternative recruitment closures before being used for mechanism claims.
+\begin{analysisbox}{Data products and calculations}
+\textbf{Source tables:} \code{structural\_robustness\_and\_NESS\_by\_scope.csv}, \code{structural\_robustness\_and\_NESS\_unique\_final.csv}, and \code{structural\_run\_summary\_final.json}.\\
+\textbf{Five tests:} exact \(G\leftrightarrow Y\) coordinate equivalence; finite-pulse compatibility under positive \(\lambda_s\); output stability under \(v_0=(0,1,-1,\beta_a)^\top\); alternative recruitment-loading closures; preservation of robust mechanism quantities and labels.\\
+\textbf{Long-time analysis:} sustained-bath integration, transformed equilibrium root finding, numerical Jacobian, eigenvalue stability, and throughput-based NESS classification.
+\end{analysisbox}
+\begin{table}[H]\centering\caption{Structural resolution and stationary-state classification.}
+\begin{minipage}{0.82\textwidth}\centering\input{tables/structural_counts.tex}\end{minipage}\par\medskip
+\begin{minipage}{0.72\textwidth}\centering\input{tables/equilibrium_classes.tex}\end{minipage}
+\label{tab:structural}\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{main_figures/Figure04_structural_ness.png}
+\caption[Structural robustness and stationary-state classification]{\textbf{Structural robustness and stationary-state classification.} Panel A shows the sequential reduction from 5,400 screened candidates to 3,231 experimentally accepted configurations, 3,230 structurally resolved configurations, and 3,077 robust configurations. Panel B gives pass fractions for the five structural tests by condition/current. Panel C shows the fraction passing all tests. Panel D classifies transformed equilibria as stable zero-throughput, stable nonzero-flux NESS, or unstable/unresolved. Panel E displays absolute throughput, separating zero-throughput rest states from stationary source-to-syncytium flow. Panel F shows the maximum real Jacobian eigenvalue.}\label{fig:structural}
+\end{figure}
+\subsection*{What the figure shows and what it means}
+Only one accepted configuration remained structurally unresolved; 3,077 of 3,230 resolved configurations passed all five tests. Most finite-pulse fits are therefore not artifacts of the neutral coordinate. Long-time behavior is heterogeneous: 2,288 configurations approach stable zero-throughput equilibria, 766 support stable nonzero-flux stationary states, and 176 are unstable or unresolved. The NESS class is defined by stationary transformed states with \(\Jt=\Js\neq0\), rather than by nonzero derivatives of cumulative counters.
+\subsection*{Result conclusion}
+Structural coordinate degeneracy and mechanistic diversity are separable. The 3,077 robust/resolved configurations form the defensible ensemble for mechanism and degeneracy analyses. Finite-pulse validation does not imply stable sustained-source behavior.
+
+\section{Realized currents reveal condition-specific local--spatial mechanisms}
+\subsection*{Aim and inferential role}
+The fifth objective was to move from raw parameter vectors to realized biophysical behavior. A configuration was represented by integrated Kir and gap-current contributions, local/spatial balance, and electrical-current fractions. These quantities are more robust than terminal cumulative states and more directly address how the model generated a voltage response.
+\begin{analysisbox}{Data products and calculations}
+\textbf{Source table:} \code{structurally\_robust\_resolved\_manifest\_enriched.csv}.\\
+\textbf{Robust coordinates:} \(\log_{10}Q_{\mathrm{Kir}}\), \(\log_{10}Q_{\mathrm{gap}}\), \(\log_{10}(Q_{\mathrm{Kir}}/Q_{\mathrm{gap}})\), mean \(\Va-\EKa\), gap electrical fraction, and Kir electrical fraction.\\
+\textbf{Mode rule:} a finite dominance margin distinguishes STRICTLY\_LOCAL, MIXED\_LOCAL\_FLUX\_GAP\_ELECTRICAL, and BALANCED\_OR\_WEAK. No robust current group contained a STRICTLY\_SPATIAL class.
+\end{analysisbox}
+\begin{table}[H]\centering\caption{Realized mechanistic modes in the structurally robust ensemble.}\small\resizebox{\textwidth}{!}{\input{tables/mechanism_modes.tex}}\label{tab:modes}\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{main_figures/Figure05_mechanisms.png}
+\caption[Realized local--spatial mechanism space]{\textbf{Realized local--spatial mechanism space.} Panel A shows mode counts by condition and current. Panels B, D, and E compare integrated Kir and gap electrical contributions for CONTROL, MFA, and barium; the diagonal marks equal contribution. Panels C and F show electrical balance between the Kir-to-gap current ratio and gap voltage-coupling fraction. CONTROL spans local, balanced, and mixed mechanisms. MFA lies mainly near the Kir--gap diagonal, whereas barium candidates are dominated by gap electrical coupling after Kir suppression.}\label{fig:mechanisms}
+\end{figure}
+\subsection*{What the figure shows and what it means}
+CONTROL contains 530 strictly local, 502 balanced/weak, and 291 mixed local-flux/gap-electrical configurations. MFA is mostly balanced or mixed, with only two strictly local configurations. Barium is almost entirely mixed, reflecting weak Kir contribution and strong residual electrical coupling. Absence of a strictly spatial mode does not imply absence of spatial influence: many configurations use gap electrical coupling while local ionic flux remains dominant.
+\subsection*{Result conclusion}
+The model supports multiple realized strategies within the experimental voltage envelope. This is stronger than parameter multimodality, but functional equivalence and mechanism separation must still be tested pairwise.
+
+\section{Pairwise classification distinguishes five levels of degeneracy evidence}
+\subsection*{Aim and inferential role}
+The sixth objective was to classify pairs directly rather than infer degeneracy from clusters. Pairwise classification asks whether two configurations have equivalent measured voltage features, similar or divergent hidden \(\Ko\) predictions, and distinct or similar robust mechanisms.
+\begin{analysisbox}{Data products and calculations}
+\textbf{Source tables:} \code{pairwise\_degeneracy\_classification\_corrected.csv} and \code{pairwise\_group\_summary\_corrected.csv}.\\
+\textbf{Scope:} 577,633 pairs within condition, current, and accepted regional scope; up to 300 configurations per scope.\\
+\textbf{Distances:} seven-feature voltage Mahalanobis distance \(d_F\); robust mechanism distance \(d_M\); standardized latent \(\Ko\) distance \(d_{K_o}\).\\
+\textbf{Categories:} different observable function; voltage equivalence with hidden \(\Ko\) divergence; model-internal functional-degeneracy candidate; parameter redundancy/practical non-identifiability. Structural state degeneracy is audited separately.
+\end{analysisbox}
+\begin{table}[H]\centering\caption{Corrected scope-aware pairwise evidence categories.}\small\resizebox{\textwidth}{!}{\input{tables/pairwise_categories.tex}}\label{tab:pairwise}\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{main_figures/Figure06_pairwise.png}
+\caption[Scope-aware pairwise degeneracy classification]{\textbf{Scope-aware pairwise degeneracy classification.} Panel A places every pair in the voltage-feature-distance versus robust-mechanism-distance plane and colors it by evidence category. Panel B reports global category counts. Panels C and D show representative scope-specific counts for CONTROL pooled and barium DH. Most pairs are voltage-equivalent; the largest class predicts divergent hidden \(\Ko\), while a substantial subset retains similar model-internal \(\Ko\) behavior through distinct mechanisms. Parameter redundancy remains common.}\label{fig:pairwise}
+\end{figure}
+\subsection*{What the figure shows and what it means}
+Of 577,633 pairs, 45.1\% are voltage-equivalent but predict divergent hidden \(\Ko\), 29.0\% are model-internal functional-degeneracy candidates, 24.3\% are parameter redundancy/practical non-identifiability, and 1.7\% have different observable voltage function. The most frequent outcome is insufficiency of voltage alone to determine hidden potassium behavior. The functional-degeneracy class is a restricted subset in which similar voltage and similar model-internal \(\Ko\) are produced by distinct robust mechanisms.
+\begin{boundarybox}{Evidence boundary}
+No matched cell-level \(\Ko\) measurement exists for these patched cells. The model-internal functional-degeneracy category is therefore a falsifiable prediction class, not direct proof that two cells achieved the same potassium-homeostasis function.
+\end{boundarybox}
+\subsection*{Result conclusion}
+The pairwise formulation separates non-unique parameters, distinct mechanisms, divergent hidden functions, and candidate functional degeneracy.
+
+\section{Selected pairs expose hidden mechanistic compensation behind similar voltage}
+\subsection*{Aim and inferential role}
+The seventh objective was to make the pairwise categories dynamically interpretable. Six high-mechanism-distance candidate pairs were re-simulated in the measured voltage domain and in latent \(\Ko\), \(\IKir\), and \(\Igap\) domains.
+\begin{analysisbox}{Data products and calculations}
+\textbf{Source table:} \code{selected\_degeneracy\_pairs\_corrected.csv}.\\
+\textbf{Selection:} six pairs from the model-internal functional-degeneracy class, prioritized by robust mechanism distance across CONTROL, MFA, and barium scopes.\\
+\textbf{Outputs:} \(\Va(t)\), \(\Ko(t)\), \(\IKir(t)\), and \(\Igap(t)\) from direct re-simulation.
+\end{analysisbox}
+\begin{table}[H]\centering\caption{Distances for the six selected model-internal degeneracy pairs.}\small\input{tables/selected_pairs.tex}\label{tab:selectedpairs}\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{main_figures/Figure07_selected_pairs.png}
+\caption[Selected-pair trajectory decompositions]{\textbf{Selected-pair trajectory decompositions.} Panels A--F show six corrected pairs. Within each panel, two configurations are compared for membrane voltage, model-predicted extracellular potassium, Kir current, and gap-junction current. Several pairs produce closely aligned voltage and \(\Ko\) while employing markedly different current magnitudes and time courses; others emphasize the boundary between voltage equivalence and hidden \(\Ko\) divergence.}\label{fig:selectedpairs}
+\end{figure}
+\subsection*{What the figure shows and what it means}
+Some pairs exchange large Kir and gap contributions while preserving similar voltage. The most extreme mechanism distances occur where syncytial electrical current differs by orders of magnitude but is offset by local current, driving force, and recruitment. These examples are transparent representatives of a prespecified model-internal class, not direct proof of biological compensation.
+\subsection*{Result conclusion}
+Selected pairs provide concrete predictions for experiments that could distinguish configurations, including direct \(\Ko\), Kir-current, coupling, or blocker-response measurements.
+
+\section{Identifiability analysis shows that predictions are more constrained than raw parameters}
+\subsection*{Aim and inferential role}
+The eighth objective was to test whether broad accepted parameter ranges represent biological flexibility or weak inference. Local feature sensitivities, Fisher-information eigenspectra, and database profiles were calculated on 148 robust/resolved configurations.
+\begin{analysisbox}{Data products and calculations}
+\textbf{Source tables:} \code{identifiability\_source\_manifest\_corrected.csv}, \code{identifiability\_status\_corrected.csv}, \code{local\_feature\_sensitivities\_corrected.csv}, \code{FIM\_eigenspectra\_corrected.csv}, \code{FIM\_mode\_loadings\_corrected.csv}, and \code{profile\_constraint\_strength\_corrected.csv}.\\
+\textbf{Calculations:} relative log-parameter perturbations; seven-feature sensitivities; scope-specific \(F=S^\top\Sigma^{-1}S\); positive numerical rank above \(10^{-12}\); positive eigenspectrum span; binned profiles.\\
+\textbf{Sampling:} up to ten robust configurations per database, producing 148 configurations and 223 configuration--scope FIMs.
+\end{analysisbox}
+\begin{table}[H]\centering\caption{Summary of corrected local identifiability analysis.}
+\begin{minipage}{0.78\textwidth}\centering\input{tables/identifiability_summary.tex}\end{minipage}\par\medskip
+\begin{minipage}{0.70\textwidth}\centering\small\input{tables/sensitivity_medians.tex}\end{minipage}\label{tab:ident}\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=0.86\textwidth]{main_figures/Figure08_identifiability.png}
+\caption[Corrected identifiability diagnostics]{\textbf{Corrected identifiability diagnostics.} Panel A shows local FIM eigenspectra; the many-decade decline and rank deficiency demonstrate sloppiness. Panel B summarizes median absolute normalized feature sensitivities. The stimulus/bath term, effective diffusion, syncytial potential, and transmembrane conversion are most influential, whereas \(g_s\), \(Z_t\), and \(Z_s\) have near-zero median local sensitivity. Panel C shows profile-based constraint strength by condition/scope and parameter.}\label{fig:identifiability}
+\end{figure}
+\subsection*{What the figure shows and what it means}
+The median positive FIM rank is seven for eleven parameters, and the median positive eigenspectrum spans 10.17 decades. The inverse problem is quantitatively sloppy. Forcing and electrical context are more strongly constrained than recruitment parameters. Near-zero median sensitivity of \(g_s\), \(Z_t\), or \(Z_s\) indicates closed or saturated gates in many short-protocol configurations, not biological irrelevance.
+\subsection*{Result conclusion}
+Raw parameter dispersion is insufficient evidence of biological degeneracy. Defensible claims concern robust mechanism coordinates and predictions stable under non-identifiability.
+
+\section{A mechanism-diverse CONTROL panel makes perturbation tests interpretable}
+\subsection*{Aim and inferential role}
+The ninth objective was to choose a tractable but non-redundant CONTROL panel for expensive operator scans. Selecting only the lowest-objective fits would overrepresent one neighborhood of mechanism space. Five roles were selected within each current: best objective, most local, most spatial available, most balanced, and maximin-diverse.
+\begin{analysisbox}{Data products and calculations}
+\textbf{Source tables:} \code{operator\_source\_manifest.csv}, \code{operator\_source\_mechanism\_scaling.csv}, and \code{operator\_source\_pairwise\_distances.csv}.\\
+\textbf{Panel:} 30 robust CONTROL configurations, five per current.\\
+\textbf{Geometry:} six-dimensional robust mechanism vector; median/IQR standardization within current; coordinates clipped to \(\pm6\); uncapped values retained for audit.\\
+\textbf{Terminology:} a ``source'' is the baseline CONTROL configuration from which a virtual perturbation is applied, not a biological source flux.
+\end{analysisbox}
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{main_figures/Figure09_operator_sources.png}
+\caption[Mechanism-diverse operator-source panel]{\textbf{Mechanism-diverse operator-source panel.} Panel A shows clipped standardized mechanism coordinates for 30 selected CONTROL configurations. Panel B places the configurations on the local--spatial axis and mechanism-center distance, colored by selection role. Panel C shows within-current pairwise mechanism distances. Panel D reports equilibrium metadata. The ``most spatial'' role is relative---no current contained a robust STRICTLY\_SPATIAL configuration. Equilibrium stability was recorded but not used as a finite-pulse filter.}\label{fig:sources}
+\end{figure}
+\subsection*{What the figure shows and what it means}
+The panel spans fit quality, local dominance, balanced mechanisms, relative spatiality, and residual geometric diversity at every current. It is not a substitute for the 3,077-configuration ensemble; it is an auditable test set for whether one perturbation mapping generalizes across distinct hidden CONTROL mechanisms.
+\subsection*{Result conclusion}
+The source panel turns the grid search into a falsification experiment with declared inclusion rules. Positive performance must generalize across the panel rather than rely on a favorable individual configuration.
+
+\section{Multidimensional pharmacology tests reject a universal simple perturbation mapping}
+\subsection*{Aim and inferential role}
+The tenth objective was to test whether CONTROL configurations could predict MFA or MFA-plus-barium kinetics under mechanistically interpretable parameter operators without refitting remaining parameters. Two MFA families varied \(g_s\) or \(g_s/g_t\) with \(\Pkgap\); the barium operator added \(g_{\mathrm{Kir}}\) as a simultaneous third dimension.
+\begin{analysisbox}{Data products and calculations}
+\textbf{Source tables:} \code{operator\_grid\_results.csv}, \code{operator\_grid\_summary.csv}, \code{operator\_biological\_anchor\_summary.csv}, \code{operator\_global\_shared\_best.csv}, \code{operator\_leave\_one\_configuration\_out.csv}, and \code{operator\_leave\_one\_out\_summary.csv}.\\
+\textbf{MFA operators:} \(g_s\times\Pkgap\) and \((g_s/g_t)\times\Pkgap\).\\
+\textbf{MFA+Ba operators:} simultaneous addition of \(g_{\mathrm{Kir}}\); no sequential optimization.\\
+\textbf{Evidence hierarchy:} biological anchor; leave-one-configuration-out; one globally shared point; configuration-specific best as an upper bound.\\
+\textbf{Scoring:} DH, VH, and joint acceptance, with joint requiring compatibility with both regional envelopes.
+\end{analysisbox}
+\begin{table}[H]\centering\caption{Pharmacological pass fractions under anchor, globally shared, and leave-one-configuration-out criteria.}\scriptsize\resizebox{\textwidth}{!}{\input{tables/operator_evidence.tex}}\label{tab:operators}\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{main_figures/Figure10_pharmacology.png}
+\caption[Multidimensional virtual pharmacology]{\textbf{Multidimensional virtual pharmacology.} Panels A--B show MFA pass-fraction surfaces for the \((g_s/g_t)\times\Pkgap\) operator in DH and VH. Panels C--D show corresponding MFA-plus-barium surfaces after maximizing over Kir block. Panels E--F summarize pass fraction and normalized distance under anchor, held-out, and globally shared criteria. MFA achieves partial DH compatibility, especially for the ratio-based operator, but no VH or joint pass fraction. MFA-plus-barium compatibility is weaker.}\label{fig:pharmacology}
+\end{figure}
+\subsection*{What the figure shows and what it means}
+The most favorable MFA result is the ratio operator in DH: anchor 20\%, globally shared 23.3\%, and leave-one-out 20\%. The direct \(g_s\) operator is weaker. No MFA operator explains VH. For MFA-plus-barium, the best shared DH point requires nearly complete Kir suppression and passes only 10\%; held-out performance is 6.7\%, and the anchor passes none. Independently fitted condition databases therefore demonstrate flexibility but not a universal low-dimensional drug mapping.
+\subsection*{Result conclusion}
+The reduced operator family is partially compatible with dorsal MFA responses but does not generalize to ventral or joint pharmacology and fails more strongly for MFA-plus-barium. This motivates joint condition-level inference, region-specific operators, or additional mechanisms.
+
+\section{Stimulation-vector analysis separates input uncertainty from intrinsic mechanism failure}
+\subsection*{Aim and inferential role}
+The eleventh objective was to determine how much cross-current inconsistency could be explained by uncertainty in experimental input mapping rather than intrinsic astrocyte parameters. Each selected CONTROL source was evaluated across a two-dimensional bath-concentration and diffusion grid at all six target currents.
+\begin{analysisbox}{Data products and calculations}
+\textbf{Source tables:}\\
+\code{stimulation\_vector\_grid\_full.csv}; \code{stimulation\_global\_shared\_best\_by\_current.csv};\\
+\code{stimulation\_cross\_current\_coverage.csv}; \code{stimulation\_leave\_one\_configuration\_out.csv};\\
+\code{stimulation\_leave\_one\_out\_coverage.csv}; \code{stimulation\_nominal\_anchor\_detail.csv};\\
+\code{stimulation\_nominal\_anchor\_coverage.csv}.\\
+\textbf{Input vector:} \(u=(K_{\mathrm{bath,middle}},\epsilon_{\mathrm{eff}})\), with \(\epsilon_{\mathrm{eff}}=\epsilon\epsilon_{\mathrm{middle}}\).\\
+\textbf{Bath range:} calibrated current-specific value with a \(\pm1\,\mathrm{mM}\) grid.\\
+\textbf{Evidence hierarchy:} nominal anchor; leave-one-configuration-out; globally shared point per target current; configuration-specific best upper bound.
+\end{analysisbox}
+\begin{table}[H]\centering\caption{Globally shared stimulation vectors and source-level all-current coverage.}
+\begin{minipage}{0.90\textwidth}\centering\small\input{tables/stimulation_shared.tex}\end{minipage}\par\medskip
+\begin{minipage}{0.78\textwidth}\centering\small\input{tables/stimulation_coverage.tex}\end{minipage}\label{tab:stimulation}\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{main_figures/Figure11_stimulation.png}
+\caption[Stimulation-vector generalization]{\textbf{Stimulation-vector generalization across currents and mechanisms.} Panel A shows the pass fraction of one globally shared stimulation point at each target current. Panels B--C show the selected bath concentration and effective diffusion. Panel D compares source-level coverage under configuration-specific best, leave-one-configuration-out, and nominal-anchor evidence. Panels E--F show held-out and anchor acceptance matrices across 30 sources and six currents. Shared calibration performs well at 75--150 nA but is weaker at the range boundaries.}\label{fig:stimulation}
+\end{figure}
+\subsection*{What the figure shows and what it means}
+The globally shared vector passes 70\% of sources at 50 nA, 96.7--100\% at 75--150 nA, and 80\% at 175 nA. Configuration-specific optimization yields all-six-current coverage in 26 of 30 sources; this falls to 14 of 30 under leave-one-out and two of 30 at the nominal anchor. Input uncertainty explains much, but not all, of the current-specific fitting problem.
+\subsection*{Result conclusion}
+A common intrinsic configuration can often reproduce multiple current levels when input is varied within calibrated uncertainty. Robust all-current prediction remains demanding, supporting future joint multi-current optimization.
+
+\section{Condition-specific parameter shifts and external phenotype tags are descriptive, not causal}
+\subsection*{Aim and inferential role}
+The final cell-level analysis asks how old condition-specific parameter distributions relate to the mechanism narrative and whether population-level published phenotypes provide useful qualitative labels. These layers are placed last because they are more vulnerable to compensation and cross-dataset mismatch.
+\begin{analysisbox}{Data products and calculations}
+\textbf{Source tables:} \code{db\_condition\_parameter\_prior\_summary.csv}, \code{db\_median\_fold\_vs\_control.csv}, \code{kiani\_qualitative\_tags\_corrected.csv}, and \code{kiani\_qualitative\_classifier\_thresholds\_corrected.csv}.\\
+\textbf{Parameter summaries:} medians across all completed, non-penalty old trials by condition/current; log-fold differences relative to CONTROL.\\
+\textbf{External tags:} qualitative combinations of Kir, gap coupling, and predicted \(\Ko\) inspired by Kiani et al. \cite{kiani2026}.\\
+\textbf{Restriction:} condition-specific optimized shifts are not drug block fractions; the model lacks an explicit Na/K-ATPase state.
+\end{analysisbox}
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{main_figures/Figure12_priors_external.png}
+\caption[Parameter priors and qualitative external phenotypes]{\textbf{Parameter priors and qualitative external phenotypes.} Panel A shows full-database parameter medians. Panels B--C show log-fold MFA/CONTROL and barium/CONTROL median differences. Very large condition-specific changes in \(\Pkgap\), \(P_K\), and related quantities demonstrate compensation inside independently optimized databases and cannot be interpreted as measured drug effects. Panel D shows Kiani-inspired qualitative tags assigned to the robust/resolved ensemble. These are population-level analogues only.}\label{fig:priors}
+\end{figure}
+\begin{table}[H]\centering\caption{Kiani-inspired qualitative tags in the robust/resolved ensemble.}\scriptsize\resizebox{\textwidth}{!}{\input{tables/kiani_tags.tex}}\label{tab:kiani}\end{table}
+\subsection*{What the figure shows and what it means}
+Independent MFA and barium optimizations frequently compensate with counterintuitive increases in permeability-related parameters. These distributions are useful as empirical priors and evidence of compensation, not estimators of molecular block. The Kiani-inspired layer identifies a small VH-ZT3-like class and a larger low-Kir/high-coupling partial-compensation class, but almost half the ensemble remains unclassified. The published study measured population-level \(\Ko\) and regional/circadian Kir, coupling, and pump compensation \cite{kiani2026}; it is not paired validation of the current cells.
+\subsection*{Result conclusion}
+Parameter priors and external tags are hypothesis generators for later generic-model optimization against population-level \(\Ko\), not additional cell-level validation.
+
+\section{Integrated result and article-level claim}
+Across the corrected analysis, the model passes increasingly stringent levels of inference. First, a large subset of old optimized configurations is compatible with complete cell-level voltage covariance. Second, most accepted configurations remain robust to coordinate transformation and regularization and occupy distinct realized current-balance modes. Third, some voltage-equivalent pairs preserve similar latent \(\Ko\) through distinct mechanisms, and these modes make differential perturbation predictions. At the same time, raw parameters are weakly constrained, pharmacology does not generalize universally, and no cell-matched \(\Ko\) data are available.
+\begin{messagebox}{Recommended central claim}
+Experimentally constrained astrocyte membrane kinetics admit a non-unique but structurally auditable ensemble of local--spatial model mechanisms. After separating state-coordinate degeneracy and practical non-identifiability, the robust ensemble contains distinct current strategies that are equivalent at the voltage level, and a subset also preserves model-internal potassium-recovery behavior. Their differential pharmacological and stimulation predictions make this candidate mechanistic degeneracy falsifiable, while biological homeostatic degeneracy remains to be tested with independent potassium measurements.
+\end{messagebox}
+
+\chapter{Materials and Methods}
+\section{Study design and evidence hierarchy}
+The cell-level validation pipeline was implemented as a sequence of prespecified inferential gates. The first gate defined the observable phenomenon from experimental membrane traces. The second converted cell-to-cell variability into multivariate acceptance regions. The third rescored a fixed pool of previously optimized model configurations. The fourth removed configurations that were nonphysical, structurally unresolved, or sensitive to coordinate artifacts. The fifth characterized realized currents and pathway balance. The sixth tested pairwise equivalence, identifiability, and perturbation generalization. This architecture was chosen because a many-to-one parameter--output map is expected in nonlinear conductance-based models and cannot, by itself, distinguish biological degeneracy from practical non-identifiability \cite{edelman2001,prinz2004,gutenkunst2007}.
+
+Five evidence categories were maintained throughout the analysis. \emph{Structural state degeneracy} denotes equivalent physical states represented by different cumulative allocation coordinates. \emph{Parameter redundancy or practical non-identifiability} denotes different parameter vectors with similar observable and mechanism predictions. \emph{Observational equivalence with hidden-function divergence} denotes voltage-equivalent configurations with different model-predicted \(\Ko\). \emph{Model-internal functional-degeneracy candidates} preserve voltage and latent \(\Ko\) behavior while using different robust mechanism coordinates. \emph{Different observable function} denotes pairs outside the experimental voltage-equivalence boundary. Because no matched cell-level \(\Ko\) recordings were available, the fourth category is explicitly model-internal.
+
+\section{Experimental K-pump dataset}
+\subsection{Experimental units and conditions}
+The complete dataset comprised 37 ATF files, each treated as one independent patched astrocyte. The files contributed 222 traces because each cell was stimulated at six iontronic-pump currents: 50, 75, 100, 125, 150, and 175 nA. The final ledger contained 11 CONTROL cells, 13 MFA cells, and 13 MFA-plus-barium cells. Dorsal hippocampus contributed 19 cells and ventral hippocampus contributed 18 cells (\cref{tab:ledger}). The two additional dorsal CONTROL recordings intentionally included in the final dataset were treated as independent cells.
+
+The experimental protocol was represented as a baseline, stimulation, and recovery sequence. In the original article protocol, CONTROL used a shorter pre-stimulation interval than the blocker conditions; the analysis therefore detected or imported condition-specific transition times rather than assuming one universal onset. The iontronic-pump calibration supplied current-specific nominal bath concentrations of 6.40, 7.23, 8.20, 9.50, 10.10, and 10.50 mM for the six stimulation levels.
+
+\subsection{ATF parsing, labeling, and quality control}
+ATF files were parsed into time, voltage response, command-current, and pump-command channels. Condition labels were inferred from filenames using mutually exclusive rules: names containing \code{MFA\_Ba} were assigned to the barium condition, names containing \code{MFA} but not \code{MFA\_Ba} were assigned to MFA, and all remaining files were assigned to CONTROL. Region labels were inferred from DH/VH tokens. The final parser enforced a complete ledger with no unknown labels and exactly six sweeps per cell.
+
+Step onset and offset were estimated from the command channel when available and otherwise from the response channel. Isolated one-sample artifacts were identified from deviations relative to adjacent samples and excluded from feature windows; continuous portions of traces were not replaced wholesale. The pipeline saved file-level artifact fractions and preprocessing status in \code{complete\_kpump\_preprocess\_qc.csv}. Downsampled traces used for figures were stored separately from the full-resolution analysis inputs.
+
+\section{Membrane-kinetic feature extraction}
+The same feature implementation was used for experimental and simulated voltage traces. A smoothed trace was used to identify threshold crossings, while baseline and endpoint levels were estimated robustly from raw valid samples. The seven-dimensional primary feature vector was
+\begin{equation}
+\mathbf F_V=
+\begin{pmatrix}
+\Delta V_{\mathrm{peak}}, &
+ s_{\mathrm{rise}}, &
+ \tau_{\mathrm{rise}}, &
+ s_{\mathrm{plateau}}, &
+ s_{\mathrm{decay}}, &
+ \tau_{\mathrm{decay}}, &
+ \Delta V_{\mathrm{undershoot}}
+\end{pmatrix}^{\!\top}.
+\end{equation}
+The baseline was the median voltage in a pre-stimulation window separated from the transition. Peak depolarization was the maximum smoothed voltage during stimulation minus baseline. Rise time was defined by the 63.2\% crossing relative to stimulation onset. Rise slope was calculated between the 20\% and 80\% crossings,
+\begin{equation}
+ s_{\mathrm{rise}}=\frac{0.6\,\Delta V_{\mathrm{peak}}}{t_{80}-t_{20}}.
+\end{equation}
+Plateau slope was obtained by linear regression over the central stimulation interval, excluding transition edges. The decay reference level was estimated near stimulation offset. Decay time used the 63.2\% descent crossing, and decay slope used the 80\%--20\% interval. The post-stimulation minimum defined undershoot magnitude,
+\begin{equation}
+\Delta V_{\mathrm{undershoot}}=\max\left(0,V_{\mathrm{baseline}}-V_{\min,\mathrm{post}}\right).
+\end{equation}
+Return slope and additional timing variables were retained as auxiliary descriptors but were not included in the primary covariance because their availability was lower and their definitions were more sensitive to finite recovery duration.
+
+\section{Regional statistical analysis}
+Regional differences were evaluated at the cell level. For each kinetic feature, mixed-effects models included region, stimulation current, and their interaction, with cell identity as the repeated-measure grouping factor. Multiple-testing-adjusted values were reported in \code{regional\_mixed\_model\_terms.csv}. Multivariate DH--VH separation was evaluated independently at each current by permutation of region labels on the complete seven-feature vector, producing \code{regional\_multivariate\_permutation\_by\_current.csv}. These analyses described regional structure but did not automatically determine the acceptance policy: pooled CONTROL covariance was retained as the primary CONTROL model, while region-specific perturbation covariances were used for MFA and barium.
+
+\section{Experimental covariance and Mahalanobis acceptance}
+For each condition, current, and applicable regional scope, cell feature vectors were summarized by a center vector \(\boldsymbol\mu\) and a Ledoit--Wolf shrinkage covariance \(\boldsymbol\Sigma\) \cite{ledoitwolf2004}. Shrinkage was required because regional samples contained six or seven cells while the feature dimension was seven. Candidate distance was
+\begin{equation}
+ d_M(\mathbf F)=
+ \sqrt{(\mathbf F-\boldsymbol\mu)^\top
+ \boldsymbol\Sigma^{+}
+ (\mathbf F-\boldsymbol\mu)},
+\end{equation}
+where \(\boldsymbol\Sigma^{+}\) denotes the inverse or numerically stable pseudoinverse. The primary boundary was
+\begin{equation}
+ d_M\leq \sqrt{\chi^2_{7,0.95}}=3.7506.
+\end{equation}
+Bootstrap and cross-validated distances were stored as sensitivity diagnostics. CONTROL candidates were accepted against the pooled CONTROL covariance. MFA and barium candidates retained DH and VH decisions separately and entered the downstream ensemble when they passed at least one regional scope. This policy preserved regionally divergent perturbation kinetics without claiming regional equivalence in CONTROL.
+
+\section{Old Optuna databases and candidate screen}
+The simulation pool came from 18 SQLite Optuna studies: three experimental conditions by six pump currents. Optuna trial parameters were decoded from the database distribution metadata, including categorical switching-function values, and merged with study-level fixed parameters \cite{akiba2019}. Completed, finite, non-penalty trials were ranked by the stored objective, and the first 300 candidates per database were re-simulated, giving 5,400 configurations. The raw screening table stored configuration identity, full parameters, voltage and latent-state features, current integrals, and physical-domain diagnostics. Experimental acceptance was not inherited from the earlier pipeline; all 5,400 trajectories were rescored against the final complete-data covariance registry.
+
+\section{Minimal astrocyte model}
+\subsection{State variables and concentrations}
+The original piecewise K-pump model uses
+\begin{equation}
+\mathbf z=(\Va,T,S,G)^\top,
+\qquad
+T=\DKt,
+\qquad
+S=\DKs,
+\end{equation}
+with total intracellular loading
+\begin{equation}
+X=\DKa=T+S,
+\qquad
+\Ka=K_{a0}+X,
+\end{equation}
+and extracellular potassium
+\begin{equation}
+\Ko=K_{o0}-\beta_a T+G,
+\qquad
+\beta_a=\frac{\omega_a}{\omega_o}.
+\end{equation}
+Here \(T\) and \(S\) are signed pathway-contribution coordinates rather than independently resolved anatomical potassium pools. \(G\) is a source-accounting coordinate associated with bath-to-ECS exchange.
+
+\subsection{Electrical currents}
+Membrane voltage obeys
+\begin{equation}
+C_{m,a}\dot \Va=-\left(\IKir+I_{K,a}+I_{l,a}+\Igap\right).
+\end{equation}
+The Kir-like current is
+\begin{equation}
+\IKir=A g_{\mathrm{Kir}}\sqrt{\Ko}\,
+\frac{\Va-\EKa}{1+\exp[(\Va-\EKa)/19.2]},
+\end{equation}
+with potassium reversal potential
+\begin{equation}
+\EKa=\frac{RT}{F}\ln\!\left(\frac{\Ko}{\Ka}\right).
+\end{equation}
+The reduced leak is
+\begin{equation}
+I_{l,a}=g_{l,a}(\Va-E_{l,a}).
+\end{equation}
+Gap-junction electrical coupling is represented by a GHK current,
+\begin{align}
+\Igap&=\Pkgap F\Phi_a
+\frac{\Ka e^{-\Phi_a}-K_{s0}}{e^{-\Phi_a}-1},\\
+\Phi_a&=\frac{F}{RT}(\Va-V_s),
+\qquad
+\Pkgap=d_{\mathrm{gap}}P_K.
+\end{align}
+The numerical implementation used the analytic/exponential-relative limit near \(\Phi_a=0\) to avoid cancellation. When \(K_{s0}=K_{a0}=K_0\), \(X=0\) does not eliminate the electrical current:
+\begin{equation}
+\Igap(X=0)=\Pkgap\frac{F^2K_0}{RT}(\Va-V_s).
+\end{equation}
+This property supports the intended distinction between immediate electrical coupling and delayed effective long-range ionic redistribution, consistent with syncytial isopotentiality measurements \cite{ma2016}.
+
+\subsection{Local uptake, delayed spatial redistribution, and bath forcing}
+With positive inward local uptake rate \(\Jt\) and positive long-range export rate \(\Js\), the original cumulative equations can be written
+\begin{equation}
+\dot T=\Jt,
+\qquad
+\dot S=-\Js,
+\qquad
+\dot G=\epsilon\left(K_{\mathrm{bath}}(t)-\Ko\right),
+\end{equation}
+where
+\begin{equation}
+\Jt=-\alpha_t\left(\IKir+I_{K,a}\right),
+\end{equation}
+\begin{equation}
+\Js=\alpha_s X\,\chi(T)\,\Igap,
+\qquad
+\chi(T)=\frac{1}{1+\exp[(Z_t-T)Z_s]}.
+\end{equation}
+The ungated \(\Igap\) enters the voltage equation immediately. The loading- and history-dependent term \(X\chi(T)\Igap\) is interpreted as effective long-range redistribution through an unresolved coupled network. Thus, while the gate is effectively closed, potassium loading is local even though electrical coupling can remain active. This is a coarse-grained reduction rather than an exact microscopic identity between charge current and potassium particle flux; fully resolved electrodiffusive models enforce this relation explicitly \cite{halnes2013}.
+
+For the K-pump experiment, \(K_{\mathrm{bath}}(t)\) was piecewise constant. Simulated states remained continuous at switching times while the source component of the vector field changed. The complete trial is therefore a finite-time composition of baseline, stimulation, and recovery flows rather than one autonomous equilibrium problem.
+
+\section{Coordinate transformation and regularized sustained-source model}
+The total-gain coordinate
+\begin{equation}
+Y=G+\beta_a S
+\end{equation}
+rewrites extracellular potassium as
+\begin{equation}
+\Ko=K_{o0}-\beta_a X+Y.
+\end{equation}
+It measures the net potassium-content change of the local astrocyte--ECS control volume in extracellular concentration units. To bound the spatial pathway memory without changing physical concentrations directly, the corrected model adds a slow compensated relaxation,
+\begin{align}
+\dot T&=\Jt+\lambda_s S,\\
+\dot S&=-\Js-\lambda_s S,\\
+\dot Y&=\epsilon(K_{\mathrm{bath}}-\Ko)-\beta_a\Js.
+\end{align}
+Consequently,
+\begin{equation}
+\dot X=\Jt-\Js,
+\qquad
+\dot\Ko=\epsilon(K_{\mathrm{bath}}-\Ko)-\beta_a\Jt.
+\end{equation}
+The \(\lambda_s\) terms reassign pathway memory while cancelling from the physical intracellular balance. For \(\lambda_s T_{\mathrm{protocol}}\ll1\), the finite-pulse solution approaches the original cumulative model. For a sustained source, the regularized state can converge to a bounded nonequilibrium stationary state.
+
+\section{Structural degeneracy and Jacobian analysis}
+In the original coordinates, the transformation
+\begin{equation}
+T\mapsto T+q,
+\qquad
+S\mapsto S-q,
+\qquad
+G\mapsto G+\beta_a q
+\end{equation}
+leaves \(X\) and \(\Ko\) unchanged. Its tangent is
+\begin{equation}
+ v_0=(0,1,-1,\beta_a)^\top.
+\end{equation}
+On equilibrium families for which the spatial term vanishes, differentiating \(f(\mathbf z^*+qv_0)=0\) gives
+\begin{equation}
+D f(\mathbf z^*)v_0=0,
+\end{equation}
+so the Jacobian contains a zero eigenvalue. Numerical Jacobians were calculated from the corrected vector field and checked by finite differences. Stability was classified from the largest real part of the eigenvalues. A stationary nonzero-flux state satisfies
+\begin{equation}
+\Jt^*=\Js^*\neq0,
+\qquad
+\epsilon(K_{\mathrm{bath}}-\Ko^*)=\beta_a\Js^*,
+\end{equation}
+with zero state derivatives but nonzero throughput. This is a NESS in the thermodynamic/flux sense. Ion-homeostasis models with external reservoirs use related total-content and source--sink balances \cite{hubel2014,cressman2009}.
+
+\section{Five-part structural-robustness analysis}
+Every corrected accepted configuration was evaluated under five tests.
+\begin{enumerate}[leftmargin=7mm]
+\item \textbf{Coordinate equivalence:} the same piecewise trajectory was simulated in \(G\) and \(Y\) coordinates, and maximum differences in \(\Va\), \(\Ko\), and \(X\) were checked against numerical tolerances.
+\item \textbf{Slow-memory compatibility:} positive \(\lambda_s\) values corresponding to spatial-memory timescales of 300, 1,800, and 7,200 s were compared with the original finite-pulse trajectory in the same seven-feature Mahalanobis geometry.
+\item \textbf{Former neutral-direction test:} initial states were perturbed along \(v_0\) with several \(q\) values while preserving initial physical concentrations; output stability was assessed in the accepted feature scope.
+\item \textbf{Recruitment-closure test:} the original signed loading factor, a smooth positive-part factor, and a saturating positive loading factor were compared.
+\item \textbf{Mechanism stability:} robust current integrals and local--spatial mode labels were required to remain sufficiently stable across the preceding changes.
+\end{enumerate}
+A configuration passed the complete test only when it passed in every experimental acceptance scope associated with it. One of 3,231 accepted configurations failed repeatedly during structural analysis and was retained as structurally unresolved rather than relabeled non-robust.
+
+\section{Realized mechanism coordinates}
+For a time window \(\mathcal W\), robust electrical quantities were defined as
+\begin{equation}
+Q_{\mathrm{Kir}}=\int_{\mathcal W}|\IKir(t)|\,dt,
+\qquad
+Q_{\mathrm{gap}}=\int_{\mathcal W}|\Igap(t)|\,dt.
+\end{equation}
+The principal mechanism vector comprised
+\begin{equation}
+\mathbf M=
+\left(
+\log_{10}Q_{\mathrm{Kir}},
+\log_{10}Q_{\mathrm{gap}},
+\log_{10}\frac{Q_{\mathrm{Kir}}}{Q_{\mathrm{gap}}},
+\langle\Va-\EKa\rangle,
+ f_{\mathrm{gap}},
+ f_{\mathrm{Kir}}
+\right),
+\end{equation}
+where current fractions were normalized by the integrated absolute current budget. Signed local loading and spatial export were also calculated from positive \(\dot T\) and negative \(\dot S\) components. A finite dominance margin of 1.2, equivalent to \(\log_{10}(1.2)\), separated strictly local, mixed, and balanced/weak modes. Terminal cumulative coordinates were not used as primary mechanism variables.
+
+\section{Corrected pairwise degeneracy classification}
+Pairwise analysis was restricted to configurations within the same condition, current, and accepted scope. Up to 300 robust configurations per scope were included. Voltage equivalence was evaluated in the seven-dimensional scope-specific Mahalanobis geometry. Robust mechanism distance was calculated after scale normalization of \(\mathbf M\). Latent \(\Ko\) divergence was calculated from model-predicted \(\Ko\) feature vectors and was used only as model-internal evidence.
+
+Pairs were assigned by a decision rule: voltage-nonequivalent pairs were labeled different observable function; voltage-equivalent pairs with latent \(\Ko\) divergence were labeled observational equivalence with hidden-function divergence; voltage- and \(\Ko\)-equivalent pairs with large mechanism distance were labeled model-internal functional-degeneracy candidates; and pairs with small mechanism distance were labeled parameter redundancy/practical non-identifiability. The pairwise threshold was derived from the experimental covariance registry rather than a fixed percent difference. Six high-mechanism-distance candidate pairs were re-simulated to visualize \(\Va\), \(\Ko\), \(\IKir\), and \(\Igap\).
+
+\section{Local sensitivities, Fisher information, and profiles}
+For a model feature vector \(\mathbf F(\boldsymbol\theta)\), normalized local sensitivities were calculated by symmetric relative parameter perturbations,
+\begin{equation}
+S_{ij}\approx
+\frac{F_i(\theta_j(1+h))-F_i(\theta_j(1-h))}{2h},
+\end{equation}
+with the same seven features used in experimental acceptance. The scope-specific Fisher-information matrix was
+\begin{equation}
+\mathcal I=S^\top\boldsymbol\Sigma^{-1}S.
+\end{equation}
+Positive numerical rank counted eigenvalues above \(10^{-12}\), and the positive spectral span was
+\begin{equation}
+\log_{10}\left(\frac{\lambda_{\max}}{\lambda_{\min,+}}\right).
+\end{equation}
+The analysis selected up to ten robust/resolved configurations per database, yielding 148 configurations and 223 configuration--scope FIMs. Database profiles binned candidate performance and latent predictions across individual parameters. These diagnostics follow the distinction between parameter identifiability and prediction identifiability in nonlinear biological models \cite{raue2009,kreutz2013}.
+
+\section{Mechanism-diverse operator-source selection}
+The expensive pharmacological scans used 30 CONTROL source configurations, five per pump current. ``Source'' denotes the baseline CONTROL configuration from which an operator is applied. Within each current, the six mechanism coordinates were median-centered and IQR-scaled. To prevent heavy-tailed coordinates from dominating Euclidean distance, selection coordinates were clipped to \([-6,6]\), while uncapped values were retained for audit.
+
+The five roles were: lowest objective; most local robust mechanism; most spatial available mechanism; most balanced mechanism; and the remaining configuration that maximized its minimum distance from the first four. No robust CONTROL pool contained a strictly spatial mode, so the spatial role is explicitly relative. Equilibrium class was retained as metadata but was not used as a finite-pulse filter.
+
+\section{Virtual pharmacological operators}
+Two MFA operator families were tested:
+\begin{align}
+(g_s,\Pkgap)&\mapsto(f_sg_s,f_P\Pkgap),\\
+(g_s/g_t,\Pkgap)&\mapsto(f_R(g_s/g_t),f_P\Pkgap).
+\end{align}
+For the ratio operator, the geometric mean of \(g_s\) and \(g_t\) was preserved by applying
+\begin{equation}
+ g_s'=g_s\sqrt{f_R},
+\qquad
+ g_t'=\frac{g_t}{\sqrt{f_R}}.
+\end{equation}
+MFA-plus-barium was evaluated as a simultaneous three-dimensional operator by adding
+\begin{equation}
+ g_{\mathrm{Kir}}'=f_Kg_{\mathrm{Kir}},
+\end{equation}
+not by optimizing MFA first and Kir second. Every axis included 1, so the Cartesian grids contained unchanged and one-parameter-only cases.
+
+Four evidence levels were calculated. The configuration-specific best point is an optimistic upper bound. The globally shared point maximizes pass fraction across all 30 sources within a condition/family/scope stratum and then minimizes median distance. The biological anchor evaluates a fixed mechanistically motivated point without outcome-based tuning. Leave-one-configuration-out analysis selects the shared point on 29 sources and evaluates the held-out source. The latter is configuration-held-out, not entire-current-held-out. DH, VH, and joint scores were retained; joint acceptance required both regional envelopes.
+
+\section{Stimulation-vector validation}
+Cross-current generalization varied only the stimulation vector
+\begin{equation}
+\mathbf u_j=\left(K_{\mathrm{bath,middle},j},\epsilon_{\mathrm{stim}}^{\mathrm{eff}}\right),
+\qquad
+\epsilon_{\mathrm{stim}}^{\mathrm{eff}}=\epsilon\epsilon_{\mathrm{middle}}.
+\end{equation}
+For each target current, \(K_{\mathrm{bath,middle}}\) spanned the calibrated value plus or minus 1 mM, and the effective diffusion grid was derived from all completed non-penalty trials in the corresponding old database. Each of the 30 source configurations was tested at all six target currents. Evidence levels were configuration-specific best, one globally shared point per target current, leave-one-configuration-out, and a nominal anchor consisting of calibrated bath concentration plus the closest grid point to the database median effective diffusion.
+
+\section{Parameter-prior and external phenotype layers}
+Condition-specific parameter-prior tables summarized all completed, non-penalty database trials. Median fold differences relative to CONTROL were treated as descriptions of compensation inside independently optimized studies, not as drug block fractions. The Kiani-inspired qualitative classifier used relative Kir, gap coupling, and latent \(\Ko\) descriptors to tag candidate regional/circadian phenotypes. Kiani et al. measured population-level extracellular potassium and complementary Kir, gap-junction, and pump-associated properties \cite{kiani2026}. Because those measurements were not paired to the cells used here and the reduced model lacks explicit Na/K-ATPase dynamics, the tags were not used as acceptance targets.
+
+\section{Figure generation and provenance}
+The final plotting stage read only corrected Stage-2 tables and the corrected downstream reanalysis. Thirteen main composite figures were assembled to follow the deductive narrative. The complete atlas contains 88 single-panel corrected figures. Every atlas panel is indexed in \code{figure\_manifest.csv} with its source table and analysis note. The invalid Stage-1 figures were not redirected to new paths; analyses that depended on obsolete acceptance were recomputed before plotting.
+
+All critical stages used fail-fast row-count, key-uniqueness, file-ledger, feature-dimension, and physical-domain assertions. Long calculations wrote resumable checkpoints. Final tables and figures were hashed for provenance. The principal source-to-output registry is shown in \cref{tab:sourceregistry}.
+\begin{table}[H]\centering\caption{Primary source products for the corrected report and figure suite.}\small\input{tables/source_registry.tex}\label{tab:sourceregistry}\end{table}
+
+\chapter{Limitations and interpretation boundaries}
+\begin{boundarybox}{Cell-level function boundary}
+The experimental target is membrane voltage kinetics. No matched cell-level extracellular-potassium variability profile was available. Similar model-predicted \(\Ko\) therefore supports a model-internal functional-degeneracy class but not direct biological homeostatic equivalence.
+\end{boundarybox}
+The model is intentionally minimal. It lacks explicit Na/K-ATPase, sodium, chloride, pH, osmosis, cell volume, and a spatially resolved syncytium. The separation between immediate electrical coupling and delayed long-range ionic redistribution is a reduced closure. Pharmacological operators are not molecular dose-response models; MFA can influence processes beyond connexin coupling, and barium effects are represented through Kir conductance reduction only. Independent condition-specific databases permit compensation, so their parameter distributions cannot be read as measured blocker effects.
+
+The complete-data dataset remains modest for seven-dimensional regional covariance estimation. Shrinkage stabilizes inversion but does not create information absent from the cells. The current source-panel generalization test is leave-one-configuration-out rather than leave-one-current-out. Local FIMs describe neighborhood identifiability and can miss global multimodality. Finally, equilibrium results apply to the transformed regularized generic model and must be kept distinct from the finite piecewise experiment.
+
+\chapter{Conclusions}
+The corrected pipeline supports a layered conclusion. The old optimization databases contain thousands of configurations compatible with the complete membrane-kinetic data, but their raw parameter multiplicity is heavily confounded by sloppiness. Structural auditing removes the principal coordinate ambiguity and identifies a large robust ensemble. Within that ensemble, realized current balances differ substantially; pairwise analysis shows both voltage-equivalent hidden-function divergence and a sizeable class of model-internal functional-degeneracy candidates. The strongest current evidence for mechanistic degeneracy is therefore not parameter spread, but the coexistence of voltage equivalence, robust mechanism separation, and falsifiable latent/perturbation predictions.
+
+The pharmacological and stimulation analyses also define where the reduced model is insufficient. A simple shared MFA or MFA-plus-barium mapping does not generalize to VH or joint envelopes under the tested operators, whereas a shared stimulation vector generalizes well through the middle current range. These negative and partial results are scientifically useful: they identify which predictions are stable and which mechanisms or experimental constraints should be added in the next joint optimization.
+
+\appendix
+\chapter{Notation and interpretation guide}
+\begin{longtable}{p{0.18\textwidth}p{0.73\textwidth}}
+\toprule
+Symbol or term & Interpretation \\
+\midrule\endhead
+\(T=\DKt\) & Cumulative/pathway contribution attributed to local transmembrane potassium uptake. \\
+\(S=\DKs\) & Signed cumulative/pathway contribution attributed to spatial redistribution; not a separately measured syncytial concentration. \\
+\(X=T+S\) & Total intracellular astrocytic potassium loading relative to baseline. \\
+\(G\) & Original bath/source accounting coordinate. \\
+\(Y=G+\beta_aS\) & Total local astrocyte--ECS potassium-gain coordinate used for conservation and sustained-state analysis. \\
+\(\Igap\) & Immediate electrical gap-junction current in the membrane equation. \\
+\(\Js\) & Effective delayed long-range potassium-redistribution flux in the reduced model. \\
+Structural state degeneracy & Equivalent physical states generated by different cumulative allocation coordinates. \\
+Practical non-identifiability & Parameter vectors cannot be distinguished adequately from the measured features. \\
+Model-internal functional-degeneracy candidate & Equivalent voltage and latent \(\Ko\) predictions with distinct robust mechanism coordinates; not cell-level biological validation. \\
+Source configuration & A robust CONTROL baseline from which a virtual perturbation is applied. \\
+Biological anchor & A fixed, mechanistically motivated operator or stimulation point evaluated without performance-based selection. \\
+Global shared point & One grid point selected across all source configurations in a stratum. \\
+Leave-one-configuration-out & Shared point selected without one source and then tested on that source. \\
+\bottomrule
+\end{longtable}
+
+\input{atlas.tex}
+
+\begin{thebibliography}{99}
+\bibitem{edelman2001} Edelman GM, Gally JA. Degeneracy and complexity in biological systems. \emph{Proc Natl Acad Sci USA}. 2001;98:13763--13768.
+\bibitem{prinz2004} Prinz AA, Bucher D, Marder E. Similar network activity from disparate circuit parameters. \emph{Nat Neurosci}. 2004;7:1345--1352.
+\bibitem{marder2004} Marder E, Goaillard JM. Variability, compensation and homeostasis in neuron and network function. \emph{Nat Rev Neurosci}. 2006;7:563--574.
+\bibitem{gutenkunst2007} Gutenkunst RN, Waterfall JJ, Casey FP, Brown KS, Myers CR, Sethna JP. Universally sloppy parameter sensitivities in systems biology models. \emph{PLoS Comput Biol}. 2007;3:e189.
+\bibitem{raue2009} Raue A, Kreutz C, Maiwald T, Bachmann J, Schilling M, Klingm\"uller U, Timmer J. Structural and practical identifiability analysis of partially observed dynamical models by exploiting the profile likelihood. \emph{Bioinformatics}. 2009;25:1923--1929. doi:10.1093/bioinformatics/btp358.
+\bibitem{kreutz2013} Kreutz C, Raue A, Timmer J. Likelihood based observability analysis and confidence intervals for predictions of dynamic models. \emph{BMC Syst Biol}. 2012;6:120.
+\bibitem{ledoitwolf2004} Ledoit O, Wolf M. A well-conditioned estimator for large-dimensional covariance matrices. \emph{J Multivar Anal}. 2004;88:365--411.
+\bibitem{akiba2019} Akiba T, Sano S, Yanase T, Ohta T, Koyama M. Optuna: A next-generation hyperparameter optimization framework. In: \emph{KDD 2019}; 2019.
+\bibitem{ma2016} Ma B, Buckalew R, Du Y, et al. Gap junction coupling confers isopotentiality on astrocyte syncytium. \emph{Glia}. 2016;64:214--226. doi:10.1002/glia.22924.
+\bibitem{halnes2013} Halnes G, \O stby I, Pettersen KH, Omholt SW, Einevoll GT. Electrodiffusive model for astrocytic and neuronal ion concentration dynamics. \emph{PLoS Comput Biol}. 2013;9:e1003386.
+\bibitem{hubel2014} H\"ubel N, Sch\"oll E, Dahlem MA. Bistable dynamics underlying excitability of ion homeostasis in neuron models. \emph{PLoS Comput Biol}. 2014;10:e1003551.
+\bibitem{cressman2009} Cressman JR, Ullah G, Ziburkus J, Schiff SJ, Barreto E. The influence of sodium and potassium dynamics on excitability, seizures, and the stability of persistent states: I. Single neuron dynamics. \emph{J Comput Neurosci}. 2009;26:159--170.
+\bibitem{wallraff2006} Wallraff A, K\"ohling R, Heinemann U, Theis M, Willecke K, Steinh\"auser C. The impact of astrocytic gap junctional coupling on potassium buffering in the hippocampus. \emph{J Neurosci}. 2006;26:5438--5447. doi:10.1523/JNEUROSCI.0037-06.2006.
+\bibitem{bellotsaez2021} Bellot-Saez A, Stevenson R, K\'ekesi O, et al. Neuromodulation of astrocytic K\textsuperscript{+} clearance. \emph{Int J Mol Sci}. 2021;22:2520. doi:10.3390/ijms22052520.
+\bibitem{chever2010} Chever O, Djukic B, McCarthy KD, Amzica F. Implication of Kir4.1 channel in excess potassium clearance: an in vivo study on anesthetized glial-conditional Kir4.1 knock-out mice. \emph{J Neurosci}. 2010;30:15769--15777.
+\bibitem{kiani2026} Kiani N, et al. Region- and circadian-dependent astrocytic potassium buffering reveals compensatory Kir4.1, gap-junction, and pump-associated phenotypes. \emph{Glia}. 2026;74:e70201. doi:10.1002/glia.70201. PMID:42423189.
+\bibitem{ezzati2025} Ezzati A, Kiani N, Ivanov A, Jirsa V, Depannemaecker D, Bernard C. Degeneracy in astrocytic potassium buffering: a minimal model capturing the interplay between local and long-range mechanisms. Manuscript/preprint supplied with the analysis package.
+\end{thebibliography}
+
+\end{document}

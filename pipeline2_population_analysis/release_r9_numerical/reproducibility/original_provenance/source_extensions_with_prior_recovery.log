@@ -1,0 +1,9 @@
+{
+  "ReplacementVoltageTrials": 6,
+  "NumericalExistingFeatureValuesChanged": false,
+  "RestoredHistoricalPriorInputTrials": 1,
+  "New250424HistoricalDerivedTrials": 0,
+  "Main02Overwritten": false,
+  "NoPhysicalCalibrationAdmission": true,
+  "UnknownZeroNeverUsedForAmplitudeOrLoadModels": true
+}

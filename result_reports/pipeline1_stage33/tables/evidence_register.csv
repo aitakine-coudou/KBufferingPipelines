@@ -1,0 +1,21 @@
+source_id,path,sha256,role
+D01,inputs/stage337/sources_frozen.csv,ca2a719706be124b801252c74d9e275187b496741d99861267f1569afaabed37,Retained intrinsic sources; origins; profile gates; structural and sustained-state summaries.
+D02,inputs/stage337/baseline_canonical.csv.gz,c8d38b81bad62148c9652646b386ced90125dbe30ca5ed8a8c02f7088aeed2d7,Frozen six-current CONTROL features and external inputs.
+D03,inputs/stage337/experimental_cells.csv.gz,462c49842deddf1a30adc4d19dfbfdf1aea8e5fd9c5e35cf47bd1f74cae4184a,37-cell canonical feature table and repeated-measure IDs.
+D04,inputs/stage337/acceptance_radii.csv,3b838144987083d119ce07411c51af5466c890caffcab473a4db29fcfbb65ad2,54 saved fixed and empirical-CV radii.
+D05,inputs/stage337/experimental_signature_targets.csv,3249548572b287b676b54a5d25243529ebd8960430963bcba2c117d2564f85f1,Experimental primary peak and retired sensitivity targets.
+D06,inputs/stage337/experimental_GEE_contrasts.csv,fd4c3496071aec11273d4c496ff3500401b4f4cf3132948d6366c94a4aacd8fb,Saved group contrasts and model-fit metadata.
+D07,inputs/stage337/candidate_registry.csv.gz,b11cd2636abb5df0c2c63824f116914e826358f991d79feb8e330f707c35c4a4,Retained candidate mapping registry; not all tested cross-region pairs.
+D08,inputs/stage337/hypothesis_summary.csv,3a48cc1e048405dd75bf6405cafc8bdcdd5d29934649ae27db63f32214f55341,56 acceptance-leading mapping records.
+D09,inputs/stage337/signature_compatible_alternatives.csv,cc3e6313b1490d1604f576b90283b544d0b0d4e42c49ee580836b3053e5ff464,Ten peak-compatible combined-operator alternatives.
+D10,inputs/stage337/finalist_current_rows.csv.gz,7e6a6dcc944f328cb24c752b20dda8c8f0597e9738b164bbbec3dae98e47355b,"6,480 selected source/current rows; seven-feature acceptance decisions."
+D11,inputs/stage337/finalist_source_evidence.csv,e951f3abd18375efdebc9c26adecc221aa82d5cda7094a4d030e33ddfa719755,"1,080 source/candidate review and classifier records."
+D12,inputs/stage337/ray_source_LOSO_summary.csv,ef9f82de578e893cdfa9353b080e702a20ce9d196b616813de0737d88253731c,Exact-ray fold-reselected source-omission procedure.
+D13,inputs/stage337/convergence_point_regions.csv.gz,e198462986535117e4429d3acbfa196fc68a0456f27ffe52d4411a322f0bc8f2,All convergence point/region aggregates.
+D14,inputs/stage337/pilot_point_regions.csv.gz,53ee505712633c56f7c0137b6c7ff2661de7a3ba66e4a22451d3d0dd8d9f11fe,Full-panel pilot point/region aggregates.
+D15,inputs/stage337/mfa_ray_point_regions.csv.gz,40b0912c727693f0c86e60dac797439442a7d489a0e2390eef29737dbef2b8e4,21 exact-MFA-ray magnitudes and two regions.
+D16,inputs/stage337/old_mfa_point_regions.csv.gz,043caa9d68550fc967bb102ca500c92fb19bf93ccb6f67501dc29677b3640b3a,One historical MFA point on the whole-cell panel.
+D17,inputs/stage337/scan_audit.json,e6cfb843ef1cc1bd3e2530c00924d6bf02357e199c8f0d045fa89920284198c1,"Prediction counts, simulated source sets, failures and distance checks."
+D18,inputs/stage337/visual_review_decisions_completed.csv,98f1e646ba54db454a6756ae00aacbf54f453d378e3ffc8a4cedfd3be554cbe9,Uploaded PENDING review decisions; filename is not completion evidence.
+D19,inputs/stage337/experimental_bootstrap.npz,84913dd0b126d80294b9542b2847a080451b57e8fb94d5ac796557eb822d1bfd,"2,000 saved whole-cell bootstrap draws."
+D20,inputs/stage337/search_pool_audit.csv,232f743b332690f7c821f62b804237e05d13e97d78b80fb802fc7e584da088b9,Restricted cross-region pool sizes and tested-pair summaries.

@@ -1,0 +1,20 @@
+  Comparing H0/H1/H2/H3: convergence
+  Comparing H0/H1/H2/H3: mfa_ray
+  Comparing H0/H1/H2/H3: old_mfa
+  Comparing H0/H1/H2/H3: pilot
+{
+  "stage": "hypotheses",
+  "status": "PASS",
+  "n_candidates_kept": 1138,
+  "n_summary_rows": 56,
+  "classifier_ranking": false,
+  "overlap_penalized": false,
+  "H1_search": "sampled approximate ray; geometry cutoff required, never silently relaxed",
+  "validation": {
+    "stage": "hypotheses",
+    "status": "PASS",
+    "n_candidates": 56,
+    "n_hypotheses": 5
+  },
+  "elapsed_seconds": 2.418648166989442
+}

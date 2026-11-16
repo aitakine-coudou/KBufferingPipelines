@@ -1,0 +1,45 @@
+{
+  "Inputs": {
+    "animal_metrics": {
+      "Path": "appendix_b_delivery/directional_extension_20261020/data/accepted_animal_metrics.csv",
+      "SHA256": "29dc69833f1618cab12d18d4133f284a761f662561623895b188789376b740de"
+    },
+    "trial_metrics": {
+      "Path": "appendix_b_delivery/directional_extension_20261020/data/accepted_trial_metrics.csv",
+      "SHA256": "61ab34f3b691b5761b26134ad9255d81b87869964b6bb31305bc49f3c20be4ff"
+    },
+    "accepted_contrasts": {
+      "Path": "appendix_b_delivery/directional_extension_20261020/data/accepted_contrasts.csv",
+      "SHA256": "02199ad6c0a7a1aa1b2be65e039e2c5d4c7b49ef062a69676e78d13a100307ff"
+    },
+    "ledger": {
+      "Path": "appendix_b_delivery/directional_extension_20261020/data/authoritative_cohort_metadata.csv",
+      "SHA256": "f402d3b048c373f167ec32009b571605f813d726ed22e64119dc3fea8e7d5ec6"
+    },
+    "new_wave_features": {
+      "Path": "appendix_b_delivery/directional_extension_20261020/data/new_trial_features.csv",
+      "SHA256": "7861d30acc46c33d6567830e365a1e5cc874f0d54baf80591a185dcb62d37e26"
+    },
+    "accepted_inference_module": {
+      "Path": "appendix_b_delivery/directional_extension_20261020/accepted_methods/kbuffer_full/population_inference_r9.py",
+      "SHA256": "d4309e976f9e336f5f1986928e50003cd2466b5e32e14ca5ae1c2b62a186022e"
+    }
+  },
+  "ScriptSHA256": "cabf915613748cbff6f1666b58e1c417ee539857f9bff538b9df8075c2e44c1e",
+  "BaseSeed": 20261020,
+  "BootstrapReplicates": 20000,
+  "ExactPermutationLimit": 100000,
+  "MonteCarloPermutations": 100000,
+  "TrialIdentityMaxError": 4.440892098500626e-16,
+  "AnimalIdentityMaxError": 4.440892098500626e-16,
+  "PairedIdentityMaxError": 2.7755575615628914e-16,
+  "OutputRows": {
+    "animals": 1316,
+    "new_contrasts": 140,
+    "existing_contrasts": 240,
+    "states": 210
+  },
+  "NoRawRecordingsRead": true,
+  "NoExistingInferenceRecomputed": true,
+  "PositiveLogPolicy": "STRICTLY_POSITIVE_NO_EPSILON_OR_ZERO_IMPUTATION"
+}

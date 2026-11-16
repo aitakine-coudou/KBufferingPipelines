@@ -1,0 +1,132 @@
+operators pilot/screen: job 1/120 | source 1/10 | family 1/12 alphaS_x_Pkgap | rows=34 | failed=0
+operators pilot/screen: job 2/120 | source 1/10 | family 2/12 rhoAlpha_x_Pkgap | rows=34 | failed=0
+operators pilot/screen: job 3/120 | source 1/10 | family 3/12 alphaS_x_Pkgap_x_T50 | rows=34 | failed=0
+operators pilot/screen: job 4/120 | source 1/10 | family 4/12 alphaS_x_Pkgap_x_kappa | rows=34 | failed=0
+operators pilot/screen: job 5/120 | source 1/10 | family 5/12 rhoAlpha_x_Pkgap_x_T50 | rows=34 | failed=0
+operators pilot/screen: job 6/120 | source 1/10 | family 6/12 rhoAlpha_x_Pkgap_x_kappa | rows=34 | failed=0
+operators pilot/screen: job 7/120 | source 1/10 | family 7/12 alphaS_x_Pkgap_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 8/120 | source 1/10 | family 8/12 rhoAlpha_x_Pkgap_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 9/120 | source 1/10 | family 9/12 alphaS_x_Pkgap_x_T50_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 10/120 | source 1/10 | family 10/12 alphaS_x_Pkgap_x_kappa_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 11/120 | source 1/10 | family 11/12 rhoAlpha_x_Pkgap_x_T50_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 12/120 | source 1/10 | family 12/12 rhoAlpha_x_Pkgap_x_kappa_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 13/120 | source 2/10 | family 1/12 alphaS_x_Pkgap | rows=34 | failed=0
+operators pilot/screen: job 14/120 | source 2/10 | family 2/12 rhoAlpha_x_Pkgap | rows=34 | failed=0
+operators pilot/screen: job 15/120 | source 2/10 | family 3/12 alphaS_x_Pkgap_x_T50 | rows=34 | failed=0
+operators pilot/screen: job 16/120 | source 2/10 | family 4/12 alphaS_x_Pkgap_x_kappa | rows=34 | failed=0
+operators pilot/screen: job 17/120 | source 2/10 | family 5/12 rhoAlpha_x_Pkgap_x_T50 | rows=34 | failed=0
+operators pilot/screen: job 18/120 | source 2/10 | family 6/12 rhoAlpha_x_Pkgap_x_kappa | rows=34 | failed=0
+operators pilot/screen: job 19/120 | source 2/10 | family 7/12 alphaS_x_Pkgap_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 20/120 | source 2/10 | family 8/12 rhoAlpha_x_Pkgap_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 21/120 | source 2/10 | family 9/12 alphaS_x_Pkgap_x_T50_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 22/120 | source 2/10 | family 10/12 alphaS_x_Pkgap_x_kappa_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 23/120 | source 2/10 | family 11/12 rhoAlpha_x_Pkgap_x_T50_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 24/120 | source 2/10 | family 12/12 rhoAlpha_x_Pkgap_x_kappa_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 25/120 | source 3/10 | family 1/12 alphaS_x_Pkgap | rows=34 | failed=0
+operators pilot/screen: job 26/120 | source 3/10 | family 2/12 rhoAlpha_x_Pkgap | rows=34 | failed=0
+operators pilot/screen: job 27/120 | source 3/10 | family 3/12 alphaS_x_Pkgap_x_T50 | rows=34 | failed=0
+operators pilot/screen: job 28/120 | source 3/10 | family 4/12 alphaS_x_Pkgap_x_kappa | rows=34 | failed=0
+operators pilot/screen: job 29/120 | source 3/10 | family 5/12 rhoAlpha_x_Pkgap_x_T50 | rows=34 | failed=0
+operators pilot/screen: job 30/120 | source 3/10 | family 6/12 rhoAlpha_x_Pkgap_x_kappa | rows=34 | failed=0
+operators pilot/screen: job 31/120 | source 3/10 | family 7/12 alphaS_x_Pkgap_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 32/120 | source 3/10 | family 8/12 rhoAlpha_x_Pkgap_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 33/120 | source 3/10 | family 9/12 alphaS_x_Pkgap_x_T50_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 34/120 | source 3/10 | family 10/12 alphaS_x_Pkgap_x_kappa_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 35/120 | source 3/10 | family 11/12 rhoAlpha_x_Pkgap_x_T50_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 36/120 | source 3/10 | family 12/12 rhoAlpha_x_Pkgap_x_kappa_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 37/120 | source 4/10 | family 1/12 alphaS_x_Pkgap | rows=34 | failed=0
+operators pilot/screen: job 38/120 | source 4/10 | family 2/12 rhoAlpha_x_Pkgap | rows=34 | failed=0
+operators pilot/screen: job 39/120 | source 4/10 | family 3/12 alphaS_x_Pkgap_x_T50 | rows=34 | failed=0
+operators pilot/screen: job 40/120 | source 4/10 | family 4/12 alphaS_x_Pkgap_x_kappa | rows=34 | failed=0
+operators pilot/screen: job 41/120 | source 4/10 | family 5/12 rhoAlpha_x_Pkgap_x_T50 | rows=34 | failed=0
+operators pilot/screen: job 42/120 | source 4/10 | family 6/12 rhoAlpha_x_Pkgap_x_kappa | rows=34 | failed=0
+operators pilot/screen: job 43/120 | source 4/10 | family 7/12 alphaS_x_Pkgap_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 44/120 | source 4/10 | family 8/12 rhoAlpha_x_Pkgap_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 45/120 | source 4/10 | family 9/12 alphaS_x_Pkgap_x_T50_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 46/120 | source 4/10 | family 10/12 alphaS_x_Pkgap_x_kappa_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 47/120 | source 4/10 | family 11/12 rhoAlpha_x_Pkgap_x_T50_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 48/120 | source 4/10 | family 12/12 rhoAlpha_x_Pkgap_x_kappa_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 49/120 | source 5/10 | family 1/12 alphaS_x_Pkgap | rows=34 | failed=0
+operators pilot/screen: job 50/120 | source 5/10 | family 2/12 rhoAlpha_x_Pkgap | rows=34 | failed=0
+operators pilot/screen: job 51/120 | source 5/10 | family 3/12 alphaS_x_Pkgap_x_T50 | rows=34 | failed=0
+operators pilot/screen: job 52/120 | source 5/10 | family 4/12 alphaS_x_Pkgap_x_kappa | rows=34 | failed=0
+operators pilot/screen: job 53/120 | source 5/10 | family 5/12 rhoAlpha_x_Pkgap_x_T50 | rows=34 | failed=0
+operators pilot/screen: job 54/120 | source 5/10 | family 6/12 rhoAlpha_x_Pkgap_x_kappa | rows=34 | failed=0
+operators pilot/screen: job 55/120 | source 5/10 | family 7/12 alphaS_x_Pkgap_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 56/120 | source 5/10 | family 8/12 rhoAlpha_x_Pkgap_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 57/120 | source 5/10 | family 9/12 alphaS_x_Pkgap_x_T50_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 58/120 | source 5/10 | family 10/12 alphaS_x_Pkgap_x_kappa_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 59/120 | source 5/10 | family 11/12 rhoAlpha_x_Pkgap_x_T50_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 60/120 | source 5/10 | family 12/12 rhoAlpha_x_Pkgap_x_kappa_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 61/120 | source 6/10 | family 1/12 alphaS_x_Pkgap | rows=34 | failed=0
+operators pilot/screen: job 62/120 | source 6/10 | family 2/12 rhoAlpha_x_Pkgap | rows=34 | failed=0
+operators pilot/screen: job 63/120 | source 6/10 | family 3/12 alphaS_x_Pkgap_x_T50 | rows=34 | failed=0
+operators pilot/screen: job 64/120 | source 6/10 | family 4/12 alphaS_x_Pkgap_x_kappa | rows=34 | failed=0
+operators pilot/screen: job 65/120 | source 6/10 | family 5/12 rhoAlpha_x_Pkgap_x_T50 | rows=34 | failed=0
+operators pilot/screen: job 66/120 | source 6/10 | family 6/12 rhoAlpha_x_Pkgap_x_kappa | rows=34 | failed=0
+operators pilot/screen: job 67/120 | source 6/10 | family 7/12 alphaS_x_Pkgap_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 68/120 | source 6/10 | family 8/12 rhoAlpha_x_Pkgap_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 69/120 | source 6/10 | family 9/12 alphaS_x_Pkgap_x_T50_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 70/120 | source 6/10 | family 10/12 alphaS_x_Pkgap_x_kappa_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 71/120 | source 6/10 | family 11/12 rhoAlpha_x_Pkgap_x_T50_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 72/120 | source 6/10 | family 12/12 rhoAlpha_x_Pkgap_x_kappa_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 73/120 | source 7/10 | family 1/12 alphaS_x_Pkgap | rows=34 | failed=0
+operators pilot/screen: job 74/120 | source 7/10 | family 2/12 rhoAlpha_x_Pkgap | rows=34 | failed=0
+operators pilot/screen: job 75/120 | source 7/10 | family 3/12 alphaS_x_Pkgap_x_T50 | rows=34 | failed=0
+operators pilot/screen: job 76/120 | source 7/10 | family 4/12 alphaS_x_Pkgap_x_kappa | rows=34 | failed=0
+operators pilot/screen: job 77/120 | source 7/10 | family 5/12 rhoAlpha_x_Pkgap_x_T50 | rows=34 | failed=0
+operators pilot/screen: job 78/120 | source 7/10 | family 6/12 rhoAlpha_x_Pkgap_x_kappa | rows=34 | failed=0
+operators pilot/screen: job 79/120 | source 7/10 | family 7/12 alphaS_x_Pkgap_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 80/120 | source 7/10 | family 8/12 rhoAlpha_x_Pkgap_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 81/120 | source 7/10 | family 9/12 alphaS_x_Pkgap_x_T50_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 82/120 | source 7/10 | family 10/12 alphaS_x_Pkgap_x_kappa_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 83/120 | source 7/10 | family 11/12 rhoAlpha_x_Pkgap_x_T50_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 84/120 | source 7/10 | family 12/12 rhoAlpha_x_Pkgap_x_kappa_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 85/120 | source 8/10 | family 1/12 alphaS_x_Pkgap | rows=34 | failed=0
+operators pilot/screen: job 86/120 | source 8/10 | family 2/12 rhoAlpha_x_Pkgap | rows=34 | failed=0
+operators pilot/screen: job 87/120 | source 8/10 | family 3/12 alphaS_x_Pkgap_x_T50 | rows=34 | failed=0
+operators pilot/screen: job 88/120 | source 8/10 | family 4/12 alphaS_x_Pkgap_x_kappa | rows=34 | failed=0
+operators pilot/screen: job 89/120 | source 8/10 | family 5/12 rhoAlpha_x_Pkgap_x_T50 | rows=34 | failed=0
+operators pilot/screen: job 90/120 | source 8/10 | family 6/12 rhoAlpha_x_Pkgap_x_kappa | rows=34 | failed=0
+operators pilot/screen: job 91/120 | source 8/10 | family 7/12 alphaS_x_Pkgap_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 92/120 | source 8/10 | family 8/12 rhoAlpha_x_Pkgap_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 93/120 | source 8/10 | family 9/12 alphaS_x_Pkgap_x_T50_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 94/120 | source 8/10 | family 10/12 alphaS_x_Pkgap_x_kappa_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 95/120 | source 8/10 | family 11/12 rhoAlpha_x_Pkgap_x_T50_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 96/120 | source 8/10 | family 12/12 rhoAlpha_x_Pkgap_x_kappa_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 97/120 | source 9/10 | family 1/12 alphaS_x_Pkgap | rows=34 | failed=0
+operators pilot/screen: job 98/120 | source 9/10 | family 2/12 rhoAlpha_x_Pkgap | rows=34 | failed=0
+operators pilot/screen: job 99/120 | source 9/10 | family 3/12 alphaS_x_Pkgap_x_T50 | rows=34 | failed=0
+operators pilot/screen: job 100/120 | source 9/10 | family 4/12 alphaS_x_Pkgap_x_kappa | rows=34 | failed=0
+operators pilot/screen: job 101/120 | source 9/10 | family 5/12 rhoAlpha_x_Pkgap_x_T50 | rows=34 | failed=0
+operators pilot/screen: job 102/120 | source 9/10 | family 6/12 rhoAlpha_x_Pkgap_x_kappa | rows=34 | failed=0
+operators pilot/screen: job 103/120 | source 9/10 | family 7/12 alphaS_x_Pkgap_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 104/120 | source 9/10 | family 8/12 rhoAlpha_x_Pkgap_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 105/120 | source 9/10 | family 9/12 alphaS_x_Pkgap_x_T50_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 106/120 | source 9/10 | family 10/12 alphaS_x_Pkgap_x_kappa_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 107/120 | source 9/10 | family 11/12 rhoAlpha_x_Pkgap_x_T50_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 108/120 | source 9/10 | family 12/12 rhoAlpha_x_Pkgap_x_kappa_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 109/120 | source 10/10 | family 1/12 alphaS_x_Pkgap | rows=34 | failed=0
+operators pilot/screen: job 110/120 | source 10/10 | family 2/12 rhoAlpha_x_Pkgap | rows=34 | failed=0
+operators pilot/screen: job 111/120 | source 10/10 | family 3/12 alphaS_x_Pkgap_x_T50 | rows=34 | failed=0
+operators pilot/screen: job 112/120 | source 10/10 | family 4/12 alphaS_x_Pkgap_x_kappa | rows=34 | failed=0
+operators pilot/screen: job 113/120 | source 10/10 | family 5/12 rhoAlpha_x_Pkgap_x_T50 | rows=34 | failed=0
+operators pilot/screen: job 114/120 | source 10/10 | family 6/12 rhoAlpha_x_Pkgap_x_kappa | rows=34 | failed=0
+operators pilot/screen: job 115/120 | source 10/10 | family 7/12 alphaS_x_Pkgap_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 116/120 | source 10/10 | family 8/12 rhoAlpha_x_Pkgap_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 117/120 | source 10/10 | family 9/12 alphaS_x_Pkgap_x_T50_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 118/120 | source 10/10 | family 10/12 alphaS_x_Pkgap_x_kappa_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 119/120 | source 10/10 | family 11/12 rhoAlpha_x_Pkgap_x_T50_x_gkir | rows=34 | failed=0
+operators pilot/screen: job 120/120 | source 10/10 | family 12/12 rhoAlpha_x_Pkgap_x_kappa_x_gkir | rows=34 | failed=0
+{
+  "pipeline_version": "3.0.0",
+  "run_profile": "pilot",
+  "operator_phase": "screen",
+  "n_sources": 10,
+  "n_families": 12,
+  "n_source_family_jobs": 120,
+  "n_prediction_rows": 4080,
+  "n_failed_simulations_seen_in_new_jobs": 0,
+  "runtime_seconds": 225.7789671421051,
+  "predictions_file": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage3_generalized_operator/tables/extended_operator_predictions_pilot_screen.csv.gz"
+}

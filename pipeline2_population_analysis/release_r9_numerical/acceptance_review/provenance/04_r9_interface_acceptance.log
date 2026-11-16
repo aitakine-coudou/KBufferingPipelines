@@ -1,0 +1,68 @@
+{
+  "ReviewScope": "Authoritative R9 final05/final07 and active delivery/figures only; R9 unchanged",
+  "Checks": [
+    {
+      "Check": "exact_database_and_missingness",
+      "Status": "PASS",
+      "Details": {
+        "Animals": 45,
+        "AnimalRegionsPerDomain": 88,
+        "Metrics": 23,
+        "Slots": 16192,
+        "Eligible": 15183,
+        "Missing": 1009,
+        "OneTrial": 2531
+      }
+    },
+    {
+      "Check": "complete_phenotype_vector_interfaces",
+      "Status": "PASS",
+      "Details": {
+        "ComparedScalarAndReferenceCells": 27632,
+        "VectorRows": 176,
+        "NoImplicitMissingFill": true
+      }
+    },
+    {
+      "Check": "delivery_sample_size_missingness_and_qc_tables",
+      "Status": "FAIL",
+      "Error": "source_qc_export missing column Condition",
+      "ErrorType": "AssertionError"
+    },
+    {
+      "Check": "preferred_prediction_interval_admission",
+      "Status": "FAIL",
+      "Error": "group_distribution_raw_source missing column Domain",
+      "ErrorType": "AssertionError"
+    },
+    {
+      "Check": "active_figures_and_exact_source_hashes",
+      "Status": "PASS",
+      "Details": {
+        "Figures": 20,
+        "Assets": 40,
+        "HashRecords": 64,
+        "ActualNCells": 2208
+      }
+    },
+    {
+      "Check": "delivered_table_manifests",
+      "Status": "FAIL",
+      "Error": "",
+      "ErrorType": "AssertionError"
+    },
+    {
+      "Check": "current_source_versus_legacy_context_crosswalk",
+      "Status": "PASS",
+      "Details": {
+        "AdmittedSourceTrials": 1373,
+        "StaleDecisionTextRows": 5,
+        "ExpectedOriginalPXPContextFlagRows": 1
+      }
+    }
+  ],
+  "Findings": [],
+  "NoRawProcessing": true,
+  "NoR9Writes": true,
+  "PhysicalCertification": false
+}

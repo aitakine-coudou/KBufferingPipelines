@@ -1,0 +1,46 @@
+=== gK0/analyse_profiles.py ===
+Distance, paired-effect, EF and robustness tables complete 2560
+=== gK0/additional_analyses.py ===
+Model-reference, graded, matched-pair, sham and restoration analyses complete.
+=== gK0/waveform_and_sham.py ===
+Secondary sham and whole-waveform sensitivities complete
+=== gK0/export_handoff.py ===
+Wrote60 model-condition records; identities and all missingness retained.
+=== gK0/summarize_new.py ===
+{
+  "n_runs": 2560,
+  "events": {
+    "none": 2560
+  },
+  "positive_Kir_fractions": [
+    0.01,
+    0.03,
+    0.1,
+    0.3,
+    0.6,
+    1.0
+  ]
+}
+=== gK5/analyse_profiles.py ===
+Distance, paired-effect, EF and robustness tables complete 2560
+=== gK5/additional_analyses.py ===
+Model-reference, graded, matched-pair, sham and restoration analyses complete.
+=== gK5/waveform_and_sham.py ===
+Secondary sham and whole-waveform sensitivities complete
+=== gK5/export_handoff.py ===
+Wrote60 model-condition records; identities and all missingness retained.
+=== gK5/summarize_new.py ===
+{
+  "n_runs": 2560,
+  "events": {
+    "none": 2560
+  },
+  "positive_Kir_fractions": [
+    0.01,
+    0.03,
+    0.1,
+    0.3,
+    0.6,
+    1.0
+  ]
+}

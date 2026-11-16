@@ -1,0 +1,5 @@
+Stage 3.3 realized-Core cross-validated operator continuation
+Version: 3.3.5-realized-core-crossvalidated
+Date: 2026-08-31
+Base: 3.3.4-publication-seed-feasibility
+Scientific change: use all strict six-current Core DH/VH sources as the primary operator panel; no hard parent-lineage or within-phenotype distance exclusion; lineage retained as secondary sensitivity metadata; coverage-Core exclusions retained as post-freeze backup/challenge sources only.

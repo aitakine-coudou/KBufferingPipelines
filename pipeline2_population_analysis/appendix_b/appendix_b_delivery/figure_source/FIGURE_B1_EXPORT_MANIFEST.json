@@ -1,0 +1,24 @@
+{
+  "Status": "PASS",
+  "Scope": "Current final revision; prior export preserved in the previous delivery ZIP",
+  "FilesSHA256": {
+    "figure_source/FIGURE_B1_EXPORT_REPORT.md": "8c8d7d88eefdbdff874f65b1fd9ec905fc1e125542d119bd40ba5d318e8eec30",
+    "figure_source/FIGURE_B1_NUMERICAL_VALIDATION.json": "b3ae5b4cc142e0f5394b15a612346d86c1730b48ae95b3f16442673711c9d0a2",
+    "figure_source/FIGURE_B1_VISUAL_QA.json": "ea08026a717bacb1adbf26a921c0949865e57795114ba5e55b663c1189f2ff48",
+    "figure_source/PLOTTED_COORDINATE_CHECKS.json": "96075b0230c92c3407382189ac878d480536c962a455a9b6b2c9308fa6cd6c74",
+    "figure_source/figure_b1_caption.txt": "25137b202c5c492e9817bf0f41ceca156dc201b2842bcb40079841f6345381c8",
+    "figure_source/group_centers.csv": "d6ad0b10cccafd35adc78c4a02385d6a7a96063217e1668f02d3ee24f396964a",
+    "figure_source/panel_actual_n.csv": "a95059cee6625ee92d52aaae8e09ffc3860ec017abb05b2ce56c835def9e5f59",
+    "figure_source/plot_figure_b1.py": "1217650a106e9b627d90ce3f453d0fdbf851c2162a1cc03f518e85b3a1620c66",
+    "figure_source/processed_curves.npz": "713e0c0572e8f716a5a33214d0b503e6305d196290c8bb6bdb1ed3e25b252b5a",
+    "figure_source/processed_inputs_manifest.json": "5571d924b312aaf3c3f5750fcc8d0e33668e17f2d763832dcf9eeb5bb9ab5dd0",
+    "figure_source/validate_figure_b1.py": "3465a7a100a2d0b602ce6f891db7558d24ff938353a210d8caec36a7cc837e3b",
+    "figures/figure_b1.pdf": "2f30d507dc8b3e93fbd0aef0909b9160e5c7bfab2b5426c99794ed188de13878",
+    "figures/figure_b1.png": "282671ed921aeb90b29dcb43a92c6129bd237db7586e29b9bf054952b1819466"
+  },
+  "NoExistingScientificOutputsChanged": true,
+  "CommonVerticalLimits": [
+    -3,
+    9
+  ]
+}

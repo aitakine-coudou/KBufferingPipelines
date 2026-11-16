@@ -1,0 +1,28 @@
+{
+  "stage2_results": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage2",
+  "output_dir": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage3_quickcheck",
+  "random_seed": 20260816,
+
+  "sensitivity_dt_ms": 50.0,
+  "sensitivity_relative_step": 0.02,
+  "identifiability_per_db": 3,
+  "identifiability_max_total": 6,
+  "identifiability_weights": {
+    "mechanism": 0.50,
+    "parameter": 0.30,
+    "Ko": 0.20
+  },
+
+  "parameter_radii": [0.5, 1.0, 1.5, 2.0, 3.0],
+  "mechanism_neighbourhoods_per_current": 5,
+  "sources_per_neighbourhood": 10,
+
+  "operator_dt_ms": 100.0,
+  "operator_timeout_s": 8.0,
+  "operator_safe_integrator": false,
+  "operator_sobol_points_pilot": 4,
+  "operator_sobol_points_full": 8,
+  "operator_local_refine_points": 4,
+  "operator_pilot_current_na": 100,
+  "operator_pilot_sources_per_neighbourhood": 1
+}

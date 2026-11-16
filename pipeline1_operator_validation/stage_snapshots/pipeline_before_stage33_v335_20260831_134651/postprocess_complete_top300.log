@@ -1,0 +1,66 @@
+{
+  "threshold_method": "LedoitWolf covariance + sqrt(chi-square_0.95, df=7)",
+  "evaluation_acceptance_counts": {
+    "BARIUM/DH_only": 87,
+    "BARIUM/VH_only": 15,
+    "BARIUM/both": 1636,
+    "BARIUM/neither": 62,
+    "CONTROL/neither": 460,
+    "CONTROL/pooled_control": 1340,
+    "MFA/DH_only": 15,
+    "MFA/VH_only": 111,
+    "MFA/both": 27,
+    "MFA/neither": 1647
+  },
+  "operator_in_sample_best": {
+    "BARIUM/gsOverGt_x_Pkgap_x_gkir/DH": {
+      "accepted_fraction": 0.16666666666666666,
+      "n": 30
+    },
+    "BARIUM/gsOverGt_x_Pkgap_x_gkir/VH": {
+      "accepted_fraction": 0.0,
+      "n": 30
+    },
+    "BARIUM/gs_x_Pkgap_x_gkir/DH": {
+      "accepted_fraction": 0.16666666666666666,
+      "n": 30
+    },
+    "BARIUM/gs_x_Pkgap_x_gkir/VH": {
+      "accepted_fraction": 0.0,
+      "n": 30
+    },
+    "MFA/gsOverGt_x_Pkgap/DH": {
+      "accepted_fraction": 0.23333333333333334,
+      "n": 30
+    },
+    "MFA/gsOverGt_x_Pkgap/VH": {
+      "accepted_fraction": 0.0,
+      "n": 30
+    },
+    "MFA/gs_x_Pkgap/DH": {
+      "accepted_fraction": 0.13333333333333333,
+      "n": 30
+    },
+    "MFA/gs_x_Pkgap/VH": {
+      "accepted_fraction": 0.0,
+      "n": 30
+    }
+  },
+  "operator_leave_one_out": {
+    "BARIUM/gsOverGt_x_Pkgap_x_gkir/DH": 0.06666666666666667,
+    "BARIUM/gsOverGt_x_Pkgap_x_gkir/VH": 0.0,
+    "BARIUM/gsOverGt_x_Pkgap_x_gkir/joint": 0.0,
+    "BARIUM/gs_x_Pkgap_x_gkir/DH": 0.06666666666666667,
+    "BARIUM/gs_x_Pkgap_x_gkir/VH": 0.0,
+    "BARIUM/gs_x_Pkgap_x_gkir/joint": 0.0,
+    "MFA/gsOverGt_x_Pkgap/DH": 0.2,
+    "MFA/gsOverGt_x_Pkgap/VH": 0.0,
+    "MFA/gsOverGt_x_Pkgap/joint": 0.0,
+    "MFA/gs_x_Pkgap/DH": 0.13333333333333333,
+    "MFA/gs_x_Pkgap/VH": 0.0,
+    "MFA/gs_x_Pkgap/joint": 0.0
+  },
+  "stimulation_per_configuration_upper_bound_all_six": 26,
+  "stimulation_leave_one_out_all_six": 14,
+  "stimulation_nominal_anchor_all_six": 2
+}

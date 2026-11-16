@@ -1,0 +1,18 @@
+{
+  "atf_root": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/K+ Pumps Data",
+  "db_dir": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/data",
+  "base_results": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/base_results_top300_stage1_raw",
+  "output_dir": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage2",
+
+  "profile": "validation",
+  "dt_ms": 5.0,
+  "bootstrap_reps": 10000,
+
+  "operator_sources_per_current": 1,
+  "stimulation_sources_per_db": 1,
+  "stimulation_sources_per_current": 1,
+
+  "stimulation_epsilon_n": 3,
+  "stimulation_kbath_n": 3,
+  "stimulation_dt_ms": 50.0
+}

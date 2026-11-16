@@ -1,0 +1,16 @@
+{
+  "pipeline_version": "3.1.0-source-phenotype-completion",
+  "stage": "source_selection",
+  "runtime_seconds": 0.5160303115844727,
+  "n_combined_eligible_sources": 2160,
+  "n_selected_sources": 266,
+  "n_DH_sources": 86,
+  "n_VH_sources": 180,
+  "n_strict_spatial_sources": 0,
+  "n_source_shortages": 6,
+  "source_origin_counts": {
+    "stage31_mechanism_directed_synthesis": 128,
+    "current_robust_CONTROL_ensemble": 126,
+    "current_MFA_database_crossfit": 12
+  }
+}

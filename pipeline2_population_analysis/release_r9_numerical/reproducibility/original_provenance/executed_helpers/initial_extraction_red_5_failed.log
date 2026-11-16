@@ -1,0 +1,57 @@
+FFFFF                                                                    [100%]
+=================================== FAILURES ===================================
+_________________ test_explicit_other_zt_scope_uses_same_rules _________________
+
+    def test_explicit_other_zt_scope_uses_same_rules():
+        a=metric_eligibility(fixture())
+        for zt in (8,15):
+>           b=metric_eligibility(fixture(ZT=zt),allowed_zts=(3,8,15))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: metric_eligibility() got an unexpected keyword argument 'allowed_zts'
+
+pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_population_extraction_r9.py:17: TypeError
+_______________ test_default_scope_and_unknown_zt_stay_rejected ________________
+
+    def test_default_scope_and_unknown_zt_stay_rejected():
+        with pytest.raises(ValueError,match='ZT3'):metric_eligibility(fixture(ZT=8))
+>       with pytest.raises(ValueError):metric_eligibility(fixture(ZT=7),allowed_zts=(3,8,15))
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: metric_eligibility() got an unexpected keyword argument 'allowed_zts'
+
+pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_population_extraction_r9.py:22: TypeError
+___________ test_historical_explicit_scope_does_not_certify_physical ___________
+
+    def test_historical_explicit_scope_does_not_certify_physical():
+        d=fixture(ZT=15,Domain='HistoricalAppliedK',Units='hKU',HistoricalTransformationReproduced=True,
+            DerivedTransformationVerified=False,SourceIdentityVerified=True,PhysicalCalibrationValidated=False,
+            CalibrationValid=False,SourceDecision='REPRODUCED_RECORDED_PROCESSING')
+>       e=historical_metric_eligibility(d,allowed_zts=(3,8,15))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: historical_metric_eligibility() got an unexpected keyword argument 'allowed_zts'
+
+pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_population_extraction_r9.py:28: TypeError
+_______________________ test_population_source_contracts _______________________
+
+    def test_population_source_contracts():
+>       from extract_population_r9 import select_candidates, source_identity, duplicate_identity_blocks
+E       ModuleNotFoundError: No module named 'extract_population_r9'
+
+pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_population_extraction_r9.py:34: ModuleNotFoundError
+______________ test_not_reproduced_is_not_historical_eligibility _______________
+
+    def test_not_reproduced_is_not_historical_eligibility():
+        d=fixture(ZT=8,Domain='HistoricalAppliedK',Units='hKU',HistoricalTransformationReproduced=False,
+           DerivedTransformationVerified=False,SourceIdentityVerified=True,PhysicalCalibrationValidated=False,
+           CalibrationValid=False,SourceDecision='UNRESOLVED')
+>       e=historical_metric_eligibility(d,allowed_zts=(3,8,15))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: historical_metric_eligibility() got an unexpected keyword argument 'allowed_zts'
+
+pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_population_extraction_r9.py:51: TypeError
+=========================== short test summary info ============================
+FAILED pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_population_extraction_r9.py::test_explicit_other_zt_scope_uses_same_rules
+FAILED pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_population_extraction_r9.py::test_default_scope_and_unknown_zt_stay_rejected
+FAILED pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_population_extraction_r9.py::test_historical_explicit_scope_does_not_certify_physical
+FAILED pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_population_extraction_r9.py::test_population_source_contracts
+FAILED pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_population_extraction_r9.py::test_not_reproduced_is_not_historical_eligibility
+5 failed in 9.86s

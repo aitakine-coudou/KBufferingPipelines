@@ -1,0 +1,8 @@
+numpy==2.3.5
+pandas==2.2.3
+scipy==1.17.0
+matplotlib==3.10.8
+plotly==6.5.2
+reportlab==4.4.9
+PyMuPDF==1.26.7
+pytest==9.0.2

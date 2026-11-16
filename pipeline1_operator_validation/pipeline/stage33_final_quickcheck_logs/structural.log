@@ -1,0 +1,20 @@
+{
+  "DH": {
+    "stage": "DH_enrichment_structural",
+    "profile": "pilot",
+    "n_candidates": 2,
+    "n_robust": 2,
+    "n_errors": 0,
+    "skipped": false
+  },
+  "VH": {
+    "stage": "VH_enrichment_structural",
+    "profile": "pilot",
+    "n_candidates": 0,
+    "n_robust": 0,
+    "n_errors": 0,
+    "skipped": true,
+    "reason": "VH structural shortlist exists but contains no eligible candidates"
+  }
+}
+

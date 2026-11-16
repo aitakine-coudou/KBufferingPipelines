@@ -1,0 +1,337 @@
+\section{Materials and methods}\label{materials-and-methods-complete-section-skeleton}
+% REVISED METHODS (Oct 2026). Section labels are unchanged; the "M1." prefixes were
+% removed from the titles because the thesis numbers the subsections automatically.
+\providecommand{\TV}[1]{{\color{Maroon}\footnotesize[TO VERIFY: #1]}}
+
+\subsection{Study design and evidence roles}\label{m1.-study-design-and-evidence-roles}
+
+We combined whole-cell recordings of astrocytic membrane responses to local potassium delivery with a reduced biophysical model. The aim was to identify model implementations compatible with the recordings and to examine how they respond to pharmacological perturbation. Membrane voltage was the measured quantity, and its temporal features were the derived observations. Intracellular and extracellular potassium, transmembrane and junctional fluxes, and recruitment were model outputs. Published regional measurements of Kir4.1 expression, barium-sensitive current and dye coupling \cite{rr-kiani} motivated the DH-like and VH-like hypotheses; they were not converted directly into parameter values.
+
+The analysis followed the population-of-models approach, in which a set of parameterizations compatible with experimental variability is retained instead of a single best fit \cite{rr-prinz,marder2011taylor}. The successive analyses had distinct roles. Parameter search generated candidate implementations. The complete set of recordings defined the reference distributions against which candidates were compared. Physical and structural tests defined admissibility, and mechanism and identifiability analyses described the diversity of the admissible implementations. Whole-cell construction required one intrinsic parameter set across six delivery levels, with the external loading calibrated under CONTROL and then fixed. Compatibility with the drug-condition recordings, regional specificity and agreement with the change from CONTROL were assessed separately. Potassium predictions were computed only after model membership had been fixed.
+
+The experimental unit was a cell. Each cell was recorded in a single condition and contributed six responses, one per delivery level. A model configuration denotes one parameter set; a whole-cell model denotes an intrinsic parameter set kept across the six delivery levels. A regional MFA mapping specifies a DH and a VH transformation, the model panel to which they are applied and the acceptance rule. A model appearing in several mappings is counted once. Simulated conditions can be paired within a model, whereas the experimental conditions are independent groups of cells. Potassium comparisons are therefore conditional model predictions rather than tests between biological populations.
+
+\subsection{Animals, slice preparation and recording}\label{m2.-animals-preparation-ethical-approval-and-acquisition}
+
+All procedures were carried out in France in accordance with Directive 2010/63/EU and were approved by the French Ministry of Higher Education and Research (APAFIS \#44598-2023081812555435 v4). Recordings were made by N.~Kiani from male FVB mice, following the preparation and recording procedures of the iontronic method study and of the regional study from the same laboratory \cite{rr-sjostrom,rr-kiani}. The CONTROL DH group included five cells from approximately 3-month-old animals and two from animals older than one year; the other groups came from the older cohort. The number of animals, the exact ages and the assignment of cells to animals and slices are \TV{to be provided by N.~Kiani}.
+
+Mice were anaesthetized with sevoflurane and decapitated, and the brain was removed into ice-cold artificial cerebrospinal fluid (ACSF; in mM: NaCl 126, KCl 3.5, NaH$_2$PO$_4$ 1.25, NaHCO$_3$ 25, CaCl$_2$ 2, MgCl$_2$ 1.3, glucose 10; pH 7.3--7.4; bubbled with 95\% O$_2$/5\% CO$_2$). Slices (300\,\textmu m) were cut with a Leica VT1200S vibratome in an ice-cold cutting solution (in mM: K-gluconate 140, HEPES 10, Na-gluconate 15, EGTA 0.2, NaCl 4; pH 7.2 with KOH). Dorsal slices were cut coronally; ventral slices were prepared from the other hemisphere as described previously \cite{dougherty2012,rr-kiani} \TV{ventral slice orientation in this cohort}. Slices were incubated for 15--20\,min at room temperature in a choline-based solution (in mM: choline chloride 110, KCl 2.5, NaH$_2$PO$_4$ 1.25, MgCl$_2$ 10, CaCl$_2$ 0.5, NaHCO$_3$ 25, glucose 10, Na-pyruvate 5), labelled for 20\,min with 1\,\textmu M sulforhodamine 101 (SR101), which is taken up by astrocytes \cite{nimmerjahn2004}, and allowed to recover for at least 1\,h in a dual-side perfusion chamber.
+
+Slices were transferred to a 2-mL recording chamber perfused at 5\,mL/min with ACSF at 32\,\textcelsius. Astrocytes in CA1 stratum radiatum were identified by SR101 fluorescence (excitation/emission 586/605\,nm). Patch pipettes (borosilicate, 1.5\,mm outer diameter, 0.5\,mm wall) were filled with (in mM) KCl 20, K-gluconate 115, HEPES 10, EGTA 1.1, MgATP 4, Na-phosphocreatine 10 and Na$_2$GTP 0.4. Membrane potential was recorded in whole-cell current clamp with a MultiClamp 700A amplifier, digitized at 10\,kHz with a Digidata 1550 interface (Molecular Devices).
+
+Potassium was delivered with an iontronic micropipette, a device of the organic electronic ion pump family whose tip is filled with a polyelectrolyte through which ions are transported electrophoretically, without co-delivery of solvent \cite{isaksson2007,rr-sjostrom}. The device was connected to the second headstage of the amplifier through a chlorided silver wire in contact with its 100-mM KCl reservoir and was driven in current-clamp mode. Each cell received six trials with driving currents of 50 to 175\,nA in 25-nA steps; each trial comprised 20\,s of baseline, 20\,s of delivery and 30\,s of recovery. Cells were recorded in CONTROL, in MFA (100\,\textmu M) or in MFA together with BaCl$_2$ (100\,\textmu M); no cell was recorded in more than one condition \TV{drug pre-incubation times}. All recordings were made at ZT3 \TV{exact recording window}. The delivery current sets the iontronic delivery rate; it is not current injected through the recording pipette, and it does not measure the extracellular concentration at the recorded membrane.
+
+The relation between driving current and delivered potassium was calibrated with K$^+$-selective microelectrodes \cite{lux1973}. Double-barrelled electrodes (theta glass) had a reference barrel filled with 154\,mM NaCl and a silanized ion-sensitive barrel containing potassium ionophore I cocktail A, backfilled with 100\,mM KCl, and were calibrated before each experiment. With the pump less than 5\,\textmu m from the sensor in a chamber containing only ACSF, 7-s pulses (30\,s from onset to onset) were applied from 5 to 190\,nA in 5-nA steps. The steady-state concentration of each pulse, obtained from a monoexponential fit, increased linearly with driving current ($R^2=0.99$). In tissue, diffusion simulations place the expected elevation at about 9\,mM above a 3.5-mM baseline within 10\,\textmu m of the outlet at 175\,nA \cite{rr-sjostrom}. The elevation is therefore confined to the immediate surroundings of the recorded astrocyte, which is the basis for treating neuronal potassium release as a negligible additional input.
+
+The dataset contained 37 cells and 222 responses: seven DH and four VH cells in CONTROL, six DH and seven VH cells in MFA, and six DH and seven VH cells in MFA plus barium. Delivery intervals were extracted from each recording rather than imposed from the simulation protocol; they lasted approximately 20\,s. Recordings whose file names were marked \texttt{old} were excluded when the dataset was assembled \TV{reason for this exclusion}.
+
+\subsection{Recording preprocessing and feature extraction}\label{m3.-recording-preprocessing-and-common-feature-extraction}
+
+Recordings (Axon text files) were parsed into time and sweep-specific channels. Delivery onset and offset were detected from the mean command signal across sweeps, using the pump-current channel when available, then the pump-voltage channel, with a response-based fallback. The detector used a 50-ms moving average and searched for a rising and a subsequent falling transition away from the recording boundaries. Onset and offset were detected from the pump current in 216 responses and from the pump voltage in six.
+
+Brief discontinuities, isolated spikes and transient artefacts were corrected before feature extraction. Jumps were detected as successive differences larger than the greater of 2\,mV and twelve robust standard deviations, with segments limited to approximately 8\,ms. Isolated outliers were detected from a local three-point residual with a 1.5-mV floor and a twelve-robust-standard-deviation threshold, with runs limited to approximately 2\,ms. Robust standard deviations were 1.4826 times the median absolute deviation. Transients were detected by comparing a 15-ms smoothed response with a 750-ms reference, using the greater of 0.8\,mV and eight robust standard deviations; the pump-voltage channel supplied an additional residual detector. Recording boundaries and the neighbourhoods of delivery transitions were excluded from detection. Detected intervals were merged, extended by 50\,ms and interpolated between adjacent 30-ms median anchors. Four manually identified intervals were also repaired (\texttt{DH\_6\_MFA\_Ba}, sweep 5, 0--10\,s; \texttt{VH\_5\_MFA\_Ba}, sweep 2, 3--8\,s; \texttt{VH\_6\_MFA}, sweep 1, 35--40\,s; \texttt{VH\_6\_MFA\_Ba}, sweep 3, 32--35\,s); cell numbers are assigned within each condition. Corrected samples were recorded. No Savitzky--Golay smoothing was applied to the experimental responses.
+
+Features were extracted from a 25-ms moving average of the cleaned trace. With detected onset $t_{\mathrm{on}}$ and offset $t_{\mathrm{off}}$, the baseline $V_0$ was the median cleaned voltage between $t_{\mathrm{on}}-5$ and $t_{\mathrm{on}}-1$\,s, excluding corrected samples. The seven features were peak depolarization, rise slope, rise time constant, late-delivery (plateau) slope, recovery slope, recovery time constant and undershoot magnitude. Peak depolarization was $\Delta V_{\mathrm{peak}}=\max_{[t_{\mathrm{on}},t_{\mathrm{off}}]}V(t)-V_0$. Rising crossings at 20\%, 63.2\% and 80\% of this excursion defined
+\begin{equation}
+s_{\mathrm{rise}}=\frac{0.6\Delta V_{\mathrm{peak}}}{t_{80}-t_{20}},\qquad
+\tau_{\mathrm{rise}}=t_{63.2}-t_{\mathrm{on}}.
+\end{equation}
+The late-delivery slope was a linear fit over the last $L=\min\{3,\max[1,(t_{\mathrm{off}}-t_{\mathrm{on}})/4]\}$ seconds of delivery, retained whether or not the response formed a plateau. A plateau was additionally flagged when the peak occurred at least 1\,s before offset and the fitted change over the late window was no larger than the greater of 0.2\,mV and 2\% of the end-of-delivery depolarization.
+
+For the recovery, $V_{\mathrm{end}}$ was the median cleaned voltage during the last second of delivery and $V_{\min}$ the minimum of the smoothed trace after delivery. For $D=V_{\mathrm{end}}-V_{\min}>0$, the descending 20\%, 63.2\% and 80\% crossings of $D$ defined $s_{\mathrm{decay}}=0.6D/(t^{\downarrow}_{80}-t^{\downarrow}_{20})$ and $\tau_{\mathrm{decay}}=t^{\downarrow}_{63.2}-t_{\mathrm{off}}$. Undershoot was $\max(0,V_0-V_{\min})$. Crossings were located by linear interpolation between samples, or at the nearest sample on the required side when interpolation was not possible. Non-positive excursions, absent crossings or insufficient valid samples gave missing features. Both quantities denoted $\tau$ are crossing times, not fitted exponential time constants.
+
+All seven features were finite for every experimental response. Simulated voltage traces were passed through the same feature function, with a synthetic command channel marking the simulated delivery. Features were extracted before any down-sampling for display. Times were converted from seconds to milliseconds and slopes from mV/s to mV/ms for presentation. The separate extraction of potassium features from simulations is described in Section~\ref{m18.-terminal-potassium-inventory-and-post-selection-predictions}.
+
+\subsection{Regional statistics}\label{m4.-regional-statistics-and-experimental-uncertainty}
+
+Regional effects were estimated from all 37 cells, keeping the six responses of each cell together. Each feature was analysed separately in CONTROL, MFA and the combined condition with a linear mixed model containing a random intercept for each cell \cite{laird1982}. With $x_k=k-3.5$ for the ordered delivery levels $k=1,\ldots,6$,
+\begin{equation}
+y_{ik}=\beta_0+\beta_R\mathbf{1}_{\mathrm{VH},i}+\beta_x x_k+
+\beta_{Rx}\mathbf{1}_{\mathrm{VH},i}x_k+b_i+e_{ik},
+\end{equation}
+where $b_i$ is the cell-specific intercept. Models were fitted by maximum likelihood (L-BFGS). The regional main effect is the VH-minus-DH difference at the central delivery level, and the interaction is the regional difference in the dependence on delivery level per 25-nA step. A cell-clustered ordinary-least-squares fallback was available but was not needed: all 42 regional and interaction coefficients came from converged mixed models. Benjamini--Hochberg adjustment was applied jointly to these 42 tests, with adjusted $q<0.05$ taken as evidence \cite{benjamini1995}.
+
+A complementary multivariate test compared the DH and VH mean feature vectors at each condition and delivery level. The covariance was estimated from the pooled cells with Ledoit--Wolf shrinkage \cite{ledoit2004}, and the test statistic was the Mahalanobis distance between the regional means. Regional labels were permuted 9,999 times (seed 20260730) with the covariance held fixed, and the permutation probability was $(1+B_{\geq})/(1+9999)$, where $B_{\geq}$ is the number of permuted statistics at least as large as the observed one. Benjamini--Hochberg correction was applied across the 18 condition and delivery-level tests \cite{benjamini1995}.
+
+Feature panels report cell means and standard deviations. An earlier 35-cell version of the dataset was not used. The descriptive sensitivity analysis restricted to the two older DH CONTROL cells did not replace the primary reference. The change in the peak-depolarization profile between conditions was analysed separately (Section~\ref{m16.-whole-cell-acceptance-peak-profile-change-and-regional-specificity}); it is distinct from the temporal rise slope analysed here.
+
+\subsection{Model equations and the finite delivery protocol}\label{m5.-general-biophysical-equations-and-the-finite-delivery-protocol}
+
+The model represents a recorded astrocyte, its adjacent extracellular space, an effective syncytium and an external potassium reservoir. The syncytium is treated as a coupled medium held at a steady reference potential $V_s$ and intracellular concentration $K_{a0}$, as in earlier network models of astrocytic buffering \cite{huguet2016,terman2019}. The state is $(V_a,T,S,G)$: membrane potential, cumulative local loading, cumulative distal transfer and cumulative extracellular exchange. Concentrations follow from
+\begin{equation}
+X=T+S,\qquad K_a=K_{a0}+X,\qquad
+K_o=K_{o0}-\beta_a T+G,\qquad
+\beta_a=\frac{\omega_a}{\omega_o},
+\end{equation}
+with $K_{a0}=135$\,mM and $K_{o0}=4.8$\,mM. $T$, $S$ and $G$ are bookkeeping coordinates of the concentration balance, not separately observed potassium pools.
+
+With outward current positive, the membrane equation is
+\begin{equation}
+C_a\frac{dV_a}{dt}
+=-\left(I_{\mathrm{Kir}}+I_{K,a}+I_{\ell,a}+I_{K,\mathrm{gap}}\right).
+\end{equation}
+The potassium reversal potential and the local currents are
+\begin{align}
+E_K&=25.7\log(K_o/K_a),\\
+I_{\mathrm{Kir}}&=g_{\mathrm{Kir}}\sqrt{K_o}\,
+\frac{V_a-E_K}{1+\exp[(V_a-E_K)/19.2]},\\
+I_{K,a}&=g_{K,a}(V_a-E_K),\qquad
+I_{\ell,a}=g_{\ell,a}(V_a-E_{\ell,a}).
+\end{align}
+The Kir current follows the form used for astrocytic inward rectifiers by Ransom and Sontheimer \cite{ransom1995}, including the square-root dependence of the conductance on extracellular potassium characteristic of Kir channels \cite{hibino2010}. Voltages are in mV and concentrations in mM. The background potassium conductance $g_{K,a}$ was zero in the fitted parameter sets; a positive value was used only where stated in Section~\ref{r9-potassium-network}. The leak current contributes to membrane charging but not to the potassium flux.
+
+The junctional current has the Goldman--Hodgkin--Katz form \cite{goldman1943,hodgkin1949}, as in the model of Ma and colleagues \cite{rr-ma}:
+\begin{equation}
+I_{K,\mathrm{gap}}=P_{K,\mathrm{gap}}F\,
+\phi\,\frac{K_a e^{-\phi}-K_{a0}}{e^{-\phi}-1},
+\qquad \phi=0.04(V_a-V_s),\qquad F=96485,
+\end{equation}
+where $P_{K,\mathrm{gap}}=dP_K$ is the effective junctional permeability, the product of the coupling strength $d$ and the membrane potassium permeability $P_K$. The removable singularity at $\phi=0$ was evaluated with the exponential-relative function, giving the limit $P_{K,\mathrm{gap}}F(K_{a0}-K_a)$. The coefficients 25.7 and 0.04 are the rounded values of $RT/F$ (mV) and $F/RT$ (mV$^{-1}$) used in the implementation.
+
+The concentration equations are
+\begin{align}
+\dot T&=J_t=-\alpha_t(I_{\mathrm{Kir}}+I_{K,a}),\\
+\dot S&=-J_s=-\alpha_s X\chi(T)I_{K,\mathrm{gap}},\\
+\dot G&=\epsilon(t)\left[K_{\mathrm{bath}}(t)-K_o\right],
+\end{align}
+so that positive $J_t$ is local uptake and positive $J_s$ is distal export. Hence $\dot X=J_t-J_s$ and $\dot K_o=\epsilon(K_{\mathrm{bath}}-K_o)-\beta_a J_t$. Distal transfer affects extracellular potassium only through intracellular loading and its effect on subsequent local currents. The coefficients $\alpha_t$ and $\alpha_s$ convert current into a concentration change in the cellular volume, following the conversion used in earlier ion-concentration models \cite{cressman2009,hubel2014}.
+
+Each simulation started from $V_a=-89$\,mV and $T=S=G=0$. The finite protocol comprised baseline, delivery and recovery, with the reservoir at 4.8\,mM outside delivery and at its delivery-level value during delivery. During delivery, the exchange coefficient was the baseline value multiplied by a delivery factor, or the calibrated value where stated. The extracellular volume was the same in all phases. In the CONTROL-fitted parameter sets, delivery ran from 11,173 to 31,173\,ms and the simulation ended at 50,030\,ms; in the drug-condition sets, delivery ran from 21,140 to 41,140\,ms and the simulation ended at 72,994\,ms. These are simulation protocols; experimental onsets and offsets were extracted from the recordings.
+
+Equations were integrated with LSODA \cite{petzold1983} through SciPy \cite{virtanen2020} (relative tolerance $10^{-7}$, absolute tolerance $10^{-9}$, at most 5,000 internal steps per output interval, maximum internal step $\max(20,20\Delta t_{\mathrm{out}})$\,ms). Output spacing depended on the analysis: 5\,ms for the structural tests, 25\,ms for the sensitivity analysis and 50\,ms for the potassium predictions. Non-finite trajectories, non-positive concentrations and trajectories leaving the admissible state range were recorded as failed simulations.
+
+\subsection{Effective parameters, electrical support and recruitment}\label{m6.-effective-parameters-electrical-support-and-recruitment}
+
+The local and distal current-to-concentration coefficients are
+\begin{equation}
+\alpha_t=\frac{g_t\Sigma_a}{\omega_a F},\qquad
+\alpha_s=\frac{g_s\Sigma_a}{\omega_a F},\qquad
+\rho_\alpha=\frac{\alpha_s}{\alpha_t}=\frac{g_s}{g_t},
+\end{equation}
+with surface factor $\Sigma_a=1600$. Together with $\beta_a$, these coefficients set the conversion between electrical transport and concentration change in the reduced compartments. They are interpreted at the level of the model, not as a measured network volume. Where the local-to-distal ratio is plotted, it appears as $\alpha_t/\alpha_s=1/\rho_\alpha$ (labelled $\alpha_1/\alpha_2$ in some panels).
+
+Recruitment was described by
+\begin{equation}
+\chi(T)=\left[1+\exp\{(T_{50}-T)\kappa\}\right]^{-1},
+\end{equation}
+with midpoint $T_{50}$ and steepness $\kappa$ (slope $\kappa/4$ at the midpoint). The load dependence was motivated by the observation, in slices of mouse somatosensory cortex, that the clearance of locally applied potassium accelerated with the size of the elevation and that blocking astrocytic gap junctions slowed clearance only after high elevations \cite{rr-bellot} and by the dependence of the final extracellular level on the number of coupled cells in network models \cite{rr-ma}. Some earlier candidates used the alternative form $\chi(T)=\{1+\tanh[(T-T_{50})\kappa]\}/2$, whose midpoint slope is $\kappa/2$; all twenty whole-cell models used the sigmoid. Comparisons across the two forms used the midpoint and the midpoint slope rather than the raw steepness parameter.
+
+The effective permeability $P_{K,\mathrm{gap}}$ sets the electrical interaction with the syncytium, $\alpha_s$ sets the distal conversion, $\chi$ sets recruitment and $J_s$ is the resulting transfer rate. These quantities were kept separate. The junctional current is an ionic current, and recruitment is not a measured fraction of open connexin channels. External loading was likewise kept distinct from realized exchange: $\epsilon_{\mathrm{stim}}K_{\mathrm{bath}}$ is the supply coefficient, whereas the instantaneous net exchange is $\epsilon_{\mathrm{stim}}(K_{\mathrm{bath}}-K_o)$.
+
+\subsection{Illustrative dynamics and parameter maps}\label{m7.-qualitative-dynamics-and-minimum-benchmark-specification}
+
+The two implementations of Fig.~3A--D are parameter sets from the initial search, fitted to a CONTROL response at 100\,nA (implementation 1) and to an MFA response at 125\,nA (implementation 2); they are used only as illustrations of the formulation. In the fixed-recruitment comparisons, disabling distal transfer set its contribution to zero while keeping the electrical junctional current, and full recruitment replaced $\chi$ by one. The end-of-window offsets in Fig.~3E,F were computed for implementation 1 under the same three conditions.
+
+The maps in Fig.~3G--M vary two parameters of implementation 1 at a time on $20\times20$ grids, with all other parameters fixed: $g_{\mathrm{Kir}}$ from 47.9 to 176.9 (linear spacing, model units) against $P_{K,\mathrm{gap}}$ from $5.6\times10^{-8}$ to $1.22\times10^{-5}$ (logarithmic spacing, model units), and $T_{50}$ from 0 to 100\,mM against $\kappa$ from 0.001 to 2\,mM$^{-1}$ (both linear). Each grid point was simulated with the finite CONTROL protocol, and voltage and potassium features were extracted with the same functions as in Section~\ref{m3.-recording-preprocessing-and-common-feature-extraction}. The potassium offset is the end-of-window concentration minus the pre-delivery concentration of the same simulation. Values are end-of-window quantities, not stationary states or evidence of a bifurcation. The comparison with the three relations reported by Ma and colleagues \cite{rr-ma} is qualitative and concerns effective parameters, not anatomical cell counts.
+
+\subsection{Parameter search and evaluation against the complete recordings}\label{m8.-historical-parameter-fitting-and-expanded-data-evaluation}
+
+Parameters were first searched with Optuna \cite{rr-optuna}, using the tree-structured Parzen estimator, a sequential model-based Bayesian optimization method \cite{bergstra2011}. Eighteen studies corresponded to the three conditions crossed with the six delivery levels. Each study used one recorded membrane trajectory as its target and minimized the L2 discrepancy, the sum of squared differences between simulated and recorded voltage. The CONTROL target was the average of five DH CONTROL cells; the MFA and combined-condition targets were VH cells. Regional labels were not available to the search. Fourteen parameters were free. The search interval for the reservoir concentration $K_{\mathrm{bath}}$ was informed by the pump calibration (Section~\ref{m2.-animals-preparation-ethical-approval-and-acquisition}). The remaining search bounds and optimizer settings are \TV{search-space table}.
+
+Completed trials with objective values below the $10^7$ penalty boundary were ranked by objective and then by trial number. The 300 best trials of each study were retained, giving 5,400 candidate parameter sets. Each candidate kept its study, trial, objective and decoded parameters, so that the same parameter set could be traced through all later analyses.
+
+The candidates were then simulated and compared with the complete set of 37 cells, using the simulated voltage features and the condition- and level-specific covariance models (Section~\ref{m9.-covariance-based-compatibility-and-feature-completeness}). The objective value of the original search did not enter this comparison. CONTROL candidates were compared with the pooled CONTROL cells; drug-condition candidates were compared with each regional distribution. Compatibility with the recordings and the subsequent structural tests were separate filters. The eighteen search targets are not biological replicates, and condition-specific fitting is distinct from the later pharmacological challenge of fixed CONTROL-compatible model cells.
+
+\subsection{Covariance-based compatibility}\label{m9.-covariance-based-compatibility-and-feature-completeness}
+
+Compatibility was assessed in the seven-feature space of Section~\ref{m3.-recording-preprocessing-and-common-feature-extraction}. For each condition and delivery level, the experimental mean $\boldsymbol\mu$ and a Ledoit--Wolf shrinkage covariance $\boldsymbol\Sigma$ were estimated \cite{ledoit2004}. CONTROL used the pooled DH and VH cells; the drug conditions used separate regional references, with pooled alternatives retained for comparison. The distance of a candidate feature vector $\mathbf f$ was the Mahalanobis distance
+\begin{equation}
+d_M(\mathbf f)=\left[(\mathbf f-\boldsymbol\mu)^\mathsf{T}
+\boldsymbol\Sigma^{+}(\mathbf f-\boldsymbol\mu)\right]^{1/2},
+\end{equation}
+with a pseudoinverse (relative singular-value cutoff $10^{-10}$). The fixed boundary was $r_{\mathrm{fixed}}=\sqrt{\chi^2_{7,0.95}}\approx3.7506$, the radius enclosing 95\% of a seven-dimensional Gaussian distribution. A candidate was compatible when $d_M/r\leq1$ and its simulation was physically valid.
+
+An empirical boundary was also computed for each reference. Each experimental cell was withheld in turn, the mean and covariance were re-estimated from the remaining cells, and the distance of the withheld cell was calculated. Ten thousand bootstrap draws from these leave-one-out distances \cite{efron1979} gave the 95th percentile used as $r_{\mathrm{empirical}}$ (base seed 20260730, with offsets for condition, level and reference). The same resampling of pairwise distances between experimental cells defined the voltage-similarity threshold used in Section~\ref{m11.-realized-mechanism-vectors-and-degeneracy-categories}. The fixed boundary was used for the initial comparison; later pharmacological analyses report the fixed and empirical boundaries separately, since the two radii need not be nested.
+
+Feature completeness was recorded separately. In the initial comparison, a missing simulated feature was replaced by the experimental median; the experimental reference itself had no missing features. In the whole-cell pharmacological analysis, distances were instead computed in the subspace of available features with the corresponding covariance submatrix and the same radius, and the number of available features was recorded. A physical response, at least one available feature and a passing distance were required, and comparisons with fewer than seven features were flagged. A response compatible with the expected region remained compatible if it was also compatible with the other region.
+
+\subsection{Physical and structural consistency}\label{m10.-physical-and-structural-consistency}
+
+Physical admissibility and structural robustness were assessed separately from compatibility. Structural tests were applied in every condition, level and regional reference in which a configuration had been accepted; a model accepted by both regional drug references thus had two evaluations but remained one configuration.
+
+The extracellular exchange can be written with the alternative coordinate $Y=G+\beta_a S$, which gives
+\begin{equation}
+K_o=K_{o0}-\beta_a X+Y,\qquad
+\dot Y=\epsilon(K_{\mathrm{bath}}-K_o)-\beta_a J_s.
+\end{equation}
+A compensated relaxation of the distal coordinate was also examined:
+\begin{equation}
+\dot T=J_t+\lambda_sS,\qquad
+\dot S=-J_s-\lambda_sS,
+\end{equation}
+with $\lambda_s=(1000\tau_s)^{-1}$\,ms$^{-1}$ for a relaxation time $\tau_s$ in seconds. The relaxation terms cancel from $\dot X$ and from $\dot K_o$, but change the allocation of cumulative loading and can therefore influence recruitment.
+
+Five conditions had to be met. First, trajectories computed in the original and alternative coordinates had to agree to within $10^{-4}$ in $V_a$, $K_o$ and $X$. Second, the voltage features obtained with relaxation times of 300, 1,800 and 7,200\,s had to remain within the compatibility boundary. Third, the same criterion was applied to initial allocations that preserve the physical concentrations,
+\[
+(T,S,G)=(q,-q,\beta_a q),\qquad
+q\in\{-5,-1,0,1,5\}\ {\rm mM},
+\]
+which can nevertheless change the dynamics because recruitment depends on $T$. Fourth, the signed loading factor $X$ in the transfer term was replaced by its smooth positive part $X_+=(X+\sqrt{X^2+10^{-8}})/2$ and by the saturating form $5X_+/(5+X_+)$, with the 7,200-s relaxation and the same boundary. Fifth, the six electrical mechanism descriptors had to change by less than 0.25 under these perturbations, with the distance
+\begin{equation}
+d_{\mathrm{rob}}=\left[\sum_j
+\left(\frac{a_j-b_j}{\max(|a_j|+|b_j|,1)}\right)^2\right]^{1/2}
+\end{equation}
+between descriptor vectors $\mathbf a$ and $\mathbf b$. The stability of the mechanism label was also recorded. Residual recruitment values of 0, 0.01 and 0.05, implemented as $\chi_r=r+(1-r)\chi$, were examined as a diagnostic, not as a sixth condition.
+
+Finite pulses were sampled every 5\,ms. A separate 600-s constant-reservoir challenge, sampled every 50\,ms, was simulated without relaxation and with the 300-s relaxation. In the latter case, the final state initialized a search for stationary states using the Powell hybrid method implemented in SciPy \cite{virtanen2020} (tolerance $10^{-10}$). A root was accepted when the solver converged to a physical state with residual norm below $10^{-7}$. A central finite-difference Jacobian (step $10^{-6}\max(1,|x_j|)$) gave the local eigenvalues. Roots with all eigenvalues in the left half-plane were classified as locally stable, and a local throughput above $10^{-8}$ distinguished non-equilibrium steady states from equilibria. Other outcomes were classified as unstable or unresolved.
+
+A configuration had to pass all five conditions in every accepted context. Failed evaluations were recorded as unresolved rather than as biological rejections. The sustained-state summaries therefore refer to the 3,230 configurations that completed the assessment, and the mechanism analyses to the 3,077 that passed all five conditions.
+
+\subsection{Mechanism descriptors and pairwise categories}\label{m11.-realized-mechanism-vectors-and-degeneracy-categories}
+
+Mechanisms were quantified from the simulated voltage, current, concentration and transfer trajectories, using trapezoidal integrals over baseline, delivery, recovery and the whole simulation. Electrical contributions were summarized by $Q_j=\int_W|I_j(t)|\,dt$. Local uptake and release were the integrals of the positive and negative parts of $J_t$, and distal export and import those of $J_s$. These transfer integrals were kept separate from the current integrals.
+
+Pairwise classification used descriptors from the delivery window. The six electrical descriptors were $\log_{10}(Q_{\mathrm{Kir}}+\eta)$, $\log_{10}(Q_{\mathrm{gap}}+\eta)$, their log ratio, the mean driving force $V_a-E_K$, and the junctional and Kir fractions of the total absolute current (Kir, junctional, leak and background potassium), with $\eta=10^{-12}$. The six state descriptors were the log ratio of local uptake to distal export, the effective recruitment
+\begin{equation}
+A_{\mathrm{rec}}=
+\frac{\int_W|X\chi(T)I_{K,\mathrm{gap}}|\,dt}
+{\int_W|XI_{K,\mathrm{gap}}|\,dt+\eta},
+\end{equation}
+the mean recruitment, the recruitment at the end of the window, an export index and the delay of distal transfer relative to the junctional current. For the delay, each process started at the first sample reaching 10\% of its own maximum within the window.
+
+Pairs were formed within the same condition, delivery level and reference. Voltage similarity used the experimental covariance and the pairwise boundary of Section~\ref{m9.-covariance-based-compatibility-and-feature-completeness}; joint membership of an acceptance region was not taken as similarity. The potassium descriptors were peak increment, recovery crossing time, undershoot and final concentration. Potassium and the two mechanism vectors were median-centred and divided by their interquartile ranges within the context, with standard-deviation and unit fallbacks for negligible ranges, and compared by Euclidean distance.
+
+Pairs were classified by four ordered rules. Pairs outside the voltage-similarity boundary had different observable responses. Voltage-similar pairs with a potassium distance greater than two were classified as hidden-potassium divergent. Among the remaining pairs, an electrical or state mechanism distance of at least two defined a functional-degeneracy candidate; the rest were classified as parameter redundancy or practical non-identifiability \cite{rr-raue}. Feature counts and a separate potassium-similarity flag were recorded. Pair counts describe comparisons within the model ensemble, not independent biological observations.
+
+\subsection{Effective-parameter distance and local identifiability}\label{m12.-effective-parameter-distance-and-identifiability}
+
+Parameter distances asked whether mechanistically distinct pairs persisted after nearly identical implementations were grouped. The effective coordinates were Kir conductance, effective junctional permeability, the two conversion coefficients, the intra-to-extracellular volume ratio, capacitance, leak conductance, the syncytial and leak reversal potentials, the baseline and delivery exchange coefficients, the reservoir increment, the recruitment midpoint and the midpoint slope. The coupling strength $d$ and permeability $P_K$ entered only through their product.
+
+Within each context, positive coordinates were log-transformed; reversal potentials and the recruitment midpoint were kept linear. Each coordinate was centred on its median and scaled by its interquartile range, with successive fallbacks to 1.4826 times the median absolute deviation, the standard deviation and one, and the standardized values were clipped to $[-8,8]$. For $p$ jointly finite coordinates,
+\begin{equation}
+d_P(a,b)=\left[\frac{1}{p}\sum_{j=1}^{p}
+(z_{aj}-z_{bj})^2\right]^{1/2}.
+\end{equation}
+Distances in the original coordinates and with a shrinkage covariance were computed for comparison. The near threshold was the 95th percentile of within-context nearest-neighbour distances, and the far threshold the 75th percentile of all pairwise distances, bounded below by the near threshold.
+
+Prototypes were counted separately for the implementations in each pair category. The first prototype was the implementation with the best search objective; implementations within the grouping radius were assigned to it, and each subsequent prototype was the uncovered implementation farthest from the existing prototypes. Radii were 0.5, 1, 1.5, 2 and 3; missing standardized coordinates were set to zero for this calculation. A prototype is therefore a representative of a sampled neighbourhood of parameter space.
+
+Local sensitivities were computed for up to twenty implementations per search database, chosen to include the best objective and the best member of each mechanism class, then filled by maximin diversity in mechanism, parameter and potassium spaces (weights 0.5, 0.3 and 0.2). The analysis comprised 288 implementations and 413 contexts. Symmetric perturbations used a dimensionless step $h=0.02$ with 25-ms output: positive coordinates were multiplied by $e^{\pm h}$ and linear coordinates shifted by $\pm h$ times their robust scale, and derivatives were divided by $2h$. Failed perturbations gave missing derivatives.
+
+With the Jacobian $J_V$ of the seven voltage features and the experimental covariance $\Sigma$, the local Fisher information was
+\begin{equation}
+\mathcal I_V=J_V^{\mathsf T}\Sigma^+J_V,
+\end{equation}
+with relative cutoff $10^{-10}$ and rows with non-finite derivatives excluded. Four coordinate systems were compared: the full eleven coordinates $(g_{\mathrm{Kir}},\allowbreak P_{K,\mathrm{gap}},\allowbreak g_s,\allowbreak g_t,\allowbreak \epsilon,\allowbreak K_{\mathrm{bath}},\allowbreak g_{\ell,a},\allowbreak V_s,\allowbreak E_{\ell,a},\allowbreak T_{50},\allowbreak \kappa)$; the seven original intrinsic coordinates $(g_{\mathrm{Kir}},d,P_K,g_s,g_t,T_{50},\kappa)$; the six effective intrinsic coordinates $(g_{\mathrm{Kir}},P_{K,\mathrm{gap}},\alpha_s,\rho_\alpha,T_{50},\chi'(T_{50}))$; and a data-selected subset of at most seven coordinates chosen from eleven effective candidates by pivoted QR decomposition of the covariance-whitened Jacobian (cutoff $10^{-8}$ relative to the leading diagonal). Numerical rank counted eigenvalues above $10^{-12}$, and the condition number was the ratio of the largest to the smallest such eigenvalue. Derivatives of potassium, currents, transfer and recruitment, scaled by their robust variability, formed a separate latent sensitivity matrix $J_M^{\mathsf T}J_M$, which describes model-internal sensitivity without assigning experimental information to unmeasured quantities. Ranks, spectra and selection frequencies are local properties of the sampled implementations and protocols \cite{rr-raue,rr-gutenkunst,transtrum2015}.
+
+\subsection{Regional archetypes and completion of the repertoire}\label{m13.-regional-mechanistic-archetypes-and-completion-of-the-repertoire}
+
+DH-like and VH-like archetypes were defined as directional mechanistic hypotheses motivated by the regional Kir-related electrophysiology, Kir4.1 expression and dye coupling \cite{rr-kiani}. These measurements were not converted into conductances or numbers of open channels. The lower and upper terciles of the CONTROL-compatible repertoire at each delivery level served as reference values for directional scores; they are properties of the model distribution, not measured regional limits. Candidates included parameter sets originally fitted under CONTROL, parameter sets fitted under a drug condition and then evaluated under CONTROL, and parameter sets derived from these along mechanistic directions. Evaluating a drug-condition parameter set under CONTROL changes the protocol; it does not represent an observed within-cell transition.
+
+The repertoire was completed by generating CONTROL-compatible implementations with contrasting local and distal contributions. For the DH-like direction, twelve starting implementations per delivery level and six transformation families were used, with 96 scrambled Sobol points \cite{sobol1967} plus an identity point per starting implementation and family. Factor ranges were $[0.05,1]$ for effective junctional permeability, $[0.1,1]$ for distal conversion or the distal-to-local ratio, $[0.1,1]$ for recruitment steepness and $[1,5]$ for Kir conductance, with optional midpoint shifts of 0--120\,mM. For the VH-like direction, twelve starting implementations and four families were used, with 64 Sobol points plus an identity point; factor ranges were $[1,5]$ for permeability and distal conversion or the distal-to-local ratio, $[0.2,1]$ for Kir conductance, and midpoint shifts of $-100$ to 0\,mM. All candidates were subjected to the CONTROL comparison and the structural tests before whole-cell construction.
+
+Whole-cell designation used the delivery-window log ratios $D_F$ of local uptake to distal export and $D_I$ of integrated absolute Kir to junctional current. DH-proximal behaviour required $D_F>0$ and $D_I>0$; VH-proximal behaviour required both ratios to be at most 0.25. The strictly local and strictly distal categories used the boundaries $\pm\log_{10}(1.2)$ for both ratios. Intermediate implementations remained part of the broader repertoire. The computational origin of a candidate was recorded but not used to exclude it, and no minimum pairwise distance was imposed on the final panel. The twenty whole-cell models comprised twelve DH-like implementations derived along mechanistic directions, six VH-like derived implementations and two VH-like implementations from the original CONTROL fits. These labels describe model hypotheses, not molecular identities or sampling frequencies.
+
+\subsection{Six-level construction and calibration of external loading}\label{m14.-six-current-qualification-and-frozen-control-exposure}
+
+Each whole-cell model kept one intrinsic parameter set at 50, 75, 100, 125, 150 and 175\,nA. The intrinsic parameters comprised the membrane, conversion, volume, baseline-exchange and recruitment parameters, including the recruitment form; the delivery level, reservoir concentration and delivery exchange factor were external. Duplicate intrinsic parameter sets were removed. For model $s$ and level $c$, the external pair $(K_{\mathrm{bath},s,c},\epsilon_{s,c})$ was calibrated from compatibility with the pooled CONTROL cells only.
+
+At each level, five reservoir concentrations were sampled at 0.5-mM spacing within $\pm1$\,mM of the reference values $(6.4,7.23,8.2,9.5,10.1,10.5)$\,mM, and five exchange values were taken from the delivery-level grid derived from the search databases, giving 25 nodes per level and 150 per model. Simulations used 50-ms output. Best-fitting nodes chosen independently at each level were kept as an optimistic comparison; the working profile was chosen by dynamic programming across the ordered levels. With $k_c=(K_{\mathrm{bath},s,c}-K_{\mathrm{bath},c}^{0})/(1\,\mathrm{mM})$, $e_c=\log(\epsilon_{s,c}/\epsilon_c^0)$, where $\epsilon_c^0$ is the median grid value, and $d_c$ the normalized CONTROL distance, the path minimized
+\[
+\sum_{c=1}^{6}\left[d_c+1000\,\mathbf{1}_{\mathrm{not\ accepted},c}
+ +0.15(k_c^2+e_c^2)\right]
+ +0.25\sum_{c=2}^{6}\left[(k_c-k_{c-1})^2+(e_c-e_{c-1})^2\right].
+\]
+A non-finite distance was set to 100 before the acceptance penalty. This regularization penalized displacement from the reference loading and abrupt changes between adjacent levels without reweighting the voltage features.
+
+A whole-cell model required compatible CONTROL responses at all six levels, physical validity at all levels, a consistent mechanism at five or more levels, the archetype-specific recruitment tests and structural robustness at all six levels. DH-like models had to keep end-of-delivery recruitment and recruitment score at most 0.25 at both 150 and 175\,nA, with local or DH-proximal behaviour. VH-like models required end-of-delivery recruitment of at least 0.75 and a recruitment score of at least 0.50 at both 50 and 75\,nA, with distal or VH-proximal behaviour. All qualifying unique implementations formed the panel of twelve DH-like and eight VH-like models, weighted equally. Their loading profiles were fixed before the pharmacological tests. The plotted product $K_{\mathrm{bath}}\epsilon$ is a supply coefficient; the instantaneous net exchange is $\epsilon(K_{\mathrm{bath}}-K_o)$.
+
+Intermediate mechanisms were examined with a nearest-neighbour graph in robustly scaled effective coordinates. Eighty-four connections between archetypes with the same recruitment form were evaluated at fractions 0, 0.25, 0.5, 0.75 and 1 and at 50, 100 and 175\,nA. Positive coordinates were interpolated geometrically and the recruitment midpoint linearly, under a common nominal loading at each level. Structural tests were applied to compatible points. This finite set of connections does not qualify every point of the continuous parameter space.
+
+\subsection{Pharmacological transformations and their search}\label{m15.-pharmacological-transformation-families-and-numerical-search}
+
+Pharmacological conditions were represented by restricted effective transformations of the fixed whole-cell models. The MFA transformations formed six families: effective junctional permeability combined with either the distal conversion $\alpha_s$ or the ratio $\rho_\alpha$, each with no additional parameter, with an additive shift of the recruitment midpoint, or with a multiplicative change of recruitment steepness. Search ranges were $f_{P}\in[0.1,1]$, $f_{\alpha_s},f_{\rho}\in[0.3,1]$, $\Delta T_{50}\in[0,50]$\,mM and $f_{\kappa}\in[0.25,1]$. Kir conductance and its rectification were unchanged under MFA. Six corresponding combined-condition families added a Kir factor in $[10^{-3},1]$; complete removal of Kir was evaluated separately. A ratio transformation preserved the geometric mean of the local and distal conversion parameters. Because MFA also acts on other channels \cite{peretz2005}, these transformations describe the drug condition effectively rather than as a dose--response of connexin block.
+
+Four hypotheses constrained the relation between the regional transformations. Under H0, the same transformation applied to both regions. Under H1, one family and direction applied with region-specific magnitudes; an ordered variant required the VH magnitude not to exceed the DH magnitude. Under H2, each region had its own point within one family, and under H3 the regions could use different families. A regional transformation applied to every model of that region and at every level; no hypothesis allowed adjustment to an individual model or level. Sampled H1 candidates required a direction cosine of at least 0.98 in normalized coordinates, and exact common directions were tested separately.
+
+Scrambled Sobol designs \cite{sobol1967} sampled positive factors logarithmically and shifts linearly. Identity and reference points were included as controls. The full-panel search evaluated 216 initial points across twelve families (192 Sobol points, twelve identities and twelve reference points), followed by 96 refinement points from 48 family-specific seeds, giving 312 points and 37,440 model--level simulations. A separate convergence analysis used four scrambles of 1,024 points per family on four DH-like and four VH-like implementations at six levels. These two analyses were evaluated separately.
+
+A graded series along the direction of one selected transformation (the $\rho_\alpha$--permeability--steepness family) used 21 equally spaced magnitudes $\lambda\in[0,1]$, with positive factors $f_k(\lambda)=\exp[\lambda\log f_k^{\star}]$ and additive shifts $\Delta T_{50}(\lambda)=\lambda\Delta T_{50}^{\star}$, giving 2,520 simulations on the twenty-model panel. A separate set of forty transformations at the boundary and in the interior of the permitted domain, applied to all twenty models, tested whether the experimental DH change in the peak-depolarization profile was reachable. All conclusions refer to the sampled families and domains.
+
+\subsection{Whole-cell drug compatibility, peak-profile change and regional specificity}\label{m16.-whole-cell-acceptance-peak-profile-change-and-regional-specificity}
+
+Whole-cell drug compatibility was evaluated against the expected regional distribution at each level with the seven-feature metric and the fixed and empirical boundaries. Compatibility with the expected region remained valid if the response was also compatible with the other region; expected-only, both-region, other-region-only and neither-region outcomes were recorded separately. Incomplete feature vectors were handled as described in Section~\ref{m9.-covariance-based-compatibility-and-feature-completeness}.
+
+For model $s$, condition $q$ and boundary $\ell$, let $A_{s,c,q}^{\ell}$ indicate a physical, expected-region compatible response at level $c$. The number of compatible levels was $N_{s,q}^{\ell}=\sum_c A_{s,c,q}^{\ell}$. Six of six levels defined a complete profile; five and four were reported as partial-coverage sensitivities. Regional fractions kept the fixed number of models in each region, and the balanced fraction was the smaller regional fraction.
+
+A separate test asked whether a transformation reproduced the experimental change in the dependence of peak depolarization on delivery level. For six peak values $p_{s,j}$ at levels $j=1,\ldots,6$, the slope was
+\[
+\widehat\beta_s=\frac{\sum_{j=1}^{6}(j-3.5)p_{s,j}}{17.5},
+\]
+in mV per 25-nA step (division by 25 gives mV/nA). For a condition contrast $a\rightarrow b$, the regional changes and their difference were
+\[
+\delta_r=\beta_{r,b}-\beta_{r,a},\qquad
+\Delta\Delta=\delta_{\mathrm{DH}}-\delta_{\mathrm{VH}}.
+\]
+Experimental slopes were estimated with a Gaussian generalized estimating equation \cite{liang1986} containing region, condition, the centred level and their interactions, clustered by cell, with exchangeable working correlation and an independence fallback; with complete profiles this is equivalent to the mean of the per-cell slopes. Two thousand bootstrap samples (seed 337) resampled cells within each region and condition while keeping each cell's six responses \cite{efron1979}, and the 2.5th and 97.5th percentiles gave the intervals. Model changes paired the same implementation across conditions and were averaged over the regional model group. A complete match required all three components to fall within their experimental intervals, with sign agreement required only when an interval excluded zero. The difference-of-differences component is a consistency check, not an independent replication.
+
+Regional specificity was assessed separately with shrinkage linear discriminant analysis and a quadratic discriminant sensitivity analysis, using Ledoit--Wolf covariance estimates \cite{ledoit2004} and median imputation within training sets. Leave-one-cell-out classification set an abstention threshold at the tenth percentile of absolute margins among correctly classified cells, and 1,000 stratified cell-bootstrap fits quantified regional preference. Where available, analyses omitting individual models or levels reselected the transformation within each training fold. These analyses concern specificity and selection stability; compatibility with the drug-condition recordings defined admission. Trace overlays and feature profiles were used for visual quality control and did not alter the acceptance rule.
+
+\subsection{Additional Kir reduction}\label{m17.-conditional-additional-kir-reduction}
+
+The combined-condition analysis started from a fixed set of regional MFA mappings. Each mapping specified the DH and VH transformations and the models to which they applied; identical numerical transformations reached by different searches were merged. The set comprised 35 distinct MFA transformations and 34 mappings, built from forty transformations from the reachability analysis and forty from the final MFA search. Mappings defined on the smaller diagnostic panel kept their own panel sizes. Simulations shared between mappings were computed once, while membership of each mapping was preserved.
+
+Before the additional transformation, MFA admission was fixed separately for each boundary $\ell$ and coverage threshold $k\in\{6,5,4\}$; neither the peak-profile test nor the classifiers entered admission. For the regional model set $\mathcal S_{j,r}$ of mapping $j$, the admitted set was
+\[
+\mathcal E_{j,r}^{\ell,k}=\{s\in\mathcal S_{j,r}:N_{s,\mathrm{MFA}}^{\ell}\geq k\}.
+\]
+The additional transformation multiplied the post-MFA Kir conductance by the same factor $\gamma$ for both regions, all models and all levels of a mapping, with
+\[
+\gamma\in\{0,10^{-6},10^{-5},10^{-4},3\!\times\!10^{-4},10^{-3},
+3\!\times\!10^{-3},10^{-2},0.03,0.1,0.3,0.6,1\}.
+\]
+$\gamma=0$ removes the Kir contribution and $\gamma=1$ is the no-additional-change control. The MFA transformation and the CONTROL-calibrated loading were not readjusted. Parameter changes were composed, but each condition was simulated from its own initial state under its own protocol; final states were not carried from one condition to the next. The calculation comprised 540 admitted transformation--model pairs, 7,020 transformation--model--$\gamma$ combinations and 42,120 level-specific simulations.
+
+Joint coverage required the same levels to be compatible in both drug conditions:
+\[
+J_s^{\ell}(\gamma)=\sum_c
+\mathbf{1}\{A_{s,c,\mathrm{MFA}}^{\ell}\land A_{s,c,\mathrm{MFA+Ba}(\gamma)}^{\ell}\}.
+\]
+With $K_{j,r}^{\ell,k}(\gamma)$ the number of admitted models with $J_s^{\ell}(\gamma)\geq k$, the conditional fraction was $K_{j,r}^{\ell,k}/|\mathcal E_{j,r}^{\ell,k}|$ and the original-panel fraction $K_{j,r}^{\ell,k}/|\mathcal S_{j,r}|$. Models failing after barium remained in the admitted denominator, and models failing under MFA in the original denominator. The conditional balance was undefined when either regional admitted set was empty. Six-level coverage under the empirical boundary was the primary criterion; the fixed boundary and partial coverage were reported separately. Tied values of $\gamma$ were all retained.
+
+Changes in the peak-depolarization profile from CONTROL to the combined condition were evaluated on the fixed MFA-admitted group, not only on the final successes. The incremental change from MFA to the combined condition was recorded separately, and the identity $(B-C)=(M-C)+(B-M)$ was checked on matched model and level records. The experimental contrasts compared independent groups of cells. Failure of the peak-profile test did not alter MFA membership.
+
+\subsection{Potassium predictions of the jointly supported models}\label{m18.-terminal-potassium-inventory-and-post-selection-predictions}
+
+Potassium predictions were computed after the pharmacological membership had been fixed. A model was eligible if it achieved six-level joint compatibility under the empirical boundary in a mapping with at least one such model in each region. The twelve qualifying mapping--factor combinations contained 36 model memberships and four unique intrinsic parameter sets: three DH-like (D1--D3) and one VH-like (V1). Repeated membership did not add replicates or weight.
+
+The calibrated-loading comparison used the CONTROL potassium trajectories of these four models at all six levels. Twenty-four replays with the unchanged model implementation confirmed the original trajectories to within 0.001\,mV and 0.001\,mM. The identical-exposure comparison set the reservoir concentration at each level to the median of the twenty-model CONTROL calibration and the exchange coefficient to the exponential of the median log value, and applied these six input pairs to the four models (24 simulations), keeping all other parameters. This fixes the two external inputs; the concentration-dependent net exchange remains model specific. Both comparisons used the CONTROL timing and 50-ms output.
+
+Potassium features were extracted from the simulated concentration with a dedicated function. The baseline was the median concentration from 5 to 1\,s before delivery. A quadratic Savitzky--Golay smoother \cite{savitzky1964} with a nominal 25-ms window (odd number of samples, at least three) was used for kinetic features. The peak increment was the maximum smoothed concentration during delivery minus baseline; the rise time was the first interpolated crossing of 63.2\% of that increment after onset. The recovery time constant was the first interpolated 63.2\% decline from the median concentration of the last delivery second toward the smoothed post-delivery minimum, measured from offset. These are crossing times, not fitted exponential constants. Rise and recovery slopes used the 20--80\% crossings.
+
+Undershoot was the non-negative difference between baseline and the post-delivery minimum. The final concentration was the median over the last 0.5\,s, and the residual was the final concentration minus baseline. Positive exposure was
+\[
+\mathcal A_K=\int_{0}^{t_{\mathrm{end}}}\max\{K_o(t)-K_{o,\mathrm{base}},0\}\,\mathrm dt,
+\]
+in mM\,ms. The first return within 2\%, 5\% or 10\% of the peak increment from baseline was recorded; these are not sustained-settling criteria. Undefined crossings remained missing.
+
+Pairwise potassium similarity used peak increment, recovery time constant, undershoot and final concentration. At each level, feature differences were divided by the interquartile range of the twenty-model calibrated reference, with standard-deviation and unit fallbacks for ranges of at most $10^{-12}$. A Euclidean distance of at most two defined descriptive similarity, with the same reference in both comparisons. A sensitivity analysis replaced the interquartile range by the standard deviation. These comparisons describe conditional predictions of the selected models; they are not a test between regional populations.
+
+\subsection{Network-supported potassium dynamics}\label{m19-k-extension}
+
+The analyses of Section~\ref{r9-potassium-network} used the four jointly supported models and the twenty whole-cell models without changing their membership, the membrane criteria or their regional labels. Their detailed protocols, definitions and supporting figures are given in Section~\ref{ch2:extra}.
+
+\paragraph{Formulations and protocols.}
+At fixed $\beta$, simulations used the physical coordinates $(V,X,K_o,T)$, with $S=X-T$ and $Y=K_o-K_{o0}+\beta X$. The cumulative formulation used $\lambda_s=0$; the generic formulation used a relaxation time of 300, 1,800 or 7,200\,s where stated. The transfer term kept the signed factor $X\chi(T)$ without residual recruitment. Common finite inputs comprised 20\,s of preparation at the 4.8-mM reference reservoir, 30\,s at the elevated reservoir and 150\,s of recovery, with $\epsilon=0.1\,\mathrm{s}^{-1}$ unless stated. Reservoir concentrations were 5, 10, 15, 20 and 25\,mM, with 12.5\,mM added in the coupling-loss and time-of-day analyses. The 30-s duration matches the stimulation train used for tissue potassium measurements \cite{rr-kiani}; it is not a measured neuronal potassium dose. Maintained inputs were followed for 180\,s, 600\,s or longer, as stated.
+
+\paragraph{Potassium features and ensemble summaries.}
+The pre-input reference was the mean of the last five seconds of preparation, and fractional crossings were linearly interpolated. The direct recovery time $t_{1/e}$, the 75--25\% falling interval and a log-linear decay fit were computed as separate descriptors. Table~8 reports, for each regional group at the 25-mM input, the median, the 25th and 75th percentiles and the range, with one value per model. These describe the model ensemble, not animal-level uncertainty. A concentration at the end of a window is not treated as a stationary state.
+
+\paragraph{Recruitment intervention.}
+The four selected models were simulated in the cumulative and 7,200-s generic formulations with maintained 10- and 25-mM reservoirs and three recruitment conditions (48 combinations). Recruitment was left dynamic, held at its value after the 20-s preparation, or set to one, acting only in $J_s$; all other settings were matched. These simulations used positive Kir conductance and $g_{K,a}=5$ (model units). Comparisons used a common 180-s time point and the last time shared by all three conditions. Simulations were stopped when the state left the admissible range ($K_a<50$ or $K_a>400$\,mM, $K_o<0.5$ or $K_o>30$\,mM, or voltage outside $[-150,50]$\,mV); these bounds are numerical limits, not biological thresholds.
+
+\paragraph{Coupling loss, robustness and restoration.}
+The coupling intervention halved $P_{K,\mathrm{gap}}$ while applying a distal-conversion factor of 0.866955 and a recruitment-midpoint shift of 8.888186\,mM from the earlier coupling intervention; halving $P_{K,\mathrm{gap}}$ alone served as a comparison. The combined intervention retained 10\% of the original Kir conductance, and the graded series used factors 1, 0.6, 0.3, 0.1, 0.03 and 0.01. Variants with $g_{K,a}=0$ and $g_{K,a}=5$ were analysed separately. Earlier calculations with near-complete Kir reduction, and an analytic limit with both membrane potassium currents removed, are used only as limiting controls.
+
+Distances between potassium profiles used a comparison geometry fixed under CONTROL before any intervention. The burden block comprised the transformed absolute peak, positive exposure and signed residual at all six loads; the recovery block added evoked amplitude, rise and direct recovery. Residuals were scaled within region and load, and the covariance was shrunk by 20\% toward its diagonal. Per-load Mahalanobis distances were normalized by the number of features, and the whole-profile distance was the root mean square across matched loads. Paired displacement, signed feature changes, regional distributions, maximum-load change and path length were reported. Resampling whole models preserved each model's complete profile and describes sensitivity to the composition of the ensemble.
+
+The balance between accumulation and recovery was $EF=R/C=T_\downarrow/T_\uparrow$, with $\phi=\log EF$. Load robustness was the signed slope of $\phi$ against the log relative peak and its absolute value; slopes against the prescribed input amplitude were analysed separately. Reference-conditioned recovery was the predicted minus the observed $\log t_{1/e}$, and vulnerability the negative slope of that residual against the log relative peak; model-reference fits held out the tested model and flagged extrapolation. In the restoration analysis, CONTROL parameters were restored after the challenge without resetting the state, and return was measured against the unperturbed trajectory of the same model with a 5\% amplitude tolerance maintained for the rest of the follow-up.
+
+\paragraph{Time-of-day transformations and numerical checks.}
+Transformations of the ZT3 models towards ZT8 and ZT15 are described in Section~\ref{ch2k:zt}. They are transformations of fixed ZT3 models, not inferred time-of-day populations. Later calculations used LSODA with relative and absolute tolerances of $10^{-8}$ and $10^{-10}$, a maximum internal step of 250\,ms and 100-ms output, with the state carried across protocol phases. Eight comparisons with a stiff implicit solver, tighter tolerances or a different coordinate representation differed by at most approximately $6.93\times10^{-7}$\,mM in extracellular potassium.
+
+\subsection{Software, data and figure construction}\label{m20.-reproducibility-and-figure-construction}
+
+Simulations and analyses used Python with NumPy \cite{harris2020}, SciPy \cite{virtanen2020}, pandas \cite{mckinney2010}, scikit-learn \cite{pedregosa2011}, statsmodels \cite{seabold2010}, Optuna \cite{rr-optuna} and Matplotlib \cite{hunter2007}. The additional Kir analysis used Python 3.12.11, NumPy 1.26.4, pandas 2.2.3, SciPy 1.15.1, scikit-learn 1.6.1, statsmodels 0.15.0, patsy 1.0.3 and Matplotlib 3.9.2; figure assembly used NumPy 2.3.5, SciPy 1.17.0, Matplotlib 3.10.8, PyMuPDF 1.26.7 and Pillow 12.3.0. Configuration identifiers, intrinsic-parameter identifiers, transformation identifiers and mapping membership were kept through all analyses, so that rows describing one model under several levels or mappings can be distinguished from distinct models.
+
+Simulation, feature calculation, statistical analysis, plotting and figure assembly were separate steps. Figure assembly reads the stored experimental tables, model trajectories and analysis outputs, or reuses existing panels; it does not perform optimization or statistical fitting. Conversions from seconds to milliseconds multiply times by 1,000 and divide per-second rates by 1,000. The simulation code, optimization workflows and processed data of the earlier version of this study were deposited at \url{https://github.com/nisma1362/Aitakin-Ezzati} \cite{ezzati2025}; the repository for the present analyses is \TV{repository and release}.

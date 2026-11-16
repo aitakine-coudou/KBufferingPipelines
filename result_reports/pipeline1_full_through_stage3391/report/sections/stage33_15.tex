@@ -1,0 +1,17 @@
+\section{The age-composition disclosure changes the interpretation of CONTROL, not the frozen response tables}
+\subsection*{Aim and inferential role}
+The user disclosed that five DH CONTROL recordings derive from approximately three-month animals and two from animals older than one year, while the remaining condition groups derive from older animals. The early Optuna CONTROL target was based on the five younger DH files, whereas its limited perturbation targets came from VH. This is important provenance and a potential source-coverage bias, not an excuse to erase completed results.
+\begin{analysisbox}{Descriptive sensitivity, not a new optimization gate}
+The named subset \path{4_DH_1}, \path{4_DH_2} is used to reproduce the requested two-file analysis. The laboratory age-to-file mapping has not been supplied, so the subset is labeled by file ID rather than asserted as verified older animals. Eleven original features and three regional DD contrasts are analyzed; BH correction is over 33 contrasts separately within each cohort. This descriptive exercise does not repair or reactivate the discontinued model secondary-signature machinery.
+\end{analysisbox}
+\reportpair{14_age_descriptive/peak_subset_comparison}{14_age_descriptive/two_file_subset_heatmap}{Named DH-CONTROL subset sensitivity}{Upper panel: the primary peak DD point estimates remain similar under the named two-file restriction. Lower panel: all-feature exploratory DD heatmap. Annotations use native units; color is normalized within each feature row because feature units differ. Small-group Wald q-values are not definitive age-adjusted inference.}
+\subsection*{What the figure shows and what it means}
+For peak depolarization, CONTROL-to-MFA DD changes from approximately $1.1216$ to $1.1655$ mV/sweep; CONTROL-to-MFA+Ba changes from approximately $1.3159$ to $1.3598$. The incremental MFA-to-MFA+Ba peak contrast remains approximately $0.1943$. This supports the limited statement that the peak point estimate is not strongly driven by those five excluded CONTROL files in this subset calculation.
+
+Other features, notably plateau level, are more sensitive to cohort composition. Additional effects in the total combined-perturbation contrast may be reported descriptively, but are not promoted into hard success criteria after inspecting operator outcomes. With two retained DH controls, uncertainty estimation is fragile. Age is not crossed throughout the design, and a multivariable age adjustment cannot identify the missing contrasts without strong additional assumptions.
+
+The experimental unit used by this pipeline is a cell file. Animal and slice identifiers are not present in the supplied canonical analysis table. If multiple files came from one animal, biological independence would require a hierarchical reanalysis; the report does not infer independent animals from independent filenames.
+\begin{messagebox}{Result conclusion}
+The appropriate source description is \emph{CONTROL-compatible model configurations under the pooled experimental CONTROL reference}. The two-file analysis is an important sensitivity and limitation discussion, not proof of age-matched regional identity.
+\end{messagebox}
+

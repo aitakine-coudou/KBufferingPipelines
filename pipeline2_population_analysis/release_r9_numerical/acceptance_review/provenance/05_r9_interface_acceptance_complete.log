@@ -1,0 +1,74 @@
+{
+  "ReviewScope": "Authoritative R9 final05/final07 and active delivery/figures only; R9 unchanged",
+  "Checks": [
+    {
+      "Check": "exact_database_and_missingness",
+      "Status": "PASS",
+      "Details": {
+        "Animals": 45,
+        "AnimalRegionsPerDomain": 88,
+        "Metrics": 23,
+        "Slots": 16192,
+        "Eligible": 15183,
+        "Missing": 1009,
+        "OneTrial": 2531
+      }
+    },
+    {
+      "Check": "complete_phenotype_vector_interfaces",
+      "Status": "PASS",
+      "Details": {
+        "ComparedScalarAndReferenceCells": 27632,
+        "VectorRows": 176,
+        "NoImplicitMissingFill": true
+      }
+    },
+    {
+      "Check": "delivery_sample_size_missingness_and_qc_tables",
+      "Status": "PASS",
+      "Details": {
+        "SampleSizeRows": 2208,
+        "MissingRows": 1009,
+        "TrialRows": 1404,
+        "ReferenceQualityRows": 2348
+      }
+    },
+    {
+      "Check": "preferred_prediction_interval_admission",
+      "Status": "PASS",
+      "Details": {
+        "GroupRows": 2208,
+        "PreferredAdmitted": 786,
+        "Withheld": 1422,
+        "OperationalPeakTimeUpperSupportExceptions": 0
+      }
+    },
+    {
+      "Check": "active_figures_and_exact_source_hashes",
+      "Status": "FAIL",
+      "Error": "[Errno 2] No such file or directory: '/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/06_sensitivities/final/230925_DH10_repeat1_only/protocol_inference/contrasts.csv'",
+      "ErrorType": "FileNotFoundError"
+    },
+    {
+      "Check": "delivered_table_manifests",
+      "Status": "PASS",
+      "Details": {
+        "HashEntries": 133,
+        "AllMatch": true
+      }
+    },
+    {
+      "Check": "current_source_versus_legacy_context_crosswalk",
+      "Status": "PASS",
+      "Details": {
+        "AdmittedSourceTrials": 1373,
+        "StaleDecisionTextRows": 5,
+        "ExpectedOriginalPXPContextFlagRows": 1
+      }
+    }
+  ],
+  "Findings": [],
+  "NoRawProcessing": true,
+  "NoR9Writes": true,
+  "PhysicalCertification": false
+}

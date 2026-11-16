@@ -1,0 +1,32 @@
+{
+  "status": "MFA_FIRST_LAYER_FROZEN",
+  "version": "3.3.9-diagnostic-barium-acceptance-first",
+  "imported_aliases": 80,
+  "unique_scenarios": 34,
+  "unique_numerical_MFA_operators": 35,
+  "unique_admitted_operator_source_pairs": 540,
+  "gamma_values": [
+    0.0,
+    1e-06,
+    1e-05,
+    0.0001,
+    0.0003,
+    0.001,
+    0.003,
+    0.01,
+    0.03,
+    0.1,
+    0.3,
+    0.6,
+    1.0
+  ],
+  "MFA_replay_calls": 3240,
+  "CONTROL_replay_calls": 120,
+  "BARIUM_calls": 42120,
+  "peak_signature_used_for_admission": false,
+  "classifier_used_for_admission": false,
+  "secondary_features_used_for_admission": false,
+  "coverage_6_is_primary_5_and_4_are_partial_sensitivity": true,
+  "catalogue_scope": "all 40 reachability aliases plus saved Stage337 MFA finalists",
+  "not_all_historical_Sobol_points": true
+}

@@ -1,0 +1,95 @@
+\chapter{Results: whole-cell sources and the Stage-3.3 programme}
+
+\section{Gate-aware enrichment supplies candidates but does not predetermine the final source count}
+\subsection*{Aim and inferential role}
+The 266-source library demonstrated mechanism diversity but had uneven origin-current coverage, especially for high-current DH. Stage 3.3 therefore added CONTROL-only DH enrichment and an explicit low-current VH audit before attempting the stronger whole-cell test. Candidate yield, shortlist size and final six-current qualification are separate quantities.
+
+\begin{analysisbox}{Source products and calculations}
+Full enrichment and structural summaries in \path{inputs/stage33}; multicurrent records \path{stage33_source_multicurrent_qualification_full.csv} and \path{stage33_source_multicurrent_structural_qualification_full.csv}. All counts below are saved outcomes, not reconstructed simulation results.
+\end{analysisbox}
+The completed DH synthesis recorded 41,904 predictions, of which 35,358 were accepted at their origin current. A quota-limited shortlist of 480 candidates entered structural analysis, and all 480 were recorded as robust. The nominal 50/75-nA VH audit reported zero sources meeting its complete low-current rule. The subsequent VH enrichment recorded 3,120 predictions, 344 eligible candidates and an 80-candidate structural shortlist; all 80 shortlisted candidates were recorded as robust. The summaries report no simulation or structural errors \cite{archive33}.
+
+These nominal-input audit results are not identical to the later source-specific, CONTROL-calibrated profile test. In particular, zero VH passes at one nominal low-current audit does not imply zero possible VH sources after the declared external-input calibration. The difference is the input setting and inferential question, not a retrospective substitution of the drug target.
+
+\begin{table}[H]\centering\small
+\caption{Completed Stage-3.3 candidate generation and multicurrent attrition. Shortlists are quota-limited selections; rows are not successive pass fractions of one universal pool.}
+\begin{tabularx}{\textwidth}{Xrr}
+\toprule
+Saved analysis stage & DH & VH\\\midrule
+Enrichment predictions & 41,904 & 3,120\\
+Origin accepted (DH) / enrichment eligible (VH) & 35,358 & 344\\
+Structural shortlist / recorded robust & 480 / 480 & 80 / 80\\
+Entered multicurrent qualification & 42 & 182\\
+Six-current CONTROL accepted and physically valid & 17 & 38\\
+Also satisfies phenotype gate policy & 16 & 8\\
+Also satisfies mechanism consistency & 12 & 8\\
+Final realized strict Core & 12 & 8\\\bottomrule
+\end{tabularx}
+\end{table}
+\newfigure{N01_qualification_funnel}{Whole-cell qualification reduces the candidate population}{The funnel begins at the 224 sources actually entering multicurrent qualification, not at the enrichment simulation count. DH loses one six-current-compatible candidate at gate policy and four more at mechanism consistency; VH falls from 38 six-current-compatible profiles to eight after its gate policy. No missing target count is filled by duplicating sources.}
+\subsection*{What the figure shows and what it means}
+Six-current voltage compatibility is necessary but not sufficient for the intended baseline phenotype. The 17 DH and 38 VH six-current-compatible candidates are not all interchangeable with the final 20-source panel. Mechanism and gate requirements remove candidates even after voltage acceptance. Conversely, an imposed numerical target of 30 sources per region is not evidence that 30 legitimate sources exist.
+\begin{messagebox}{Result conclusion}
+Candidate generation broadened the search while the later funnel enforced a stronger source definition. The archived outcome is a realized 12-DH/8-VH ensemble, not the originally proposed 60-source discovery/confirmation design.
+\end{messagebox}
+
+\input{sections/stage33_01.tex}
+\input{sections/stage33_02.tex}
+\input{sections/stage33_04.tex}
+
+\newfigure{N02_regularized_vs_independent}{Independent-current optimization and the retained regularized path}{Each point compares a candidate's independent best-current acceptance count with the count on the regularized six-current path. A diagonal point means equal counts, not necessarily identical selected grid nodes. The final definition uses the regularized path and preserves the same intrinsic source across currents.}
+
+\input{sections/stage33_05.tex}
+
+\section{Saved whole-cell CONTROL trajectories make the latent contrast explicit}
+\subsection*{Aim and inferential role}
+Feature summaries establish the observable gate, but time-domain voltage and predicted potassium illustrate what one complete source does across load. The repository supplies saved CONTROL trajectories for all 20 retained sources, allowing these curves to be plotted without a new model integration.
+
+\begin{analysisbox}{Source products and calculations}
+\path{stage33_realized_core_CONTROL_trajectories.csv.gz}; 20 fixed sources evaluated at six current settings. The new supplement contains one voltage/potassium trajectory plate per source. The summary below reports medians and finite-ensemble ranges, not confidence intervals for a biological population.
+\end{analysisbox}
+\newfigure{N06_core_trajectory_summary}{Whole-cell trajectory summaries across loading current}{Panels summarize the saved maximum membrane voltage, maximum predicted extracellular potassium and maximum recruitment gate by region and current. Membrane voltage and model potassium are shown as different outputs; the model potassium panel is not an independent experimental validation. Individual six-current trajectories are available in the completion figure supplement.}
+\subsection*{What the figure shows and what it means}
+A complete source contributes an ordered family of responses rather than unrelated current-specific fits. Similar voltage compatibility does not require identical latent potassium or recruitment behavior. This is the intended distinction between the measured output and the mechanism proposed to generate it. The summary also avoids using a visually attractive trace as the sole representative of an entire source population.
+\begin{messagebox}{Result conclusion}
+The archived trajectories support a transparent whole-cell representation of the source library. They preserve the latent/output distinction needed for the later forward-model handoff.
+\end{messagebox}
+
+\section{A finite interpolation audit identifies local corridors but not a globally connected phenotype manifold}
+\subsection*{Aim and inferential role}
+A set of accepted parameter vectors need not form one connected continuum. The source-manifold layer therefore asks whether declared interpolations in effective coordinates remain CONTROL-compatible and structurally robust. This is a connectivity audit around supplied nodes, not a premise that every intermediate phenotype must exist.
+
+\begin{analysisbox}{Source products and calculations}
+\path{stage33_source_manifold_nodes.csv}, \path{stage33_source_manifold_edge_summary.csv}, \path{stage33_source_manifold_interpolation_audit.csv}. The node table contains 20 Core nodes and 120 ambiguous comparison nodes. Eighty-four edges were audited at five interpolation fractions and three currents (50, 100, 175 nA), giving 1,260 evaluations.
+\end{analysisbox}
+Of the 1,260 recorded points, 661 were CONTROL-accepted and therefore entered structural testing; 640 of those points were recorded as robust. Sixteen edges met the recorded complete-corridor criterion. Median edge acceptance was $8/15=0.5333$, whereas the median structural-robust fraction \emph{among accepted points} was 1.0 \cite{archive33}.
+\newfigure{N03_manifold}{Finite source-space interpolation and structural outcomes}{The edge acceptance distribution and current-level summaries expose both preserved and interrupted paths. The structural denominator is the CONTROL-accepted subset, not all 1,260 attempted points. Sixteen passing corridors are local audited objects, not proof of global DH--VH connectedness.}
+\subsection*{What the figure shows and what it means}
+There is local continuity in some tested portions of source space, but acceptance gaps are common. The much higher structural pass fraction conditional on acceptance should not be interpreted as evidence that all interpolated points are admissible. Nor does an interpolation edge recreate each endpoint's separately calibrated stimulation path: it uses the manifold audit's specified protocol.
+\begin{messagebox}{Result conclusion}
+The manifold analysis supports a partial connected representation of the accepted source ensemble while keeping discontinuities visible. It motivates robust regions of parameter space without asserting an unrestricted biological continuum.
+\end{messagebox}
+
+\section{The previous operator screen becomes a proposal prior rather than an inherited answer}
+\subsection*{Aim and inferential role}
+The earlier million-scale operator experiment contains information about potentially useful directions. Stage 3.3 uses it to allocate proposals efficiently, but does not substitute its best current-specific point for a new whole-cell evaluation.
+
+\begin{analysisbox}{Source products and calculations}
+\path{stage33_operator_focused_bounds.csv}; the saved prior stage reported 2,328 old scores, 120 elite proposal points and 38 family-coordinate bounds. The prior is balanced by current and phenotype, with smoothing of sparse pass rates. Global coverage remains separate from focused proposals.
+\end{analysisbox}
+\newfigure{N05_proposal_bounds}{Family-specific focused proposal intervals}{The 38 saved focused intervals are expressed relative to the declared full coordinate range, with logarithmic normalization for positive factors and linear normalization for additive gate shifts. Focused intervals are an efficiency device, not a change in experimental acceptance or evidence of a unique optimum.}
+\subsection*{What the figure shows and what it means}
+Sobol sampling distributes points within investigator-defined bounds; it does not learn or enlarge the biological search space. A focused interval can improve local resolution but cannot rescue a parameterization that has little effect on the required observable. This limitation becomes directly relevant in the later reachability audit.
+\begin{messagebox}{Result conclusion}
+The proposal prior reuses computational information without inheriting a scientific success label. Whole-cell endpoints and transformation contrasts must still be evaluated on the new source panel.
+\end{messagebox}
+
+\input{sections/stage33_06.tex}
+\input{sections/stage33_07.tex}
+\input{sections/stage33_10.tex}
+\input{sections/stage33_08.tex}
+\input{sections/stage33_09.tex}
+\input{sections/stage33_11.tex}
+\input{sections/stage33_12.tex}
+\input{sections/stage33_13.tex}
+\input{sections/stage33_15.tex}

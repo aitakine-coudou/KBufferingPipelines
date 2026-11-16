@@ -1,0 +1,15 @@
+{
+  "ExistingPythonFilesChecked": 87,
+  "ExistingPythonFilesChanged": 0,
+  "R9SnapshotFilesChecked": 108,
+  "R9SnapshotMismatches": [],
+  "NewSourceTestFiles": [
+    "pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/audit_240325_smooth60_acceptance.py",
+    "pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/audit_250424_acceptance.py",
+    "pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/build_scientific_release.py",
+    "pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/review_statistical_release.py",
+    "pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_240325_smooth60_acceptance.py",
+    "pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_scientific_release_acceptance.py",
+    "pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_statistical_release_review.py"
+  ]
+}

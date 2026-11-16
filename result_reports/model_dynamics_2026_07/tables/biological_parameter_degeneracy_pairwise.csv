@@ -1,0 +1,4 @@
+a,b,V_RMSE,Ko_RMSE
+recruited-then-closed,partial/intermediate,0.2609231044097634,0.08489870624784467
+recruited-then-closed,open/spatial,0.7649819652926418,0.10186593744879267
+partial/intermediate,open/spatial,0.9320206230564121,0.1303266172550908

@@ -1,0 +1,50 @@
+\chapter{Study objective, deductive architecture and source scope}
+
+\section{One scientific objective, several distinct levels of success}
+The central question is whether cell-level astrocyte membrane kinetics can constrain a meaningful ensemble of local--spatial potassium-buffering mechanisms and make their perturbation responses falsifiable. Parameter multiplicity alone is not enough. Similar voltage traces may arise from coordinate redundancy, weak information in the experiment, compensatory parameter combinations or different latent buffering strategies. The early pipeline was therefore ordered so that observable compatibility and physical/structural auditing preceded mechanistic interpretation, identifiability analysis and forward perturbation testing \cite{archive2,archive32}.
+
+The same logic continues through the later stages, but the question becomes progressively more specific. Stage 3.1 asks whether the source population covers the mechanisms required for a fair regional test. Stage 3.2 imposes one common numerical perturbation on both baseline groups. Stage 3.3 requires each intrinsic source to survive a complete current profile, with external stimulation calibrated only under CONTROL. Stages 3.3.6--3.3.7 separate acceptable endpoints, classifier preference and regional transformation. Stage 3.3.8 tests sampled reachability before a costly search. Stage 3.3.9 then evaluates a declared conditional endpoint branch, without representing that branch as a successful completion of the stronger peak-signature criterion \cite{archive33,archive338,archive339}.
+
+\begin{analysisbox}{Fixed-source forward experiment}
+For intrinsic source $\theta_s$, stimulation setting $u_{s,c}$ and intervention $\mathcal O_q$,
+\[
+F_{s,c,q}=\mathcal F\!\left[\mathrm{ODE}\{\mathcal O_q(\theta_s),u_{s,c}\}\right].
+\]
+$\mathcal F$ extracts the established seven membrane features. One source is one intrinsic parameter vector, not six unrelated fits. Its six external settings may differ across loading current, but are frozen before pharmacology. A region-level intervention cannot change arbitrarily by current or source.
+\end{analysisbox}
+
+\newfigure{N00_full_pipeline_flow}{Deductive development of the complete archived pipeline}{The sequence separates measured voltage, model validity, mechanism diversity, source completion and perturbation prediction. The Stage-3.3.8 reachability stop and Stage-3.3.9 conditional branch are distinct outcomes. The latter tests first-layer endpoint compatibility on sources admitted under MFA; it does not convert an unsuccessful whole-panel transformation criterion into a positive result.}
+
+\section{What is measured, what is inferred, and what is reserved for Pipeline 2}
+Membrane voltage is the directly observed cell-level signal. Local and spatial potassium variables, gate state, current/flux budgets and predicted extracellular $\Ko(t)$ are model quantities. The DH-like and VH-like source labels encode prespecified model-internal and literature-informed directions, not independently established single-cell molecular identities. Kiani-derived directions can motivate a source hypothesis, but cannot be counted again as independent validation of the same labels \cite{kiani2026,archive32}.
+
+The experiments contain independent condition groups rather than paired CONTROL and MFA recordings from the same cells. Repeated currents belong to one cell file. Simulated CONTROL-to-drug differences are paired computationally within source; experimental comparisons are population contrasts between distinct groups. Neither a million simulations nor a thousand bootstrap resamples increases the biological sample size.
+
+Pipeline 2 remains the place to confront latent extracellular-potassium predictions with an external population-level experiment and a declared neuronal input $J_N(t)$. The present handoff can contain scientifically useful candidate implementations even where a universal perturbation claim is not supported.
+
+\section{Reporting convention for this first complete draft}
+The source basis is the supplied earlier report bundles plus the archived completion outputs retrieved from the repository. The Stage-3.3.9 branch is the recorded version \path{3.3.9.1-diagnostic-barium-replay-canonical}, completed September 14, 2026. Earlier results retain their original dataset and source-panel denominators. Hotfix and review labels identify versions; they are not new independent experiments. Revalidation branches are outside this draft, and no numerical rerun or code repair is performed in preparing it.
+
+The prose below uses ``accepted'', ``robust'' and ``supported'' in the operational sense recorded by each stage. These words do not override the archived-results status on the cover. Input filenames, Drive identifiers and hashes are retained so that later corrected result sets can replace the corresponding numbers and figures without changing the deductive structure.
+
+\begin{table}[H]\centering\small
+\caption{Scope of the completed archived analyses. Biological observations, model configurations, operator points and scenario aliases are different counting units.}
+\begin{tabularx}{\textwidth}{Xr}
+\toprule
+Quantity & Recorded count\\\midrule
+Experimental cell files / current-step traces & 37 / 222\\
+Fixed old configurations rescored / retained robust ensemble & 5,400 / 3,077\\
+Scope-aware pairwise comparisons & 577,633\\
+Stage-3 FIM configurations / scope analyses & 288 / 413\\
+Stage-3.1 DH-like / VH-like-or-proximal sources & 86 / 180\\
+Stage-3.2 screen / refinement endpoints & 1,032,080 / 170,240\\
+Stage-3.3 realized DH / VH sources & 12 / 8\\
+Retrospective convergence endpoints & 2,359,296\\
+Stage-3.3.8 all-source boundary endpoints & 4,800\\
+Stage-3.3.9 aliases / operators / scenarios & 80 / 35 / 34\\
+Stage-3.3.9 barium endpoints & 42,120\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{A development history is not a chain of independent confirmations}
+Each declared calculation asks a deductive question conditional on its inputs, but the development sequence is adaptive: earlier outcomes motivated the next representation, source population or criterion. The final report therefore distinguishes a discovery-stage failure, a new mechanistic possibility, a source-coverage improvement and a conditional endpoint success. These are informative steps, but they are not independent repetitions of one preregistered test. The primary benefit of the layered design is that distinct reasons for a weak result remain visible instead of being merged into a single scalar fitting score.

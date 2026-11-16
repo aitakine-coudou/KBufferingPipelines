@@ -1,0 +1,77 @@
+\documentclass[11pt,oneside,openany]{scrreprt}
+\usepackage[a4paper,margin=21mm,headheight=16pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif}
+\setsansfont{Lato}
+\setmonofont{DejaVu Sans Mono}[Scale=0.84]
+\usepackage{microtype,setspace}
+\setstretch{1.055}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx,booktabs,longtable,tabularx,array,multirow}
+\usepackage{siunitx}
+\sisetup{detect-all,group-separator={,},group-minimum-digits=4}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{caption,subcaption,float,placeins,enumitem,fancyhdr}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{pdflscape,ragged2e,pdfpages}
+\definecolor{navy}{HTML}{234E70}
+\definecolor{steel}{HTML}{4B7896}
+\definecolor{pale}{HTML}{EDF4F8}
+\definecolor{resultgreen}{HTML}{2F6B4F}
+\definecolor{caution}{HTML}{8A5A00}
+\definecolor{deepred}{HTML}{8B2E2E}
+\hypersetup{colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=steel,
+  pdftitle={Complete astrocyte validation pipeline: archived Results and Methods through Stage 3.3.9}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize Astrocyte K-buffering pipeline}
+\fancyhead[R]{\sffamily\footnotesize Archived Results and Methods}\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setkomafont{chapter}{\sffamily\bfseries\color{navy}}
+\setkomafont{section}{\sffamily\bfseries\color{navy}}
+\setkomafont{subsection}{\sffamily\bfseries\color{steel}}
+\setkomafont{caption}{\small}\setkomafont{captionlabel}{\sffamily\bfseries}
+\newtcolorbox{analysisbox}[1]{enhanced,breakable,colback=pale,colframe=steel,boxrule=0.6pt,arc=1.5mm,title={#1},fonttitle=\sffamily\bfseries,coltitle=white,left=2.5mm,right=2.5mm,top=1.5mm,bottom=1.5mm}
+\newtcolorbox{messagebox}[1]{enhanced,breakable,colback=white,colframe=resultgreen,boxrule=0.8pt,arc=1.5mm,title={#1},fonttitle=\sffamily\bfseries,coltitle=white}
+\newtcolorbox{boundarybox}[1]{enhanced,breakable,colback=white,colframe=caution,boxrule=0.8pt,arc=1.5mm,title={#1},fonttitle=\sffamily\bfseries,coltitle=white}
+\newtcolorbox{negativebox}[1]{enhanced,breakable,colback=white,colframe=deepred,boxrule=0.8pt,arc=1.5mm,title={#1},fonttitle=\sffamily\bfseries,coltitle=white}
+\newcommand{\Ko}{K_{o}}
+\newcommand{\Ka}{K_{a}}
+\newcommand{\Va}{V_{a}}
+\newcommand{\EKa}{E_{K,a}}
+\newcommand{\IKir}{I_{\mathrm{Kir}}}
+\newcommand{\Igap}{I_{K,\mathrm{gap}}}
+\newcommand{\Jt}{J_{t}}
+\newcommand{\Js}{J_{s}}
+\newcommand{\Pkgap}{P_{K,\mathrm{gap}}}
+\newcommand{\DKt}{\Delta K_{a,t}}
+\newcommand{\DKs}{\Delta K_{a,s}}
+\newcommand{\DKa}{\Delta K_{a}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\stage}[1]{\textsc{#1}}
+\graphicspath{{../figures/early/}{../figures/stage33/}{../figures/new/}}
+
+
+\emergencystretch=3em
+\newcommand{\reportpair}[4]{%
+\begin{figure}[H]\centering
+\includegraphics[width=0.94\textwidth,height=0.285\textheight,keepaspectratio]{../figures/stage33/#1.pdf}\\[3mm]
+\includegraphics[width=0.94\textwidth,height=0.285\textheight,keepaspectratio]{../figures/stage33/#2.pdf}
+\caption[#3]{\textbf{#3.} #4}\end{figure}}
+\newcommand{\reportsingle}[3]{%
+\begin{figure}[H]\centering
+\includegraphics[width=0.96\textwidth,height=0.58\textheight,keepaspectratio]{../figures/stage33/#1.pdf}
+\caption[#2]{\textbf{#2.} #3}\end{figure}}
+
+\newcommand{\newfigure}[3]{%
+\begin{figure}[H]\centering
+\includegraphics[width=0.98\textwidth,height=0.46\textheight,keepaspectratio]{../figures/new/#1.pdf}
+\caption[#2]{\textbf{#2.} #3}\label{fig:#1}\end{figure}}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{1}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0.16em}
+
+\DeclareTOCStyleEntries[pagenumberwidth=3em]{tocline}{chapter,section,figure,table}

@@ -1,0 +1,22 @@
+Identifiability sources in manifest: 6
+Sources selected for this invocation: 1
+Pending configurations: 1
+identifiability: 1/1 | CONTROL_100nA_CONTROL_100nA_trial1943 | status=success | runtime=1.51s
+{
+  "n_source_configurations": 6,
+  "n_completed_checkpoints": 1,
+  "n_status_rows": 1,
+  "n_successful_configurations": 1,
+  "n_scope_specific_FIMs_full11": 1,
+  "n_observable_sensitivity_rows": 119,
+  "n_mechanistic_sensitivity_rows": 340,
+  "figures": [
+    "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage3_quickcheck/figures/identifiability_stage3/observable_sensitivity_intrinsic_raw7.png",
+    "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage3_quickcheck/figures/identifiability_stage3/observable_sensitivity_intrinsic_effective6.png",
+    "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage3_quickcheck/figures/identifiability_stage3/mechanistic_sensitivity_intrinsic_effective6.png",
+    "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage3_quickcheck/figures/identifiability_stage3/FIM_rank_basis_comparison.png",
+    "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage3_quickcheck/figures/identifiability_stage3/FIM_sloppiness_basis_comparison.png",
+    "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage3_quickcheck/figures/identifiability_stage3/FIM_consensus_subset_frequency.png",
+    "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage3_quickcheck/figures/identifiability_stage3/mechanistic_Gram_eigenspectra.png"
+  ]
+}

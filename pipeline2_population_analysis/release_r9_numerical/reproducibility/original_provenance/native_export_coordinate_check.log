@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/tmp/pipeline2_r9_250424_native_export.py", line 10, in <module>
+    count=int(se.hd['SeSeriesCount']);tr=se[0][1];fs=1/tr.hd['TrXInterval']
+                                         ~~~~~^^^
+  File "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/local_trace.py", line 507, in __getitem__
+    def __getitem__(self, index): return self.traces[index]
+                                         ~~~~~~~~~~~^^^^^^^
+IndexError: list index out of range

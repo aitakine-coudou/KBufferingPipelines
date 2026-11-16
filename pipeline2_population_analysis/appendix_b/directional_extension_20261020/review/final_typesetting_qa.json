@@ -1,0 +1,33 @@
+{
+  "PreservedNumericalCSVsAndFigure": true,
+  "B1B2TabularBodiesByteIdentical": true,
+  "B3DisplayedNumericFields": 144,
+  "B4DisplayedNumericFields": 72,
+  "BannedWordsInNewReaderText": {},
+  "Citations": [
+    "abubakar2026thesis",
+    "benjamini1995",
+    "efron1979",
+    "ernst2004",
+    "holm1979",
+    "kiani2026"
+  ],
+  "OldLabelsPreserved": true,
+  "ImportableBodyAndMacros": true,
+  "InternalCrossReferencesAndCitationsResolved": true,
+  "FloatPagesVisuallyInspected": [
+    7,
+    8,
+    10
+  ],
+  "VisualFindings": "No clipping, overlaps, illegible numbers, broken glyphs or split table rows on inspected pages. Dedicated B.3 float page has generous white space but is readable and intact.",
+  "Passed": true,
+  "ControlZT3EligibleTechnicalPeaksBeforeOffset": 28,
+  "NoNewFamilyCorrectedDiscovery": true,
+  "ReviewedPDFSHA256": "ae3deb7220edca8e05e1a975ffec7bff1cf65623cc20c18a80a94411967da262",
+  "ReviewedPageImageSHA256": {
+    "7": "888894e8d77b1eb0737c4e7c718b16ad619ef9edf9ffdd44bac6cc2c075c7458",
+    "8": "50a005672495d1a005793b12762597907dc48c5da37fd232f24942c5c72c9357",
+    "10": "5c94b855a59d873a76650ffa935bcafa2ca83794c375f5d13f50c46e0765a2f7"
+  }
+}

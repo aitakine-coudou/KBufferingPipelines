@@ -1,0 +1,14 @@
+{
+  "R7AllScientificNumericValuesExact": true,
+  "R7AllOriginalMetadataValuesPreserved": true,
+  "R7AllMetricEligibilityValuesExact": true,
+  "TauOptimizerStatusCSVTypeInference": "integercodesmayreadasstringsinmixedpopulationcolumn;identicalcodevalues",
+  "VoltageSourceFailures": 7,
+  "HistoricalSourceFailures": 23,
+  "NewHistoricalReplayFailures": 21,
+  "PhysicalAdmissionFalse": true,
+  "CohortAnimals": 45,
+  "ExpectedRegions": 88,
+  "ExpectedProtocolSlotsPerDomain": 352,
+  "IndexStagedByThisTask": false
+}

@@ -1,0 +1,8 @@
+{
+  "stage": "origin-seeds",
+  "profile": "full",
+  "status": "PASS",
+  "n_origin_strata": 6,
+  "n_selected": 42,
+  "total_shortage": 138
+}

@@ -1,0 +1,9 @@
+{
+  "stage": "stimulation",
+  "profile": "pilot",
+  "status": "PASS",
+  "n_rows": 150,
+  "n_sources": 1,
+  "n_failures": 0
+}
+

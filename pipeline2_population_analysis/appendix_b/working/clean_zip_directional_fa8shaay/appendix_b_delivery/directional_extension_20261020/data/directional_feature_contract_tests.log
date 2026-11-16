@@ -1,0 +1,18 @@
+test_existing_input_files_remain_byte_identical (__main__.AcceptedDataContracts.test_existing_input_files_remain_byte_identical) ... ok
+test_fixture_refactor_preserved_exact_measurement_table (__main__.AcceptedDataContracts.test_fixture_refactor_preserved_exact_measurement_table) ... ok
+test_no_missing_or_excluded_value_enters_eligible_rows (__main__.AcceptedDataContracts.test_no_missing_or_excluded_value_enters_eligible_rows) ... ok
+test_before_offset_uses_interpolation_in_accepted_response_coordinate (__main__.OffsetFeatureContracts.test_before_offset_uses_interpolation_in_accepted_response_coordinate) ... ok
+test_fraction_is_not_clipped_to_one (__main__.OffsetFeatureContracts.test_fraction_is_not_clipped_to_one) ... ok
+test_ineligible_peak_cannot_admit_an_offset_measurement (__main__.OffsetFeatureContracts.test_ineligible_peak_cannot_admit_an_offset_measurement) ... ok
+test_invalid_ordered_coordinate_is_rejected (__main__.OffsetFeatureContracts.test_invalid_ordered_coordinate_is_rejected) ... ok
+test_measurement_does_not_modify_arrays (__main__.OffsetFeatureContracts.test_measurement_does_not_modify_arrays) ... ok
+test_missing_offset_coverage_does_not_extrapolate (__main__.OffsetFeatureContracts.test_missing_offset_coverage_does_not_extrapolate) ... ok
+test_missing_or_malformed_boolean_cannot_admit_measurement (__main__.OffsetFeatureContracts.test_missing_or_malformed_boolean_cannot_admit_measurement) ... ok
+test_peak_after_offset_is_excluded_from_offset_fraction (__main__.OffsetFeatureContracts.test_peak_after_offset_is_excluded_from_offset_fraction) ... ok
+test_peak_exactly_at_offset_is_not_strictly_before_offset (__main__.OffsetFeatureContracts.test_peak_exactly_at_offset_is_not_strictly_before_offset) ... ok
+test_terminal_measurement_keeps_negative_value_and_exposure_gate (__main__.OffsetFeatureContracts.test_terminal_measurement_keeps_negative_value_and_exposure_gate) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.009s
+
+OK

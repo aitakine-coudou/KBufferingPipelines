@@ -1,0 +1,39 @@
+{
+  "Status": "PASS",
+  "PDFPages": 8,
+  "CompiledFromDeliveredLaTeX": true,
+  "Compiler": "Tectonic 0.17.0 / XeTeX / BibTeX",
+  "SourceDateEpoch": 1792454400,
+  "BodySHA256": "8ebf984bfd24147614eed82e3c3acf257472759dc45cd39aa5b10d01d61693bd",
+  "StandaloneWrapperSHA256": "c35c0d05d476cf0dfa690b582b7e6e6a4d1854a5fe77532d8f20c72c204020c4",
+  "PDFSHA256": "bc93f52ed7e3883671699e989e81604a3084bb8aad54ee1434c146e1e28ba91c",
+  "FinalCitationsAndReferencesResolved": true,
+  "NoOverfullBoxes": true,
+  "RenderedAndVisuallyInspectedPages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "PageRenderSHA256": {
+    "page-1.png": "c9a24e08cad1d2bf0a7e071e3b8218680d63f315b12b499b932b986445324775",
+    "page-2.png": "6bf47f267901a61744f2a30594009a592e137689421e43066cc3b583d49796ba",
+    "page-3.png": "1c7263f684fa1d7e5e04dd5b6d18c0a8d99a93c32687d99c2e238b00f23af56b",
+    "page-4.png": "7d7b1abe5c80fad25131f1d3b5e8867652e308e58effe63ddace1444b0b3f998",
+    "page-5.png": "4980a6b2bb245db69eced56956cd7fc598cf74e161f5c4dd38f9912c893998ef",
+    "page-6.png": "ae2abc5377972a8aff14fec82104953a6576e27f915a28d1eaa4bd00703071a1",
+    "page-7.png": "a20f1d1848e504fb8a23655f0dec6ed6945abe6f737c9501b7486eb7d210f1d4",
+    "page-8.png": "943f0c460f50c517372faf11d5c00116c651d7b1fb5663bb9a13ca32e1d90295"
+  },
+  "OriginalThesisInputFilesUnchanged": 3,
+  "AcceptedNumericalSourceFilesUnchanged": 31,
+  "PreExistingTrackedDiffByteIdentical": true,
+  "NothingStagedCommittedMergedOrPushed": true,
+  "CleanZIPBuild": "PENDING",
+  "ScientificAnalysisRerun": false,
+  "PhysicalMMCertification": false
+}

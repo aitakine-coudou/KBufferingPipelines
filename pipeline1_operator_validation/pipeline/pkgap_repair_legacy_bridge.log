@@ -1,0 +1,9 @@
+  legacy_bridge/P6cae147cdf455c68839a24: rows=120, errors=0
+  legacy_bridge/P05ec5f2b6eb4c1f39f83ad: rows=120, errors=0
+{
+  "status": "PASS",
+  "simulation_rows": 240,
+  "feature_checks": 1680,
+  "failed_checks": 0,
+  "interpretation": "Reproduction of old numerical predictions is not endorsement of the nominal operator labels"
+}

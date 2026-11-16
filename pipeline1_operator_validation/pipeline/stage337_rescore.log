@@ -1,0 +1,70 @@
+  Dataset convergence: 48 input files
+    1/48: 1024 points
+    2/48: 1024 points
+    3/48: 1024 points
+    4/48: 1024 points
+    5/48: 1024 points
+    6/48: 1024 points
+    7/48: 1024 points
+    8/48: 1024 points
+    9/48: 1024 points
+    10/48: 1024 points
+    11/48: 1024 points
+    12/48: 1024 points
+    13/48: 1024 points
+    14/48: 1024 points
+    15/48: 1024 points
+    16/48: 1024 points
+    17/48: 1024 points
+    18/48: 1024 points
+    19/48: 1024 points
+    20/48: 1024 points
+    21/48: 1024 points
+    22/48: 1024 points
+    23/48: 1024 points
+    24/48: 1024 points
+    25/48: 1024 points
+    26/48: 1024 points
+    27/48: 1024 points
+    28/48: 1024 points
+    29/48: 1024 points
+    30/48: 1024 points
+    31/48: 1024 points
+    32/48: 1024 points
+    33/48: 1024 points
+    34/48: 1024 points
+    35/48: 1024 points
+    36/48: 1024 points
+    37/48: 1024 points
+    38/48: 1024 points
+    39/48: 1024 points
+    40/48: 1024 points
+    41/48: 1024 points
+    42/48: 1024 points
+    43/48: 1024 points
+    44/48: 1024 points
+    45/48: 1024 points
+    46/48: 1024 points
+    47/48: 1024 points
+    48/48: 1024 points
+  Dataset mfa_ray: 1 input files
+    1/1: 21 points
+  Dataset old_mfa: 1 input files
+    1/1: 1 points
+  Dataset pilot: 1 input files
+    1/1: 312 points
+{
+  "stage": "rescore",
+  "status": "PASS",
+  "new_ODE_simulations": 0,
+  "datasets": 4,
+  "prediction_rows": 2399376,
+  "point_profiles": 399896,
+  "validation": {
+    "stage": "rescore",
+    "status": "PASS",
+    "n_source_profiles": 399896,
+    "n_raw_files": 51
+  },
+  "elapsed_seconds": 67.01625545800198
+}

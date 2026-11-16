@@ -1,0 +1,41 @@
+{
+  "version": "3.3.5-realized-core-crossvalidated",
+  "installed_at": "20260831_135027",
+  "pipeline": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline",
+  "backup": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline_stage33_v335_backup_20260831_135027",
+  "base_version_expected": "3.3.4-publication-seed-feasibility",
+  "base_version_observed": "Stage 3.3 publication-orchestrated gate-aware confirmatory extension\nVersion: 3.3.4-publication-seed-feasibility\nDate: 2026-08-31\nSupersedes: 3.3.3-publication-orchestrated and all earlier Stage-3.3 overlays\nUpstream authority: completed Stage 2, Stage 3, Stage 3.1, Stage 3.2 results remain read-only\nKey correction: per-origin-current DH seed counts are coverage targets; pooled source feasibility is checked before multicurrent qualification, while the 30-DH-Core freeze remains the hard publication gate.",
+  "payload_files": [
+    "STAGE33_REALIZED_CORE_VERSION.txt",
+    "STAGE33_REALIZED_CORE_DESIGN_SPEC.md",
+    "configure_stage33_realized_core.py",
+    "STAGE33_REALIZED_CORE_TEST_REPORT.md",
+    "adopt_stage33_realized_core.py",
+    "run_stage33_realized_core.py",
+    "plot_stage33_realized_core.py",
+    "README_INSTALL_STAGE33_REALIZED_CORE.md",
+    "validate_stage33_realized_core.py",
+    "STAGE33_REALIZED_CORE_FILE_MANIFEST.csv",
+    "README_STAGE33_REALIZED_CORE.md",
+    "tests/test_stage33_realized_core.py",
+    "stage33/crossvalidation.py",
+    "stage33/config.py",
+    "stage33/discovery.py",
+    "stage33/realized_core.py",
+    "stage33/confirmation.py",
+    "stage33/_realized_core_version.py",
+    "stage33/provenance.py",
+    "stage33/realized_plots.py",
+    "stage33/operators.py",
+    "stage33/realized_confirmation.py"
+  ],
+  "backed_up_existing_files": [
+    "stage33/config.py",
+    "stage33/discovery.py",
+    "stage33/confirmation.py",
+    "stage33/provenance.py",
+    "stage33/operators.py"
+  ],
+  "upstream_hash_check": "PASS",
+  "result_directories_modified": false
+}

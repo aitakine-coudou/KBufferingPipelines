@@ -1,0 +1,7 @@
+Metric,N,MaxAbsDiff,MaxRelativeDiff
+PeakAmplitude,20,0.0,0.0
+RiseTime_25_75_s,20,0.0,0.0
+DecayTime_75_25_s,20,0.0,0.0
+EF_AccumulationOverClearance,20,0.0,0.0
+T1e_Direct_s,20,0.0,0.0
+TauDecay_s,20,0.0,0.0

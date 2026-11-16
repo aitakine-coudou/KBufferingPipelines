@@ -1,0 +1,3 @@
+3.3.7-acceptance-profile-signature
+Additive sidecar: all existing Stage 2–3.3.6 code, configs, uncertainty registries and scientific result tables are read-only inputs.
+Primary: expected-region kinetic acceptance (overlap allowed), whole-source coverage, peak population profile contrast. Classifiers and correlated amplitude signatures are secondary.

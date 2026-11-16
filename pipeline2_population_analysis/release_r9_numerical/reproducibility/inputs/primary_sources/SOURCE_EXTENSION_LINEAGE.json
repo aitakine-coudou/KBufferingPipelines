@@ -1,0 +1,16 @@
+{
+  "Parent": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/02_population_adjudicated",
+  "ParentFrozenManifest": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/provenance/EXTRACTION_TABLES_FROZEN_SHA256.json",
+  "Extensions": {
+    "source_extensions_supported_final/replacement_voltage_trial_features.csv": "eadd7989970b16a4ed497d98fdc5f84e94777b0063c0fa645ba4eae699ff9b75",
+    "source_extensions_supported_final/replacement_voltage_per_trial_metric_eligibility.csv": "c529c411c7d72d798dbfbfc5276bfec52be17b488ac77ab24b3ca10e57a4e9c0",
+    "source_extensions_supported_final/restored_historical_trial_features.csv": "3de6fe113f0f779c01bb426d2401810a968d403596dd905d881dbd82d87d67b7",
+    "source_extensions_supported_final/restored_historical_metric_eligibility.csv": "b1cc4a4170d243cd74c554e4ea9bd68e410f850b5a2f12efa28ca2846089ad3f",
+    "250211_prior_input_recovery_evidence/250211_genuine_VH10Hz10_r1_at_assignment.npz": "d4877cb4c0e13930ba260ee5c048f137270aa7147375049d8911838b5171d825"
+  },
+  "ReplacementVoltageRows": 6,
+  "RestoredHistoricalRows": 1,
+  "NewH5PrimaryRows": 0,
+  "QualifiedH5CandidatesExcluded": true,
+  "NoOriginalWaveformModified": true
+}

@@ -1,0 +1,1445 @@
+diff --git a/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/requirements.txt b/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/requirements.txt
+index 8d7a27c..a71e53c 100644
+--- a/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/requirements.txt
++++ b/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/requirements.txt
+@@ -5,3 +5,5 @@ matplotlib>=3.7
+ statsmodels>=0.14
+ scikit-learn>=1.3
+ python-docx>=1.1
++pyabf>=2.3.8
++openpyxl>=3.1
+diff --git a/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/cli.py b/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/cli.py
+index 5f1b722..707da2f 100644
+--- a/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/cli.py
++++ b/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/cli.py
+@@ -15,6 +15,8 @@ import scipy
+ from . import __version__
+ from .pipeline import extract_dataset, scan_dataset, probe_pxp_candidates
+ from .plotting import generate_domain_plots, cross_domain_analysis
++from .interfaces import CONTRACT, BRANCH_NAMES, discover_branches
++from .run_lifecycle import digest, utc_now
+ 
+ 
+ def cmd_doctor(args):
+@@ -60,22 +62,44 @@ def _run_statistics(trace:Path,protocol:Path,out:Path,bootstrap:int,seed:int):
+ 
+ 
+ def cmd_analyze(args):
+-    inp=Path(args.input); out=Path(args.output); out.mkdir(parents=True,exist_ok=True)
+-    domains=[]
+-    plot_files=[]
+-    for domain in ['VoltagePXP','ExactHistoricalK']:
+-        tr=inp/f'{domain}_trace_features.csv'; pr=inp/f'{domain}_protocol_features.csv'
+-        if tr.exists() and pr.exists() and tr.stat().st_size>10 and pr.stat().st_size>10:
+-            _run_statistics(tr,pr,out/domain,args.bootstrap,args.seed);domains.append(domain)
+-            plot_files += generate_domain_plots(pr,out/domain,domain)
+-    cross=cross_domain_analysis(inp,out)
+-    summary={'DomainsAnalyzed':domains,'Bootstrap':args.bootstrap,'Seed':args.seed,'PlotFiles':plot_files,'CrossDomain':cross}
+-    (out/'ANALYSIS_SUMMARY.json').write_text(json.dumps(summary,indent=2))
+-    print(json.dumps({'domains':domains,'output':str(out),'cross_domain':cross},indent=2)); return 0 if domains else 2
++    inp=Path(args.input); out=Path(args.output)
++    out.mkdir(parents=True,exist_ok=False)
++    requested=getattr(args,'domain',None)
++    state={'Status':'RUNNING','StartedUTC':utc_now(),'InputContract':CONTRACT,
++           'RequestedDomains':requested or list(BRANCH_NAMES),'PythonExecutable':sys.executable,
++           'Python':sys.version,'numpy':np.__version__,'pandas':pd.__version__,'scipy':scipy.__version__,
++           'Bootstrap':args.bootstrap,'Seed':args.seed}
++    log=out/'ANALYSIS_EXECUTION.json'; log.write_text(json.dumps(state,indent=2))
++    try:
++        # Validate every requested file before the first statistical invocation.
++        branches=discover_branches(inp,requested)
++        state['InputFiles']={str(p.resolve()):digest(p) for b in branches for p in (b.trace,b.protocol)}
++        state['FilenameCrosswalk']={b.domain:{'trace':b.trace.name,'protocol':b.protocol.name,'layout':b.layout} for b in branches}
++        log.write_text(json.dumps(state,indent=2))
++        domains=[]; plot_files=[]
++        for branch in branches:
++            _run_statistics(branch.trace,branch.protocol,out/branch.domain,args.bootstrap,args.seed)
++            domains.append(branch.domain)
++            plot_files += generate_domain_plots(branch.protocol,out/branch.domain,branch.domain)
++        cross=(cross_domain_analysis(inp,out) if len(branches)==2
++               else {'Status':'NOT_REQUESTED_EXPLICIT_SINGLE_DOMAIN'})
++        summary={'DomainsAnalyzed':domains,'InputContract':CONTRACT,
++                 'AnalysisScope':'TWO_DOMAIN' if len(branches)==2 else 'EXPLICIT_SINGLE_DOMAIN',
++                 'InputFiles':state['InputFiles'],'FilenameCrosswalk':state['FilenameCrosswalk'],
++                 'Bootstrap':args.bootstrap,'Seed':args.seed,'PlotFiles':plot_files,'CrossDomain':cross}
++        (out/'ANALYSIS_SUMMARY.json').write_text(json.dumps(summary,indent=2))
++        state.update(Status='COMPLETED',FinishedUTC=utc_now())
++        log.write_text(json.dumps(state,indent=2))
++        print(json.dumps({'domains':domains,'output':str(out),'cross_domain':cross},indent=2)); return 0
++    except Exception as exc:
++        state.update(Status='FAILED',FinishedUTC=utc_now(),Error=f'{type(exc).__name__}: {exc}')
++        log.write_text(json.dumps(state,indent=2))
++        raise
+ 
+ 
+ def cmd_run(args):
+     run=Path(args.output); pre=run/'00_preflight'; ext=run/'01_extracted'; ana=run/'02_analysis'
++    run.mkdir(parents=True,exist_ok=False)
+     if args.manifest:
+         manifest=Path(args.manifest)
+         if not manifest.exists():
+@@ -102,7 +126,7 @@ def build_parser():
+     q=sp.add_parser('scan');q.add_argument('--data-root',required=True);q.add_argument('--output',required=True);q.set_defaults(func=cmd_scan)
+     q=sp.add_parser('probe-pxp');q.add_argument('--folder',required=True);q.add_argument('--output',required=True);q.set_defaults(func=cmd_probe)
+     q=sp.add_parser('extract');q.add_argument('--data-root',required=True);q.add_argument('--manifest',required=True);q.add_argument('--output',required=True);q.add_argument('--timing');q.add_argument('--qc');q.add_argument('--force',action='store_true');q.add_argument('--fail-fast',action='store_true');q.set_defaults(func=cmd_extract)
+-    q=sp.add_parser('analyze');q.add_argument('--input',required=True);q.add_argument('--output',required=True);q.add_argument('--bootstrap',type=int,default=20000);q.add_argument('--seed',type=int,default=20260821);q.set_defaults(func=cmd_analyze)
++    q=sp.add_parser('analyze');q.add_argument('--input',required=True);q.add_argument('--output',required=True);q.add_argument('--bootstrap',type=int,default=20000);q.add_argument('--seed',type=int,default=20260821);q.add_argument('--domain',action='append',choices=list(BRANCH_NAMES),help='Explicit subset; default requires both domains');q.set_defaults(func=cmd_analyze)
+     q=sp.add_parser('run');q.add_argument('--data-root',required=True);q.add_argument('--output',required=True);q.add_argument('--manifest');q.add_argument('--timing');q.add_argument('--qc');q.add_argument('--bootstrap',type=int,default=20000);q.add_argument('--seed',type=int,default=20260821);q.add_argument('--force',action='store_true');q.add_argument('--accept-ambiguous',action='store_true');q.set_defaults(func=cmd_run)
+     return p
+ 
+diff --git a/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/ingress.py b/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/ingress.py
+index 00b5b54..60dee44 100644
+--- a/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/ingress.py
++++ b/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/ingress.py
+@@ -12,15 +12,15 @@ KEYS = ["Condition", "ZT", "DateCode", "AnimalID"]
+ EXCLUDED = {"Control_ZT3_250401", "Epileptic_ZT8_240515"}
+ EXPECTED_COUNTS = {("Control", 3): 7, ("Control", 8): 8, ("Control", 15): 6,
+                    ("Epileptic", 3): 6, ("Epileptic", 8): 8, ("Epileptic", 15): 10}
+-DOMAINS = {"VoltagePXP", "ExactHistoricalK", "RawVoltage_DAT", "HistoricalCalibratedK_DAT"}
++DOMAINS = {"VoltagePXP", "ExactHistoricalK", "RawVoltage_DAT", "HistoricalCalibratedK_DAT", "HistoricalAppliedK"}
+ FLAGS = {"Include", "FinalPrimaryInclude", "TraceUsable", "StrictEvokedSelected", "ExtensionUsable",
+          "PrimaryKUsable", "PrimaryUsableAutomated", "CalibrationValid", "CalibrationValidated",
+          "Primary10Hz30Available", "RobustnessEligible", "SmoothingStabilityPassed",
+-         "RepeatabilityEligible", "SingleTrialAnimalProtocol", "Use100HzInPrimaryK"}
++         "RepeatabilityEligible", "SingleTrialAnimalProtocol", "Use100HzInPrimaryK", "SourceChannelValidated"}
+ # Source-specific and failure-dependent evidence can be absent after table
+ # concatenation. Missing evidence stays unknown, unless a stage requires it.
+ OPTIONAL_FLAGS = {"PrimaryKUsable", "PrimaryUsableAutomated", "Use100HzInPrimaryK",
+-                  "SmoothingStabilityPassed", "CalibrationValid", "CalibrationValidated"}
++                  "SmoothingStabilityPassed", "CalibrationValid", "CalibrationValidated", "SourceChannelValidated"}
+ 
+ 
+ def strict_bool(value, *, field="Boolean", key="", optional=False):
+@@ -62,6 +62,17 @@ def parse_flags(frame, required=()):
+     # Validate explicitly supplied evidence only. Creating a calibration-validity
+     # assessment for legacy rows remains the later calibration/QC task.
+     if "Domain" in d:
++        historical=d.Domain.eq('HistoricalAppliedK')
++        if historical.any():
++            if 'Units' not in d or not d.loc[historical,'Units'].eq('hKU').all():
++                raise ValueError('HistoricalAppliedK requires explicit nonphysical hKU units')
++            for field in ['PhysicalCalibrationValidated','CalibrationValid']:
++                if field not in d:raise ValueError('HistoricalAppliedK requires '+field)
++                if any(strict_bool(v,field=field) for v in d.loc[historical,field]):
++                    raise ValueError('HistoricalAppliedK cannot certify physical calibration')
++            for field in ['CalibrationValidated','PhysicalAdmission']:
++                if field in d and any(strict_bool(v,field=field,optional=True) is True for v in d.loc[historical,field]):
++                    raise ValueError('HistoricalAppliedK cannot assert '+field)
+         for name in ("CalibrationValid", "CalibrationValidated"):
+             if name in d and (usable & d.Domain.isin(["ExactHistoricalK", "HistoricalCalibratedK_DAT"]) & d[name].eq(False).fillna(False)).any():
+                 raise ValueError(f"Concentration eligibility contradicts {name}")
+diff --git a/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/local_trace.py b/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/local_trace.py
+index 55c4568..a726925 100644
+--- a/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/local_trace.py
++++ b/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/local_trace.py
+@@ -1276,7 +1276,8 @@ def inverse_monotonic_crossing(time: np.ndarray, curve: np.ndarray, threshold: f
+ 
+ def fit_monoexponential_decay(time: np.ndarray, values: np.ndarray, peak_index: int, amplitude: float, config: PipelineConfig) -> dict[str, Any]:
+     if amplitude <= 0 or peak_index >= len(values) - 8:
+-        return {"TauDecay_s": None, "TauFit_R2": None, "TauFit_RMSE": None, "tau_time": None, "tau_value": None}
++        return {"TauDecay_s": None, "TauFit_R2": None, "TauFit_RMSE": None, "tau_time": None, "tau_value": None,
++                "TauFitConverged": False, "TauFitNPoints": 0, "TauOptimizerStatus": "NOT_ATTEMPTED"}
+     post = values[peak_index:]
+     high, low = config.tau_high_fraction * amplitude, config.tau_low_fraction * amplitude
+     high_rel = np.flatnonzero(post <= high)
+@@ -1291,7 +1292,8 @@ def fit_monoexponential_decay(time: np.ndarray, values: np.ndarray, peak_index:
+     mask = np.isfinite(x) & np.isfinite(y) & (y > -0.25 * amplitude)
+     x, y = x[mask], y[mask]
+     if len(x) < 8:
+-        return {"TauDecay_s": None, "TauFit_R2": None, "TauFit_RMSE": None, "tau_time": None, "tau_value": None}
++        return {"TauDecay_s": None, "TauFit_R2": None, "TauFit_RMSE": None, "tau_time": None, "tau_value": None,
++                "TauFitConverged": False, "TauFitNPoints": len(x), "TauOptimizerStatus": "NOT_ATTEMPTED"}
+     duration = max(float(x[-1] - x[0]), EPS)
+     a0, tau0 = max(float(y[0]), 0.5 * amplitude), max(duration / 2.0, np.median(np.diff(x)))
+     c0 = np.clip(float(y[-1]), -0.05 * amplitude, 0.05 * amplitude)
+@@ -1316,6 +1318,8 @@ def fit_monoexponential_decay(time: np.ndarray, values: np.ndarray, peak_index:
+         "TauDecay_s": float(tau), "TauFit_R2": float(r2) if r2 is not None else None,
+         "TauFit_RMSE": math.sqrt(ss_res / len(y)),
+         "TauFitStart_s": float(time[fit_start]), "TauFitEnd_s": float(time[fit_end]),
++        "TauFitConverged": bool(result.success), "TauFitNPoints": len(x),
++        "TauOptimizerStatus": int(result.status),
+         "tau_time": time[fit_start:fit_end + 1], "tau_value": predicted,
+     }
+ 
+diff --git a/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/pipeline.py b/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/pipeline.py
+index e209fc4..c43710e 100644
+--- a/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/pipeline.py
++++ b/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/pipeline.py
+@@ -21,7 +21,7 @@ from docx import Document
+ from .igor_pxp_reader import IgorWave, iter_pxp
+ from .local_trace import PipelineConfig, analyze_k_trace, inverse_monotonic_crossing
+ from .protocols import PROTOCOLS, WaveKey, parse_standard_wave_name
+-from .ingress import admit_rows, strict_bool, validate_animal, validate_manifest
++from .ingress import admit_rows, authority, strict_bool, validate_animal, validate_manifest
+ 
+ VERSION = "2026-08-21-full-dataset-pxp-v1"
+ DATE_RE = re.compile(r"^\d{6}$")
+@@ -124,6 +124,34 @@ def _select_pxp(folder: Path, date: str, override: str | None = None) -> tuple[P
+     return ranked[0], "AMBIGUOUS_MULTIPLE_PXP", candidates
+ 
+ 
++def _source_text(value: Any) -> str:
++    return "" if value is None or pd.isna(value) else str(value).strip()
++
++
++def _authoritative_pxp(data_root: Path, row: dict[str, Any]) -> tuple[Path, str, list[Path]]:
++    """Open only the October-approved source; scanner choices are provenance."""
++    policy = authority().set_index("AnimalID").loc[row["AnimalID"]]
++    folder = data_root / str(policy.SourceFolderRelative)
++    if (data_root / str(row["RelativeFolder"])).resolve() != folder.resolve():
++        raise ValueError(f"Source folder conflicts with authoritative identity: {row['AnimalID']}")
++    final = _source_text(row.get("FinalPXP"))
++    override = _source_text(row.get("PXPOverride"))
++    selected = _source_text(row.get("SelectedPXP"))
++    approved = str(policy.AuthoritativePXPFilename)
++    for label, value in (("FinalPXP", final), ("PXPOverride", override)):
++        if value and value != approved:
++            raise ValueError(f"{label} conflicts with authoritative PXP for {row['AnimalID']}: {value}")
++    name = final or override or selected
++    if name != approved:
++        raise ValueError(f"Missing or conflicting authoritative PXP selection for {row['AnimalID']}: {name}")
++    path = folder / approved
++    if not path.is_file():
++        raise FileNotFoundError(f"Authoritative PXP does not exist: {path}")
++    if path.resolve().parent != folder.resolve():
++        raise ValueError(f"Authoritative PXP resolves outside its animal folder: {path}")
++    return path, "AUTHORITATIVE_FINAL_PXP" if final else "AUTHORITATIVE_FALLBACK_FIELD", sorted(folder.glob("*.pxp"))
++
++
+ def scan_dataset(data_root: Path, output: Path) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+     data_root = data_root.expanduser().resolve()
+     output.mkdir(parents=True, exist_ok=True)
+@@ -301,6 +329,7 @@ def feature_row(t: np.ndarray, y: np.ndarray, cfg: PipelineConfig) -> dict[str,
+     auc = _safe_float(feat.get("K_AUC_Fixed_Positive_sensorVs"))
+     under = _safe_float(feat.get("UndershootMagnitude_sensorV"))
+     feat.update({
++        "TraceStart_s": float(arrays["time"][0]), "TraceEnd_s": float(arrays["time"][-1]),
+         "PeakAmplitude": peak,
+         "AccumulationRate_25_75": rise,
+         "ClearanceRate_75_25": clear,
+@@ -318,9 +347,34 @@ def feature_row(t: np.ndarray, y: np.ndarray, cfg: PipelineConfig) -> dict[str,
+         "UndershootMagnitude": under,
+         "UndershootPerPeak": under / peak if peak > 0 else np.nan,
+     })
++    # Recorded crossing evidence is distinct from admitting a finite metric.
++    feat["T1eCrossingObserved"] = bool(np.isfinite(feat["T1e_Direct_s"]) and feat["T1e_Direct_s"] > 0)
+     return feat
+ 
+ 
++def _pxp_smoothing_evidence(t: np.ndarray, y: np.ndarray, cfg: PipelineConfig,
++                            standard: dict[str, Any]) -> dict[str, Any]:
++    """Apply the existing binomial-100 sensitivity independently in this domain."""
++    clarified = Path(__file__).resolve().parents[4] / "pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts"
++    if str(clarified) not in sys.path:
++        sys.path.insert(0, str(clarified))
++    from extract_dat_primary_protocols import binomial100, smoothing_comparison
++    try:
++        alternate = feature_row(t, binomial100(y), cfg)
++        evidence = smoothing_comparison(standard, alternate)
++        fields = ("PeakAmplitude", "EF_AccumulationOverClearance", "RiseTime_25_75_s", "DecayTime_75_25_s")
++        valid = all(np.isfinite(_safe_float(f.get(name))) and _safe_float(f.get(name)) > 0
++                    for f in (standard, alternate) for name in fields)
++        evidence.update({"Binomial100_" + name: alternate.get(name, np.nan) for name in fields})
++        evidence["SmoothingEvidenceStatus"] = ("STABLE" if evidence["SmoothingStabilityPassed"] else "UNSTABLE") if valid else "INVALID_METRIC"
++        if not valid:
++            evidence["SmoothingStabilityPassed"] = pd.NA
++        return evidence
++    except Exception as exc:
++        return {"SmoothingStabilityPassed": pd.NA, "SmoothingEvidenceStatus": "FAILED",
++                "SmoothingEvidenceError": f"{type(exc).__name__}: {exc}"}
++
++
+ def _fingerprint(path: Path, row: dict[str, Any], timing_path: Path | None, qc_path: Path | None) -> str:
+     st = path.stat()
+     payload = {"path": str(path.resolve()), "size": st.st_size, "mtime_ns": st.st_mtime_ns,
+@@ -336,16 +390,9 @@ def extract_animal(data_root: Path, manifest_row: dict[str, Any], output: Path,
+     zt = int(manifest_row["ZT"])
+     date = str(manifest_row["DateCode"])
+     animal_id = str(manifest_row.get("AnimalID") or f"{condition}_ZT{zt}_{date}")
+-    folder = data_root / str(manifest_row["RelativeFolder"])
+-    override = str(manifest_row.get("PXPOverride", "") or "").strip()
+-    selected_name = override or str(manifest_row.get("SelectedPXP", "") or "").strip()
+-    pxp, status, candidates = _select_pxp(folder, date, selected_name if selected_name else None)
++    pxp, status, candidates = _authoritative_pxp(data_root, manifest_row)
+     animal_out = output / "cache" / condition / f"ZT{zt}" / date
+     animal_out.mkdir(parents=True, exist_ok=True)
+-    if pxp is None:
+-        raise FileNotFoundError(f"No selected PXP for {animal_id}: status={status}, candidates={candidates}")
+-    if str(manifest_row.get("PXPSelectionStatus", "")) == "AMBIGUOUS_MULTIPLE_PXP" and not override:
+-        raise RuntimeError(f"Ambiguous PXP for {animal_id}; set PXPOverride in cohort_manifest.csv")
+     fp = _fingerprint(pxp, manifest_row, timing_path, qc_path)
+     fp_path = animal_out / "fingerprint.txt"
+     trial_path = animal_out / "trial_features.csv"
+@@ -375,6 +422,10 @@ def extract_animal(data_root: Path, manifest_row: dict[str, Any], output: Path,
+                 feat = {}
+                 extraction_status = "FAILED"
+                 extraction_error = f"{type(exc).__name__}: {exc}"
++            sensitivity = {}
++            if date in {"230925", "250505", "250506"}:
++                sensitivity = (_pxp_smoothing_evidence(t, y, cfg, feat) if extraction_status == "SUCCESS" else
++                               {"SmoothingStabilityPassed": pd.NA, "SmoothingEvidenceStatus": "EXTRACTION_FAILED"})
+             auto_usable = bool(feat.get("PrimaryUsableAutomated", extraction_status == "SUCCESS"))
+             strict = extraction_status == "SUCCESS" and auto_usable
+             if action == "EXCLUDE": strict = False
+@@ -386,12 +437,16 @@ def extract_animal(data_root: Path, manifest_row: dict[str, Any], output: Path,
+                 "FrequencyHz": meta["frequency"], "StimDuration_s": meta["duration"], "NominalPulses": meta["pulses"],
+                 "StimOnset_s_Config": onset, "StimOffset_s_Config": onset + meta["duration"],
+                 "PXPFile": str(pxp), "PXPWave": w.full_path, "PXPWaveCandidates": ";".join(duplicate_paths.get(key, [])),
++                "PXPSelectionReason": status, "ScannerSelectedPXP": _source_text(manifest_row.get("SelectedPXP")),
+                 "Domain": domain, "Units": "mM" if domain == "ExactHistoricalK" else "V",
+                 "CalibrationProvenance": "Author stored calibrated Igor wave" if domain == "ExactHistoricalK" else "Raw Igor K-electrode wave",
++                "CalibrationValid": pd.NA,
++                "CalibrationValidationStatus": "UNKNOWN" if domain == "ExactHistoricalK" else "NOT_APPLICABLE",
++                "CalibrationValidationReason": "Stored concentration labels require independent source/sensor/unit/zero-reference validation" if domain == "ExactHistoricalK" else "Voltage-domain observation",
+                 "ExtractionStatus": extraction_status, "ExtractionError": extraction_error,
+                 "ManualQCAction": action or "", "ManualQCReason": reason or "",
+                 "StrictEvokedSelected": strict, "ExtensionUsable": strict,
+-                **feat,
++                **feat, **sensitivity,
+             })
+     trial_df = pd.DataFrame(rows)
+     trial_df.to_csv(trial_path, index=False)
+diff --git a/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/plotting.py b/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/plotting.py
+index eb18d21..e377e69 100644
+--- a/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/plotting.py
++++ b/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/plotting.py
+@@ -6,6 +6,8 @@ import numpy as np
+ import pandas as pd
+ import matplotlib.pyplot as plt
+ 
++from .interfaces import discover_branches, read_table
++
+ 
+ def ensure(p: Path) -> Path:
+     p.mkdir(parents=True, exist_ok=True); return p
+@@ -91,8 +93,7 @@ def plot_scaling(protocol: pd.DataFrame, output: Path, domain: str) -> list[str]
+ 
+ 
+ def generate_domain_plots(protocol_csv: Path, domain_output: Path, domain: str) -> list[str]:
+-    if not protocol_csv.exists():return []
+-    protocol=pd.read_csv(protocol_csv,dtype={'DateCode':str})
++    protocol=read_table(protocol_csv,domain,'protocol')
+     files=[];files+=plot_primary_ef(protocol,domain_output,domain);files+=plot_scaling(protocol,domain_output,domain)
+     files+=plot_robustness(domain_output/'tables'/'06_animal_robustness_slopes.csv',domain_output,domain)
+     files+=plot_reference(domain_output/'tables'/'03_primary_reference_distributions_frequentist.csv',domain_output,domain)
+@@ -100,10 +101,10 @@ def generate_domain_plots(protocol_csv: Path, domain_output: Path, domain: str)
+ 
+ 
+ def cross_domain_analysis(extraction_dir: Path, analysis_dir: Path) -> dict:
++    branches={b.domain:b for b in discover_branches(extraction_dir)}
++    vd=read_table(branches['VoltagePXP'].protocol,'VoltagePXP','protocol')
++    kd=read_table(branches['ExactHistoricalK'].protocol,'ExactHistoricalK','protocol')
+     out=ensure(analysis_dir/'cross_domain');tables=ensure(out/'tables');plots=ensure(out/'plots')
+-    v=extraction_dir/'VoltagePXP_protocol_features.csv';k=extraction_dir/'ExactHistoricalK_protocol_features.csv'
+-    if not v.exists() or not k.exists():return {'Status':'ONE_DOMAIN_ONLY'}
+-    vd=pd.read_csv(v,dtype={'DateCode':str});kd=pd.read_csv(k,dtype={'DateCode':str})
+     keys=['Condition','ZT','DateCode','AnimalID','Region','ProtocolID']
+     cols=keys+['EF_AccumulationOverClearance','PeakAmplitude','T1e_Direct_s','PositiveExposure']
+     m=vd[cols].merge(kd[cols],on=keys,suffixes=('_V','_K'))
+diff --git a/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/statistics.py b/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/statistics.py
+index 6534c3f..f536484 100644
+--- a/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/statistics.py
++++ b/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/statistics.py
+@@ -180,7 +180,11 @@ def primary_contrasts(primary,B=20000,seed=1):
+         # paired regional contrast within each condition
+         ds={}
+         for cond in ['Control','Epileptic']:
+-            wide=q[q.Condition==cond].pivot_table(index='AnimalID',columns='Region',values='LogEF',aggfunc='mean').dropna(subset=['DH','VH'])
++            wide=q[q.Condition==cond].pivot_table(index='AnimalID',columns='Region',values='LogEF',aggfunc='mean')
++            if not {'DH','VH'}.issubset(wide.columns):
++                ds[cond]=np.array([],dtype=float)
++                continue
++            wide=wide.dropna(subset=['DH','VH'])
+             d=(wide.VH-wide.DH).to_numpy(); ds[cond]=d
+             if len(d):
+                 boots=bootstrap_1sample(d,lambda x:float(np.mean(x)),B,seed+int(zt)*31+(0 if cond=='Control' else 1)); ci=percentile_ci(boots); k=int(np.sum(d>0)); pci=clopper(k,len(d))
+@@ -213,16 +217,27 @@ def variability_comparisons(primary,B=20000,seed=1):
+     return pd.DataFrame(rows)
+ 
+ def animal_protocol_slopes(protocol):
+-    d=protocol.copy(); d=d[d.ExtensionUsable.fillna(False)].copy(); d['EF']=pd.to_numeric(d.EF_AccumulationOverClearance,errors='coerce'); d['LogEF']=d.EF.map(logpos); d['LogPeakRel']=pd.to_numeric(d.Peak_RelativeTo2p5Hz,errors='coerce').map(logpos); d['LogFreq']=pd.to_numeric(d.FrequencyHz,errors='coerce').map(logpos)
+-    rows=[]
+-    for (zt,cond,animal,region),g in d.groupby(['ZT','Condition','AnimalID','Region']):
+-        row={'ZT':zt,'Condition':cond,'AnimalID':animal,'Region':region}
+-        sub=g.dropna(subset=['LogEF','LogPeakRel'])
+-        if len(sub)>=3 and sub.LogPeakRel.nunique()>=2:
+-            fit=stats.linregress(sub.LogPeakRel,sub.LogEF); row.update({'N_LoadPoints':len(sub),'EF_vs_RelativePeak_Slope':fit.slope,'EF_vs_RelativePeak_R2':fit.rvalue**2,'RobustnessAbsSlope':abs(fit.slope),'RobustnessScore_Descriptive':1/(1+abs(fit.slope)),'LogEF_SD_AcrossProtocols':float(sub.LogEF.std(ddof=1))})
+-        eq=g[g.ProtocolFamily=='EqualPulse100'].dropna(subset=['LogEF','LogFreq'])
+-        if len(eq)>=3 and eq.LogFreq.nunique()>=2:
+-            fit=stats.linregress(eq.LogFreq,eq.LogEF); row.update({'N_EqualPulsePoints':len(eq),'TemporalPatternSlope_LogEF_vs_LogFrequency':fit.slope,'TemporalPattern_R2':fit.rvalue**2})
++    from .challenge_slopes import fit_challenge_slopes
++    fits = fit_challenge_slopes(protocol)
++    rows = []
++    for _, result in fits[fits.Model.eq('Robustness')].iterrows():
++        row = result.drop(labels=['Model']).to_dict()
++        row.update({'N_LoadPoints': result.NProtocolPoints,
++                    # Legacy names remain a schema crosswalk, not a requirement
++                    # that the absent 2.5-Hz denominator be fabricated.
++                    'EF_vs_RelativePeak_Slope': result.SignedSlope,
++                    'EF_vs_RelativePeak_R2': result.R2,
++                    'RobustnessScore_Descriptive': 1/(1+abs(result.SignedSlope))})
++        g = protocol[(protocol.AnimalID == result.AnimalID) & (protocol.Region == result.Region)
++                     & (protocol.Domain == result.Domain)].copy()
++        g = g[g.ExtensionUsable.eq(True)]
++        g['LogEF'] = pd.to_numeric(g.EF_AccumulationOverClearance, errors='coerce').map(logpos)
++        g['LogFreq'] = pd.to_numeric(g.FrequencyHz, errors='coerce').map(logpos)
++        eq = g[g.ProtocolFamily == 'EqualPulse100'].dropna(subset=['LogEF', 'LogFreq'])
++        if len(eq) >= 3 and eq.LogFreq.nunique() >= 2:
++            fit = stats.linregress(eq.LogFreq, eq.LogEF)
++            row.update({'N_EqualPulsePoints': len(eq), 'TemporalPatternSlope_LogEF_vs_LogFrequency': fit.slope,
++                        'TemporalPattern_R2': fit.rvalue**2})
+         rows.append(row)
+     return pd.DataFrame(rows)
+ 
+diff --git a/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/run_clarified_full_dataset.sh b/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/run_clarified_full_dataset.sh
+index b74a72d..59a9170 100755
+--- a/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/run_clarified_full_dataset.sh
++++ b/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/run_clarified_full_dataset.sh
+@@ -8,16 +8,17 @@ Usage:
+     --base-pipeline /path/to/K_BUFFERING_FULL_DATASET_PIPELINE \
+     --data-root "/path/to/Kabeer_data" \
+     --run-root /path/to/new_final_run \
+-    [--bootstrap 20000] [--seed 20260902]
++    [--bootstrap 20000] [--seed 20260902] [--python /path/to/python]
+ 
+-This runner uses the existing `bin/kbuffer` PXP engine, adds DAT-first raw
++This runner uses one explicit production Python for the PXP engine and DAT-first raw
+ physiology, applies PXP historical calibration to DAT, excludes 100 Hz from
+ primary K robustness, permits one usable trial, and enforces the clarified
+ cohort/QC ledger.
+ EOF
+ }
+ 
+-BASE=""; DATA=""; RUN=""; BOOT=20000; SEED=20260902
++BASE=""; DATA=""; RUN=""; BOOT=20000; SEED=20260902; PYTHON=""
++ORIGINAL_ARGS=("$@")
+ while [[ $# -gt 0 ]]; do
+   case "$1" in
+     --base-pipeline) BASE="$2"; shift 2;;
+@@ -25,6 +26,7 @@ while [[ $# -gt 0 ]]; do
+     --run-root) RUN="$2"; shift 2;;
+     --bootstrap) BOOT="$2"; shift 2;;
+     --seed) SEED="$2"; shift 2;;
++    --python) PYTHON="$2"; shift 2;;
+     -h|--help) usage; exit 0;;
+     *) echo "Unknown argument: $1" >&2; usage; exit 2;;
+   esac
+@@ -32,18 +34,38 @@ done
+ [[ -n "$BASE" && -n "$DATA" && -n "$RUN" ]] || { usage; exit 2; }
+ BASE="$(cd "$BASE" && pwd)"
+ DATA="$(cd "$DATA" && pwd)"
+-mkdir -p "$RUN"; RUN="$(cd "$RUN" && pwd)"
++[[ ! -e "$RUN" && ! -L "$RUN" ]] || { echo "STOP: run destination already exists: $RUN" >&2; exit 2; }
++mkdir -p "$(dirname "$RUN")"
++RUN="$(cd "$(dirname "$RUN")" && pwd)/$(basename "$RUN")"
++case "$RUN" in "$BASE"/runs/*) ;; *) echo "STOP: fresh run must be under $BASE/runs" >&2; exit 2;; esac
+ SELF="$(cd "$(dirname "$0")" && pwd)"
+-KBUFFER="$BASE/bin/kbuffer"
+-[[ -x "$KBUFFER" ]] || { echo "STOP: $KBUFFER not executable" >&2; exit 2; }
+-
+-mkdir -p "$RUN"/{00_scan_raw,00_preflight,01_pxp_extracted,01_dat_raw,01_abf_audit,01_calibration_provenance,01_dat_calibrated,01_extracted_clarified,01_final_preflight,02_analysis_smoke,02_analysis,03_robustness_clarified,provenance}
++PYTHON="${PYTHON:-$BASE/.venv-r2/bin/python}"
++[[ -x "$PYTHON" ]] || { echo "STOP: explicit production Python is not executable: $PYTHON" >&2; exit 2; }
++mkdir "$RUN"
++export PYTHONPATH="$BASE/src${PYTHONPATH:+:$PYTHONPATH}"
++export PYTHONDONTWRITEBYTECODE=1
++export MPLBACKEND=Agg
++KBUFFER=("$PYTHON" -m kbuffer_full)
++mkdir "$RUN/provenance"
++printf '%q ' "$0" "${ORIGINAL_ARGS[@]}" > "$RUN/provenance/command.txt"
++printf '\n' >> "$RUN/provenance/command.txt"
++echo "Run log: $RUN/provenance/run.log"
++exec >> "$RUN/provenance/run.log" 2>&1
++STAGE="provenance"
++trap 'result=$?; trap - EXIT; "$PYTHON" -m kbuffer_full.run_lifecycle finish --run-root "$RUN" --exit-code "$result" --stage "$STAGE"; exit "$result"' EXIT
++"$PYTHON" -m kbuffer_full.run_lifecycle start --run-root "$RUN" --base "$BASE" --clarified "$SELF"
++STAGE="production_environment"
++"$PYTHON" -c 'import numpy, pandas, scipy, matplotlib, statsmodels, sklearn, docx; print("Production numerical imports: PASS")'
++
++mkdir -p "$RUN"/{00_scan_raw,00_preflight,01_pxp_extracted,01_dat_raw,01_abf_audit,01_calibration_provenance,01_dat_calibrated,01_extracted_clarified,01_final_preflight,03_robustness_clarified}
+ 
+ # 1. Fresh scan: required because 240430 and 240502 were added after the old run.
+-"$KBUFFER" scan --data-root "$DATA" --output "$RUN/00_scan_raw"
++STAGE="scan"
++"${KBUFFER[@]}" scan --data-root "$DATA" --output "$RUN/00_scan_raw"
+ 
+ # 2. Freeze Kabeer/acquirer decisions into the current live scan.
+-python "$SELF/scripts/apply_clarified_ledger.py" \
++STAGE="manifest"
++"$PYTHON" "$SELF/scripts/apply_clarified_ledger.py" \
+   --scanned-manifest "$RUN/00_scan_raw/cohort_manifest.csv" \
+   --clarified-ledger "$SELF/config/Cohort_Final.csv" \
+   --data-root "$DATA" \
+@@ -53,7 +75,8 @@ cp "$SELF/config/"*.csv "$RUN/00_preflight/"
+ cp "$SELF/config/K_BUFFERING_FINAL_CLARIFIED_DATA_LEDGER.xlsx" "$RUN/00_preflight/"
+ 
+ # 3. Existing PXP extraction: calibration history/stored K and raw PXP fallback.
+-"$KBUFFER" extract \
++STAGE="pxp_extraction"
++"${KBUFFER[@]}" extract \
+   --data-root "$DATA" \
+   --manifest "$RUN/00_preflight/cohort_manifest.csv" \
+   --timing "$BASE/config/timing_overrides.csv" \
+@@ -61,21 +84,25 @@ cp "$SELF/config/K_BUFFERING_FINAL_CLARIFIED_DATA_LEDGER.xlsx" "$RUN/00_prefligh
+   --output "$RUN/01_pxp_extracted"
+ 
+ # 4. DAT-first experimental physiology for four primary K protocols.
+-python "$SELF/scripts/extract_dat_primary_protocols.py" \
++STAGE="dat_extraction"
++"$PYTHON" "$SELF/scripts/extract_dat_primary_protocols.py" \
+   --data-root "$DATA" \
+   --manifest "$RUN/00_preflight/cohort_manifest.csv" \
+   --qc-rules "$SELF/config/QC_Rules.csv" \
+   --output "$RUN/01_dat_raw"
+-python "$SELF/scripts/audit_abf_sources.py" \
++STAGE="abf_audit"
++"$PYTHON" "$SELF/scripts/audit_abf_sources.py" \
+   --data-root "$DATA" --manifest "$RUN/00_preflight/cohort_manifest.csv" \
+   --output "$RUN/01_abf_audit"
+ 
+ # 5. Recover PXP calibration/zeroing provenance, then apply it to DAT raw waves.
+-python "$SELF/scripts/extract_calibration_provenance.py" \
++STAGE="calibration_provenance"
++"$PYTHON" "$SELF/scripts/extract_calibration_provenance.py" \
+   --data-root "$DATA" \
+   --manifest "$RUN/00_preflight/cohort_manifest.csv" \
+   --output "$RUN/01_calibration_provenance"
+-python "$SELF/scripts/calibrate_dat_from_history.py" \
++STAGE="dat_calibration"
++"$PYTHON" "$SELF/scripts/calibrate_dat_from_history.py" \
+   --manifest "$RUN/00_preflight/cohort_manifest.csv" \
+   --dat-traces "$RUN/01_dat_raw/dat_trace_features.csv" \
+   --equations "$RUN/01_calibration_provenance/calibration_equations.csv" \
+@@ -85,7 +112,8 @@ python "$SELF/scripts/calibrate_dat_from_history.py" \
+ 
+ # 6. Source reconciliation. Legacy domain names are retained for compatibility;
+ #    source/provenance columns identify DAT versus PXP contributions explicitly.
+-python "$SELF/scripts/reconcile_sources.py" \
++STAGE="reconciliation"
++"$PYTHON" "$SELF/scripts/reconcile_sources.py" \
+   --manifest "$RUN/00_preflight/cohort_manifest.csv" \
+   --pxp-extracted "$RUN/01_pxp_extracted" \
+   --dat-traces "$RUN/01_dat_raw/dat_trace_features.csv" \
+@@ -93,24 +121,29 @@ python "$SELF/scripts/reconcile_sources.py" \
+   --output "$RUN/01_extracted_clarified"
+ 
+ # 7. Fail closed. No final statistics are run unless all frozen and automated
+-#    gates pass, including 240515/250424 fallback and smoothing stability.
+-python "$SELF/scripts/final_preflight.py" \
++#    gates pass. Warning-only noise does not erase genuine measurement failures.
++STAGE="real_data_preflight"
++"$PYTHON" "$SELF/scripts/final_preflight.py" \
+   --manifest "$RUN/00_preflight/cohort_manifest.csv" \
+   --reconciled "$RUN/01_extracted_clarified" \
+   --output "$RUN/01_final_preflight"
+ 
+ # 8. Short smoke analysis, then final fixed-seed analysis.
+-"$KBUFFER" analyze --input "$RUN/01_extracted_clarified" --output "$RUN/02_analysis_smoke" --bootstrap 500 --seed "$SEED"
+-"$KBUFFER" analyze --input "$RUN/01_extracted_clarified" --output "$RUN/02_analysis" --bootstrap "$BOOT" --seed "$SEED"
++STAGE="smoke_statistics"
++"${KBUFFER[@]}" analyze --input "$RUN/01_extracted_clarified" --output "$RUN/02_analysis_smoke" --bootstrap 500 --seed "$SEED"
++STAGE="full_statistics"
++"${KBUFFER[@]}" analyze --input "$RUN/01_extracted_clarified" --output "$RUN/02_analysis" --bootstrap "$BOOT" --seed "$SEED"
+ 
+ # 9. Enhanced non-100-Hz robustness with protocol list, R² and LOO sensitivity.
+-python "$SELF/scripts/analyze_robustness_non100hz.py" \
++STAGE="robustness"
++"$PYTHON" "$SELF/scripts/analyze_robustness_non100hz.py" \
+   --protocol-features "$RUN/01_extracted_clarified/all_protocol_features.csv" \
+   --output "$RUN/03_robustness_clarified" --bootstrap "$BOOT" --seed "$SEED"
+ 
+-# 10. Freeze exact software/config provenance.
+-python --version > "$RUN/provenance/python_version.txt"
+-python -m pip freeze > "$RUN/provenance/environment_freeze.txt"
++# 10. Final input/output manifest; start/failure software provenance was recorded above.
++STAGE="final_provenance"
++"$PYTHON" --version > "$RUN/provenance/python_version.txt"
++"$PYTHON" -m pip freeze > "$RUN/provenance/environment_freeze.txt"
+ cp "$SELF/VERSION.json" "$RUN/provenance/"
+ find "$RUN/00_preflight" "$RUN/provenance" -type f -print0 | sort -z | xargs -0 shasum -a 256 > "$RUN/provenance/SHA256SUMS.txt"
+ 
+diff --git a/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/analyze_robustness_non100hz.py b/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/analyze_robustness_non100hz.py
+index 3cf5b66..d7df394 100755
+--- a/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/analyze_robustness_non100hz.py
++++ b/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/analyze_robustness_non100hz.py
+@@ -13,6 +13,7 @@ import sys
+ # Shared admission contract in the complementary base engine.
+ sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src"))
+ from kbuffer_full.ingress import admit_rows
++from kbuffer_full.challenge_slopes import fit_challenge_slopes
+ import numpy as np,pandas as pd
+ from scipy import stats
+ 
+@@ -28,14 +29,12 @@ def boot2(a,b,B,rng):
+     return np.asarray([rng.choice(b,len(b),replace=True).mean()-rng.choice(a,len(a),replace=True).mean() for _ in range(B)])
+ 
+ def fit(g):
+-    q=g[['ProtocolID','Peak_RelativeTo2p5Hz','EF_AccumulationOverClearance']].dropna().copy();q=q[(q.Peak_RelativeTo2p5Hz>0)&(q.EF_AccumulationOverClearance>0)].drop_duplicates('ProtocolID')
+-    if len(q)<3:return None
+-    x=np.log(q.Peak_RelativeTo2p5Hz.to_numpy(float));y=np.log(q.EF_AccumulationOverClearance.to_numpy(float));f=stats.linregress(x,y)
+-    loo=[]
+-    if len(q)>=4:
+-        for i in range(len(q)):
+-            z=q.drop(q.index[i]);ff=stats.linregress(np.log(z.Peak_RelativeTo2p5Hz),np.log(z.EF_AccumulationOverClearance));loo.append(ff.slope)
+-    return {'NProtocolPoints':len(q),'ProtocolsUsed':';'.join(q.ProtocolID.tolist()),'SignedSlope':f.slope,'RobustnessAbsSlope':abs(f.slope),'R2':f.rvalue**2,'SlopePDescriptive':f.pvalue,'LOOSignedSlopeMin':min(loo) if loo else np.nan,'LOOSignedSlopeMax':max(loo) if loo else np.nan,'LOOAbsSlopeMin':min(map(abs,loo)) if loo else np.nan,'LOOAbsSlopeMax':max(map(abs,loo)) if loo else np.nan,'LOOSignStable':bool(all(np.sign(s)==np.sign(f.slope) for s in loo)) if loo else np.nan}
++    results = fit_challenge_slopes(g)
++    result = results[results.Model.eq('Robustness')]
++    if len(result) != 1:
++        raise ValueError('Robustness fit requires exactly one animal-region-domain')
++    row = result.iloc[0]
++    return row.to_dict() if row.FitStatus == 'ESTIMATED' else None
+ 
+ def main():
+     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--protocol-features',type=Path,required=True);ap.add_argument('--output',type=Path,required=True);ap.add_argument('--bootstrap',type=int,default=20000);ap.add_argument('--seed',type=int,default=20260902);args=ap.parse_args();args.output.mkdir(parents=True,exist_ok=True);rng=np.random.default_rng(args.seed)
+diff --git a/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/audit_abf_sources.py b/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/audit_abf_sources.py
+index 9755f26..adb14f5 100755
+--- a/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/audit_abf_sources.py
++++ b/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/audit_abf_sources.py
+@@ -6,7 +6,7 @@ be verified from tags/LFP. This audit proves whether an ABF fallback exists and
+ records the tags/channels needed for a controlled fallback.
+ """
+ from __future__ import annotations
+-import argparse,json,re,struct
++import argparse,json,re
+ from pathlib import Path
+ import sys
+ 
+@@ -16,34 +16,24 @@ from kbuffer_full.ingress import validate_manifest
+ import pandas as pd
+ 
+ 
+-def section(h:bytes,off:int):
+-    block,size,count=struct.unpack_from('<IIq',h,off);return int(block),int(size),int(count)
+-
+ def read_meta(path:Path):
+-    with path.open('rb') as f:h=f.read(4096)
+-    if h[:4]!=b'ABF2':return {'ABFVersion':'not_ABF2','Channels':'','Tags':'','Duration_s':None}
+-    proto=section(h,76);adc=section(h,92);strings=section(h,220);data=section(h,236);tag=section(h,252);pb=proto[0]*512
+-    with path.open('rb') as f:f.seek(pb);pr=f.read(max(proto[1],512))
+-    seq=struct.unpack_from('<f',pr,2)[0];rate=1e6/seq;ch=adc[2]
+-    with path.open('rb') as f:f.seek(strings[0]*512);raw=f.read(strings[1])
+-    parts=[x.decode('ascii','ignore').strip() for x in raw.replace(b'\xb5',b'u').split(b'\0')]
+-    names=[]
+-    with path.open('rb') as f:
+-        for i in range(ch):
+-            f.seek(adc[0]*512+i*adc[1]);rec=f.read(adc[1]);ni=struct.unpack_from('<i',rec,74)[0]
+-            names.append(parts[ni] if 0<=ni<len(parts) and parts[ni] else f'ch{i}')
+-    tags=[]
+-    with path.open('rb') as f:
+-        for i in range(max(0,tag[2])):
+-            f.seek(tag[0]*512+i*tag[1]);rec=f.read(tag[1]);ticks=struct.unpack_from('<i',rec,0)[0];comment=rec[4:60].decode('ascii','ignore').strip('\x00 ').strip();tags.append((ticks/rate/max(ch,1),comment))
+-    duration=(data[2]/max(ch,1))/rate if rate>0 else None
+-    text='; '.join(f'{t:.3f}:{c}' for t,c in tags)
+-    return {'ABFVersion':'ABF2','SamplingPerChannel_Hz':rate,'ChannelCount':ch,'Channels':';'.join(names),'Tags':text,'TagCount':len(tags),'Duration_s':duration}
++    # pyABF resolves ABF1/2 string indices, native units and tag time bases.
++    # Metadata-only loading must not allocate/read the recorded waveform array.
++    import pyabf
++    abf=pyabf.ABF(path,loadData=False,cacheStimulusFiles=False)
++    tags=list(zip(abf.tagTimesSec,abf.tagComments))
++    return {'ABFVersion':abf.abfVersionString,'SamplingPerChannel_Hz':abf.dataRate,
++            'ChannelCount':abf.channelCount,'Channels':';'.join(abf.adcNames),
++            'ChannelUnits':';'.join(abf.adcUnits),
++            'Tags':'; '.join(f'{float(t):.3f}:{str(c).strip()}' for t,c in tags),
++            'TagCount':len(tags),'Duration_s':abf.dataLengthSec,
++            'MetadataReader':'pyabf','MetadataReaderVersion':pyabf.__version__,
++            'RoleEvidence':'TAG_KEYWORD_CLASSIFICATION_NOT_CALIBRATION_VALIDATION'}
+ 
+ def classify(meta):
+     t=str(meta.get('Tags','')).lower();
+     if re.search(r'\b(?:0|0\.3|0\.6|1\.25|2\.5|5|10)\s*mm\b|regular acsf|calib',t):return 'CALIBRATION'
+-    if re.search(r'\b(?:2\.5|5|10|100)\s*hz|train|slice\s*[12]|dhpc|vhpc',t):return 'CONTINUOUS_EXPERIMENT'
++    if re.search(r'\b(?:2\.5|5|10|100)\s*hz|train|slice\s*[12]|dhpc|vhpc|\b(?:dh|vh|cond|conditioning)\b|barium',t):return 'CONTINUOUS_EXPERIMENT'
+     return 'UNCLASSIFIED'
+ 
+ def main():
+diff --git a/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/calibrate_dat_from_history.py b/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/calibrate_dat_from_history.py
+index 2cadd70..85b7a80 100755
+--- a/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/calibrate_dat_from_history.py
++++ b/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/calibrate_dat_from_history.py
+@@ -1,10 +1,9 @@
+ #!/usr/bin/env python3
+-"""Apply recovered historical PXP calibration equations to DAT raw waveforms.
++"""Audit historical PXP equations against DAT calibration-transfer readiness.
+ 
+-The PXP supplies calibration provenance; the DAT supplies the experimental
+-waveform. Exact per-wave equations are preferred. Missing equations may be
+-inferred only under explicit ledger rules (230925 proxy, 240515 K1 switch,
+-250424 same-date VH sensor). Every inference is recorded.
++An equation alone cannot validate DAT gain, units and zero reference. Only an
++explicit, content-bound, per-recording physical calibration contract admits a
++concentration measurement. Missing contracts remain individually blocked.
+ """
+ from __future__ import annotations
+ 
+@@ -17,6 +16,11 @@ from pathlib import Path
+ # Shared admission contract in the complementary base engine.
+ sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src"))
+ from kbuffer_full.ingress import admit_rows, validate_manifest
++from kbuffer_full.ingress import strict_bool
++from kbuffer_full.pipeline import feature_row, make_config
++from kbuffer_full.calibration_contract import (
++    CalibrationContractError, apply_contract, select_contract, validate_contract,
++)
+ from typing import Any
+ 
+ import numpy as np
+@@ -39,25 +43,33 @@ def coeff_signature(r: pd.Series) -> tuple:
+ def unique_equation(df: pd.DataFrame) -> pd.Series | None:
+     if df.empty:
+         return None
+-    sigs = df.apply(coeff_signature, axis=1)
+-    unique = list(dict.fromkeys(sigs.tolist()))
++    # NaN coefficients are absent, not unequal equations. Preserve expression
++    # identity too: coefficients alone cannot distinguish DH from VH history.
++    unique = df[[c for c in ["CalibrationModel", "Expression", "C0", "C1", "C2", "A", "TauV", "C"] if c in df]].drop_duplicates()
+     if len(unique) != 1:
+         return None
+     return df.iloc[0]
+ 
+ 
+ def choose_equation(eq: pd.DataFrame, row: pd.Series, segments: pd.DataFrame) -> tuple[pd.Series | None, str]:
++    if len(segments) and "ProtocolID" not in segments:
++        raise ValueError("Calibration segments require ProtocolID; missing schema is not a wildcard")
++    if eq.empty:
++        return None, "NO_UNAMBIGUOUS_EQUATION"
+     date, region, pid, rep = str(row.DateCode), str(row.Region), str(row.ProtocolID), int(row.Repeat)
+     exact = eq[(eq.DateCode == date) & (eq.Region == region) & (eq.ProtocolID == pid) & (eq.Repeat == rep)]
++    if "AnimalID" in exact and "AnimalID" in row:
++        exact = exact[exact.AnimalID.eq(row.AnimalID)]
+     if len(exact):
+-        return exact.iloc[0], "EXACT_WAVE_EQUATION"
++        selected = unique_equation(exact)
++        return selected, "EXACT_WAVE_EQUATION" if selected is not None else "AMBIGUOUS_EXACT_HISTORY"
+     # Find the reviewed segment rule, when one exists. The protocol list is
+     # semicolon-delimited; '*' means every analytical protocol.
+     segment = None
+     if not segments.empty:
+         q = segments[(segments.DateCode.astype(str) == date) & (segments.Region.astype(str) == region)]
+         for _, sr in q.iterrows():
+-            prots = set(str(sr.get("Protocols", "*")).split(";"))
++            prots = set(str(sr.get("ProtocolID", "")).split(";"))
+             if "*" in prots or pid in prots:
+                 segment = sr; break
+     # Same date/region equation is allowed when the sensor is unchanged and the
+@@ -75,13 +87,14 @@ def choose_equation(eq: pd.DataFrame, row: pd.Series, segments: pd.DataFrame) ->
+         proxy = eq[(eq.DateCode == "230926") & (eq.Region == region) & (eq.ProtocolID == pid)]
+         if len(proxy):
+             same_rep = proxy[proxy.Repeat == rep]
+-            return (same_rep.iloc[0] if len(same_rep) else proxy.iloc[0]), "CONFIRMED_PROXY_230926"
++            selected = unique_equation(same_rep if len(same_rep) else proxy)
++            return selected, "CONFIRMED_PROXY_230926" if selected is not None else "AMBIGUOUS_PROXY_HISTORY"
+     # General same-date/region fallback is used only if all recovered equations
+     # agree exactly, making the inference unambiguous.
+     if len(same_region):
+-        unique = {coeff_signature(r) for _, r in same_region.iterrows()}
+-        if len(unique) == 1:
+-            return same_region.iloc[0], "UNIQUE_SAME_DATE_REGION_EQUATION"
++        selected = unique_equation(same_region)
++        if selected is not None:
++            return selected, "UNIQUE_SAME_DATE_REGION_EQUATION"
+     return None, "NO_UNAMBIGUOUS_EQUATION"
+ 
+ 
+@@ -114,6 +127,39 @@ def feature_aliases(features: dict[str, Any], arrays: dict[str, Any]) -> dict[st
+     return out
+ 
+ 
++def calibrate_recording(row: dict[str, Any], contract: dict[str, Any]) -> dict[str, Any]:
++    """Apply independently validated evidence to one exact acquisition signal."""
++    channel = strict_bool(row.get("SourceChannelValidated"), field="SourceChannelValidated", optional=True)
++    if pd.isna(channel) or not channel:
++        raise CalibrationContractError("Source channel has not independently passed admission")
++    validate_contract(contract, row)
++    with np.load(row["WaveCacheNPZ"], allow_pickle=False) as wave:
++        t, raw = np.asarray(wave["time"], float), np.asarray(wave["raw"], float)
++        onset, offset = float(wave["stim_onset"]), float(wave["stim_offset"])
++    cfg = make_config(Path(row["DATFile"]).parent, Path(row["WaveCacheNPZ"]).parent,
++                      onset, row["ProtocolID"])
++    if not np.isclose(offset, cfg.stim_offset_s):
++        raise CalibrationContractError("Stimulus window conflicts with protocol")
++    mask = (t >= cfg.baseline_start_s) & (t <= cfg.baseline_end_s)
++    if not mask.any():
++        raise CalibrationContractError("Missing pre-stimulus baseline window")
++    converted = apply_contract(raw, contract, raw_baseline=float(np.median(raw[mask])))
++    features = feature_row(t, converted["concentration"], cfg)
++    usable = bool(features.get("PrimaryUsableAutomated", False))
++    return {**row, **features, "Domain": "HistoricalCalibratedK_DAT", "Units": "mM",
++            "SourceType": "DAT_PLUS_HISTORICAL_CALIBRATION", "CalibrationValid": True,
++            "CalibrationValidationStatus": "VALIDATED", "CalibrationContractID": contract["ContractID"],
++            "CalibrationProvenance": "SENSOR_SESSION_CONTENT_BOUND_CONTRACT",
++            "CalibrationSourceFile": contract["CalibrationSourceFile"],
++            "CalibrationExpression": contract["Expression"],
++            "CalibrationValidationError": contract["CalibrationValidationError"],
++            "CalibrationUncertaintyDescription": contract["CalibrationUncertaintyDescription"],
++            "CalibrationInputGain": contract["InputGain"], "CalibrationInputOffset": contract["InputOffset"],
++            "CalibrationBaseline_mM": converted["baseline_concentration"],
++            "StrictEvokedSelected": usable, "ExtensionUsable": usable,
++            "PrimaryKUsable": usable and row["ProtocolID"] != "100Hz_1s"}
++
++
+ def main() -> int:
+     ap = argparse.ArgumentParser(description=__doc__)
+     ap.add_argument("--manifest", type=Path, required=True)
+@@ -121,6 +167,8 @@ def main() -> int:
+     ap.add_argument("--equations", type=Path, required=True)
+     ap.add_argument("--zeroing", type=Path, required=False)
+     ap.add_argument("--calibration-segments", type=Path, required=True)
++    ap.add_argument("--calibration-contracts", type=Path,
++                    help="JSON list of independently validated per-recording physical contracts")
+     ap.add_argument("--output", type=Path, required=True)
+     args = ap.parse_args(); args.output.mkdir(parents=True, exist_ok=True)
+     manifest = validate_manifest(pd.read_csv(args.manifest, dtype={"DateCode": str}))
+@@ -130,65 +178,47 @@ def main() -> int:
+         eq["Repeat"] = pd.to_numeric(eq.Repeat, errors="coerce").astype("Int64")
+     zero = pd.read_csv(args.zeroing, dtype={"DateCode": str}) if args.zeroing and args.zeroing.exists() and args.zeroing.stat().st_size else pd.DataFrame()
+     segments = pd.read_csv(args.calibration_segments, dtype={"DateCode": str}) if args.calibration_segments.exists() else pd.DataFrame()
++    contracts = json.loads(args.calibration_contracts.read_text()) if args.calibration_contracts else []
++    if not isinstance(contracts, list):
++        raise ValueError('Calibration contracts must be an explicit JSON list')
+     rows, audit = [], []
+     for _, r in dat.iterrows():
+         if str(r.get("ExtractionStatus")) != "SUCCESS" or not bool(r.get("StrictEvokedSelected", False)):
++            audit.append({"AnimalID": r.AnimalID, "Region": r.Region, "ProtocolID": r.ProtocolID,
++                          "Repeat": r.Repeat, "Status": "SOURCE_NOT_ADMITTED",
++                          "Reason": str(r.get("DATChannelAdmissionReason", r.get("ExtractionError", "Failed source/measurement admission")))})
++            continue
++        try:
++            contract = select_contract(contracts, r)
++            if contract is not None:
++                rows.append(calibrate_recording(r.to_dict(), contract))
++                audit.append({'AnimalID': r.AnimalID, 'Region': r.Region, 'ProtocolID': r.ProtocolID,
++                              'Repeat': r.Repeat, 'Status': 'CALIBRATION_APPLIED',
++                              'Reason': contract['ContractID'], 'CalibrationSelectionReason': 'EXPLICIT_PHYSICAL_CONTRACT'})
++                continue
++        except (CalibrationContractError, OSError, KeyError, ValueError) as exc:
++            audit.append({'AnimalID': r.AnimalID, 'Region': r.Region, 'ProtocolID': r.ProtocolID,
++                          'Repeat': r.Repeat, 'Status': 'CALIBRATION_CONTRACT_REJECTED', 'Reason': str(exc)})
+             continue
+         equation, reason = choose_equation(eq, r, segments)
+         if equation is None:
+             audit.append({"AnimalID": r.AnimalID, "Region": r.Region, "ProtocolID": r.ProtocolID,
+                           "Repeat": r.Repeat, "Status": "NO_CALIBRATION", "Reason": reason})
+             continue
+-        npz = Path(str(r.WaveCacheNPZ))
+-        if not npz.is_file():
+-            audit.append({"AnimalID": r.AnimalID, "Region": r.Region, "ProtocolID": r.ProtocolID,
+-                          "Repeat": r.Repeat, "Status": "MISSING_WAVE_CACHE", "Reason": str(npz)})
+-            continue
+-        z = np.load(npz); t, raw = np.asarray(z["time"], float), np.asarray(z["raw"], float)
+-        onset, offset = float(z["stim_onset"]), float(z["stim_offset"])
+-        cfg = eng.PipelineConfig(npz.parent, args.output / "_internal", write_excel=False, save_trace_pdf=False)
+-        cfg.stim_onset_s, cfg.stim_offset_s = onset, offset
+-        cfg.baseline_start_s, cfg.baseline_end_s = max(0.0, onset - 20.0), max(1.0, onset - 1.0)
+-        # Reuse the exact robust zeroing/detrending trajectory from the raw DAT
+-        # analysis, then apply the historical nonlinear calibration to ΔV(t).
+-        raw_feat, raw_arrays = eng.analyze_k_trace(t, raw, cfg, cutoff_hz=cfg.butter_lowpass_hz)
+-        dv = np.asarray(raw_arrays["raw_baseline_corrected"], float)
+-        k_abs = transform(dv, equation)
+-        k_feat, k_arrays = eng.analyze_k_trace(t, k_abs, cfg, cutoff_hz=cfg.butter_lowpass_hz)
+-        kalias = feature_aliases(k_feat, k_arrays)
+-        alt_fields = {}
+-        if str(r.DateCode) in {"230925", "250505", "250506"}:
+-            alt_raw = binomial100(raw)
+-            _, alt_raw_arrays = eng.analyze_k_trace(t, alt_raw, cfg, cutoff_hz=cfg.butter_lowpass_hz)
+-            alt_k = transform(np.asarray(alt_raw_arrays["raw_baseline_corrected"], float), equation)
+-            af, aa = eng.analyze_k_trace(t, alt_k, cfg, cutoff_hz=cfg.butter_lowpass_hz)
+-            aa_alias = {**af, **feature_aliases(af, aa)}
+-            alt_fields = {"Binomial100_" + key: val for key, val in aa_alias.items()
+-                          if key in {"PeakAmplitude", "EF_AccumulationOverClearance", "RiseTime_25_75_s", "DecayTime_75_25_s"}}
+-            alt_fields.update(smoothing_comparison({**k_feat, **kalias}, aa_alias))
+-        common = r.to_dict()
+-        common.update({
+-            "Version": VERSION, "Domain": "HistoricalCalibratedK_DAT", "Units": "mM",
+-            "CalibrationModel": equation.CalibrationModel,
+-            "CalibrationExpression": equation.Expression,
+-            "CalibrationProvenance": str(equation.Provenance) + ";" + reason,
+-            "CalibrationSelectionReason": reason,
+-            "CalibrationSourcePXP": equation.PXPFile,
+-            "BaselineTotalK_mM": float(transform(np.array([0.0]), equation)[0]),
+-            "ExtractionStatus": "SUCCESS", "ExtractionError": "",
+-            "ExtensionUsable": bool(k_feat.get("PrimaryUsableAutomated", False)),
+-            "StrictEvokedSelected": bool(k_feat.get("PrimaryUsableAutomated", False)),
+-            **k_feat, **kalias, **alt_fields,
+-        })
+-        rows.append(common)
++        # Missing evidence blocks this recording, not another sensor/session.
+         audit.append({"AnimalID": r.AnimalID, "Region": r.Region, "ProtocolID": r.ProtocolID,
+-                      "Repeat": r.Repeat, "Status": "SUCCESS", "Reason": reason,
+-                      "CalibrationModel": equation.CalibrationModel})
+-    out = pd.DataFrame(rows); aud = pd.DataFrame(audit)
++                      "Repeat": r.Repeat, "Status": "CALIBRATION_TRANSFER_NOT_VALIDATED",
++                      "Reason": "DAT gain/units/zero-reference transfer to historical PXP equation is not validated",
++                      "CalibrationSelectionReason": reason})
++    out = pd.DataFrame(rows) if rows else pd.DataFrame(columns=list(dict.fromkeys([*dat.columns, "Domain", "Units", "CalibrationValid", "CalibrationValidationStatus"])))
++    aud = pd.DataFrame(audit, columns=["AnimalID", "Region", "ProtocolID", "Repeat", "Status", "Reason", "CalibrationSelectionReason"])
+     out.to_csv(args.output / "calibrated_dat_trace_features.csv", index=False)
+     aud.to_csv(args.output / "calibration_application_audit.csv", index=False)
+     summary = {"Version": VERSION, "InputDATUsable": int(dat.get("StrictEvokedSelected", False).fillna(False).sum()),
+-               "CalibratedTraceRows": len(out), "MissingCalibrationRows": int((aud.Status == "NO_CALIBRATION").sum()) if len(aud) else 0}
++               "CalibratedTraceRows": len(out), "MissingCalibrationRows": int((aud.Status == "NO_CALIBRATION").sum()) if len(aud) else 0,
++               "TransferBlockedRows": int((aud.Status == "CALIBRATION_TRANSFER_NOT_VALIDATED").sum()) if len(aud) else 0,
++               "ContractRejectedRows": int((aud.Status == "CALIBRATION_CONTRACT_REJECTED").sum()) if len(aud) else 0,
++               "SourceNotAdmittedRows": int((aud.Status == "SOURCE_NOT_ADMITTED").sum())}
+     (args.output / "CALIBRATION_APPLICATION_SUMMARY.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+     print(json.dumps(summary, indent=2)); return 0
+ 
+diff --git a/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/extract_calibration_provenance.py b/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/extract_calibration_provenance.py
+index 7bbedfd..d168b24 100755
+--- a/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/extract_calibration_provenance.py
++++ b/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/extract_calibration_provenance.py
+@@ -17,6 +17,7 @@ import sys
+ # Shared admission contract in the complementary base engine.
+ sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src"))
+ from kbuffer_full.ingress import validate_manifest
++from kbuffer_full.pipeline import _authoritative_pxp
+ from typing import Any
+ 
+ import pandas as pd
+@@ -37,22 +38,29 @@ def pid(token: str) -> str:
+ 
+ def parse_expression(expr: str) -> dict[str, Any] | None:
+     clean = expr.strip().replace("−", "-")
++    # Accept only the algebra actually implemented by transform(). Never
++    # discard an inner gain/offset or combine different source wave names.
++    wave = r"(?:root:)?[A-Za-z_][A-Za-z_0-9]*"
++    # Igor permits quotes and redundant parentheses around a wave reference.
++    # Normalize only those tokens, never parentheses containing arithmetic.
++    clean = re.sub(rf"['\"]({wave})['\"]", r"\1", clean)
++    clean = re.sub(rf"\(\s*({wave})\s*\)", r"\1", clean)
+     # Second-order polynomial: c0 + c1*x + c2*x^2.
+-    pm = re.match(rf"^\s*({NUM})\s*\+\s*({NUM})\s*\*.+?\+\s*({NUM})\s*\*.+?\^\s*2\s*$", clean)
++    pm = re.fullmatch(rf"\s*({NUM})\s*\+\s*({NUM})\s*\*\s*({wave})\s*\+\s*({NUM})\s*\*\s*\3\s*\^\s*2\s*", clean)
+     if pm:
+         return {"CalibrationModel": "Polynomial2", "C0": float(pm.group(1)),
+-                "C1": float(pm.group(2)), "C2": float(pm.group(3)),
+-                "A": None, "TauV": None, "C": None}
++                "C1": float(pm.group(2)), "C2": float(pm.group(4)),
++                "A": None, "TauV": None, "C": None, "InputWave": pm.group(3)}
+     # Standard exponential: A*exp(raw/tau)+C. Clampfit may preserve a negative C.
+     em = re.match(rf"^\s*({NUM})\s*\*\s*exp\((.+)\)\s*({NUM})?\s*$", clean, re.I)
+     if em:
+         A = float(em.group(1)); inner = em.group(2); tail = em.group(3)
+-        tm = re.search(rf"/\s*({NUM})\s*$", inner)
++        tm = re.fullmatch(rf"\s*({wave})\s*/\s*({NUM})\s*", inner)
+         if not tm:
+             return None
+         return {"CalibrationModel": "ExponentialStandard", "A": A,
+-                "TauV": float(tm.group(1)), "C": float(tail) if tail else 0.0,
+-                "C0": None, "C1": None, "C2": None}
++                "TauV": float(tm.group(2)), "C": float(tail) if tail else 0.0,
++                "C0": None, "C1": None, "C2": None, "InputWave": tm.group(1)}
+     return None
+ 
+ 
+@@ -76,14 +84,9 @@ def main() -> int:
+     args = ap.parse_args(); args.output.mkdir(parents=True, exist_ok=True)
+     manifest = validate_manifest(pd.read_csv(args.manifest, dtype={"DateCode": str}))
+     manifest = manifest[manifest.Include.fillna(False)].copy()
+-    eq_rows, zero_rows, statuses = [], [], []
++    eq_rows, zero_rows, statuses, rejected = [], [], [], []
+     for _, r in manifest.iterrows():
+-        folder = args.data_root / str(r.RelativeFolder)
+-        name = str(r.get("FinalPXP", "") or "").strip() or str(r.get("PXPOverride", "") or "").strip() or str(r.get("SelectedPXP", "") or "").strip()
+-        pxp = folder / name
+-        if not pxp.is_file():
+-            statuses.append({"AnimalID": r.AnimalID, "Status": "NO_SELECTED_PXP", "PXP": str(pxp)})
+-            continue
++        pxp, selection_reason, _ = _authoritative_pxp(args.data_root, r.to_dict())
+         n_eq = n_zero = 0
+         seen_eq = set(); seen_zero = set()
+         for line in stream_strings(pxp):
+@@ -93,6 +96,9 @@ def main() -> int:
+                 region, token, rep, expr = km.groups()
+                 parsed = parse_expression(expr)
+                 key = (region.upper(), pid(token), int(rep), expr)
++                if parsed is None:
++                    rejected.append({"AnimalID": r.AnimalID, "PXPFile": str(pxp),
++                                     "HistoryLine": s, "Reason": "UNSUPPORTED_ALGEBRA_NOT_APPROXIMATED"})
+                 if parsed and key not in seen_eq:
+                     eq_rows.append({
+                         "Version": VERSION, "Condition": r.Condition, "ZT": int(r.ZT),
+@@ -112,12 +118,13 @@ def main() -> int:
+                                       "ProtocolID": pid(token), "Repeat": int(rep),
+                                       "PXPZeroOffset_V": float(offset), "HistoryLine": s, "PXPFile": str(pxp)})
+                     seen_zero.add(key); n_zero += 1
+-        statuses.append({"AnimalID": r.AnimalID, "Status": "SUCCESS", "PXP": str(pxp),
++        statuses.append({"AnimalID": r.AnimalID, "Status": "SUCCESS", "PXP": str(pxp), "PXPSelectionReason": selection_reason,
+                          "EquationsRecovered": n_eq, "ZeroOperationsRecovered": n_zero})
+     eq = pd.DataFrame(eq_rows); zero = pd.DataFrame(zero_rows); status = pd.DataFrame(statuses)
+     eq.to_csv(args.output / "calibration_equations.csv", index=False)
+     zero.to_csv(args.output / "pxp_zeroing_operations.csv", index=False)
+     status.to_csv(args.output / "calibration_provenance_status.csv", index=False)
++    pd.DataFrame(rejected, columns=["AnimalID", "PXPFile", "HistoryLine", "Reason"]).to_csv(args.output / "unsupported_calibration_history.csv", index=False)
+     summary = {"Version": VERSION, "Animals": len(manifest), "EquationRows": len(eq),
+                "ZeroOperationRows": len(zero), "AnimalsWithEquations": int(eq.AnimalID.nunique()) if len(eq) else 0}
+     (args.output / "CALIBRATION_PROVENANCE_SUMMARY.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+diff --git a/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/extract_dat_primary_protocols.py b/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/extract_dat_primary_protocols.py
+index ac85280..8bf016c 100755
+--- a/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/extract_dat_primary_protocols.py
++++ b/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/extract_dat_primary_protocols.py
+@@ -27,6 +27,8 @@ from scipy import signal, stats
+ HERE = Path(__file__).resolve().parents[1]
+ sys.path.insert(0, str(HERE / "engine"))
+ import k_buffering_local_pipeline as eng
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++from audit_dat_channel_admission_r2 import audit_channel
+ 
+ VERSION = "2026-09-02-dat-primary-protocols-v2"
+ PRIMARY_PROTOCOLS = {
+@@ -366,7 +368,19 @@ def main() -> int:
+                         if not series.sweeps:
+                             raise ValueError("series contains no sweeps")
+                         sweep = series.sweeps[0]
+-                        kidx, lfpidx, channels = eng.select_channels(sweep)
++                        channel_evidence = audit_channel(sweep)
++                        if not channel_evidence["SourceChannelValidated"]:
++                            rows.append({"Version": VERSION, "Condition": condition, "ZT": zt, "DateCode": date,
++                                         "AnimalID": animal, "Region": region, "ProtocolID": pid, "Repeat": rep,
++                                         "Domain": "RawVoltage_DAT", "Units": "V", "DATFile": str(dat),
++                                         "SeriesCount": count, "GroupIndex": gi, "SeriesIndex": si, "SeriesLabel": label,
++                                         "ExtractionStatus": "SOURCE_CHANNEL_UNVERIFIED",
++                                         "ExtractionError": channel_evidence["DATChannelAdmissionReason"],
++                                         "StrictEvokedSelected": False, "ExtensionUsable": False,
++                                         "PrimaryKUsable": False, **channel_evidence})
++                            continue
++                        kidx = channel_evidence["SelectedKChannel"]
++                        lfpidx = channel_evidence["SelectedLFPChannel"]
+                         kw = sweep.traces[kidx]
+                         t, raw = kw.times(), kw.values()
+                         feat, arrays = eng.analyze_k_trace(t, raw, cfg, cutoff_hz=cfg.butter_lowpass_hz)
+@@ -408,7 +422,7 @@ def main() -> int:
+                         "ExtractionError": "", "ManualQCAction": "", "ManualQCReason": "",
+                         "StrictEvokedSelected": usable, "ExtensionUsable": usable,
+                         "PrimaryKUsable": primary_k, "Use100HzInPrimaryK": False,
+-                        **feat, **row_alias, **lfp, **alt_fields,
++                        **feat, **row_alias, **lfp, **alt_fields, **channel_evidence,
+                     }
+                     rows.append(row); animal_success += 1
+                 except Exception as exc:
+diff --git a/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/final_preflight.py b/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/final_preflight.py
+index 8664cfa..1a25fd2 100755
+--- a/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/final_preflight.py
++++ b/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/final_preflight.py
+@@ -7,14 +7,26 @@ import sys
+ 
+ # Shared admission contract in the complementary base engine.
+ sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src"))
+-from kbuffer_full.ingress import admit_rows, validate_manifest
++from kbuffer_full.ingress import admit_rows, authority, validate_manifest
++import numpy as np
+ import pandas as pd
++from reconcile_sources import aggregate, calibration_eligible, coverage, measurement_eligible, source_channel_eligible
+ 
+ EXPECTED={('Control',3):7,('Control',8):8,('Control',15):6,('Epileptic',3):6,('Epileptic',8):8,('Epileptic',15):10}
+ PRIMARY={'2.5Hz_40s','5Hz_20s','10Hz_10s','10Hz_30s'}
+ 
+ def check(cond:bool,code:str,detail:str,rows:list[dict]):
+-    rows.append({'Passed':bool(cond),'Code':code,'Detail':detail})
++    rows.append({'Passed':bool(cond),'Code':code,'Detail':detail,'Status':'PASS' if cond else 'FAIL'})
++
++
++def same_contract(supplied:pd.DataFrame, actual:pd.DataFrame, columns:list[str])->bool:
++    """CSV-safe exact key/count/flag comparison, independent of row ordering."""
++    if not set(columns).issubset(supplied) or not set(columns).issubset(actual):
++        return False
++    left=supplied[columns].fillna('').astype(str).sort_values(columns).reset_index(drop=True)
++    right=actual[columns].fillna('').astype(str).sort_values(columns).reset_index(drop=True)
++    return left.equals(right)
++
+ 
+ def main()->int:
+     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--manifest',type=Path,required=True);ap.add_argument('--reconciled',type=Path,required=True);ap.add_argument('--output',type=Path,required=True);args=ap.parse_args();args.output.mkdir(parents=True,exist_ok=True)
+@@ -26,40 +38,68 @@ def main()->int:
+     rows=[]
+     counts=m[m.Include].groupby(['Condition','ZT']).size().to_dict();check(counts==EXPECTED,'COHORT_COUNTS',f'expected={EXPECTED}; actual={counts}',rows)
+     check(int(((m.Condition=='Control')&(m.ZT==3)&(m.DateCode=='250401')&m.Include).sum())==0,'EXCLUDE_250401','Control ZT3 250401 excluded because absent from final Kabeer ledger',rows)
++    check(int(((m.Condition=='Epileptic')&(m.ZT==8)&(m.DateCode=='240515')&m.Include).sum())==0,'EXCLUDE_240515','Epileptic ZT8 240515 fully excluded',rows)
+     for d in ['240430','240502']:
+         check(int(((m.Condition=='Control')&(m.ZT==3)&(m.DateCode==d)&m.Include).sum())==1,f'INCLUDE_{d}',f'Control ZT3 {d} included',rows)
+-    unresolved=m[m.Include&m.PXPSelectionStatus.astype(str).str.contains('AMBIGUOUS',na=False)&m.PXPOverride.fillna('').astype(str).str.strip().eq('')]
+-    check(unresolved.empty,'PXP_AMBIGUITIES',f'unresolved rows={len(unresolved)}',rows)
++    approved=m.AnimalID.map(authority().set_index('AnimalID').AuthoritativePXPFilename)
++    names={name:m.get(name,pd.Series('',index=m.index)).fillna('').astype(str).str.strip() for name in ['FinalPXP','PXPOverride','SelectedPXP']}
++    selected=names['FinalPXP'].mask(names['FinalPXP'].eq(''),names['PXPOverride'])
++    selected=selected.mask(selected.eq(''),names['SelectedPXP'])
++    source_ok=selected.eq(approved)
++    for name in ['FinalPXP','PXPOverride']:
++        source_ok &= names[name].eq('') | names[name].eq(approved)
++    unresolved=m[m.Include & ~source_ok]
++    check(unresolved.empty,'PXP_AMBIGUITIES',f'authoritative source conflicts/unresolved rows={len(unresolved)}; stale scanner ambiguity alone is not authoritative',rows)
+     check(not pr.ProtocolID.eq('100Hz_1s').any(),'PRIMARY_100HZ_EXCLUDED','100 Hz absent from primary K input',rows)
+     check(set(pr.ProtocolID.dropna().unique()).issubset(PRIMARY),'PRIMARY_PROTOCOL_SET',f'found={sorted(pr.ProtocolID.dropna().unique())}',rows)
+     check(bool((pr.TechnicalRepeatCount>=1).all()),'ONE_TRIAL_ALLOWED','every animal-protocol aggregate has at least one usable trial',rows)
+-    # Known missing regions are not failures; all expected regions need primary 10Hz30 and >=3 protocols in both domains.
+-    bad_primary=cov[~cov.Primary10Hz30Available.fillna(False)]
+-    bad_rob=cov[~cov.RobustnessEligible.fillna(False)]
++    unit_ok=tr.Units.eq(tr.Domain.map({'VoltagePXP':'V','ExactHistoricalK':'mM'}))
++    protocol_units=pr.Units.eq(pr.Domain.map({'VoltagePXP':'V','ExactHistoricalK':'mM'}))
++    check(bool(unit_ok.all() and protocol_units.all()),'DOMAIN_UNITS','Raw voltage and validated concentration domains remain separate',rows)
++    usable=tr.ExtensionUsable & tr.StrictEvokedSelected
++    invalid_channel=tr[usable & ~source_channel_eligible(tr)]
++    check(invalid_channel.empty and bool(source_channel_eligible(pr).all()),'SOURCE_CHANNEL_VALIDITY',f'claimed usable DAT rows without explicit channel validation={len(invalid_channel)}',rows)
++    invalid_cal=tr[usable & ~calibration_eligible(tr)]
++    invalid_measurement=tr[usable & ~measurement_eligible(tr)]
++    check(invalid_cal.empty and bool(calibration_eligible(pr).all()),'CALIBRATION_VALIDITY',f'claimed usable concentration rows without validated source calibration={len(invalid_cal)}',rows)
++    check(invalid_measurement.empty,'PRIMARY_MEASUREMENT_VALIDITY',f'claimed usable rows lacking finite positive primary landmarks={len(invalid_measurement)}',rows)
++    accepted=tr.loc[measurement_eligible(tr)].copy()
++    recomputed_protocol=aggregate(accepted)
++    protocol_columns=['Condition','ZT','DateCode','AnimalID','Region','Domain','ProtocolID','TechnicalRepeatCount']
++    check(same_contract(pr,recomputed_protocol,protocol_columns),'PROTOCOL_TRACE_CONSISTENCY','Protocol identities/counts independently reconstructed from accepted traces',rows)
++    # Validate supplied protocol regions, then use trace-derived coverage for all gates.
++    coverage(pr,m)
++    actual=coverage(recomputed_protocol,m)
++    coverage_columns=['Condition','ZT','DateCode','AnimalID','Region','Domain','ProtocolsAvailable','NPrimaryProtocols','MissingPrimaryProtocols','Primary10Hz30Available','RobustnessEligible','RobustnessMinimum']
++    check(same_contract(cov,actual,coverage_columns),'COVERAGE_RECOMPUTED',f'expected exact animal-region-domain cells={len(actual)}; supplied={len(cov)}',rows)
++    actual.to_csv(args.output/'RECOMPUTED_COVERAGE.csv',index=False)
++    bad_primary=actual[~actual.Primary10Hz30Available]
++    bad_rob=actual[~actual.RobustnessEligible]
+     check(bad_primary.empty,'PRIMARY_10HZ30_COVERAGE',f'missing expected animal-regions={len(bad_primary)}',rows)
+     check(bad_rob.empty,'ROBUSTNESS_MIN_3_PROTOCOLS',f'ineligible expected animal-regions={len(bad_rob)}',rows)
+-    # Required special fallback results.
+-    q2=tr[(tr.Condition=='Epileptic')&(tr.ZT==15)&(tr.DateCode=='250424')&(tr.Region=='VH')&(tr.Domain=='ExactHistoricalK')]
+-    for pid in ['5Hz_20s','2.5Hz_40s']:
+-        x=q2[q2.ProtocolID==pid];check(len(x)>=1,f'250424_CALIBRATED_{pid}',f'rows={len(x)}',rows)
+-    # Noise gate: DAT-selected noisy traces must have a passing smoothing sensitivity.
+-    noisy=tr[tr.DateCode.isin(['230925','250505','250506'])&tr.SourceType.astype(str).eq('DAT_RAW')&tr.ExtensionUsable.fillna(False)]
+-    missing_col='SmoothingStabilityPassed' not in noisy.columns
+-    if missing_col:
+-        failed = noisy.copy()
+-    else:
+-        stability = noisy["SmoothingStabilityPassed"].fillna(False)
+-        failed = noisy.loc[~stability].copy()
+-    check(True,'SMOOTHING_STABILITY',f'NON_BLOCKING_WARNING: usable noisy DAT rows failing/missing stability={len(failed)}',rows)
+-    # Metadata sensitivity is mandatory, not a reason to exclude.
++    # No 2.5-Hz imputation/mandatory recovery. Relative-load slope status is separate.
++    q2=actual[(actual.AnimalID=='Epileptic_ZT15_250424')&(actual.Region=='VH')&(actual.Domain=='ExactHistoricalK')]
++    check(len(q2)==1 and bool(q2.RobustnessEligible.all()),'250424_CALIBRATED_MIN3',f'validated primary protocol count={q2.NPrimaryProtocols.tolist()}; slope={q2.SlopeStatus.tolist()}',rows)
++    slopes=actual[~actual.SlopeEstimable]
++    rows.append({'Passed':True,'Code':'ROBUSTNESS_SLOPE_ESTIMABILITY','Status':'WARNING' if len(slopes) else 'PASS','Detail':f'coverage is distinct from relative-load slope; non-estimable animal-region-domains={len(slopes)}; no alternate estimator or imputation'})
++    # Noise annotations alone never exclude an animal; incomplete measurement
++    # evidence cannot be converted into a passing sensitivity result.
++    noisy=tr[tr.DateCode.isin(['230925','250505','250506']) & usable]
++    stability=noisy.get('SmoothingStabilityPassed',pd.Series(pd.NA,index=noisy.index,dtype='boolean'))
++    evidence=stability.notna() & measurement_eligible(noisy)
++    for name in ['SmoothingPeakRelativeDifference','SmoothingAbsDeltaLogEF','SmoothingRiseRelativeDifference','SmoothingDecayRelativeDifference']:
++        evidence &= np.isfinite(pd.to_numeric(noisy.get(name,pd.Series(np.nan,index=noisy.index)),errors='coerce'))
++    missing=noisy.loc[~evidence]
++    unstable=noisy.loc[evidence & stability.eq(False).fillna(False)]
++    check(missing.empty,'SMOOTHING_EVIDENCE',f'selected noisy rows with absent/nonfinite sensitivity or required primary landmarks={len(missing)}',rows)
++    rows.append({'Passed':missing.empty,'Code':'SMOOTHING_STABILITY','Status':'FAIL' if len(missing) else 'WARNING' if len(unstable) else 'PASS','Detail':f'instability is nonblocking with valid measurement evidence; unstable={len(unstable)}; missing/invalid={len(missing)}'})
+     l=m[(m.Condition=='Epileptic')&(m.ZT==8)&(m.DateCode=='250506')]
+-    check(len(l)==1 and 'oriens' in str(l.iloc[0].RecordingLayer).lower(),'250506_LAYER_METADATA','VH stratum-oriens metadata retained',rows)
+-    check(len(m[(m.Condition=='Epileptic')&(m.ZT==8)&(m.DateCode=='250415')&m.Include])==1,'250415_INCLUDED','present in Kabeer Excel; no-notebook LOO sensitivity required',rows)
++    check(len(l)==1 and 'oriens' in str(l.iloc[0].RecordingLayer).lower(),'250506_LAYER_METADATA','VH stratum-oriens metadata retained; this is not execution of sensitivity analysis',rows)
++    check(len(m[(m.Condition=='Epileptic')&(m.ZT==8)&(m.DateCode=='250415')&m.Include])==1,'250415_INCLUDED','no-notebook animal included; this is not execution of leave-one-animal-out sensitivity',rows)
+ 
+     table=pd.DataFrame(rows);table.to_csv(args.output/'FINAL_PREFLIGHT_CHECKS.csv',index=False)
+     bad=table[~table.Passed]
+-    # Export exact rows needing review.
+-    pd.concat([bad_primary.assign(Gate='PRIMARY_10HZ30'),bad_rob.assign(Gate='ROBUSTNESS_MIN3')],ignore_index=True,sort=False).to_csv(args.output/'AUTOMATED_GATE_FAILURES.csv',index=False)
+-    status={'Status':'GO' if bad.empty else 'NO_GO','Checks':len(table),'Passed':int(table.Passed.sum()),'Failed':int((~table.Passed).sum()),'HumanClarificationsRemaining':0,'AutomatedFailures':bad.Code.tolist()}
++    pd.concat([bad_primary.assign(Gate='PRIMARY_10HZ30'),bad_rob.assign(Gate='ROBUSTNESS_MIN3'),invalid_measurement.assign(Gate='PRIMARY_MEASUREMENT'),missing.assign(Gate='SMOOTHING_EVIDENCE')],ignore_index=True,sort=False).to_csv(args.output/'AUTOMATED_GATE_FAILURES.csv',index=False)
++    status={'Status':'GO' if bad.empty else 'NO_GO','Checks':len(table),'Passed':int(table.Passed.sum()),'Failed':int((~table.Passed).sum()),'Warnings':int(table.Status.eq('WARNING').sum()),'NonEstimableRobustnessCells':len(slopes),'HumanClarificationsRemaining':None,'AutomatedFailures':bad.Code.tolist()}
+     (args.output/'FINAL_PREFLIGHT_STATUS.json').write_text(json.dumps(status,indent=2),encoding='utf-8');print(json.dumps(status,indent=2));return 0 if bad.empty else 2
+ if __name__=='__main__':raise SystemExit(main())
+diff --git a/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/reconcile_sources.py b/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/reconcile_sources.py
+index a17599d..444e955 100755
+--- a/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/reconcile_sources.py
++++ b/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/reconcile_sources.py
+@@ -16,7 +16,7 @@ import sys
+ 
+ # Shared admission contract in the complementary base engine.
+ sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src"))
+-from kbuffer_full.ingress import admit_rows, parse_flags, validate_manifest
++from kbuffer_full.ingress import admit_rows, authority, parse_flags, validate_manifest
+ from typing import Any
+ 
+ import numpy as np
+@@ -43,23 +43,72 @@ def normalize(d: pd.DataFrame) -> pd.DataFrame:
+     return parse_flags(x, ["ExtensionUsable", "StrictEvokedSelected"])
+ 
+ 
++def calibration_eligible(d: pd.DataFrame) -> pd.Series:
++    """An equation/stored-wave label is not validated concentration evidence."""
++    calibrated = d.Domain.isin(["ExactHistoricalK", "HistoricalCalibratedK_DAT"])
++    valid = d.get("CalibrationValid", pd.Series(pd.NA, index=d.index, dtype="boolean")).eq(True).fillna(False)
++    status = d.get("CalibrationValidationStatus", pd.Series("UNKNOWN", index=d.index)).eq("VALIDATED")
++    return ~calibrated | (valid & status)
++
++
++def source_channel_eligible(d: pd.DataFrame) -> pd.Series:
++    """DAT channel identity must be proven; missing evidence is never True."""
++    source=d.get("SourceType",d.get("SelectedSourceTypes",pd.Series("",index=d.index))).fillna("").astype(str)
++    dat=source.str.contains(r"(?:^|;)DAT_(?:RAW|PLUS_HISTORICAL_CALIBRATION)(?:;|$)",regex=True)
++    validated=d.get("SourceChannelValidated",pd.Series(pd.NA,index=d.index,dtype="boolean")).eq(True).fillna(False)
++    return ~dat | validated
++
++
++def measurement_eligible(d: pd.DataFrame) -> pd.Series:
++    """Required primary EF landmarks, without changing their operational thresholds."""
++    good = d.ExtensionUsable.eq(True).fillna(False) & calibration_eligible(d) & source_channel_eligible(d)
++    if "StrictEvokedSelected" in d:
++        good &= d.StrictEvokedSelected.eq(True).fillna(False)
++    if "ExtractionStatus" in d:
++        good &= d.ExtractionStatus.eq("SUCCESS")
++    for name in ("PeakAmplitude", "RiseTime_25_75_s", "DecayTime_75_25_s", "EF_AccumulationOverClearance"):
++        values = pd.to_numeric(d.get(name, pd.Series(np.nan, index=d.index)), errors="coerce")
++        good &= np.isfinite(values) & values.gt(0)
++    return good
++
++
+ def choose_candidates(candidates: pd.DataFrame, source_order: list[str], target_domain: str) -> tuple[pd.DataFrame, pd.DataFrame]:
+     if candidates.empty:
+         return candidates.copy(), pd.DataFrame()
+     d = admit_rows(normalize(candidates), source="SourceType")
++    permitted_domains = {"VoltagePXP": {"VoltagePXP", "RawVoltage_DAT"},
++                         "ExactHistoricalK": {"ExactHistoricalK", "HistoricalCalibratedK_DAT"}}
++    expected_units = "V" if target_domain == "VoltagePXP" else "mM"
++    if target_domain not in permitted_domains or not d.Domain.isin(permitted_domains[target_domain]).all():
++        raise ValueError("Source candidate domain conflicts with target domain")
++    if "Units" not in d or not d.Units.eq(expected_units).all():
++        raise ValueError("Source candidate units conflict with target domain")
++    if not d.SourceType.isin(source_order).all():
++        raise ValueError("Source candidate is not in the implemented ranking contract")
+     rank = {s: i for i, s in enumerate(source_order)}
+     d["SourceRank"] = d["SourceType"].map(rank).fillna(99).astype(int)
+     d["CandidateUsable"] = (
+         d.ExtractionStatus.astype(str).eq("SUCCESS")
+         & d.ExtensionUsable.fillna(False)
+         & d.StrictEvokedSelected.fillna(False)
++        & calibration_eligible(d)
++        & source_channel_eligible(d)
+     )
+     keys = ["Condition", "ZT", "DateCode", "AnimalID", "Region", "ProtocolID", "Repeat"]
+     selected, audit = [], []
+     for key, g in d.groupby(keys, dropna=False):
+         gu = g[g.CandidateUsable].sort_values(["SourceRank"])
+         chosen = gu.iloc[0] if len(gu) else g.sort_values(["SourceRank"]).iloc[0]
+-        r = chosen.to_dict(); r["OriginalDomain"] = r.get("Domain"); r["Domain"] = target_domain
++        r = chosen.to_dict()
++        r["CalibrationAdmissionReason"] = "VALIDATED_OR_VOLTAGE" if bool(calibration_eligible(g.loc[[chosen.name]]).iloc[0]) else "CALIBRATION_NOT_VALIDATED"
++        r["SourceChannelAdmissionReason"] = "VERIFIED_OR_NON_DAT" if bool(source_channel_eligible(pd.DataFrame([chosen])).iloc[0]) else "DAT_CHANNEL_NOT_VALIDATED"
++        if not bool(chosen.CandidateUsable):
++            # Preserve numerical/source evidence, but never let an unavailable
++            # candidate contribute through the historical usability columns.
++            r["StrictEvokedSelected"] = False
++            r["ExtensionUsable"] = False
++            r["PrimaryKUsable"] = False
++        r["OriginalDomain"] = r.get("Domain"); r["Domain"] = target_domain
+         r["SourceSelectionStatus"] = "USABLE_SELECTED" if bool(chosen.CandidateUsable) else "NO_USABLE_CANDIDATE"
+         r["SourceCandidates"] = ";".join(f"{a}:{b}" for a,b in zip(g.SourceType.astype(str), g.CandidateUsable.astype(str)))
+         selected.append(r)
+@@ -67,16 +116,36 @@ def choose_candidates(candidates: pd.DataFrame, source_order: list[str], target_
+             "TargetDomain": target_domain, "SelectedSourceType": chosen.SourceType,
+             "SelectedSourceRank": int(chosen.SourceRank), "SelectedUsable": bool(chosen.CandidateUsable),
+             "CandidateCount": len(g), "Candidates": r["SourceCandidates"],
++            "CalibrationAdmissionReason": r["CalibrationAdmissionReason"],
++            "SourceChannelAdmissionReason": r["SourceChannelAdmissionReason"],
+         })
+     return pd.DataFrame(selected), pd.DataFrame(audit)
+ 
+ 
++def unvalidated_concentration_audit(candidates: pd.DataFrame) -> pd.DataFrame:
++    """Keep historical numeric claims outside validated concentration outputs."""
++    audit = candidates.loc[~calibration_eligible(candidates) | ~source_channel_eligible(candidates)].copy()
++    audit["ReportedDomain"] = audit.Domain
++    audit["ReportedUnits"] = audit.Units
++    audit["Domain"] = "UnvalidatedHistoricalKCandidate"
++    audit["Units"] = "UNVALIDATED"
++    audit["MeasurementStatus"] = "UNVALIDATED_CANDIDATE"
++    audit["CandidateDisposition"] = "EXCLUDED_FROM_PRIMARY_UNVALIDATED_SOURCE_OR_CALIBRATION"
++    for name in ("StrictEvokedSelected", "ExtensionUsable", "PrimaryKUsable"):
++        if name in audit:
++            audit["Reported" + name] = audit[name]
++        audit[name] = False
++    return audit
++
++
+ def aggregate(trace: pd.DataFrame) -> pd.DataFrame:
+     trace = admit_rows(normalize(trace))
+     d = trace[
+         trace.ProtocolID.isin(PRIMARY)
+         & trace.ExtensionUsable.fillna(False)
+         & trace.StrictEvokedSelected.fillna(False)
++        & calibration_eligible(trace)
++        & source_channel_eligible(trace)
+     ].copy()
+     numeric = [
+         "PeakAmplitude", "AccumulationRate_25_75", "ClearanceRate_75_25",
+@@ -97,7 +166,13 @@ def aggregate(trace: pd.DataFrame) -> pd.DataFrame:
+             "RepeatabilityEligible": len(g) >= 2, "SingleTrialAnimalProtocol": len(g) == 1,
+             "ExtensionUsable": True, "PrimaryKUsable": True,
+             "SelectedSourceTypes": ";".join(sorted(set(g.SourceType.astype(str)))),
++            "CalibrationValid": True if key[-2] == "ExactHistoricalK" else pd.NA,
++            "CalibrationValidationStatus": "VALIDATED" if key[-2] == "ExactHistoricalK" else "NOT_APPLICABLE",
++            "SourceChannelValidated": True if g.SourceType.astype(str).str.startswith("DAT_").any() else pd.NA,
+         })
++        for name in ("RecordingLayer", "CalibrationSourceFile", "CalibrationProvenance", "CalibrationExpression", "CalibrationValidationReason"):
++            if name in g:
++                r[name] = ";".join(sorted(set(g[name].dropna().astype(str))))
+         for c in numeric:
+             if c not in g: r[c] = np.nan; continue
+             vals = pd.to_numeric(g[c], errors="coerce").dropna().to_numpy(float)
+@@ -108,7 +183,7 @@ def aggregate(trace: pd.DataFrame) -> pd.DataFrame:
+             else: r[c] = float(np.mean(vals))
+         r["K_AUC_Fixed_Positive_per_Peak_s"] = r.get("PositiveExposurePerPeak_s")
+         rows.append(r)
+-    out = pd.DataFrame(rows)
++    out = pd.DataFrame(rows) if rows else pd.DataFrame(columns=keys + numeric + ["TechnicalRepeatCount", "ExtensionUsable", "PrimaryKUsable", "CalibrationValid", "CalibrationValidationStatus", "Peak_RelativeTo2p5Hz"])
+     if len(out):
+         out["Peak_RelativeTo2p5Hz"] = np.nan
+         for (domain, animal, region), g in out.groupby(["Domain", "AnimalID", "Region"]):
+@@ -121,23 +196,35 @@ def aggregate(trace: pd.DataFrame) -> pd.DataFrame:
+ def coverage(protocol: pd.DataFrame, manifest: pd.DataFrame) -> pd.DataFrame:
+     manifest = validate_manifest(manifest)
+     protocol = admit_rows(protocol, kind="protocol", manifest=manifest)
++    policy = authority().set_index("AnimalID")
++    for _, r in protocol.iterrows():
++        if r.Region not in policy.loc[r.AnimalID, "ExpectedRegions"].split(";"):
++            raise ValueError(f"Unexpected region {r.Region} for {r.AnimalID}")
++    accepted = protocol.loc[measurement_eligible(protocol) & protocol.ProtocolID.isin(PRIMARY)]
+     rows=[]
+     for _, mr in manifest[manifest.Include].iterrows():
+-        known_missing = set(str(mr.get("KnownMissingRegions", "") or "").split(";")) - {"", "nan"}
+-        regions = [r for r in ["DH", "VH"] if r not in known_missing]
++        regions = policy.loc[mr.AnimalID, "ExpectedRegions"].split(";")
+         for domain in DOMAINS.values():
+             for region in regions:
+-                q = protocol[(protocol.AnimalID == mr.AnimalID) & (protocol.Domain == domain) & (protocol.Region == region)]
++                q = accepted[(accepted.AnimalID == mr.AnimalID) & (accepted.Domain == domain) & (accepted.Region == region)]
+                 present = sorted(set(q.ProtocolID))
+                 missing = [p for p in PRIMARY if p not in present]
++                load = pd.to_numeric(q.get("Peak_RelativeTo2p5Hz", pd.Series(np.nan, index=q.index)), errors="coerce")
++                ef = pd.to_numeric(q.get("EF_AccumulationOverClearance", pd.Series(np.nan, index=q.index)), errors="coerce")
++                valid_load = np.isfinite(load) & load.gt(0) & np.isfinite(ef) & ef.gt(0)
++                # Match the established slope fitter: >=3 distinct protocol
++                # points, with >=2 distinct observed loads for a defined slope.
++                estimable = q.loc[valid_load, "ProtocolID"].nunique() >= 3 and load.loc[valid_load].nunique() >= 2
++                slope_status = ("ESTIMABLE" if estimable else "NOT_ESTIMABLE_MISSING_2P5_NORMALIZER" if "2.5Hz_40s" not in present else "NOT_ESTIMABLE_INSUFFICIENT_DISTINCT_VALID_LOADS")
+                 rows.append({
+                     "Condition": mr.Condition, "ZT": int(mr.ZT), "DateCode": str(mr.DateCode),
+                     "AnimalID": mr.AnimalID, "Region": region, "Domain": domain,
+                     "ProtocolsAvailable": ";".join(present), "NPrimaryProtocols": len(present),
+                     "MissingPrimaryProtocols": ";".join(missing),
+                     "Primary10Hz30Available": "10Hz_30s" in present,
+-                    "RobustnessEligible": len(present) >= int(mr.PrimaryRobustnessMinProtocols),
+-                    "RobustnessMinimum": int(mr.PrimaryRobustnessMinProtocols),
++                    "RobustnessEligible": len(present) >= 3,
++                    "RobustnessMinimum": 3,
++                    "SlopeEstimable": estimable, "SlopeStatus": slope_status,
+                 })
+     return pd.DataFrame(rows)
+ 
+@@ -179,7 +266,13 @@ def main() -> int:
+     if len(caldat):
+         c=caldat.copy();c["SourceType"]="DAT_PLUS_HISTORICAL_CALIBRATION";cal_candidates.append(c)
+     kp=pxp[pxp.Domain.astype(str).eq("ExactHistoricalK")].copy();kp["SourceType"]="PXP_STORED_HISTORICAL_K";cal_candidates.append(kp)
+-    cal,cal_audit=choose_candidates(pd.concat(cal_candidates,ignore_index=True,sort=False),["DAT_PLUS_HISTORICAL_CALIBRATION","PXP_STORED_HISTORICAL_K"],DOMAINS["cal"])
++    cal_candidates=pd.concat(cal_candidates,ignore_index=True,sort=False)
++    cal,cal_audit=choose_candidates(cal_candidates,["DAT_PLUS_HISTORICAL_CALIBRATION","PXP_STORED_HISTORICAL_K"],DOMAINS["cal"])
++    unvalidated=unvalidated_concentration_audit(cal_candidates)
++    unvalidated.to_csv(args.output/"unvalidated_concentration_candidate_audit.csv",index=False)
++    # Selection/ranking remains audited above; unknown physical calibration is
++    # never exported as a primary mM observation, even with usability=False.
++    cal=cal.loc[calibration_eligible(cal) & source_channel_eligible(cal)].copy()
+ 
+     raw["ClarifiedDomain"]=CLARIFIED["raw"]
+     cal["ClarifiedDomain"]=CLARIFIED["cal"]
+@@ -187,7 +280,7 @@ def main() -> int:
+     selected["Use100HzInPrimaryK"]=False
+     selected["PrimaryKUsable"]=selected.ProtocolID.isin(PRIMARY)&selected.ExtensionUsable.fillna(False)
+     # 100 Hz remains available for a separate audit/sensitivity table only.
+-    pxp[pxp.ProtocolID.eq("100Hz_1s")].to_csv(args.output/"K_100Hz_conditioning_sensitivity_trace_features.csv",index=False)
++    pxp[pxp.ProtocolID.eq("100Hz_1s") & calibration_eligible(pxp)].to_csv(args.output/"K_100Hz_conditioning_sensitivity_trace_features.csv",index=False)
+     selected=selected[selected.ProtocolID.isin(PRIMARY)].copy()
+     selected.to_csv(args.output/"all_trace_features.csv",index=False)
+     protocol=aggregate(selected);protocol.to_csv(args.output/"all_protocol_features.csv",index=False)
+@@ -202,7 +295,7 @@ def main() -> int:
+     smooth=selected[selected.DateCode.isin(["230925","250505","250506"])].copy()
+     cols=[c for c in ["Condition","ZT","DateCode","AnimalID","Region","ProtocolID","Repeat","Domain","SourceType","SmoothingStabilityPassed","SmoothingPeakRelativeDifference","SmoothingAbsDeltaLogEF"] if c in smooth]
+     smooth[cols].to_csv(args.output/"smoothing_stability_audit.csv",index=False)
+-    summary={"Version":VERSION,"IncludedAnimals":len(included),"SelectedTraceRows":len(selected),"ProtocolRows":len(protocol),"Domains":sorted(protocol.Domain.unique()),"OneTrialAllowed":True,"PrimaryProtocols":PRIMARY,"PrimaryUses100Hz":False,"MajorRawGaps":int(len(gaps))}
++    summary={"Version":VERSION,"IncludedAnimals":len(included),"SelectedTraceRows":len(selected),"ProtocolRows":len(protocol),"Domains":sorted(protocol.Domain.unique()),"OneTrialAllowed":True,"PrimaryProtocols":PRIMARY,"PrimaryUses100Hz":False,"MajorRawGaps":int(len(gaps)),"UnvalidatedConcentrationCandidates":len(unvalidated),"UnvalidatedConcentrationAudit":"unvalidated_concentration_candidate_audit.csv"}
+     (args.output/"EXTRACTION_SUMMARY.json").write_text(json.dumps(summary,indent=2),encoding="utf-8")
+     print(json.dumps(summary,indent=2));return 0
+ 
+diff --git a/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_clarified_v2.py b/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_clarified_v2.py
+index cb14b86..5912e37 100644
+--- a/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_clarified_v2.py
++++ b/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_clarified_v2.py
+@@ -25,12 +25,21 @@ class TestClarifiedV2(unittest.TestCase):
+         self.assertEqual(r['CalibrationModel'],'ExponentialStandard');self.assertAlmostEqual(r['TauV'],0.288);self.assertAlmostEqual(r['C'],-1.11)
+ 
+     def test_one_trial_is_aggregated(self):
+-        d=pd.DataFrame([{'Condition':'Control','ZT':8,'DateCode':'240205','AnimalID':'Control_ZT8_240205','Region':'DH','ProtocolID':'10Hz_30s','ProtocolFamily':'Primary300Pulse','FrequencyHz':10.,'StimDuration_s':30.,'NominalPulses':300,'Domain':'VoltagePXP','Units':'V','Repeat':1,'ExtensionUsable':True,'StrictEvokedSelected':True,'SourceType':'DAT_RAW','PeakAmplitude':1.,'AccumulationRate_25_75':2.,'ClearanceRate_75_25':1.,'EF_AccumulationOverClearance':2.,'LogEF_AccumulationOverClearance':np.log(2),'EBF_AccumulationDominance':1/3,'RiseTime_25_75_s':1.,'DecayTime_75_25_s':2.}])
++        d=pd.DataFrame([{'Condition':'Control','ZT':8,'DateCode':'240205','AnimalID':'Control_ZT8_240205','Region':'DH','ProtocolID':'10Hz_30s','ProtocolFamily':'Primary300Pulse','FrequencyHz':10.,'StimDuration_s':30.,'NominalPulses':300,'Domain':'VoltagePXP','Units':'V','Repeat':1,'ExtensionUsable':True,'StrictEvokedSelected':True,'SourceType':'DAT_RAW','SourceChannelValidated':True,'SelectedKChannel':1,'SelectedKChannelLabel':'K+','SelectedLFPChannel':0,'DATChannelAdmissionStatus':'ADMITTED','PeakAmplitude':1.,'AccumulationRate_25_75':2.,'ClearanceRate_75_25':1.,'EF_AccumulationOverClearance':2.,'LogEF_AccumulationOverClearance':np.log(2),'EBF_AccumulationDominance':1/3,'RiseTime_25_75_s':1.,'DecayTime_75_25_s':2.}])
+         a=rec.aggregate(d);self.assertEqual(len(a),1);self.assertEqual(int(a.iloc[0].TechnicalRepeatCount),1);self.assertTrue(bool(a.iloc[0].SingleTrialAnimalProtocol))
+ 
+     def test_robustness_three_protocols(self):
+         g=pd.DataFrame({'ProtocolID':['2.5Hz_40s','5Hz_20s','10Hz_30s'],'Peak_RelativeTo2p5Hz':[1,2,4],'EF_AccumulationOverClearance':[2,2.5,4]})
++        # Production entry now requires admitted animal/source identity and
++        # actual amplitudes; a normalized predictor alone is not source evidence.
++        for name, value in dict(Condition='Control', ZT=3, DateCode='230926',
++                                AnimalID='Control_ZT3_230926', Region='DH',
++                                Domain='VoltagePXP', Units='V', ExtensionUsable=True,
++                                SelectedSourceTypes='PXP_RAW_FALLBACK').items():
++            g[name] = value
++        g['PeakAmplitude'] = [.1, .2, .4]
+         r=rob.fit(g);self.assertIsNotNone(r);self.assertEqual(r['NProtocolPoints'],3)
++        self.assertAlmostEqual(r['RobustnessAbsSlope'], .5, places=12)
+ 
+     def test_100hz_not_primary(self):
+         self.assertNotIn('100Hz_1s',rob.PRIMARY);self.assertEqual(len(rob.PRIMARY),4)
+diff --git a/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_cohort_ingress_r1.py b/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_cohort_ingress_r1.py
+index ca59303..4039892 100644
+--- a/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_cohort_ingress_r1.py
++++ b/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_cohort_ingress_r1.py
+@@ -113,6 +113,9 @@ def producer_row(source, *, failed=False, repeat=1):
+         row.update(PXPFile="SYNTHETIC_FIXTURE.pxp", PXPWave=f"root:DH_10Hz30_{repeat}",
+                    CalibrationProvenance="Raw Igor K-electrode wave")
+     elif source == "DAT":
++        row.update(SourceChannelValidated=True, SelectedKChannel=1,
++                   SelectedKChannelLabel="K+", SelectedLFPChannel=0,
++                   DATChannelAdmissionStatus="ADMITTED")
+         row.update(Version=D.VERSION, Domain="RawVoltage_DAT", DATFile="SYNTHETIC_FIXTURE.dat",
+                    PrimaryKUsable=not failed)
+         if failed:
+@@ -169,8 +172,14 @@ class IngressTests(unittest.TestCase):
+                                    "--reconciled", self.root / "rec", "--output", self.root / "preflight"])
+ 
+     def reconcile(self, branch, bad=None):
+-        valid = pd.DataFrame([feature(), feature(domain="ExactHistoricalK")])
+-        pxp, dat, cal = valid.copy(), pd.DataFrame([feature()]), pd.DataFrame([feature(domain="HistoricalCalibratedK_DAT")])
++        # This positive two-domain fixture explicitly represents validated
++        # calibration evidence. Unknown-evidence fixtures remain unchanged.
++        calibrated = {"CalibrationValid": True, "CalibrationValidationStatus": "VALIDATED"}
++        valid = pd.DataFrame([feature(), feature(domain="ExactHistoricalK", **calibrated)])
++        channel = {"SourceChannelValidated": True, "SelectedKChannel": 1,
++                   "SelectedKChannelLabel": "K+", "SelectedLFPChannel": 0,
++                   "DATChannelAdmissionStatus": "ADMITTED"}
++        pxp, dat, cal = valid.copy(), pd.DataFrame([feature(**channel)]), pd.DataFrame([feature(domain="HistoricalCalibratedK_DAT", **calibrated, **channel)])
+         if bad is not None:
+             if branch == "pxp": pxp = pd.concat([pxp, pd.DataFrame([bad])], ignore_index=True)
+             elif branch == "dat": dat = pd.concat([dat, pd.DataFrame([bad])], ignore_index=True)
+@@ -475,11 +484,17 @@ class IngressTests(unittest.TestCase):
+         self.assertEqual(parsed.iloc[1].SmoothingStabilityPassed, False)
+         for value, expected in [(" False ", False), ("true", True)]:
+             cov = pd.DataFrame([feature(Primary10Hz30Available=value, RobustnessEligible=value)])
+-            def stop(check, code, detail, rows):
+-                if code == "PRIMARY_10HZ30_COVERAGE":
+-                    self.assertEqual(check, expected)
++            admit = F.admit_rows
++            def stop(frame, **kwargs):
++                parsed = admit(frame, **kwargs)
++                if kwargs.get("kind") == "coverage":
++                    self.assertEqual(parsed.Primary10Hz30Available.tolist(), [expected])
++                    self.assertEqual(parsed.RobustnessEligible.tolist(), [expected])
+                     raise ReachedScience
+-            with patch.object(F, "check", side_effect=stop):
++                return parsed
++            # Boolean parsing is the R1 contract. R2 independently recomputes
++            # coverage; a supplied True flag cannot itself certify availability.
++            with patch.object(F, "admit_rows", side_effect=stop):
+                 self.csv("rec/all_trace_features.csv", pd.DataFrame([feature()]))
+                 self.csv("rec/all_protocol_features.csv", pd.DataFrame([feature()]).drop(columns="Repeat"))
+                 self.csv("rec/protocol_coverage_and_robustness_eligibility.csv", cov)

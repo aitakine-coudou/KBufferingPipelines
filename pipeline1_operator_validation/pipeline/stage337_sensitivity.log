@@ -1,0 +1,15 @@
+{
+  "stage": "sensitivity",
+  "status": "PASS",
+  "n_contrast_components": 264,
+  "n_candidates": 66,
+  "primary_ranking_changed": false,
+  "missing_plateau_imputed": false,
+  "validation": {
+    "stage": "sensitivity",
+    "status": "PASS",
+    "n_components": 264,
+    "n_evaluable_multivariate": 0
+  },
+  "elapsed_seconds": 1.2338417500141077
+}

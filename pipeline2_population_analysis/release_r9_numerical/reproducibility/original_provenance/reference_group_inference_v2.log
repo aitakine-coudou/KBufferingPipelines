@@ -1,0 +1,16 @@
+{
+  "Status": "PASS",
+  "SourceReferenceDirectory": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/07_matched_reference/main",
+  "ReferenceScalarOrDrawRecomputation": false,
+  "UnchangedPointEstimates": true,
+  "UnchangedAdequatelyReplicatedIntervals": true,
+  "PopulationCIUnavailableNLessThan2": 20,
+  "InferenceStatusCounts": {
+    "ESTIMATED_POINTWISE_ANIMAL_AND_REFERENCE_BOOTSTRAP": 23,
+    "POINT_ESTIMATE_ONLY_N_LT_2_POPULATION_UNCERTAINTY_NOT_IDENTIFIABLE": 20,
+    "NOT_ESTIMABLE_EMPTY_CONTRAST_CELL": 17
+  },
+  "SupersedesOnly": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/07_matched_reference/main/matched_reference_group_contrasts.csv",
+  "NewFinalGroupTable": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/07_matched_reference/group_inference_v2/matched_reference_group_contrasts.csv",
+  "InputDrawSHA256": "0dbd5b1555f994c7503c50866455855a594a1823cf07da8c2109512c9fa94237"
+}

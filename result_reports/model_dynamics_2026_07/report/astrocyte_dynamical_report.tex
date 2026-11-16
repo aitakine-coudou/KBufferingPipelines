@@ -1,0 +1,1028 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.15cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,bm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,array,tabularx,multirow}
+\usepackage{float,placeins}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{fancyhdr}
+\usepackage{pdflscape}
+\usepackage{listings}
+\usepackage{upquote}
+\graphicspath{{../figures/}}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black,
+ pdftitle={Dynamical systems analysis of a minimal astrocytic potassium-buffering model},
+ pdfauthor={Technical scientific report based on the uploaded model and analysis package}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.52em}
+\emergencystretch=2em
+\setlist{nosep,leftmargin=1.8em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Minimal astrocytic potassium-buffering model}
+\fancyhead[R]{Dynamical systems report}
+\fancyfoot[C]{\thepage}
+\newcommand{\Va}{V_a}
+\newcommand{\Ko}{K_o}
+\newcommand{\Ka}{K_a}
+\newcommand{\Kb}{K_{\mathrm{bath}}}
+\newcommand{\It}{I_{K,t}}
+\newcommand{\Ig}{I_{K,\mathrm{gap}}}
+\newcommand{\Il}{I_{l,a}}
+\newcommand{\Jt}{J_t}
+\newcommand{\Js}{J_s}
+\newcommand{\lam}{\lambda_s}
+\newcommand{\eps}{\epsilon}
+\newcommand{\chiR}{\chi_{r_0}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\DeclareMathOperator{\Ree}{Re}
+\DeclareMathOperator{\rank}{rank}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible,showstringspaces=false}
+
+\title{\textbf{Dynamical Systems Analysis of a Minimal\\
+Astrocytic Potassium-Buffering Model}\\[0.4em]
+\large Original piecewise-bath formulation, source-to-syncytium transformation,\\
+stationary-throughput states, degeneracy, and reproducible numerical pipeline}
+\author{Technical scientific report based on the uploaded manuscript\\
+and optimization-analysis package}
+\date{27 July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The model studied here represents a local astrocytic potassium-buffering unit coupled electrically to an astrocytic syncytium and diffusively to an extracellular potassium source. Its defining biological hypothesis is that gap-junction coupling affects the membrane voltage immediately, whereas effective long-range ionic redistribution is recruited only after local intracellular loading has developed. The original formulation implements this distinction by retaining the ungated Goldman--Hodgkin--Katz gap current in the membrane equation and multiplying its contribution to the spatial concentration variable by $\Delta K_a\chi(\Delta K_{a,t})$.
+
+We first derive the consequences of that formulation exactly. When the source is frozen, the original four-state system has two equilibrium families: Family A, $\Delta K_a=0$, and Family B, $I_{K,\mathrm{gap}}=0$. Both are lines rather than isolated equilibria because the internal allocation among local uptake, spatial redistribution, and bath-gain coordinates can be shifted without changing the physical intracellular and extracellular concentrations. The associated neutral vector is obtained analytically, and the Jacobian satisfies $Jv_0=0$. Importantly, the gap current does not vanish at zero intracellular loading when $K_{a0}=K_{s0}$: it reduces to a voltage-coupling term proportional to $V_a-V_s$. Thus electrical coupling may remain active while effective long-range redistribution is absent.
+
+We then introduce the exact total-gain coordinate $Y=K_g+\beta_a\Delta K_{a,s}$ and the smallest proposed structural modification consistent with the stated biological interpretation: a compensated fading-memory rate $\lambda_s$ for the spatial pathway-contribution variable. The resulting model preserves the physical intracellular balance, keeps $I_{K,\mathrm{gap}}$ ungated in the voltage equation, reproduces the original finite-pulse dynamics when $\lambda_sT_{\mathrm{exp}}\ll1$, and admits bounded nonequilibrium stationary states under a constant source. At those states, source influx, local uptake, and spatial export are nonzero and balanced, so $K_o^*\neq K_{\mathrm{bath}}$ and generally $V_a^*\neq E_K^*$.
+
+The numerical analysis uses six representative configurations recovered from the uploaded optimization database. It includes exact current identities, analytical equilibrium manifolds, normal-hyperbolicity scans, conditional vector-field maps for the switched protocol, pharmacological and biophysical interventions, finite-time observability of the neutral direction, parameter-level degeneracy, all-root stationary-state enumeration, pseudo-arclength continuation, JAX/finite-difference Jacobian verification, candidate fold and complex-pair stability boundaries, and a stroboscopic map for repeated 20/20/30-s stimulation. The coordinate transformation is numerically exact to approximately $4.6\times10^{-6}$ in the selected simulations. A 2-h pathway-memory timescale changes the legacy voltage traces by at most $5.6\times10^{-5}$ mV. The regularized repeated protocol has a stable map fixed point with spectral radius approximately $0.790$, whereas the original pathway counters drift from trial to trial. Sustained-source analysis reveals multiple isolated roots and candidate local bifurcations; these are properties of the proposed long-time closure and must be interpreted only after imposing physiological state bounds and formal continuation checks.
+\end{abstract}
+
+\textbf{Document status.} Equations, protocol descriptions, and biological premises labeled as source-defined are taken from the uploaded manuscript and executable analysis package. The $Y$ transformation is an exact change of coordinates. The fading-memory term and the stationary-throughput interpretation are proposed extensions developed in this analysis. The uploaded ZIP does not contain the raw ATF recordings; therefore, numerical backward-compatibility is evaluated against legacy simulations generated from optimized configurations rather than against the original recordings.
+
+\tableofcontents
+\listoffigures
+\listoftables
+\clearpage
+
+\section{Scientific scope and evidence basis}
+
+The uploaded manuscript describes a single astrocytic compartment in contact with a local extracellular space (ECS), an external potassium source or bath, and a syncytium represented by fixed reference quantities $V_s$ and $K_{s0}$. The diagram on manuscript page 4 explicitly places the ECS source on one side of the astrocyte and the syncytium on the other; pages 5--6 define the membrane currents, the separated local and spatial potassium-contribution variables, the bath-gain variable, and the loading-dependent sigmoid used below \citep{EzzatiManuscript}.
+
+The model is intentionally minimal. Kir4.1-mediated uptake, a passive reversible potassium current in the analytical manuscript, a general leak, GHK gap-junction coupling, and source--ECS diffusion are retained. Detailed Na$^+$/K$^+$-ATPase, sodium and chloride balances, swelling, and resolved tissue geometry are omitted. The executable optimization code sets the passive current $I_{K,a}$ to zero, so all numerical analyses below use $g_{K,a}=0$ unless explicitly identified as an intervention.
+
+The biological premise that syncytial coupling strongly affects astrocytic voltage and sustains the driving force for local uptake is supported by measurements of astrocytic isopotentiality and passive conductance \citep{Ma2016,Zhou2021}. Gap-junction disruption changes membrane conductance and potassium clearance \citep{Wallraff2006}, while clearance kinetics depend on extracellular potassium, Kir4.1, and network state \citep{BellotSaez2021,Larsen2014}. These sources support the broad separation between local uptake, electrical coupling, and spatial redistribution. They do not uniquely determine the particular phenomenological coefficient $\Delta K_a\chi(\Delta K_{a,t})$; that coefficient is a modeling hypothesis to be evaluated dynamically.
+
+Throughout the report, three evidential levels are separated:
+\begin{enumerate}
+\item \textbf{Source-defined statements}: equations and premises explicitly present in the manuscript or code.
+\item \textbf{Analytical consequences}: identities and dynamical conclusions that follow from those equations.
+\item \textbf{Proposed closure}: the compensated $\lambda_s$ term, its interpretation, and results specific to the transformed long-time model.
+\end{enumerate}
+
+\section{Biological hypotheses driving the mathematical design}
+
+\subsection{Local control volume embedded in a syncytium}
+
+The modeled astrocyte is not treated as electrically isolated. It is a lumped local control volume containing an astrocytic membrane and nearby ECS, embedded in a much larger coupled astrocytic domain. Potassium enters the local ECS from the source, is taken up across the astrocyte membrane, and may subsequently be redistributed toward the syncytium. Figure~\ref{fig:architecture} summarizes this source--ECS--astrocyte--syncytium organization.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{model_architecture_schematic.png}
+\caption{Biophysical architecture and central modeling hypothesis. The GHK current contributes immediately to the membrane-current balance. Effective long-range redistribution is represented by a distinct loading- and history-dependent flux.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Immediate electrical coupling, delayed effective redistribution}
+
+The central asymmetry is
+\begin{align}
+C_{m,a}\dot V_a &\supset -I_{K,\mathrm{gap}},\\
+\dot{\Delta K}_{a,s} &\supset -\alpha_s\Delta K_a\chi(\Delta K_{a,t})I_{K,\mathrm{gap}}.
+\end{align}
+Thus the modeled syncytium can influence voltage immediately, but effective long-range redistribution is recruited only after local loading develops. The intended sequence is
+\[
+\text{electrical coupling}\;\longrightarrow\;\text{local uptake and storage}\;\longrightarrow\;\text{spatial redistribution}.
+\]
+This allows $V_a$ to remain separated from the local Nernst potential while the redistribution gate is effectively closed. It also means that $I_{K,\mathrm{gap}}$ and the long-range flux are not identical model objects. In an exact electrodiffusive description, charge current and ionic particle transfer through the same resolved interface are constrained by Faraday's law and electroneutrality \citep{Halnes2013,Sterratt2020}. Here, the distinction must therefore be interpreted as a coarse-grained closure: $I_{K,\mathrm{gap}}$ is the instantaneous electrical load of the coupled network, whereas $J_s$ is the fraction of network-mediated potassium movement that reaches the unresolved long-range pathway.
+
+\subsection{Why a separate pathway-history coordinate is retained}
+
+The model distinguishes
+\[
+T=\Delta K_{a,t},\qquad S=\Delta K_{a,s},\qquad X=T+S=\Delta K_a.
+\]
+The total $X$ is the physical intracellular potassium change. The pair $(T,S)$ records how that change was attributed to the local and spatial pathways. Because the recruitment function depends specifically on $T$, two states with the same $X$ may recruit spatial redistribution differently. A model using only $(V_a,X,K_o)$ cannot reproduce this history dependence exactly without an algebraic closure or an additional memory variable.
+
+\section{Original model formulation}
+
+\subsection{Concentrations and state variables}
+
+The original state vector is
+\[
+z=(V_a,T,S,G)^\top,
+\]
+where $G=\Delta K_g$ is the bath-gain coordinate. Define
+\begin{align}
+X&=T+S,\\
+K_a&=K_{a0}+X,\\
+K_o&=K_{o0}-\beta_aT+G,\\
+\beta_a&=\frac{\omega_a}{\omega_o}.
+\end{align}
+Both $T$ and $S$ start from zero, so using $\Delta$ on both symbols is the consistent notation. Renaming does not alter the dynamics because the derivative of a concentration difference equals the derivative of the absolute concentration when the reference is constant.
+
+\subsection{Membrane and junctional currents}
+
+The potassium Nernst potential is
+\begin{equation}
+E_K=\frac{RT}{F}\ln\left(\frac{K_o}{K_a}\right),
+\end{equation}
+implemented in the code as $25.7\ln(K_o/K_a)$ mV. The total local potassium current is
+\begin{equation}
+I_{K,t}=I_{\mathrm{Kir}}+I_{K,a},
+\end{equation}
+with
+\begin{equation}
+I_{\mathrm{Kir}}=A g_{\mathrm{Kir}}\sqrt{K_o}\,
+\frac{V_a-E_K}{1+\exp[(V_a-E_K)/19.2]},
+\end{equation}
+\begin{equation}
+I_{K,a}=g_{K,a}(V_a-E_K),
+\end{equation}
+and
+\begin{equation}
+I_l=g_l(V_a-E_l).
+\end{equation}
+The gap current is
+\begin{align}
+I_{K,\mathrm{gap}}
+&=P_{K,\mathrm{gap}}F\Phi_a
+\frac{K_a\exp(-\Phi_a)-K_{s0}}{\exp(-\Phi_a)-1},\\
+\Phi_a&=\frac{F}{RT}(V_a-V_s),\\
+P_{K,\mathrm{gap}}&=d_{\mathrm{gap}}P_K.
+\end{align}
+For computation near $\Phi_a=0$, the removable singularity is evaluated using \code{expm1} and the local series
+\[
+\frac{\Phi}{e^{-\Phi}-1}=-1-\frac{\Phi}{2}-\frac{\Phi^2}{12}+O(\Phi^4).
+\]
+
+\subsection{Recruitment function and original ODEs}
+
+A residual version of the manuscript sigmoid is
+\begin{equation}
+\chi_{r_0}(T)=r_0+(1-r_0)\frac{1}{1+\exp[(Z_t-T)Z_s]}.
+\end{equation}
+The original formulation is recovered at $r_0=0$. The long-range redistribution flux is defined as
+\begin{equation}
+J_s=\alpha_sX\chi_{r_0}(T)I_{K,\mathrm{gap}},
+\end{equation}
+while local uptake is
+\begin{equation}
+J_t=-\alpha_tI_{K,t}.
+\end{equation}
+With the sign conventions used in the code, the original equations are
+\begin{align}
+C_m\dot V_a&=-\left(I_{K,t}+I_l+I_{K,\mathrm{gap}}\right),\label{eq:origV}\\
+\dot T&=J_t,\label{eq:origT}\\
+\dot S&=-J_s,\label{eq:origS}\\
+\dot G&=\epsilon\left(K_{\mathrm{bath}}(t)-K_o\right).\label{eq:origG}
+\end{align}
+The conversion factors are
+\[
+\alpha_t=\frac{\gamma_t\Sigma_a}{\omega_aF},\qquad
+\alpha_s=\frac{\gamma_s\Sigma_a}{\omega_aF},
+\]
+up to the unit correction specified in the original implementation. Current-to-concentration conversion follows the same area--volume--Faraday principle used in ion-concentration models such as Cressman et al. \citep{Cressman2009}.
+
+\subsection{Exact GHK identity at zero loading}
+
+Assume $K_{s0}=K_{a0}=K_0$ and $K_a=K_0+X$. The gap current can be rewritten as
+\begin{align}
+I_{K,\mathrm{gap}}
+&=P_{K,\mathrm{gap}}F\Phi_a
+\left[K_0+\frac{Xe^{-\Phi_a}}{e^{-\Phi_a}-1}\right]\\
+&=P_{K,\mathrm{gap}}F\left[K_0\Phi_a-X\frac{\Phi_a}{e^{\Phi_a}-1}\right].\label{eq:ghkdecomp}
+\end{align}
+Therefore,
+\begin{equation}
+\boxed{I_{K,\mathrm{gap}}(X=0)=P_{K,\mathrm{gap}}FK_0\Phi_a}
+\end{equation}
+and, because $\Phi_a\propto V_a-V_s$,
+\begin{equation}
+X=0,\;V_a\neq V_s\quad\Longrightarrow\quad I_{K,\mathrm{gap}}\neq0.
+\end{equation}
+The zero-current condition is equality of junctional electrochemical potentials:
+\begin{equation}
+V_a=V_s+\frac{RT}{F}\ln\left(\frac{K_a}{K_{s0}}\right).
+\end{equation}
+Only when $K_a=K_{s0}$ does this reduce to $V_a=V_s$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{ghk_gap_current_decomposition.png}
+\caption{GHK gap current for the open/spatial representative. At $X=0$, a voltage-dependent electrical term survives. The numerical identity in Eq.~\eqref{eq:ghkdecomp} was verified to machine precision over the plotted range.}
+\label{fig:ghk}
+\end{figure}
+
+This identity is essential for interpreting Family A below. Zero total intracellular loading suppresses $J_s$ through its multiplicative coefficient, but it does not abolish electrical coupling.
+
+\section{Dynamical structure of the original formulation}
+
+\subsection{The experimental protocol is a switched system}
+
+The manuscript protocol consists of baseline, potassium delivery, and recovery. Mathematically,
+\begin{equation}
+K_{\mathrm{bath}}(t)=
+\begin{cases}
+K_{b,0},&0\le t<t_{\mathrm{on}},\\
+K_{b,\mathrm{pump}},&t_{\mathrm{on}}\le t<t_{\mathrm{off}},\\
+K_{b,0},&t\ge t_{\mathrm{off}}.
+\end{cases}
+\end{equation}
+The manuscript describes ideal 20/20/30-s phases. The executable fitting package contains condition-specific cropped time axes; those timings are used for backward-compatibility simulations, whereas the repeated-protocol map later uses the ideal 20/20/30-s cycle.
+
+Within each phase, the vector field is autonomous. At a switch, the state is continuous but $\dot G$ changes immediately. Thus there is no single continuous-time equilibrium for the complete one-shot protocol. The finite trial is a transition map
+\begin{equation}
+P=\Phi_{\mathrm{rec}}\circ\Phi_{\mathrm{pump}}\circ\Phi_{\mathrm{base}}.
+\end{equation}
+If the same protocol is repeated, a fixed point $P(z^*)=z^*$ defines a periodic response and the eigenvalues of $DP(z^*)$ are Floquet multipliers.
+
+\subsection{Frozen-phase equilibrium equations}
+
+For a constant frozen $K_b$, a full equilibrium of Eqs.~\eqref{eq:origV}--\eqref{eq:origG} satisfies
+\begin{align}
+I_{K,t}&=0,\\
+K_o&=K_b,\\
+I_l+I_{K,\mathrm{gap}}&=0,\\
+X\chi(T)I_{K,\mathrm{gap}}&=0.
+\end{align}
+For a finite logistic gate, $\chi(T)>0$, and the last condition factorizes into
+\[
+X=0\qquad\text{or}\qquad I_{K,\mathrm{gap}}=0.
+\]
+These are Families A and B.
+
+\subsection{Family A: zero total intracellular loading}
+
+Family A is defined by
+\[
+X=0,\qquad K_a=K_{a0}.
+\]
+For positive local potassium conductance, $I_{K,t}=0$ gives $V_a=E_K$. The remaining membrane condition is
+\[
+I_l(V_a)+I_{K,\mathrm{gap}}(V_a,X=0)=0.
+\]
+Because the gap current at $X=0$ is proportional to $V_a-V_s$, $I_{K,\mathrm{gap}}$ may be nonzero and balanced electrically by the leak. Once $V_A$ is found,
+\begin{equation}
+K_{b,A}=K_{a0}\exp(V_A/25.7).
+\end{equation}
+Family A is therefore not ``zero electrical coupling.'' It is zero effective long-range redistribution because $X=0$.
+
+For a short pulse experiment, this family can be a reasonable limiting resting manifold: the observable concentrations and voltage can return to their resting values while the internal pathway allocation remains undetermined. It is problematic only if individual values of $T$, $S$, and $G$ are interpreted as uniquely identifiable biological stores or if ordinary isolated-equilibrium continuation is applied without accounting for the line.
+
+\subsection{Family B: zero junctional electrochemical current}
+
+Family B is defined by
+\[
+I_{K,\mathrm{gap}}=0.
+\]
+When $I_{K,t}=0$, the membrane equation gives $I_l=0$, so $V_B=E_l$ in the executable model. The gap-current condition fixes
+\begin{equation}
+K_{a,B}=K_{s0}\exp\left[\frac{F}{RT}(V_B-V_s)\right],
+\end{equation}
+and
+\begin{equation}
+K_{b,B}=K_{a,B}\exp(V_B/25.7).
+\end{equation}
+Many resulting Family-B states have very large intracellular concentrations and should be regarded as mathematical roots rather than automatically physiological states.
+
+\subsection{Equilibrium lines and exact neutral vector}
+
+For either family, define the allocation transformation
+\begin{equation}
+(T,S,G)\mapsto(T+q,S-q,G+\beta_aq).\label{eq:allocshift}
+\end{equation}
+It leaves
+\[
+X=T+S
+\]
+and
+\[
+K_o=K_{o0}-\beta_aT+G
+\]
+unchanged. On Family A, $X=0$ keeps the spatial term zero. On Family B, $I_{K,\mathrm{gap}}=0$ keeps it zero. Therefore every shifted point is another equilibrium with the same physical concentrations and currents.
+
+The tangent vector is
+\begin{equation}
+\boxed{v_0^{(G)}=(0,1,-1,\beta_a)^\top.}
+\end{equation}
+If $f(z^*(q))=0$ along the line, differentiation gives
+\begin{equation}
+Df(z^*)v_0=Jv_0=0.
+\end{equation}
+Hence the zero eigenvalue is analytical, not numerical noise.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.83\textwidth]{original_equilibrium_families.png}
+\caption{Special bath concentrations supporting Families A and B for the six representative configurations. Family-B states are often far outside the concentration range explored by the pulse experiment.}
+\label{fig:families}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\input{../tables/families_table.tex}
+\caption{Original equilibrium families evaluated at allocation coordinate $q=0$. The last column reports the largest transverse real eigenvalue after projecting away the exact tangent direction.}
+\label{tab:families}
+\end{table}
+
+\subsection{Jacobian of the original model}
+
+Let $I_t=I_t(V,X,K_o)$, $I_g=I_g(V,X)$, $I_l=I_l(V)$, and use subscripts for partial derivatives. The original Jacobian in $(V,T,S,G)$ is
+\begin{equation}
+J=\begin{pmatrix}
+J_{VV}&J_{VT}&J_{VS}&J_{VG}\\
+J_{TV}&J_{TT}&J_{TS}&J_{TG}\\
+J_{SV}&J_{ST}&J_{SS}&0\\
+0&\epsilon\beta_a&0&-\epsilon
+\end{pmatrix},
+\end{equation}
+with
+\begin{align}
+J_{VV}&=-\frac{I_{t,V}+I_{l,V}+I_{g,V}}{C_m},\\
+J_{VT}&=-\frac{I_{t,X}-\beta_aI_{t,o}+I_{g,X}}{C_m},\\
+J_{VS}&=-\frac{I_{t,X}+I_{g,X}}{C_m},\\
+J_{VG}&=-\frac{I_{t,o}}{C_m},\\
+J_{TV}&=-\alpha_tI_{t,V},\\
+J_{TT}&=-\alpha_t(I_{t,X}-\beta_aI_{t,o}),\\
+J_{TS}&=-\alpha_tI_{t,X},\\
+J_{TG}&=-\alpha_tI_{t,o},\\
+J_{SV}&=-\alpha_sX\chi I_{g,V},\\
+J_{ST}&=-\alpha_s\left[(\chi+X\chi')I_g+X\chi I_{g,X}\right],\\
+J_{SS}&=-\alpha_s\left[\chi I_g+X\chi I_{g,X}\right].
+\end{align}
+Here $I_{t,o}=\partial I_t/\partial K_o$. The derivatives follow from
+\[
+\partial_TX=\partial_SX=1,\qquad \partial_TK_o=-\beta_a,\qquad\partial_GK_o=1.
+\]
+The numerical implementation independently evaluates the Jacobian by central finite differences. For the transformed model it is also evaluated by forward-mode automatic differentiation with JAX; the largest relative Frobenius discrepancy in the sampled stationary states was $4.9\times10^{-7}$.
+
+\subsection{Normal hyperbolicity rather than ordinary hyperbolicity}
+
+An equilibrium line is nonhyperbolic because the tangent eigenvalue is exactly zero. The relevant question is whether all eigenvalues transverse to the line have nonzero real parts. At $q=0$, the six Family-A and Family-B representatives were transversely attracting in the executable parameter sets. This does not make Family B uniformly attracting along the entire line. Because $T$ changes with $q$ and the gate depends on $T$, a transverse eigenvalue may cross zero as the hidden allocation changes.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\textwidth]{family_B_normal_hyperbolicity_scan.png}
+\caption{Family-B normal-hyperbolicity scan. Each physical equilibrium corresponds to a line of hidden allocations. The gate changes along that line, and an additional transverse eigenvalue can cross zero. Such a crossing is a loss of normal hyperbolicity, not an ordinary saddle-node of isolated equilibria.}
+\label{fig:familyBnormal}
+\end{figure}
+
+Loss of normal hyperbolicity produces a center subspace of dimension at least two, critical slowing, increased noise sensitivity, and failure of the linear transverse attraction that normally anchors trajectories to the equilibrium manifold. Nonlinear center-manifold terms then determine whether branches, drift, or oscillatory behavior emerge \citep{Kuznetsov2004,Izhikevich2007}.
+
+\section{Exact source-to-syncytium transformation and minimal long-time closure}
+
+\subsection{Total potassium-gain coordinate}
+
+Define
+\begin{equation}
+\boxed{Y=G+\beta_aS.}
+\end{equation}
+Then
+\begin{equation}
+\boxed{K_o=K_{o0}-\beta_aX+Y.}
+\end{equation}
+Moreover,
+\begin{equation}
+\omega_oY=\omega_aX+\omega_o(K_o-K_{o0}),
+\end{equation}
+so $Y$ is the net potassium-content change of the local astrocyte--ECS control volume expressed in extracellular concentration units. This is analogous to total ion-gain variables used to separate internal redistribution from reservoir exchange in ion-homeostasis models \citep{Hubel2014}.
+
+The full map
+\[
+(T,S,G)\longleftrightarrow(T,S,Y)
+\]
+is invertible because $G=Y-\beta_aS$. The reduced map $(T,S,G)\mapsto(X,Y)$ is not invertible; one allocation coordinate must be retained because the gate depends separately on $T$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\textwidth]{coordinate_transformation_schematic.png}
+\caption{Exact coordinate transformation and the neutral allocation direction. The $Y$ coordinate clarifies total potassium balance but does not, by itself, remove the neutral line.}
+\label{fig:transform}
+\end{figure}
+
+\subsection{Why $Y$ solves the constant-source balance problem}
+
+From the original equations,
+\begin{align}
+\dot X&=J_t-J_s,\\
+\dot Y&=\epsilon(K_{\mathrm{bath}}-K_o)-\beta_aJ_s.
+\end{align}
+At a stationary physical throughput state,
+\begin{align}
+J_t^*&=J_s^*=J^*,\\
+\epsilon(K_{\mathrm{bath}}-K_o^*)&=\beta_aJ^*.
+\end{align}
+Thus
+\begin{equation}
+K_o^*=K_{\mathrm{bath}}-\frac{\beta_a}{\epsilon}J^*,
+\end{equation}
+and $K_o^*\neq K_{\mathrm{bath}}$ whenever throughput is nonzero. This is the appropriate balance for a local tissue unit continuously receiving potassium from one reservoir and exporting it through another pathway.
+
+However, with the original equations, $\dot T=J^*$ and $\dot S=-J^*$ at nonzero throughput. The physical sum $X$ is stationary, but the two pathway counters drift without bound. The original system therefore has a projected stationary state in $(V,X,Y)$ but not a conventional fixed point in its full state space.
+
+\subsection{Smallest proposed change: compensated fading memory}
+
+The proposed closure is
+\begin{align}
+\dot T&=J_t+\lambda_sS,\\
+\dot S&=-J_s-\lambda_sS,\\
+\dot Y&=\epsilon(K_{\mathrm{bath}}(t)-K_o)-\beta_aJ_s.\label{eq:newY}
+\end{align}
+Because the $\lambda_s$ terms cancel,
+\begin{equation}
+\dot X=\dot T+\dot S=J_t-J_s.
+\end{equation}
+Therefore $\lambda_s$ does not directly create or remove intracellular potassium. It relaxes the hidden pathway attribution. The term should be interpreted as fading memory of spatial contribution, not as a physical distal sink. If $S$ is intended as a real remote syncytial concentration, an additional compartment and explicit export flux are required instead.
+
+In the original $G$ coordinate, the same compensated change appears as
+\begin{align}
+\dot T&=J_t+\lambda_sS,\\
+\dot S&=-J_s-\lambda_sS,\\
+\dot G&=\epsilon(K_b-K_o)+\beta_a\lambda_sS.
+\end{align}
+The last term is not an additional bath flux. It is the coordinate correction required to leave $K_o$ unchanged when hidden allocation is reassigned. Working in $Y$ removes that confusing term.
+
+\subsection{Complete latest model}
+
+The recommended state is
+\[
+z=(V_a,T,S,Y)^\top.
+\]
+The complete model is
+\begin{align}
+C_m\dot V_a&=-\left(I_{K,t}+I_l+I_{K,\mathrm{gap}}\right),\label{eq:newV}\\
+\dot T&=J_t+\lambda_sS,\label{eq:newT}\\
+\dot S&=-J_s-\lambda_sS,\label{eq:newS}\\
+\dot Y&=\epsilon\left(K_{\mathrm{bath}}(t)-K_o\right)-\beta_aJ_s,\label{eq:newY2}\\
+J_t&=-\alpha_tI_{K,t},\\
+J_s&=\alpha_sX\chi_{r_0}(T)I_{K,\mathrm{gap}},\\
+X&=T+S,\\
+K_a&=K_{a0}+X,\\
+K_o&=K_{o0}-\beta_aX+Y.
+\end{align}
+For the pump experiment, $K_{\mathrm{bath}}(t)$ is piecewise constant. For the generic tissue unit, $K_{\mathrm{bath}}$ is constant. The equations are otherwise unchanged.
+
+\subsection{Stationary-throughput reduction}
+
+For $\lambda_s>0$, define the stationary throughput $J$. Equations~\eqref{eq:newT}--\eqref{eq:newS} give
+\begin{equation}
+J_t=J_s=J,\qquad S=-\frac{J}{\lambda_s},\qquad T=X+\frac{J}{\lambda_s}.
+\end{equation}
+Equation~\eqref{eq:newY2} gives
+\begin{equation}
+K_o=K_b-\frac{\beta_aJ}{\epsilon}.
+\end{equation}
+Hence stationary states can be found from three equations in $(V,X,J)$:
+\begin{align}
+0&=I_{K,t}(V,X,K_o)+I_l(V)+I_{K,\mathrm{gap}}(V,X),\\
+0&=-\alpha_tI_{K,t}(V,X,K_o)-J,\\
+0&=\alpha_sX\chi_{r_0}\left(X+\frac{J}{\lambda_s}\right)I_{K,\mathrm{gap}}(V,X)-J.\label{eq:nessred}
+\end{align}
+This reduction is used for all-root searches. Once $(V,X,J)$ is known, $(T,S,Y)$ are reconstructed exactly.
+
+At a functional stationary state, individual membrane currents need not vanish. Near a working point, if currents are linearized as conductances,
+\begin{equation}
+V_a^*\approx\frac{g_tE_K+g_gE_{K,\mathrm{gap}}+g_lE_l}{g_t+g_g+g_l}.
+\end{equation}
+Thus $V_a$ may lie between the local potassium reversal, the syncytial junctional reversal, and the leak reversal. The regime $V_s<V_a<E_K$ is consistent with the intended isopotentiality-supported inward local current discussed in the manuscript and astrocyte-passivity literature \citep{Ma2016,Zhou2021}.
+
+\subsection{Singular small-$\lambda_s$ limit}
+
+For a finite experiment, $\lambda_sT_{\mathrm{exp}}\ll1$ makes the regularization negligible. For a nonzero-throughput stationary state,
+\[
+S^*=-J^*/\lambda_s,
+\]
+so $|S^*|$ diverges as $\lambda_s\to0$. The limits $t\to\infty$ and $\lambda_s\to0$ therefore do not commute. An extremely small $\lambda_s$ can preserve a 70-s trace yet generate very large hidden stationary states and a very slow eigenmode. This parameter cannot be identified reliably from a short voltage trace alone.
+
+\section{Numerical methods}
+
+\subsection{Representative configurations}
+
+Six configurations were selected from the uploaded optimization and mechanistic-classification tables: closed/local, recruited-then-closed, partial/intermediate, open/spatial, high-Kir, and a barium-associated high-functional-syncytium configuration. The original analysis package's reduced representative table omitted several parameters required for exact reruns, so representative identifiers were joined back to the full top-trial table before simulation.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\resizebox{\textwidth}{!}{\input{../tables/selected_configurations_table.tex}}
+\caption{Selected configurations from the uploaded optimization database.}
+\label{tab:selected}
+\end{table}
+
+\subsection{Integration and current evaluation}
+
+Piecewise simulations were integrated with adaptive LSODA. The GHK removable singularity was regularized analytically. Physical concentrations were monitored for positivity. The legacy timings in the executable package were used for fit-recovery analyses; ideal 20/20/30-s phases were used for the repeated-protocol map.
+
+\subsection{Jacobians and stability}
+
+For a vector field $\dot z=f(z)$, the Jacobian is
+\[
+J_{ij}=\partial f_i/\partial z_j.
+\]
+Central differences used
+\[
+J_{ij}^{\mathrm{FD}}\approx\frac{f_i(z+h_je_j)-f_i(z-h_je_j)}{2h_j},
+\]
+with scale-dependent $h_j$. Forward-mode JAX Jacobians were calculated independently for sampled transformed-model stationary states. Eigenvalues with positive real part were classified as locally unstable. For original equilibrium lines, the tangent vector was projected out and transverse eigenvalues were analyzed separately.
+
+\subsection{Conditional vector-field maps}
+
+The system is four-dimensional. Two-dimensional arrows therefore represent conditional slices rather than complete phase portraits. At trajectory-selected values of the hidden states, maps were calculated in
+\[
+(V_a,K_o):\quad (\dot V_a,\dot K_o)
+\]
+and
+\[
+(X,S):\quad(\dot X,\dot S).
+\]
+The same state was evaluated immediately before and after bath switching to quantify the vector-field redirection angle. This counterfactual-at-the-same-state construction avoids conflating vector-field changes with state changes.
+
+\subsection{Structural versus parameter degeneracy tests}
+
+Structural state degeneracy was tested by shifting an initial Family-A state along $qv_0$ and applying the same pump protocol. Biological or parameter-level degeneracy was tested by comparing three distinct CONTROL 125-nA optimized configurations. Similar voltage and extracellular potassium with different $J_t$ and $J_s$ supports mechanistic multiplicity, but does not by itself establish structural parameter identifiability. Profile-likelihood or posterior analyses are needed to separate practical non-identifiability from biological compensation \citep{Prinz2004,Raue2009}.
+
+\subsection{Stationary-state continuation}
+
+Equation~\eqref{eq:nessred} was solved by multi-start Newton methods over $K_b\in[3,15]$ mM for $\tau_s=30$, 300, and 7200 s. All distinct roots satisfying broad positivity and numerical bounds were retained. A basic predictor--corrector pseudo-arclength calculation checked a selected branch. Root-count changes and eigenvalue sign changes were recorded as candidate bifurcation intervals; they are not formal normal-form classifications. Pseudo-arclength is used because it can follow branches through folds where $K_b$ is not a single-valued branch coordinate \citep{Keller1977,Kuznetsov2004}.
+
+\subsection{Repeated-protocol map}
+
+For the ideal 20/20/30-s protocol,
+\[
+P=\Phi_{\mathrm{rec}}^{30}\circ\Phi_{\mathrm{pump}}^{20}\circ\Phi_{\mathrm{base}}^{20}.
+\]
+The map was iterated to a fixed point in the regularized model. Its Jacobian was calculated by finite differences and its eigenvalues reported as Floquet multipliers. The unregularized model was also iterated to demonstrate pathway-counter drift. A theoretical six-level round map was formed by composing the six pump-amplitude maps used in the experimental design.
+
+\section{Results: original and piecewise-bath dynamics}
+
+\subsection{Exact coordinate equivalence}
+
+Direct simulation in $(V,T,S,G)$ and in $(V,T,S,Y)$ with $\lambda_s=0$ agreed to a maximum absolute state error of $4.6\times10^{-6}$ across the six configurations. This is numerical confirmation that $Y=G+\beta_aS$ is an exact coordinate change, not a change in biological dynamics.
+
+With $\tau_s=7200$ s and $r_0=0$, the maximum voltage RMSE from the unregularized legacy trajectory was $5.6\times10^{-5}$ mV, and the maximum extracellular-potassium RMSE was $2.1\times10^{-6}$ mM. The proposed fading memory is therefore negligible over the selected finite pulse traces.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{piecewise_original_vs_regularized_all_configs.png}
+\caption{Original and long-memory regularized pulse trajectories for all six representative configurations. The regularization is visually negligible over the experimental time window.}
+\label{fig:pulserecovery}
+\end{figure}
+
+\subsection{Residual recruitment and long-memory sensitivity}
+
+A residual $r_0$ changes the gate before threshold but remains multiplied by $X$. Therefore it does not create effective long-range redistribution at $X=0$. In the open/spatial configuration, modest $r_0$ values change the pulse only weakly because the gate rapidly saturates. The barium-associated configuration is more sensitive because its unusually large gap permeability amplifies even a small residual redistribution coefficient.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\textwidth]{piecewise_limit_residual_sensitivity.png}
+\caption{Voltage mismatch from the original pulse as $r_0$ and $\tau_s$ vary. A residual term is not universally negligible and should be refitted rather than inserted without validation.}
+\label{fig:residual}
+\end{figure}
+
+\subsection{Pharmacological and mechanistic scenarios}
+
+For the open/spatial configuration, the pulse was repeated under gap blockade, Kir blockade, closed redistribution, residual recruitment, and the unregularized original equations.
+
+\begin{table}[H]
+\centering
+\small
+\resizebox{\textwidth}{!}{\input{../tables/piecewise_scenarios_table.tex}}
+\caption{Piecewise-pulse scenario metrics for the open/spatial representative. Integrals use the executable native trajectory and are intended as relative mechanism measures.}
+\label{tab:scenarios}
+\end{table}
+
+Gap blockade leaves the rapid bath-driven depolarization largely intact but reduces the integrated spatial flux by more than an order of magnitude. Closing the redistribution gate makes $J_s=0$ while retaining the electrical gap current in the voltage equation. Kir blockade reduces local uptake and produces a qualitatively smaller, slower voltage response. These interventions recover the intended distinction between electrical coupling, local uptake, and long-range redistribution.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{piecewise_scenario_timeseries.png}
+\caption{Piecewise protocol under pharmacological and mechanistic interventions. The gap current remains in the voltage equation for the closed-redistribution scenario; only $J_s$ is suppressed.}
+\label{fig:scenariots}
+\end{figure}
+
+\subsection{Conditional vector-field atlas}
+
+\begin{landscape}
+\begin{figure}[p]
+\centering
+\includegraphics[height=0.77\textheight,keepaspectratio]{piecewise_vector_field_atlas.png}
+\caption{Conditional vector-field slices before stimulation, during the pump, and during recovery. Top: $(V_a,K_o)$ at the trajectory's instantaneous $X$ and $S$. Bottom: $(X,S)$ at the trajectory's instantaneous $V_a$ and $K_o$. The red point is the trajectory state used to define each slice.}
+\label{fig:vfatlas}
+\end{figure}
+\end{landscape}
+
+At pump onset, only the source term changes instantaneously; the state is continuous. The immediate redirection is strongest in projections containing $K_o$ or $Y$. Subsequent changes in voltage and intracellular variables arise because the new $K_o$ trajectory changes $E_K$ and the membrane currents.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.80\textwidth]{piecewise_switch_direction_scenarios.png}
+\caption{Angle between the pre-switch and pump-on vector at the same state, projected into $(V_a,K_o)$, for the tested scenarios.}
+\label{fig:switchangle}
+\end{figure}
+
+\subsection{Can the pulse resolve the Family-A neutral direction?}
+
+The same physical Family-A state was initialized at nine hidden allocations $z_0(q)=z_0+qv_0$. At baseline, all are exactly indistinguishable in $V_a$, $K_a$, and $K_o$. Once $X$ becomes nonzero during stimulation, the sigmoid samples different $T+q$ values, so the pulse breaks the equilibrium-only symmetry.
+
+Across the tested $q$ range, peak voltage varied by approximately $0.162$ mV, whereas the integrated spatial flux varied by approximately $0.0131$ in model units. The pulse therefore partially resolves the hidden allocation, but voltage is much less informative than internal fluxes or direct potassium measurements.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\textwidth]{structural_neutral_direction_pulse_sensitivity.png}
+\caption{Pulse response from different points on the same Family-A equilibrium line. The baseline physical state is identical. Divergence begins when $X\neq0$ makes the gate-dependent spatial term sensitive to the hidden $T$ coordinate.}
+\label{fig:qsens}
+\end{figure}
+
+This gives a practical distinction:
+\begin{itemize}
+\item \textbf{Structural state degeneracy}: one parameter set, different $q$, identical equilibrium physical observables.
+\item \textbf{Protocol observability}: whether a given pulse makes outputs sensitive to $q$.
+\item \textbf{Biological or parameter degeneracy}: different parameter sets, similar function, different flux balance.
+\end{itemize}
+A short pulse can distinguish the first from the third only if it recruits a region where $\chi'(T)$ is appreciable and if observables beyond voltage are available.
+
+\subsection{Parameter-level multiplicity after separating the state symmetry}
+
+Three CONTROL 125-nA configurations generated pairwise voltage RMSE values of approximately 0.26--0.93 mV and extracellular-potassium RMSE up to 0.13 mM, while their local and spatial flux profiles differed substantially.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\textwidth]{biological_parameter_degeneracy_control125.png}
+\caption{Three optimized CONTROL 125-nA configurations. Similar observable responses coexist with different local and spatial flux decomposition. This is evidence for model-level mechanistic multiplicity after the equilibrium-line issue is explicitly separated, but it is not by itself proof of structural parameter identifiability or in-vivo biological degeneracy.}
+\label{fig:paramdeg}
+\end{figure}
+
+\section{Results: generic sustained-source formulation}
+
+\subsection{Nonequilibrium stationary states}
+
+For the transformed model, a stationary state may carry nonzero throughput:
+\[
+J_t^*=J_s^*=J^*\neq0,
+\]
+\[
+K_o^*=K_b-\beta_aJ^*/\epsilon,
+\]
+\[
+V_a^*\neq E_K^*\quad\text{in general}.
+\]
+This is a fixed point of the state variables but not a thermodynamic equilibrium. The source, local uptake, and syncytial export remain active and balanced.
+
+The all-root search for the open/spatial representative returned 187 roots across the sampled $K_b$ and memory timescales. Some roots have negative loading or very large concentrations and are mathematical rather than physiological. The key qualitative result is that the regularization replaces an equilibrium continuum with isolated roots, but does not guarantee uniqueness.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{sustained_ness_branches.png}
+\caption{Isolated stationary-throughput roots for three pathway-memory timescales. Solid and dashed visual segments distinguish branches with predominantly stable or unstable sampled points. Root order is tracked approximately by nearest loading across adjacent source values.}
+\label{fig:nessbranches}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.76\textwidth]{sustained_ness_root_count.png}
+\caption{Number of isolated roots found at each source concentration. Changes in count identify candidate fold intervals but can also reflect root-search or physical-domain boundaries; formal continuation is required for classification.}
+\label{fig:rootcount}
+\end{figure}
+
+\subsection{Hidden-state singularity and stability}
+
+The physical branch variables may vary modestly with $\tau_s$, while the hidden allocation states scale approximately as $1/\lambda_s$. The dominant real eigenvalue approaches zero as the memory becomes longer.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{sustained_ness_hidden_states.png}
+\caption{Hidden allocation states and linear stability along selected sustained-source branches. Long memory generates large, nearly canceling $T$ and $S$ values.}
+\label{fig:hidden}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{relaxation_singular_limit.png}
+\caption{Singular small-$\lambda_s$ limit. Increasing $\tau_s$ increases hidden-state magnitude and moves the slow eigenvalue toward neutrality, even when physical voltage and total loading remain comparatively unchanged.}
+\label{fig:singular}
+\end{figure}
+
+\subsection{Pseudo-arclength and candidate local bifurcations}
+
+The pseudo-arclength calculation agreed with the all-root branch over the segment where both were computed.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.73\textwidth]{pseudo_arclength_tau300.png}
+\caption{Pseudo-arclength check of a selected $\tau_s=300$-s branch.}
+\label{fig:pseudo}
+\end{figure}
+
+Root-count transitions occurred in six sampled source intervals. Two tracked branches also exhibited complex-pair real-part sign changes, near $K_b\approx9.56$ mM for $\tau_s=300$ s and $K_b\approx9.38$ mM for $\tau_s=7200$ s. These are \emph{candidate} Hopf-like crossings. A formal Hopf classification requires a converged branch, transversality, normal-form coefficients, and periodic-orbit continuation. Likewise, a root-count change is not sufficient by itself to prove a saddle-node.
+
+The possibility of folds or voltage multistability is not a validity requirement for a nonspiking astrocyte model. Passive astrocytes are expected to show graded, stable voltage responses over physiological ranges \citep{Zhou2021}. More nonlinear glial voltage models can develop folds under altered potassium-pore properties \citep{Janjic2023}; such behavior is a model- and parameter-dependent prediction, not a universal property.
+
+\subsection{Biophysical scenarios under sustained input}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{sustained_biophysical_scenarios.png}
+\caption{Stationary roots at $K_b=11$ mM and $\tau_s=300$ s under selected interventions. Multiple bars for a scenario indicate coexisting roots.}
+\label{fig:nessscenarios}
+\end{figure}
+
+The sustained analysis clarifies several scenarios:
+\begin{itemize}
+\item \textbf{Closed redistribution gate}: only zero-throughput roots are possible because $J_s=0$ forces $J_t=0$ at stationarity.
+\item \textbf{Weak gap coupling}: the tested seed set did not recover a bounded physical nonzero-throughput root at $K_b=11$ mM, illustrating that electrical and spatial coupling jointly determine whether the reduced unit can sustain source-to-sink flow.
+\item \textbf{Kir blockade}: a stable root can persist, but throughput and voltage shift because the local uptake mechanism is weakened.
+\item \textbf{Strong coupling or high Kir}: stable and unstable coexisting roots may occur.
+\item \textbf{Residual recruitment}: in a saturated-gate stationary state, $r_0$ may have little effect; this is a practical identifiability problem, not evidence that $r_0$ is biologically irrelevant.
+\end{itemize}
+
+\subsection{Parameter scans}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.97\textwidth]{sustained_parameter_scans_selected_branch.png}
+\caption{Selected stationary branch continued in gap coupling, Kir conductance, residual recruitment, and memory timescale. These are local branch-following scans, not complete all-root diagrams for each parameter.}
+\label{fig:paramscans}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{sustained_parameter_scan_stability.png}
+\caption{Largest real eigenvalue along selected one-parameter branches. Values close to zero identify slow recovery and poor conditioning.}
+\label{fig:paramstability}
+\end{figure}
+
+Gap coupling and Kir strength alter stationary voltage, loading, and throughput. By contrast, the selected saturated branch is nearly insensitive to $r_0$. The memory timescale mainly affects hidden allocation and the slow eigenvalue. This separation suggests that pulse amplitude may constrain fast conductance parameters, while long recovery or repeated-stimulation data are required to constrain $\lambda_s$.
+
+\section{Repeated stimulation and non-equilibrium periodic states}
+
+\subsection{Single trial versus repeated protocol}
+
+A single 70-s trial is a finite transition, not a periodic orbit. Repeating the same 20/20/30-s protocol defines a stroboscopic map. In the unregularized model, $T$ and $S$ continue to drift across trials even when physical variables approach a repeatable waveform. With $\tau_s=300$ s, the map converged to a fixed point in 58 iterations.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{poincare_repeated_stimulation_convergence.png}
+\caption{Repeated ideal 20/20/30-s protocol. The original pathway counters drift; the regularized map converges.}
+\label{fig:poincareconv}
+\end{figure}
+
+\subsection{Floquet multipliers}
+
+\begin{table}[H]
+\centering
+\small
+\input{../tables/poincare_table.tex}
+\caption{Stroboscopic fixed-point stability for the regularized repeated protocol.}
+\label{tab:poincare}
+\end{table}
+
+The spectral radius was approximately 0.790, so perturbations at the cycle boundary contract geometrically. All sampled multipliers were inside the unit circle.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\textwidth]{poincare_floquet_multipliers.png}
+\caption{Floquet multipliers of the repeated regularized protocol. The dashed circle is the unit circle.}
+\label{fig:floquet}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{poincare_periodic_orbit_tau300.png}
+\caption{One cycle of the stable periodic response at the stroboscopic fixed point.}
+\label{fig:periodic}
+\end{figure}
+
+For the actual experimental sequence of six increasing pump levels, there is no single-period map unless the entire six-trial round is repeated. The corresponding round map is the composition of the six level-specific maps. The supplied pipeline computes this theoretical composition.
+
+\section{Consequences of individual modeling decisions}
+
+\subsection{Keeping $I_{K,\mathrm{gap}}$ ungated in the membrane equation}
+
+This preserves the intended immediate electrical coupling and allows the syncytium to hold $V_a$ away from the local $E_K$. It is consistent with the model's reduced electrical role. The cost is that the long-range redistribution flux cannot be called the complete microscopic potassium flux through the same resolved junction. The report therefore distinguishes electrical load from effective network redistribution.
+
+\subsection{Multiplying redistribution by $X=\Delta K_a$}
+
+This choice enforces
+\[
+X=0\Longrightarrow J_s=0
+\]
+while retaining $I_{K,\mathrm{gap}}\neq0$. It creates Family A in the unregularized equilibrium equations. It also makes spatial export increase with loading, supplying negative feedback. If $X$ becomes negative, however, the coefficient changes sign and can reverse effective redistribution independently of the GHK driving force. A final implementation should either justify this signed behavior or replace $X$ with a smooth nonnegative loading function over the physiological domain.
+
+\subsection{Removing $X$ from $J_s$}
+
+If
+\[
+J_s=\alpha_s\chi(T)I_g,
+\]
+then the original frozen equilibrium condition forces $I_g=0$ for any finite logistic gate. Family A disappears, but Family B and the allocation line remain at $\lambda_s=0$. Biologically, the model would allow spatial redistribution at zero total loading whenever the gate is open, which is a different hypothesis. Removing $X$ therefore simplifies the equilibrium factorization but does not solve the hidden-allocation symmetry by itself.
+
+\subsection{Residual recruitment $r_0$}
+
+A positive $r_0$ prevents the sigmoid from becoming effectively closed, but because $X$ remains outside it, $J_s$ still vanishes at $X=0$. Residual recruitment weakens the pure local-only phase and may be strongly correlated with $P_Kd_{\mathrm{gap}}$, $Z_t$, and $Z_s$. It should be fitted or constrained using protocols that probe the gate transition rather than inferred from a saturated response.
+
+\subsection{Using $Y$ rather than $G$}
+
+This is an exact coordinate improvement. It exposes total local potassium gain and gives
+\[
+\dot Y=\text{source input}-\text{spatial export}.
+\]
+It also removes the confusing compensatory $\beta_a\lambda_sS$ term that appears when the same fading-memory correction is expressed in $G$. It does not remove the neutral line unless the fading-memory term or another physical closure is included.
+
+\subsection{Adding $\lambda_s$}
+
+The compensated term removes the exact allocation line and creates isolated equilibria. It also introduces a long timescale, large hidden states at small $\lambda_s$, and possible isolated multistability. It should therefore be treated as a biological or phenomenological memory timescale, not merely as a numerical regularizer. Long-duration data are required to constrain it.
+
+\section{Structural, practical, and biological degeneracy}
+
+The word ``degeneracy'' refers to different mathematical objects in this project.
+
+\subsection{Structural equilibrium degeneracy}
+
+The original state representation has a continuous family of hidden allocations with identical physical concentrations. This produces an exact zero Jacobian eigenvalue. It is a state-space symmetry or redundancy. It does not imply that every optimized parameter set is equivalent.
+
+\subsection{Structural parameter non-identifiability}
+
+Parameter non-identifiability concerns whether different parameter vectors generate exactly the same input--output map. The equilibrium line alone does not prove that $g_{\mathrm{Kir}}$, $d_{\mathrm{gap}}$, $Z_t$, or other fitted parameters are structurally non-identifiable. That requires differential-algebraic or likelihood-based analysis of the parameter-to-output map.
+
+\subsection{Practical non-identifiability}
+
+Voltage-only data over a short interval may weakly constrain slow or hidden processes. The near invisibility of $\lambda_s$ during one pulse is a clear example. Strong parameter correlations and broad confidence regions can occur even when a model is structurally identifiable.
+
+\subsection{Biological or mechanistic degeneracy}
+
+Biological degeneracy is supported when distinct mechanisms preserve function. In this model, the strongest test is not merely that several parameter sets fit $V_a(t)$. It is that they also preserve $K_o(t)$ or clearance function while using different balances of $J_t$ and $J_s$, and make distinct predictions under MFA, barium, multiple pump levels, or long recovery. The current three-configuration comparison is consistent with such multiplicity, but direct validation against raw multi-observable data is still required.
+
+\section{Recommended analysis strategy for the article}
+
+\subsection{Piecewise ex-vivo formulation}
+
+Use the original or long-memory transformed model with the measured pump schedule. Report:
+\begin{itemize}
+\item voltage and inferred $K_o$, $X$, $J_t$, $J_s$, and gate trajectories;
+\item finite-time rise, plateau, decay, and recovery metrics;
+\item phase-specific conditional vector fields;
+\item switch-direction angles;
+\item sensitivity to the Family-A allocation coordinate;
+\item intervention simulations corresponding to control, MFA-like, Kir-blocked, closed-gate, and residual-gate scenarios;
+\item a repeated-protocol map only when a protocol is explicitly repeated.
+\end{itemize}
+Do not call the full one-shot trajectory an autonomous phase portrait or assign it a single equilibrium.
+
+\subsection{Generic sustained-source formulation}
+
+Use the transformed $(V,T,S,Y)$ model and solve for nonzero-throughput stationary states. Continue roots in
+\[
+K_b,\quad g_{\mathrm{Kir}},\quad g_{K,a},\quad d_{\mathrm{gap}},\quad r_0,\quad Z_t,\quad Z_s,\quad\lambda_s.
+\]
+At every root, report
+\[
+V_a^*,\;K_o^*,\;K_a^*,\;J_t^*,\;J_s^*,\;T^*,\;S^*,
+\]
+and verify the conservation residuals
+\[
+J_t^*-J_s^*=0,
+\]
+\[
+\epsilon(K_b-K_o^*)-\beta_aJ_s^*=0.
+\]
+Apply physiological bounds before interpreting a root as biologically meaningful. Use production continuation for formal folds, Hopf points, and periodic branches.
+
+\subsection{Optional future neuronal source}
+
+There is no neuronal source in the present analysis. If a neuronal potassium release term $J_{K,N}$ is added later, it belongs in the total-gain or extracellular balance:
+\begin{equation}
+\dot Y=\epsilon(K_b-K_o)+J_{K,N}-\beta_aJ_s,
+\end{equation}
+which implies
+\begin{equation}
+\dot K_o=\epsilon(K_b-K_o)+J_{K,N}-\beta_aJ_t.
+\end{equation}
+An outward neuronal potassium current must be converted with neuronal membrane area, ECS volume, Faraday's constant, valence, and unit scaling. If neuronal intracellular potassium is modeled, its balance must carry the equal and opposite flux.
+
+\section{Limitations}
+
+\begin{enumerate}
+\item \textbf{No raw recordings in the uploaded ZIP.} The proposed model must be refitted directly to CONTROL, MFA, and barium recordings before article-level quantitative claims are finalized.
+\item \textbf{Time units.} The source implementation integrates in milliseconds while several rates are described in s$^{-1}$. The supplied code converts $\lambda_s$ from s$^{-1}$ to ms$^{-1}$, but all legacy rates require an explicit unit audit.
+\item \textbf{Passive potassium current.} The manuscript includes $I_{K,a}$, but the executable optimized model sets it to zero. Restoring it changes current balance and requires refitting.
+\item \textbf{Physical state bounds.} Some isolated roots have negative $X$ or very large $K_a$, $T$, or $S$. Numerical existence is not physiological plausibility.
+\item \textbf{Effective versus microscopic junctional flux.} The electrical-current/redistribution distinction is a reduced closure. Exact microscopic conservation requires an explicitly resolved nearby syncytial storage domain.
+\item \textbf{Bifurcation classification.} Root-count transitions and complex-pair crossings are candidates. AUTO-07p, PyCoBi, or an equivalent package should be used for final branch switching and normal forms.
+\item \textbf{Identifiability.} Profile likelihood, Bayesian posterior analysis, or optimal experimental design is needed to distinguish practical non-identifiability from genuine compensation.
+\end{enumerate}
+
+\section{Conclusions}
+
+The original formulation contains a coherent biological hierarchy: syncytial electrical coupling acts immediately, potassium is initially buffered locally, and effective long-range redistribution is recruited after intracellular loading. The GHK identity confirms that zero loading does not eliminate electrical coupling. The factor $X\chi(T)$ therefore has a clear phenomenological role: it gates effective redistribution rather than the membrane's electrical connection to the syncytium.
+
+The same factor creates an equilibrium family at $X=0$, and the pathway-contribution coordinates create an exact neutral allocation line. This structural state degeneracy is important for equilibrium continuation and hidden-state interpretation, but it does not invalidate finite pulse fitting or eliminate the possibility of real mechanistic compensation.
+
+The transformation $Y=G+\beta_aS$ provides the correct source-to-syncytium potassium balance. A compensated fading-memory rate is the smallest change found here that retains the stated biological interpretation, preserves physical $X$ and $K_o$ balances, removes the exact equilibrium line, recovers the original pulse over finite time, and supports bounded nonzero-throughput stationary states under a sustained source.
+
+The resulting generic model has richer long-time dynamics than the original pulse formulation, including multiple isolated roots and candidate local bifurcations. Those features are predictions of the long-time closure, not properties already established by the experiment. The article should therefore present the original switched-pulse analysis and the transformed sustained-source analysis as related but distinct dynamical questions.
+
+\appendix
+
+\section{Complete equation summary}
+
+\subsection{Original $(V,T,S,G)$ formulation}
+\begin{align}
+X&=T+S,\\
+K_a&=K_{a0}+X,\\
+K_o&=K_{o0}-\beta_aT+G,\\
+\chi_{r_0}(T)&=r_0+(1-r_0)[1+\exp((Z_t-T)Z_s)]^{-1},\\
+J_t&=-\alpha_tI_{K,t},\\
+J_s&=\alpha_sX\chi_{r_0}(T)I_{K,\mathrm{gap}},\\
+C_m\dot V&=-(I_{K,t}+I_l+I_{K,\mathrm{gap}}),\\
+\dot T&=J_t,\\
+\dot S&=-J_s,\\
+\dot G&=\epsilon(K_b(t)-K_o).
+\end{align}
+
+\subsection{Exact transformed unregularized formulation}
+\begin{align}
+Y&=G+\beta_aS,\\
+K_o&=K_{o0}-\beta_a(T+S)+Y,\\
+\dot T&=J_t,\\
+\dot S&=-J_s,\\
+\dot Y&=\epsilon(K_b(t)-K_o)-\beta_aJ_s.
+\end{align}
+
+\subsection{Recommended transformed long-time formulation}
+\begin{align}
+C_m\dot V&=-(I_{K,t}+I_l+I_{K,\mathrm{gap}}),\\
+\dot T&=J_t+\lambda_sS,\\
+\dot S&=-J_s-\lambda_sS,\\
+\dot Y&=\epsilon(K_b(t)-K_o)-\beta_aJ_s.
+\end{align}
+
+\section{Software and reproducibility}
+
+The delivered project contains:
+\begin{description}
+\item[\code{src/model.py}] Original and transformed equations, GHK stabilization, analytical families, stationary-throughput reduction.
+\item[\code{src/dataio.py}] Representative-configuration loading and access to the uploaded source model.
+\item[\code{src/numerics.py}] Integration, finite-difference Jacobians, transverse spectra, root finding, and pseudo-arclength.
+\item[\code{src/run_piecewise.py}] GHK, analytical families, pulse equivalence, interventions, vector-field atlas, and degeneracy tests.
+\item[\code{src/run_sustained_core.py}] All-root sustained-source enumeration and branch plots.
+\item[\code{src/run_scans.py}] Sustained biophysical scenarios and parameter scans.
+\item[\code{src/run_refinements.py}] Normal-hyperbolicity scan, JAX validation, and candidate transition intervals.
+\item[\code{src/run_poincare_odeint.py}] Ideal repeated 20/20/30-s map and Floquet multipliers.
+\item[\code{src/report_assets.py}] Summary tables and report statistics.
+\item[\code{run_all.sh}] Full pipeline and PDF compilation.
+\end{description}
+
+Run:
+\begin{lstlisting}[language=bash]
+cd astrocyte_model_report
+./run_all.sh
+\end{lstlisting}
+
+The complete numerical tables are included as CSV files. The uploaded package may be relocated by setting \code{ASTRO_PACKAGE_DIR}.
+
+\begin{thebibliography}{99}
+\bibitem{EzzatiManuscript} A. Ezzati, N. Kiani, A. Ivanov, V. Jirsa, D. Depannemaecker, and C. Bernard. \emph{Degeneracy in Astrocytic Potassium Buffering: A Minimal Model Capturing the Interplay Between Local and Long-Range Mechanisms}. Uploaded manuscript, 2026.
+\bibitem{Ma2016} B. Ma et al. Gap junction coupling confers isopotentiality on astrocyte syncytium. \emph{Glia}, 64:214--226, 2016. doi:10.1002/glia.22924.
+\bibitem{Zhou2021} M. Zhou, Y. Du, S. Aten, and D. Terman. On the electrical passivity of astrocyte potassium conductance. \emph{J. Neurophysiol.}, 126:1403--1419, 2021. doi:10.1152/jn.00330.2021.
+\bibitem{Wallraff2006} A. Wallraff et al. The impact of astrocytic gap junctional coupling on potassium buffering in the hippocampus. \emph{J. Neurosci.}, 26:5438--5447, 2006.
+\bibitem{BellotSaez2021} A. Bellot-Saez et al. Neuromodulation of astrocytic K$^+$ clearance. \emph{Int. J. Mol. Sci.}, 22:2520, 2021.
+\bibitem{Larsen2014} B. R. Larsen and N. MacAulay. Kir4.1-mediated spatial buffering of K$^+$: experimental challenges in determination of its temporal and quantitative contribution. \emph{Channels}, 8:544--550, 2014.
+\bibitem{Hubel2014} N. H\"ubel, E. Sch\"oll, and M. A. Dahlem. Bistable dynamics underlying excitability of ion homeostasis in neuron models. \emph{PLoS Comput. Biol.}, 10:e1003551, 2014.
+\bibitem{Cressman2009} J. R. Cressman et al. The influence of sodium and potassium dynamics on excitability, seizures, and the stability of persistent states. \emph{J. Comput. Neurosci.}, 26:159--170, 2009.
+\bibitem{Halnes2013} G. Halnes, I. Ostby, K. H. Pettersen, S. W. Omholt, and G. T. Einevoll. Electrodiffusive model for astrocytic and neuronal ion concentration dynamics. \emph{PLoS Comput. Biol.}, 9:e1003386, 2013.
+\bibitem{Sterratt2020} D. C. Sterratt et al. An electrodiffusive neuron--extracellular--glia model for exploring the genesis of slow potentials in the brain. \emph{PLoS Comput. Biol.}, 16:e1008143, 2020.
+\bibitem{Huguet2016} G. Huguet et al. Neuroprotective role of gap junctions in a neuron astrocyte network model. \emph{Biophys. J.}, 111:452--462, 2016.
+\bibitem{TermanZhou2019} D. Terman and M. Zhou. Modeling the role of the astrocyte syncytium and K$^+$ buffering in maintaining neuronal firing patterns. \emph{Opera Med. Physiol.}, 5:7--16, 2019.
+\bibitem{Janjic2023} P. Janjic, D. Solev, and L. Kocarev. Non-trivial dynamics in a model of glial membrane voltage driven by open potassium pores. \emph{Biophys. J.}, 122:1470--1490, 2023.
+\bibitem{Prinz2004} A. A. Prinz, D. Bucher, and E. Marder. Similar network activity from disparate circuit parameters. \emph{Nat. Neurosci.}, 7:1345--1352, 2004.
+\bibitem{Raue2009} A. Raue et al. Structural and practical identifiability analysis of partially observed dynamical models by exploiting the profile likelihood. \emph{Bioinformatics}, 25:1923--1929, 2009.
+\bibitem{Kuznetsov2004} Y. A. Kuznetsov. \emph{Elements of Applied Bifurcation Theory}. Springer, 3rd edition, 2004.
+\bibitem{Izhikevich2007} E. M. Izhikevich. \emph{Dynamical Systems in Neuroscience}. MIT Press, 2007.
+\bibitem{Keller1977} H. B. Keller. Numerical solution of bifurcation and nonlinear eigenvalue problems. In \emph{Applications of Bifurcation Theory}, pp. 359--384, 1977.
+\end{thebibliography}
+
+\end{document}

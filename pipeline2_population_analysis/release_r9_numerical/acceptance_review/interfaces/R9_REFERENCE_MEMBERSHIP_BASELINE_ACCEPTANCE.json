@@ -1,0 +1,43 @@
+{
+  "Status": "PASS_WITH_EXPLICIT_CONDITIONAL_INFERENCE_LIMITS",
+  "ActualRecoveryFoldsChecked": 2727,
+  "ReferenceModelsChecked": 327,
+  "NestedOuterFoldsChecked": 647,
+  "NestedDistanceRows": 176,
+  "SupportedResiduals": 327,
+  "VulnerabilityEstimates": 69,
+  "EstimableNestedDistances": 32,
+  "GroupNLessThan2PopulationCIUnavailable": 21,
+  "ReferenceQualityRowsChecked": 2348,
+  "ControlBootstrapSchedulesChecked": 6,
+  "NoSelfAndExactStrata": true,
+  "BaselineAndOrderEvidence": "Static exact-executed-source review plus row metadata; no independent raw-baseline re-extraction",
+  "BaselineMetadata": {
+    "HistoricalAppliedK": {
+      "FiniteBaselineRows": 700,
+      "UniqueBaselineValues": 697,
+      "BaselineMinimum": -0.135610356926918,
+      "BaselineMaximum": 5.03879451751709,
+      "OnsetValues": [
+        10.0,
+        30.0
+      ]
+    },
+    "VoltagePXP": {
+      "FiniteBaselineRows": 704,
+      "UniqueBaselineValues": 703,
+      "BaselineMinimum": -0.5849863886833191,
+      "BaselineMaximum": 15.562026023864746,
+      "OnsetValues": [
+        10.0,
+        30.0
+      ]
+    }
+  },
+  "ReviewedSourceHashes": {
+    "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/provenance/source_final_snapshot/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/pipeline.py": "30f01761b010318931cb9b10f2e0831c9f5a7304c7962d96dbf3b0c83a8b642c",
+    "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/provenance/source_final_snapshot/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/local_trace.py": "04c882116cd8498196977e592c65b3fb7b5e15cfbe005d4e7d40f50ff9c46941",
+    "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/provenance/source_final_snapshot/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/extract_population_r9.py": "f506dbae7729a4b30c665e1af4503ed728c926361e55114d6e056d12eebfd107"
+  },
+  "PhysicalCertification": false
+}

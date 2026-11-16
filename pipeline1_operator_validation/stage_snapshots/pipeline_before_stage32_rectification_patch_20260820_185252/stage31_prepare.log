@@ -1,0 +1,21 @@
+{
+  "pipeline_version": "3.1.0-source-phenotype-completion",
+  "stage": "prepare",
+  "runtime_seconds": 0.7760648727416992,
+  "n_stage3_configurations": 3077,
+  "n_robust_CONTROL_configurations": 1323,
+  "n_unique_CONTROL_configurations": 1323,
+  "source_phenotype_counts": {
+    "AMBIGUOUS": 1093,
+    "VH_PROXIMAL": 107,
+    "DH_LIKE": 85,
+    "VH_LIKE_RECRUITED": 38
+  },
+  "mechanistic_mode_counts": {
+    "STRICTLY_LOCAL": 530,
+    "BALANCED_OR_WEAK": 502,
+    "MIXED_LOCAL_FLUX_GAP_ELECTRICAL": 291
+  },
+  "stage1_stage2_stage3_read_only": true,
+  "baseline_phenotype_is_defined_before_perturbation": true
+}

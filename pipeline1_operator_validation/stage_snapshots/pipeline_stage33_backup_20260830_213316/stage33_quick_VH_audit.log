@@ -1,0 +1,8 @@
+{
+  "stage": "VH_low_current_gate_audit",
+  "n_vh_sources": 180,
+  "n_low_current_gate_qualified": 13,
+  "required_core_sources": 30,
+  "shortage": 17,
+  "enrichment_recommended": true
+}

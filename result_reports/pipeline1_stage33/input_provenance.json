@@ -1,0 +1,87 @@
+{
+  "sources_frozen.csv": {
+    "path": "/mnt/data/stage33_results_methods_source/inputs/stage337/sources_frozen.csv",
+    "sha256": "ca2a719706be124b801252c74d9e275187b496741d99861267f1569afaabed37",
+    "bytes": 125271
+  },
+  "baseline_canonical.csv.gz": {
+    "path": "/mnt/data/stage33_results_methods_source/inputs/stage337/baseline_canonical.csv.gz",
+    "sha256": "c8d38b81bad62148c9652646b386ced90125dbe30ca5ed8a8c02f7088aeed2d7",
+    "bytes": 10809
+  },
+  "experimental_cells.csv.gz": {
+    "path": "/mnt/data/stage33_results_methods_source/inputs/stage337/experimental_cells.csv.gz",
+    "sha256": "462c49842deddf1a30adc4d19dfbfdf1aea8e5fd9c5e35cf47bd1f74cae4184a",
+    "bytes": 51563
+  },
+  "experimental_signature_targets.csv": {
+    "path": "/mnt/data/stage33_results_methods_source/inputs/stage337/experimental_signature_targets.csv",
+    "sha256": "3249548572b287b676b54a5d25243529ebd8960430963bcba2c117d2564f85f1",
+    "bytes": 6137
+  },
+  "acceptance_radii.csv": {
+    "path": "/mnt/data/stage33_results_methods_source/inputs/stage337/acceptance_radii.csv",
+    "sha256": "3b838144987083d119ce07411c51af5466c890caffcab473a4db29fcfbb65ad2",
+    "bytes": 3161
+  },
+  "hypothesis_summary.csv": {
+    "path": "/mnt/data/stage33_results_methods_source/inputs/stage337/hypothesis_summary.csv",
+    "sha256": "3a48cc1e048405dd75bf6405cafc8bdcdd5d29934649ae27db63f32214f55341",
+    "bytes": 77772
+  },
+  "signature_compatible_alternatives.csv": {
+    "path": "/mnt/data/stage33_results_methods_source/inputs/stage337/signature_compatible_alternatives.csv",
+    "sha256": "cc3e6313b1490d1604f576b90283b544d0b0d4e42c49ee580836b3053e5ff464",
+    "bytes": 16246
+  },
+  "finalist_current_rows.csv.gz": {
+    "path": "/mnt/data/stage33_results_methods_source/inputs/stage337/finalist_current_rows.csv.gz",
+    "sha256": "7e6a6dcc944f328cb24c752b20dda8c8f0597e9738b164bbbec3dae98e47355b",
+    "bytes": 900857
+  },
+  "finalist_source_evidence.csv": {
+    "path": "/mnt/data/stage33_results_methods_source/inputs/stage337/finalist_source_evidence.csv",
+    "sha256": "e951f3abd18375efdebc9c26adecc221aa82d5cda7094a4d030e33ddfa719755",
+    "bytes": 591647
+  },
+  "convergence_point_regions.csv.gz": {
+    "path": "/mnt/data/stage33_results_methods_source/inputs/stage337/convergence_point_regions.csv.gz",
+    "sha256": "e198462986535117e4429d3acbfa196fc68a0456f27ffe52d4411a322f0bc8f2",
+    "bytes": 9373485
+  },
+  "pilot_point_regions.csv.gz": {
+    "path": "/mnt/data/stage33_results_methods_source/inputs/stage337/pilot_point_regions.csv.gz",
+    "sha256": "53ee505712633c56f7c0137b6c7ff2661de7a3ba66e4a22451d3d0dd8d9f11fe",
+    "bytes": 49933
+  },
+  "mfa_ray_point_regions.csv.gz": {
+    "path": "/mnt/data/stage33_results_methods_source/inputs/stage337/mfa_ray_point_regions.csv.gz",
+    "sha256": "40b0912c727693f0c86e60dac797439442a7d489a0e2390eef29737dbef2b8e4",
+    "bytes": 3884
+  },
+  "old_mfa_point_regions.csv.gz": {
+    "path": "/mnt/data/stage33_results_methods_source/inputs/stage337/old_mfa_point_regions.csv.gz",
+    "sha256": "043caa9d68550fc967bb102ca500c92fb19bf93ccb6f67501dc29677b3640b3a",
+    "bytes": 623
+  },
+  "ray_source_LOSO_summary.csv": {
+    "path": "/mnt/data/stage33_results_methods_source/inputs/stage337/ray_source_LOSO_summary.csv",
+    "sha256": "ef9f82de578e893cdfa9353b080e702a20ce9d196b616813de0737d88253731c",
+    "bytes": 3274
+  },
+  "visual_review_decisions_completed.csv": {
+    "path": "/mnt/data/stage33_results_methods_source/inputs/stage337/visual_review_decisions_completed.csv",
+    "sha256": "98f1e646ba54db454a6756ae00aacbf54f453d378e3ffc8a4cedfd3be554cbe9",
+    "bytes": 515608
+  },
+  "earlier_experimental_traces": {
+    "path": "/mnt/data/stage33_results_methods_source/inputs/earlier_experimental_traces_35cells.csv.gz",
+    "sha256": "21dc13677e10a50a09a5abc8e82e83b6947084d9ad783262bfd1e364e904eb57",
+    "bytes": 3333627
+  },
+  "earlier_trace_metadata.csv": {
+    "path": "/mnt/data/stage33_results_methods_source/inputs/earlier_trace_metadata.csv",
+    "sha256": "fe270655a919c81085f5f811d8b7b2b1e4b3840c225f8e9f849185d8a5ef76c2",
+    "bytes": 135878
+  }
+}

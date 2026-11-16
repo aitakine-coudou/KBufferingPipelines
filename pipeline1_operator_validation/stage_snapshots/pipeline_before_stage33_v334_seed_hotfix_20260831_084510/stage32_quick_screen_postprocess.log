@@ -1,0 +1,10 @@
+{
+  "pipeline_version": "3.2.0-shared-regional-operators",
+  "stage": "postprocess_screen",
+  "run_profile": "pilot",
+  "runtime_seconds": 0.11216187477111816,
+  "n_prediction_rows": 160,
+  "n_shared_point_scores": 80,
+  "n_hypothesis_level_best_points": 4,
+  "n_refinement_seeds": 80
+}

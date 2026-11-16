@@ -1,0 +1,361 @@
+{
+  "Measurements": 16,
+  "MatchesWithinRecordedPrecision": 16,
+  "MatchesPrintedHistory": 16,
+  "SameStoredArrayAdmitsMultipleRecordedBoundChoicesWithIdenticalExtremum": 16,
+  "Rows": [
+    {
+      "AnimalID": "Control_ZT3_231002",
+      "Cell": "B2",
+      "Measurement": "PS",
+      "PrimaryWave": "root:LFP:DH_single_B4_100Hz",
+      "ExcelValue": "-0.00162346",
+      "MeasuredValue": -0.0016234616050496697,
+      "OriginalRecordedRange": [
+        114,
+        620
+      ],
+      "DifferentRecordedBoundsAppliedToSameStoredArray": [
+        {
+          "AlternativeName": "DH_Single_B4",
+          "Start": 115,
+          "End": 485,
+          "ArrayExtremum": -0.0016234616050496697
+        }
+      ],
+      "MatchesExcelRecordedPrecision": true,
+      "MultipleWindowsSameArraySameExtremum": true
+    },
+    {
+      "AnimalID": "Control_ZT3_231002",
+      "Cell": "C2",
+      "Measurement": "PSP",
+      "PrimaryWave": "root:LFP:DH_single_B4_100Hz",
+      "ExcelValue": "0.000919354",
+      "MeasuredValue": 0.0009193544974550605,
+      "OriginalRecordedRange": [
+        114,
+        620
+      ],
+      "DifferentRecordedBoundsAppliedToSameStoredArray": [
+        {
+          "AlternativeName": "DH_Single_B4",
+          "Start": 115,
+          "End": 485,
+          "ArrayExtremum": 0.0009193544974550605
+        }
+      ],
+      "MatchesExcelRecordedPrecision": true,
+      "MultipleWindowsSameArraySameExtremum": true
+    },
+    {
+      "AnimalID": "Control_ZT3_231002",
+      "Cell": "B3",
+      "Measurement": "PS",
+      "PrimaryWave": "root:LFP:DH_single_AFT_100Hz",
+      "ExcelValue": "-0.00512426",
+      "MeasuredValue": -0.005124262999743223,
+      "OriginalRecordedRange": [
+        106,
+        572
+      ],
+      "DifferentRecordedBoundsAppliedToSameStoredArray": [
+        {
+          "AlternativeName": "DH_Single_After",
+          "Start": 124,
+          "End": 524,
+          "ArrayExtremum": -0.005124262999743223
+        }
+      ],
+      "MatchesExcelRecordedPrecision": true,
+      "MultipleWindowsSameArraySameExtremum": true
+    },
+    {
+      "AnimalID": "Control_ZT3_231002",
+      "Cell": "C3",
+      "Measurement": "PSP",
+      "PrimaryWave": "root:LFP:DH_single_AFT_100Hz",
+      "ExcelValue": "0.00184707",
+      "MeasuredValue": 0.0018470694776624441,
+      "OriginalRecordedRange": [
+        106,
+        572
+      ],
+      "DifferentRecordedBoundsAppliedToSameStoredArray": [
+        {
+          "AlternativeName": "DH_Single_After",
+          "Start": 124,
+          "End": 524,
+          "ArrayExtremum": 0.0018470694776624441
+        }
+      ],
+      "MatchesExcelRecordedPrecision": true,
+      "MultipleWindowsSameArraySameExtremum": true
+    },
+    {
+      "AnimalID": "Control_ZT3_231002",
+      "Cell": "B4",
+      "Measurement": "PS",
+      "PrimaryWave": "root:LFP:VH_single_B4_100Hz",
+      "ExcelValue": "-0.00182382",
+      "MeasuredValue": -0.0018238185439258814,
+      "OriginalRecordedRange": [
+        119,
+        525
+      ],
+      "DifferentRecordedBoundsAppliedToSameStoredArray": [
+        {
+          "AlternativeName": "VH_Single_B4",
+          "Start": 127,
+          "End": 548,
+          "ArrayExtremum": -0.0018238185439258814
+        }
+      ],
+      "MatchesExcelRecordedPrecision": true,
+      "MultipleWindowsSameArraySameExtremum": true
+    },
+    {
+      "AnimalID": "Control_ZT3_231002",
+      "Cell": "C4",
+      "Measurement": "PSP",
+      "PrimaryWave": "root:LFP:VH_single_B4_100Hz",
+      "ExcelValue": "0.00100523",
+      "MeasuredValue": 0.001005232217721641,
+      "OriginalRecordedRange": [
+        119,
+        525
+      ],
+      "DifferentRecordedBoundsAppliedToSameStoredArray": [
+        {
+          "AlternativeName": "VH_Single_B4",
+          "Start": 127,
+          "End": 548,
+          "ArrayExtremum": 0.001005232217721641
+        }
+      ],
+      "MatchesExcelRecordedPrecision": true,
+      "MultipleWindowsSameArraySameExtremum": true
+    },
+    {
+      "AnimalID": "Control_ZT3_231002",
+      "Cell": "B5",
+      "Measurement": "PS",
+      "PrimaryWave": "root:LFP:VH_single",
+      "ExcelValue": "-0.00418983",
+      "MeasuredValue": -0.004189828410744667,
+      "OriginalRecordedRange": [
+        109,
+        526
+      ],
+      "DifferentRecordedBoundsAppliedToSameStoredArray": [
+        {
+          "AlternativeName": "VH_Single_After",
+          "Start": 123,
+          "End": 569,
+          "ArrayExtremum": -0.004189828410744667
+        }
+      ],
+      "MatchesExcelRecordedPrecision": true,
+      "MultipleWindowsSameArraySameExtremum": true
+    },
+    {
+      "AnimalID": "Control_ZT3_231002",
+      "Cell": "C5",
+      "Measurement": "PSP",
+      "PrimaryWave": "root:LFP:VH_single",
+      "ExcelValue": "0.00161876",
+      "MeasuredValue": 0.0016187613364309072,
+      "OriginalRecordedRange": [
+        109,
+        526
+      ],
+      "DifferentRecordedBoundsAppliedToSameStoredArray": [
+        {
+          "AlternativeName": "VH_Single_After",
+          "Start": 123,
+          "End": 569,
+          "ArrayExtremum": 0.0016187613364309072
+        }
+      ],
+      "MatchesExcelRecordedPrecision": true,
+      "MultipleWindowsSameArraySameExtremum": true
+    },
+    {
+      "AnimalID": "Control_ZT3_231003",
+      "Cell": "B10",
+      "Measurement": "PS",
+      "PrimaryWave": "root:LFP:DH_single_B4_100Hz",
+      "ExcelValue": "-0.000386847",
+      "MeasuredValue": -0.00038684660103172064,
+      "OriginalRecordedRange": [
+        117,
+        629
+      ],
+      "DifferentRecordedBoundsAppliedToSameStoredArray": [
+        {
+          "AlternativeName": "DH_Single_B4",
+          "Start": 121,
+          "End": 489,
+          "ArrayExtremum": -0.00038684660103172064
+        }
+      ],
+      "MatchesExcelRecordedPrecision": true,
+      "MultipleWindowsSameArraySameExtremum": true
+    },
+    {
+      "AnimalID": "Control_ZT3_231003",
+      "Cell": "C10",
+      "Measurement": "PSP",
+      "PrimaryWave": "root:LFP:DH_single_B4_100Hz",
+      "ExcelValue": "0.000374967",
+      "MeasuredValue": 0.0003749674360733479,
+      "OriginalRecordedRange": [
+        117,
+        629
+      ],
+      "DifferentRecordedBoundsAppliedToSameStoredArray": [
+        {
+          "AlternativeName": "DH_Single_B4",
+          "Start": 121,
+          "End": 489,
+          "ArrayExtremum": 0.0003749674360733479
+        }
+      ],
+      "MatchesExcelRecordedPrecision": true,
+      "MultipleWindowsSameArraySameExtremum": true
+    },
+    {
+      "AnimalID": "Control_ZT3_231003",
+      "Cell": "B11",
+      "Measurement": "PS",
+      "PrimaryWave": "root:LFP:DH_single_AFT_100Hz",
+      "ExcelValue": "-0.000841641",
+      "MeasuredValue": -0.0008416411583311856,
+      "OriginalRecordedRange": [
+        113,
+        648
+      ],
+      "DifferentRecordedBoundsAppliedToSameStoredArray": [
+        {
+          "AlternativeName": "DH_Single_After",
+          "Start": 118,
+          "End": 607,
+          "ArrayExtremum": -0.0008416411583311856
+        }
+      ],
+      "MatchesExcelRecordedPrecision": true,
+      "MultipleWindowsSameArraySameExtremum": true
+    },
+    {
+      "AnimalID": "Control_ZT3_231003",
+      "Cell": "C11",
+      "Measurement": "PSP",
+      "PrimaryWave": "root:LFP:DH_single_AFT_100Hz",
+      "ExcelValue": "0.000544679",
+      "MeasuredValue": 0.0005446792929433286,
+      "OriginalRecordedRange": [
+        113,
+        648
+      ],
+      "DifferentRecordedBoundsAppliedToSameStoredArray": [
+        {
+          "AlternativeName": "DH_Single_After",
+          "Start": 118,
+          "End": 607,
+          "ArrayExtremum": 0.0005446792929433286
+        }
+      ],
+      "MatchesExcelRecordedPrecision": true,
+      "MultipleWindowsSameArraySameExtremum": true
+    },
+    {
+      "AnimalID": "Control_ZT3_231003",
+      "Cell": "B8",
+      "Measurement": "PS",
+      "PrimaryWave": "root:LFP:VH_single_B4_100Hz",
+      "ExcelValue": "-0.000340984",
+      "MeasuredValue": -0.0003409840865060687,
+      "OriginalRecordedRange": [
+        123,
+        598
+      ],
+      "DifferentRecordedBoundsAppliedToSameStoredArray": [
+        {
+          "AlternativeName": "VH_Single_B4",
+          "Start": 122,
+          "End": 504,
+          "ArrayExtremum": -0.0003409840865060687
+        }
+      ],
+      "MatchesExcelRecordedPrecision": true,
+      "MultipleWindowsSameArraySameExtremum": true
+    },
+    {
+      "AnimalID": "Control_ZT3_231003",
+      "Cell": "C8",
+      "Measurement": "PSP",
+      "PrimaryWave": "root:LFP:VH_single_B4_100Hz",
+      "ExcelValue": "0.00038922",
+      "MeasuredValue": 0.00038922042585909367,
+      "OriginalRecordedRange": [
+        123,
+        598
+      ],
+      "DifferentRecordedBoundsAppliedToSameStoredArray": [
+        {
+          "AlternativeName": "VH_Single_B4",
+          "Start": 122,
+          "End": 504,
+          "ArrayExtremum": 0.00038922042585909367
+        }
+      ],
+      "MatchesExcelRecordedPrecision": true,
+      "MultipleWindowsSameArraySameExtremum": true
+    },
+    {
+      "AnimalID": "Control_ZT3_231003",
+      "Cell": "B9",
+      "Measurement": "PS",
+      "PrimaryWave": "root:LFP:VH_single_AFT_100Hz",
+      "ExcelValue": "-0.00143032",
+      "MeasuredValue": -0.0014303188072517514,
+      "OriginalRecordedRange": [
+        124,
+        527
+      ],
+      "DifferentRecordedBoundsAppliedToSameStoredArray": [
+        {
+          "AlternativeName": "VH_Single_After",
+          "Start": 116,
+          "End": 504,
+          "ArrayExtremum": -0.0014303188072517514
+        }
+      ],
+      "MatchesExcelRecordedPrecision": true,
+      "MultipleWindowsSameArraySameExtremum": true
+    },
+    {
+      "AnimalID": "Control_ZT3_231003",
+      "Cell": "C9",
+      "Measurement": "PSP",
+      "PrimaryWave": "root:LFP:VH_single_AFT_100Hz",
+      "ExcelValue": "0.000497486",
+      "MeasuredValue": 0.0004974861512891948,
+      "OriginalRecordedRange": [
+        124,
+        527
+      ],
+      "DifferentRecordedBoundsAppliedToSameStoredArray": [
+        {
+          "AlternativeName": "VH_Single_After",
+          "Start": 116,
+          "End": 504,
+          "ArrayExtremum": 0.0004974861512891948
+        }
+      ],
+      "MatchesExcelRecordedPrecision": true,
+      "MultipleWindowsSameArraySameExtremum": true
+    }
+  ],
+  "Passed": true
+}

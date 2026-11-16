@@ -1,0 +1,17 @@
+{
+  "pipeline_version": "1.1.0-postaudit",
+  "core_tests": "6 passed",
+  "python_compileall": "passed",
+  "report_pdf_pages": 15,
+  "raw_ATF_round_files": 9,
+  "independent_CONTROL_cells": 6,
+  "old_provisional_candidates": 86,
+  "old_candidates_safely_reaudited": 86,
+  "old_candidates_covariance_accepted": 23,
+  "old_candidates_provisional_after_reaudit": 63,
+  "all_old_candidates_structurally_robust_five_tests": 78,
+  "completed_validation_profile": "top 10 trials per database plus every old candidate",
+  "full_publication_profile_executed": false,
+  "reason_full_profile_not_executed": "computationally expensive batch profile; configuration supplied",
+  "scientific_boundary": "No matched cell-level experimental Ko variability/equivalence target; Ko-based categories remain model-internal."
+}

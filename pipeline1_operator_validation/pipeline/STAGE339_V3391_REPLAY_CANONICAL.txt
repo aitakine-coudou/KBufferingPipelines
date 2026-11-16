@@ -1,0 +1,7 @@
+Stage 3.3.9.1 replay-canonical hotfix
+
+Historical MFA feature rows remain immutable provenance.
+Fresh current-runtime MFA replay becomes the numerical starting state for new Barium
+computations only when all admitted source/current rows preserve simulation/physical
+status, seven-feature scope, and expected-region strict/predictive acceptance decisions.
+No acceptance threshold or experimental target is relaxed.

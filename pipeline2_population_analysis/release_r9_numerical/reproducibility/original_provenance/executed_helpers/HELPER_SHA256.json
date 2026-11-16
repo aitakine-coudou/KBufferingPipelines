@@ -1,0 +1,80 @@
+[
+  {
+    "Original": "/tmp/pipeline2_r9_dat_probe.py",
+    "Archive": "provenance/executed_helpers/pipeline2_r9_dat_probe.py",
+    "SHA256": "34adf58cde6f50ec524bd490c0f6388a849c055d06bb59ac45b8557f77c1c350",
+    "Status": "DIRECT_COPY_OF_EXECUTED_HELPER"
+  },
+  {
+    "Original": "/tmp/pipeline2_r9_extra_source_probe.py",
+    "Archive": "provenance/executed_helpers/pipeline2_r9_extra_source_probe.py",
+    "SHA256": "f1f1b8d4bb7f05d9c9fbb7b14f286ff80b0565c615a7f19c5c04e41daed1f629",
+    "Status": "DIRECT_COPY_OF_EXECUTED_HELPER"
+  },
+  {
+    "Original": "/tmp/pipeline2_r9_250424_native_export.py",
+    "Archive": "provenance/executed_helpers/pipeline2_r9_250424_native_export.py",
+    "SHA256": "01255eb512d51204d1a59ecb2c7dc9d9dc8f39583d68fb5853489929d2295994",
+    "Status": "DIRECT_COPY_OF_EXECUTED_HELPER"
+  },
+  {
+    "Original": "/tmp/pipeline2_r9_250211_probe.py",
+    "Archive": "provenance/executed_helpers/pipeline2_r9_250211_probe.py",
+    "SHA256": "0fa4235e7d5f073c4b40741fcf505b13fd92e36e57dd767e2a875ab46278f05a",
+    "Status": "DIRECT_COPY_OF_EXECUTED_HELPER"
+  },
+  {
+    "Original": "/tmp/pipeline2_r9_merge_primary.py",
+    "Archive": "provenance/executed_helpers/pipeline2_r9_merge_primary.py",
+    "SHA256": "7d109771171bff1c5462c589ae9e0e3648bcaff1b80144adc6eb1fe73efdff31",
+    "Status": "DIRECT_COPY_OF_EXECUTED_HELPER"
+  },
+  {
+    "Original": "/tmp/pipeline2_r9_qualify_shape_candidate.py",
+    "Archive": "provenance/executed_helpers/pipeline2_r9_qualify_shape_candidate.py",
+    "SHA256": "c15904e638cd950f2513e97b1242fb23d12d1b77dfc87911c8422ca079007af3",
+    "Status": "DIRECT_COPY_OF_EXECUTED_HELPER"
+  },
+  {
+    "Original": "/tmp/pipeline2_r9_classify_empty_wave_errors.py",
+    "Archive": "provenance/executed_helpers/pipeline2_r9_classify_empty_wave_errors.py",
+    "SHA256": "203e6ba6906a3cd3ef492c4370e67a3c5b0b8d1fc924d2a41bad2b10769e4dbe",
+    "Status": "DIRECT_COPY_OF_EXECUTED_HELPER"
+  },
+  {
+    "Original": "/tmp/r9_make_tests.py",
+    "Archive": "provenance/executed_helpers/r9_make_tests.py",
+    "SHA256": "69cd8f024197f1265c5b85f111c3618c02407058eba486eab01adc033f06695a",
+    "Status": "DIRECT_COPY_OF_EXECUTED_HELPER"
+  },
+  {
+    "Original": "/tmp/pipeline2_r9_250424_native_export.py before empty-series guard",
+    "Archive": "provenance/executed_helpers/native_export_INITIAL_FAILED_RECONSTRUCTED.py",
+    "SHA256": "75a27de9ad4d8193164d80d7f2ce96dac76a94e97dfa7f3220c28f30c6742351",
+    "Status": "RECONSTRUCTED_FROM_RECORDED_EXACT_GUARD_EDIT;FAILED_NO_VALID_SCIENTIFIC_OUTPUT"
+  },
+  {
+    "Original": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/provenance/extraction_initial_executed_source.py",
+    "Archive": "provenance/executed_helpers/extraction_initial_executed_source.py",
+    "SHA256": "c688dfe20aa83d41b88c3c6f98f879091ba9901b83d5624a3f507f3b34c7f6a6",
+    "Status": "DIRECT_COPY_PRESERVED_BEFORE_SUBSEQUENT_EDIT"
+  },
+  {
+    "Original": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/provenance/source_extensions_initial_executed_source.py",
+    "Archive": "provenance/executed_helpers/source_extensions_initial_executed_source.py",
+    "SHA256": "bd6643ce8bd29240cded8c4d60223869dca65d0ab6abe361934d8e7a6dd4fbd6",
+    "Status": "DIRECT_COPY_PRESERVED_BEFORE_SUBSEQUENT_EDIT"
+  },
+  {
+    "Original": "/tmp/pipeline2_r9_finalize_extraction_package.py",
+    "Archive": "provenance/executed_helpers/pipeline2_r9_finalize_extraction_package.py",
+    "SHA256": "e39997d92947b91baac3a24e3753c4f1e0600ce37dfe9a911903020cd725a5de",
+    "Status": "DIRECT_COPY_OF_EXECUTED_FINALIZER"
+  },
+  {
+    "Original": "/tmp/pipeline2_r9_write_source_appendix.py",
+    "Archive": "provenance/executed_helpers/pipeline2_r9_write_source_appendix.py",
+    "SHA256": "7256c59502f77ae5f65d9736fb21e695c7a9c6310d8ae52712f92368c3e0ba7a",
+    "Status": "DIRECT_COPY_OF_EXECUTED_DOCUMENT_HELPER;FINAL_DOCUMENT_ONE_WORDING_CLARIFICATION_RECORDED"
+  }
+]

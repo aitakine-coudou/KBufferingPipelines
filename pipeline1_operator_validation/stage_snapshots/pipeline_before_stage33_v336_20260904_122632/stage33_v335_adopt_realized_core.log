@@ -1,0 +1,44 @@
+/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/stage33/realized_core.py:25: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  return frame[column].fillna(default).astype(bool)
+/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/stage33/realized_core.py:25: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  return frame[column].fillna(default).astype(bool)
+{
+  "adopt": {
+    "stage": "adopt_realized_core",
+    "status": "PASS",
+    "n_primary_sources": 20,
+    "n_DH_primary": 12,
+    "n_VH_primary": 8,
+    "n_backup_sources": 35,
+    "n_DH_backup": 5,
+    "n_VH_backup": 30,
+    "n_primary_parent_lineages": 13,
+    "hard_lineage_gate": false,
+    "hard_within_phenotype_distance_gate": false,
+    "primary_panel": "primary",
+    "backup_policy": "post_freeze_challenge_only",
+    "diversity_summary": {
+      "stage": "realized_core_diversity_audit",
+      "n_primary": 20,
+      "n_DH": 12,
+      "n_VH": 8,
+      "n_parent_lineages": 13,
+      "distance_policy": "descriptive_only_no_hard_threshold",
+      "lineage_policy": "metadata_and_sensitivity_only_no_hard_source_exclusion",
+      "effective_parameter_distance_median": 1.1485396138353339,
+      "effective_parameter_distance_min": 0.23821031175301968,
+      "effective_parameter_distance_max": 4.477035917124909,
+      "multicurrent_mechanism_distance_median": 1.0351236134475736,
+      "multicurrent_mechanism_distance_min": 0.08132679472235604,
+      "multicurrent_mechanism_distance_max": 3148356.719146722
+    }
+  },
+  "atlas": {
+    "stage": "realized_core_source_atlas_data",
+    "n_sources": 20,
+    "n_source_current_rows": 120,
+    "n_trajectory_rows": 120240,
+    "n_feature_residual_rows": 840,
+    "dt_ms": 50.0
+  }
+}

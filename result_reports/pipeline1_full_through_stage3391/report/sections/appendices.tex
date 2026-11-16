@@ -1,0 +1,65 @@
+\appendix
+\chapter{Notation and interpretation guide}
+\begin{longtable}{p{.23\textwidth}p{.70\textwidth}}
+\toprule
+Symbol or term & Meaning and interpretation\\\midrule\endhead
+$\Va(t)$ & Model membrane potential, compared with measured cell-level voltage.\\
+$\Ko(t)$ & Predicted extracellular potassium; latent at this pipeline stage.\\
+$\theta_s$ & Fixed intrinsic parameter vector of one model source.\\
+$u_{s,c}$ & CONTROL-calibrated external stimulation at current $c$; frozen under pharmacology.\\
+$T,S,G$ & Reduced cumulative local, spatial and bath-accounting coordinates. They are not directly measured cell pools.\\
+$\chi(T)$ & Model recruitment gate; interpreted conditionally on the reduced mechanism.\\
+$D_F,D_I$ & Realized flux and electrical balance coordinates. Definitions are stage-specific and retained with their source table.\\
+$\Pkgap,\alpha_s,\rho_\alpha$ & Effective gap permeability, spatial conversion and spatial/local conversion ratio.\\
+$\mathcal O_{M,r}$ & Fixed MFA transformation for region $r$; H0 uses the same numerical point for both.\\
+$\gamma$ & Incremental effective Kir multiplier applied after the frozen MFA map.\\
+$F_{s,c,q}$ & Seven-feature endpoint vector for source, current and condition.\\
+$d_M$ & Mahalanobis distance in the corresponding experimental covariance scope.\\
+Strict / predictive & Distinct acceptance radii using the same covariance. Neither lane is assumed to contain the other.\\
+$\beta_{r,q}$ & Peak-depolarization slope across loading sweep, in mV/sweep. Not the time-domain rise slope.\\
+$\delta_r,\Delta\Delta$ & Region-specific condition change and the DH-minus-VH difference of those changes.\\
+$\mathcal S_{j,r}$ & Original source population of scenario $j$.\\
+$\mathcal E_{j,r}^{\ell,k}$ & MFA-admitted source subset, fixed before barium for lane $\ell$ and coverage $k$.\\
+$J_s^\ell$ & Number of the same currents accepted in both MFA and combined perturbation.\\
+$B_{\mathrm{cond}},B_{\mathrm{orig}}$ & Weaker-region fraction using conditional or original scenario denominators.\\
+6/6, $\ge5/6$, $\ge4/6$ & Full current coverage and explicitly partial sensitivity strata.\\
+Alias / operator / scenario & Historical reference / numerical intervention / intervention plus source-population scope.\\
+Regional super-match & Primary-compatible source with additional expected-region classifier support; not a required endpoint gate.\\
+\bottomrule
+\end{longtable}
+
+\chapter{Source and figure provenance}
+The editable manuscript is assembled from the two earlier supplied Results/Methods sources and the newly retrieved completion outputs. The complete Drive ledger in \path{provenance/drive_source_register.csv} includes each fetched file's identifier, source URL, byte size and hash. The numbered groups below organize that ledger by scientific role rather than by download order.
+
+\begin{longtable}{p{.13\textwidth}p{.79\textwidth}}
+\toprule
+Source group & Reporting role and representative retained products\\\midrule\endhead
+A1 & Stage-2 report/source: original experimental preprocessing, seven-feature covariance, fixed candidate selection, structure and degeneracy definitions.\\
+A2 & Integrated report/source through Stage 3.2: effective-parameter distances, multibasis FIMs, source completion and the 266-source shared-operator study. Earlier LaTeX, source tables and the main figures are retained.\\
+A3 & Stage-3.3 report/source through Stage 3.3.7: the 20-source snapshot, retrospective operator datasets, peak targets, H0--H3 outcomes, source-omission and classifier records.\\
+C33 & Full enrichment/structural JSON summaries, multicurrent qualification CSVs, source-manifold nodes/edges/interpolation table, proposal bounds and saved CONTROL trajectories.\\
+C338 & The all-source boundary \path{reachability_gate.json} and \path{reachability_point_regions.csv}. No replacement result is inferred from proposed heavy-search commands.\\
+C339 & Frozen aliases/operators/scenarios, conditional barium summary, current and source evidence, all tied endpoint leaders, second-layer peak table and gamma-one protocol comparison.\\
+\bottomrule
+\end{longtable}
+
+\section{Stable source-scoped scenario labels}
+Short labels S01--S34 are a display convenience in this report; they do not imply an efficacy ranking outside the defined primary analysis. Exact scenario identifiers and numerical map identities are retained below and in \path{tables/new/scenario_aliases.csv}. Historical aliases remain in \path{inputs/stage339/frozen_aliases.csv}.
+\input{sections/scenario_register.tex}
+
+\section{Coverage of the reporting figures}
+The integrated main text reuses the non-superseded early composite figures and selected Stage-3.3 panels and adds source completion, manifold, reachability and conditional-barium figures. The separate \emph{Completion Figure Supplement} contains all 38 new plots, including twenty source-specific six-current CONTROL voltage/potassium plates. The earlier full atlases remain separate historical resources; they are not counted as 38 newly calculated plots.
+
+Each new plot has a stable ID, caption, source table and PNG hash in \path{provenance/new_figure_manifest.csv}. Plotting creates only descriptive aggregations of supplied records. Any figure that requires a saved drug trajectory is omitted rather than reconstructed from scalar features. The 20 new whole-cell trajectory plates use supplied CONTROL time-series records and are explicitly labeled as such.
+
+\chapter{Update map for the subsequent corrected-results draft}
+This first complete report can be updated section by section. The following are replacement units, not requests to reopen or repair the present pipeline:
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+\item Replace the chosen numerical snapshot and record its source version and file hashes.
+\item Regenerate each affected figure and summary table using the reporting scripts without changing the comparison's denominator or condition scope.
+\item Update the associated result statement and conclusion, including negative or partial outcomes.
+\item Preserve the distinction between current-specific source rows, whole-cell sources, conditional entrants and original-panel populations.
+\item Keep first-layer endpoint acceptance, primary peak transformation and classifier annotations separate unless an explicitly new analysis definition is adopted.
+\item Revise the abstract and integrated claim from the new results rather than forcing the new numbers into the old conclusion.
+\end{enumerate}
+The report does not prescribe or execute numerical corrections. Its purpose is to provide the complete analysis narrative and a traceable article draft that can later accept a replacement result set.

@@ -1,0 +1,16 @@
+{
+  "K_upper_distance": 1.003151570040916,
+  "mechanism_lower_distance": 1.611914283905195,
+  "n_selected": 0,
+  "rule": "bottom quartile baseline burden-K distance AND upper half baseline realized-mechanism distance, selected before drug effects; descriptive relative categories only",
+  "mechanism_features": [
+    "DF",
+    "DI",
+    "gate_mean"
+  ],
+  "scale": [
+    6.227976546895326,
+    0.3768547503742922,
+    0.4767758449103001
+  ]
+}

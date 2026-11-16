@@ -1,0 +1,13 @@
+{
+  "stage": "VH_low_current_enrichment",
+  "profile": "pilot",
+  "skipped": false,
+  "n_predictions": 8,
+  "n_eligible": 0,
+  "n_shortlist": 0,
+  "n_failures": 0,
+  "challenge_stimulation_policy": "common_current_specific_nominal",
+  "design_signature": "55d4247d09d2d200202c1028e9e696a3ddce81a35c148eca9f03c2378205b6c0",
+  "checkpoint_namespace": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_quickcheck/checkpoints/vh_enrichment_pilot_55d4247d09d2d200"
+}
+

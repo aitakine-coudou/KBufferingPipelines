@@ -1,0 +1,17 @@
+{
+  "Appendix_B.pdf": "1c7bf88ae4ee30a3f45249cfd3622a4268c35f002d82bc593f292f721e04dc3a",
+  "Appendix_B_LaTeX_bundle.zip": "0955d3c6a5579b567537efbd754130a233ec266d1a524b73539eb63e74ba855e",
+  "appendix_b.tex": "b9f03412a8194dc3889e3fe200899ed4c9d35778ed627b2d104fbf2bbecbe829",
+  "main.tex": "c35c0d05d476cf0dfa690b582b7e6e6a4d1854a5fe77532d8f20c72c204020c4",
+  "README.md": "247292bc3874c1699fbba0bbeaa3e3f11c02b04d3c307351b1d4901d293781b0",
+  "source_map.md": "56cb51f2083ea8cc132f1d6bbfe685b41794d70fe5c24f3365d0087db3ac2bde",
+  "build.log": "01af274f6e7b78036c5504e56802ea851743b9e1c516e5f48b676394e0eaa2cb",
+  "validation.json": "ef8d0dafccf24ac1099dc4b41874064c651a287fe0317e23811dac765d1897f4",
+  "tables/paired_regional_results.tex": "9677056dabb65bf7c142de7fb229331a00f8d3120c246a6537bcc28e6162d7a4",
+  "tables/paired_regional_results.csv": "baf3c15a6d35f7a35609c14477deb8caae6095d26e238569d0827f24d55d6da2",
+  "tables/sustained_results.tex": "46d37494cbdf81db480e00446b87dab1f5aea92c20ddc7aaac75448995ba2f44",
+  "tables/essential_sustained_results.csv": "b6f47c773209ffd9d5445f2c509736d1350179e269d7097c5110807b0e091c6d",
+  "figures/figure_b1.pdf": "2f30d507dc8b3e93fbd0aef0909b9160e5c7bfab2b5426c99794ed188de13878",
+  "figures/figure_b1.png": "282671ed921aeb90b29dcb43a92c6129bd237db7586e29b9bf054952b1819466",
+  "figure_source/plot_figure_b1.py": "1217650a106e9b627d90ce3f453d0fdbf851c2162a1cc03f518e85b3a1620c66"
+}

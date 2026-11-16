@@ -1,0 +1,30 @@
+{
+  "data_dir": "/mnt/data/astrocyte_degeneracy_validation/input/db/data",
+  "atf_dir": "/mnt/data/astrocyte_degeneracy_validation/input/atf/K+ Pumps Data",
+  "legacy_candidate_csv": "/mnt/data/astrocyte_degeneracy_validation/input/legacy/astrocyte_dynamical_analysis_package/outputs/mechanistic_classifier/tables/all_top_trial_features_and_acceptance.csv",
+  "output_dir": "/mnt/data/astrocyte_degeneracy_validation/results/demo",
+  "top_n_per_db": 10,
+  "simulation_dt_ms": 25.0,
+  "n_workers": 1,
+  "random_seed": 20260729,
+  "acceptance_alpha": 0.95,
+  "bootstrap_reps": 400,
+  "accepted_cap_per_db": 8,
+  "sustained_bath_duration_s": 120.0,
+  "sustained_dt_ms": 100.0,
+  "pairwise_max_per_group": 70,
+  "identifiability_top_per_db": 1,
+  "lambda_s_timescales_s": [
+    300.0,
+    7200.0
+  ],
+  "residual_r0_values": [
+    0.0,
+    0.05
+  ],
+  "v0_q_values_mM": [
+    -5.0,
+    0.0,
+    5.0
+  ]
+}

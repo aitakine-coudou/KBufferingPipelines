@@ -1,0 +1,21 @@
+{
+  "pipeline_version": "3.3.6-differential-sensitivity-profile-audit",
+  "stage2_read_only": true,
+  "stage3_read_only": true,
+  "stage31_32_read_only": true,
+  "config_digest": "5396d9da1d900d9852267f3240ca768c08830794657c91b9fd389b99af5ba834",
+  "implementation_signature": "af099ddab6a0553fb4915c2fa116ad7dffbaef1aaf50f77cd7fbc1b52de3e6ea",
+  "n_hashed_files": 73,
+  "n_robust_CONTROL": 1323,
+  "n_existing_stage31_sources": 266,
+  "n_existing_DH": 86,
+  "n_existing_VH": 180,
+  "gate_aware_DH_challenge_currents": [
+    150,
+    175
+  ],
+  "gate_aware_VH_low_currents": [
+    50,
+    75
+  ]
+}

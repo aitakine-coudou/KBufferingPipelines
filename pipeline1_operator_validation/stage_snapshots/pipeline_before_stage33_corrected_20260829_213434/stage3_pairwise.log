@@ -1,0 +1,27 @@
+{
+  "n_augmented_pairs": 577633,
+  "n_membership_rows": 13723,
+  "n_control_membership_rows": 3869,
+  "category_counts": {
+    "observational_equivalence_hidden_Ko_prediction_divergence": 260616,
+    "model_internal_functional_degeneracy_candidate_not_cell_level_validated": 167318,
+    "parameter_redundancy_or_practical_nonidentifiability": 140101,
+    "different_observable_function": 9598
+  },
+  "parameter_relation_counts": {
+    "parameter_intermediate": 375136,
+    "parameter_far": 144415,
+    "parameter_near": 58082
+  },
+  "control_pairwise_figures": [
+    "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage3_generalized_operator/figures/control_pairwise/decision_planes_by_current.png",
+    "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage3_generalized_operator/figures/control_pairwise/pair_category_fraction_by_current.png",
+    "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage3_generalized_operator/figures/control_pairwise/unique_configuration_membership.png",
+    "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage3_generalized_operator/figures/control_pairwise/parameter_vs_mechanism_distance.png",
+    "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage3_generalized_operator/figures/control_pairwise/parameter_vs_Ko_distance.png",
+    "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage3_generalized_operator/figures/control_pairwise/prototype_count_vs_radius.png",
+    "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage3_generalized_operator/figures/control_pairwise/category_membership_upset_like.png",
+    "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage3_generalized_operator/figures/control_pairwise/category_parameter_distributions.png",
+    "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage3_generalized_operator/figures/control_pairwise/category_Ko_profiles.png"
+  ]
+}

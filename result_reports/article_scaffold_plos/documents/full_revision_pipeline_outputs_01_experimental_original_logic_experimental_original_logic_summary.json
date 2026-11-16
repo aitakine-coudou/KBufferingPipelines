@@ -1,0 +1,24 @@
+{
+  "n_feature_rows": 222,
+  "n_files": 37,
+  "conditions": [
+    "MFA",
+    "MFA_BA",
+    "control"
+  ],
+  "regions": [
+    "DH",
+    "VH"
+  ],
+  "active_threshold_features": [
+    "peak_depolarization_mV",
+    "rise_slope_mV_per_s",
+    "rise_tau_s",
+    "plateau_slope_mV_per_s",
+    "decay_slope_mV_per_s",
+    "decay_tau_s",
+    "undershoot_magnitude_mV",
+    "return_slope_mV_per_s"
+  ],
+  "note": "Feature extraction and plateau_slope_mV_per_s are from the uploaded ATF notebook logic. This wrapper only sets file paths and adds downstream summary tables/figures."
+}

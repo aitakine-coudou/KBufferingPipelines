@@ -1,0 +1,34 @@
+{
+  "CreatedUTC": "2026-10-19T23:30:57.343739+00:00",
+  "ReadOnlySourceReview": true,
+  "InputSHA256": {
+    "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/context/157997_ABUBAKAR _2026_archivage.pdf": "553d96ba9d088c94baef22ca0dea866fbb8498eaa0d5c8bf7c54444e1ee4733b",
+    "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/appendix_b_delivery/working/thesis_source_reference/My_Library4_cleaned_active.bib": "a60e8c808ac283ad1e5d6dcfa10ad9410ccb36afc3822cc63d5143decda424a8",
+    "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/appendix_b_delivery/working/thesis_source_reference/chapters/article1_references.bib": "7c6d63ea30d5e600afa057afb7f046b0427a4a67d8b3bacf96d7ab58f1ce640c",
+    "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/updated_handover/PIPELINE2_AUTHORITY_2026-10-13.md": "92cceddee614c7195edb190ec8dce69e649c1a7828785f7f5d0b500264db1671",
+    "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/updated_handover/KABEER_RESOLVED_DATA_LEDGER_2026-10-13.csv": "a8609c7205b89eba3258d3e361af422132468fcc1b81f69046ca71ab1a907492",
+    "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Sham_Experiment/ZT3/240430/Notebook_30-Apr-2024.docx": "e9aec113f180ccff7345ec6a6f652c6ab9ddce6f44072180b7c5099eb00ae9be",
+    "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Sham_Experiment/ZT3/240502/Notebook_02-May-2024.docx": "cbf7a575bc6e7a169a78d7452a69bfd93130340dc36014e8e8de2fda98a1376c"
+  },
+  "OutputSHA256": {
+    "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/appendix_b_delivery/working/EXPERIMENTAL_SOURCE_NOTES.md": "3cea02b85a5de114e46b6e52d3eb867e025383f23e53a25f58324c40f0f9c73b",
+    "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/appendix_b_delivery/working/references_verified.bib": "b96c7757f7535c9b685cfb724d55a8fc6642c4518ca62e1776ff7d4313a7fe35"
+  },
+  "PublishedArticleFullTextURL": "https://onlinelibrary.wiley.com/doi/10.1002/glia.70201",
+  "PublishedArticleFullTextReadSections": [
+    "metadata",
+    "2.1",
+    "2.2",
+    "2.3",
+    "2.4",
+    "2.5",
+    "2.7",
+    "2.9"
+  ],
+  "PhysicalCalibrationCertified": false,
+  "NewThesisKey": "abubakar2026thesis",
+  "ExistingPaperKeys": [
+    "kiani2026",
+    "rr-kiani"
+  ]
+}

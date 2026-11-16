@@ -1,0 +1,229 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath,amsmath}
+\usepackage[margin=.8in]{geometry}
+\usepackage{graphicx,booktabs,tabularx,array,longtable}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr,lastpage,placeins}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}\fancyhf{}\fancyfoot[L]{\footnotesize Astrocytic K dynamics: version and input comparison}\fancyfoot[R]{\thepage/\pageref{LastPage}}\renewcommand{\headrulewidth}{0pt}
+\newcommand{\figpage}[3]{\clearpage\section*{#2}\includegraphics[width=\linewidth,height=.82\textheight,keepaspectratio]{#1}\par\small #3\normalsize\clearpage}
+\begin{document}
+{\LARGE\bfseries Potassium dynamics across cumulative and generic models: separating recruitment, sustained balance and finite-input recovery}\par
+\vspace{7pt}
+{\large A protocol-timing analysis for the four retained DH-like/VH-like implementations}
+
+\section*{Main result}
+The cumulative model retains the sustained-flow recovery demonstrated previously. With the same intrinsic parameters and the same external conditions, however, its extracellular potassium response does not acquire a new, faster clock merely because the pathway coordinates are cumulative. Over a 30-s challenge, its potassium trajectories and those of the tested generic formulations are close. The important differences are continuing versus finite input, the rate of replenishment, recruitment history, and the balance of local uptake with distal export.
+
+A 30-s finite source produces rise and recovery on a seconds-to-minutes time scale without refitting the intrinsic parameters. This is a timing-matched model experiment, not a fit to Kabeer's measured tissue concentrations. The supplied handoff provides the target metric definitions but not the raw tissue signals, their group reference distributions, the full stimulus catalogue, or the original feature-extraction implementation.
+
+\section*{1. What the experimental sources actually specify}
+The new population handoff defines K\textsubscript{peak}, 25--75\% rise and 75--25\% decay intervals, their rates, EF, $t_{1/e}$, decay $\tau$, exposure and undershoot. It also defines amplitude-conditioned/scaling and healthy-reference reserve analyses. It contains no numerical train durations. Its Pipeline-1/Pipeline-2 labels differ from the article thread; here \emph{population pipeline} refers to Kabeer's analysis, regardless of numbering [1].
+
+The supplied Kiani/Kabeer paper specifies trains spanning 2.5--100 Hz and states that the published transient analysis used \textbf{10 Hz for 30 s}, selected for signal quality [2, Methods 2.3]. Thus 30 s, rather than the earlier multi-hour limiting analysis, is the directly supported duration for a first time-matched comparison. The full duration catalogue across Control/Pilocarpine and all protocols remains \textbf{[TO VERIFY]} from the experiment metadata.
+
+The simulations use a declared 20-s preparation and a 150-s post-input observation, giving $t=-20$ to $180$ s around the 30-s challenge. The preparation and observation windows are \emph{analysis choices}, not recovered durations for the population dataset. Time is integrated in the archived native unit, milliseconds; seconds in figures are an exact division by 1,000. There is no compression of the model clock.
+
+\begin{center}\begin{tabular}{lll}\toprule
+Comparison & Input & Purpose\\\midrule
+Sustained challenge & Elevated reservoir remains on & Capacity versus continuing supply\\
+30-s finite reservoir & Reservoir returns to 4.8 mM at 30 s & Finite-input response and washout\\
+Prescribed release pulse & $q(t)$ is added to basal exchange & Separate release from extracellular sink\\
+Equal-dose envelopes & Same $\int q(t)dt$, different timing & Input sensitivity of kinetic metrics\\\bottomrule
+\end{tabular}\end{center}
+
+\section*{2. Exact model relationship and the conditions for decline}
+All calculations reuse the supplied \texttt{astrodeg/model.py} and the same four intrinsic implementations, D1--D3 and V1. Conductances, conversion factors, gate parameters, geometry and regional identity remain fixed. The archived passive-potassium conductance is zero in this four-model branch. The tested redistribution is the recorded signed-loading closure with zero residual recruitment.
+
+Let $X=T+S$, $K_a=K_{a0}+X$, and $\beta=\omega_a/\omega_o$. The cumulative representation is
+\[
+\dot T=J_t,\qquad \dot S=-J_s,\qquad
+\dot G=\epsilon(B-K_o),\qquad K_o=K_{o0}-\beta T+G.
+\]
+The generic compensated representation uses $Y=G+\beta S$:
+\[
+\dot T=J_t+\lambda_s S,\quad
+\dot S=-J_s-\lambda_s S,\quad
+\dot Y=\epsilon(B-K_o)-\beta J_s,
+\quad K_o=K_{o0}-\beta X+Y.
+\]
+Both obey exactly, for the fixed geometry used here,
+\begin{align}
+\dot K_o &= \epsilon(B-K_o)-\beta J_t \equiv R_{\mathrm{ECS}},\\
+\dot K_a &= J_t-J_s \equiv R_{\mathrm{cell}}.
+\end{align}
+The curves decline when $R_{\mathrm{ECS}}<0$. The cell unloads when $R_{\mathrm{cell}}<0$. Distal export changes the intracellular state and driving forces, supporting local removal; it is not a second direct subtraction from local extracellular potassium.
+
+\subsection*{Three different outcomes}
+\textbf{Persistent elevated concentration.} A stationary state can have continuing throughput but remain near the raised reservoir when $\epsilon$ is large relative to attainable uptake. A high plateau does not mean zero local or distal flux.
+
+\textbf{Adaptation with the source still on.} Intracellular accumulation recruits $J_s$; altered intracellular loading/current balance permits local uptake to exceed the continuing supply. A lower stationary concentration can then satisfy
+\[
+J_t^*=J_s^*=J^*>0,\qquad \epsilon(B-K_o^*)=\beta J^*.
+\]
+Stability must be checked in addition to solving these balance equations.
+
+\textbf{Recovery after source termination.} Returning $B$ to its baseline changes the vector field. For $K_o>K_{o0}$, the reservoir term itself becomes a sink. This recovery is not equivalent to adaptation under continuing elevated supply.
+
+The cumulative variables need not be stationary when the physical concentrations are: at continuing throughput they record $T\sim J^*t$, $S\sim-J^*t$, and $G\sim\beta J^*t$. Requiring every cumulative derivative to vanish would test a different condition.
+
+\section*{3. Why a long-memory term does not solve every timing problem}
+Since $S=X-T$, the generic recruitment coordinate obeys
+\[
+\dot T=J_t+\lambda_s(X-T).
+\]
+When distal recruitment is negligible and $S$ remains small, $\dot T\simeq J_t$ in both versions. The loading needed to reach the threshold must still enter the system. For the supplied sigmoid,
+\[
+T_{50}=Z_{\mathrm{th}},\qquad
+T_{75}=Z_{\mathrm{th}}+\frac{\ln3}{Z_s}.
+\]
+\begin{center}\begin{tabular}{lrr}\toprule
+Model & $T_{50}$ (mM) & $T_{75}$ (mM)\\\midrule
+D1 & 134.911 & 135.236\\
+D2 & 24.805 & 25.130\\
+D3 & 69.837 & 70.882\\
+V1 & 3.277 & 3.942\\\bottomrule
+\end{tabular}\end{center}
+These are pathway-coordinate thresholds, not measured extracellular concentrations.
+
+For the original cumulative initialization, integrating the ECS balance gives
+\[
+\beta[T(D)-T(0)]
+=\int_0^D\epsilon(B-K_o)dt-[K_o(D)-K_o(0)].
+\]
+Using only $K_o\geq0.5$ mM, $D=30$ s, $B=25$ mM and $\epsilon=0.003$ s$^{-1}$ bounds $T(D)$ below approximately 5.25 mM in D1/D2 and 6.20 mM in D3. These are below their respective recruitment thresholds. This is a finite-delivery-budget obstruction, not an integration-duration choice.
+
+At a bounded generic stationary-flow state,
+\[
+S^*=-J^*/\lambda_s,\qquad T^*=X^*+J^*/\lambda_s.
+\]
+Longer memory can keep the gate recruited under a small persistent flow. It does not instantaneously supply the initial loading needed to open a closed gate.
+
+\section*{4. Completed comparison of cumulative and generic versions}
+The main protocol grid retains $B=5,10,15,20,25$ mM and tests exchange rates 1, 0.1, 0.03 and 0.003 s$^{-1}$. The latter two intermediate choices probe time scales; none is claimed to have been estimated from the population data. Versions are cumulative ($\lambda_s=0$), generic with $\tau_s=300$ s, and generic with $\tau_s=7200$ s. The zero-memory-loss $Y$ and original $G$ coordinate calculations are verified numerically as well as algebraically.
+
+Across the finite-pulse grid, the largest generic--cumulative $K_o$ difference during the 30-s drive is 0.001232 mM for the 300-s formulation and 0.000054 mM for the 7200-s formulation. Across the complete 180-s observation the maxima are 0.014946 and 0.000669 mM. These bounds concern the tested potassium trajectories, not every latent coordinate or every possible parameterization.
+
+All five weak-supply sustained bath levels have now also been run with the \textbf{original cumulative model}. At the long-time saved endpoints they agree with the 7200-s generic runs to better than $10^{-5}$ mM. At low loads some gates remain closed and some responses still drift; those endpoints are not relabelled as stationary equilibria.
+
+At 25 mM under weak exchange, D1--D3 show the previously described overshoot and decline in the cumulative model. Their sampled peak times are approximately 3,796, 613 and 1,418 s. This confirms the waveform mechanism but does not move it into a 30-s stimulus interval. V1's maximum is its specified initial concentration and therefore is not an evoked positive peak in that initialization.
+
+The verified fully recruited weak-source stationary states have local physical-mode time scales of approximately 88.1, 192.7, 49.6 and 5.75 s for D1, D2, D3 and V1. The 7200-s bookkeeping-memory mode is decoupled from these concentration modes when the gate derivative is numerically zero. \textbf{The long wait to recruit and the local relaxation after recruitment are different time scales.}
+
+\figpage{figures/Figure_A_Model_Versions_and_Balance.pdf}{Figure A. Supply, version and recruitment}{All four retained model cells are shown. A--B: uninterrupted 25-mM bath in the cumulative model under the two original supply regimes, viewed over the same 180-s interval. The 30-s line is a time reference, not source termination in these two panels. C--D: reservoir supply and local ECS uptake for D3; their difference determines the sign of extracellular change. D uses a finite 30-s input. E: recruitment at 30 s across the declared exchange grid. F: largest generic--cumulative K difference in the finite-pulse grid, aggregated over the four models and four exchange values. The model versions preserve the same physical balances.}
+
+
+\subsection*{Intermediate supply shortens adaptation without preserving the low endpoint}
+An additional matched 25-mM sustained-bath check at exchange 0.1 s$^{-1}$ clarifies the trade-off. In the cumulative model D1 peaks at approximately 155.1 s and falls from 16.114 to 13.408 mM by 600 s; D3 peaks at 84.4 s and falls from 17.810 to 14.643 mM. D2 continues accumulating to 19.523 mM at 600 s, whereas V1 approaches approximately 12.536 mM. All three versions are retained in Supplement S4. The 600-s endpoint is a stated model persistence window, not Kabeer's stimulus duration. These runs show that decreasing the gate delay by supplying more potassium does not preserve the low stationary concentration of the weak-supply regime.
+
+\section*{5. A finite 30-s input gives a timing-relevant comparison}
+For the main waveform illustration we choose the explicitly declared intermediate exchange $\epsilon=0.1$ s$^{-1}$ (an exchange time of 10 s), a 25-mM target bath during the 30-s pulse, and a 4.8-mM bath before/after it. This is a controlled input hypothesis, not a fitted neuronal-release waveform or a biological estimate of exchange. High target bath values are loading challenges; no claim is made that each predicted peak is a healthy tissue response.
+
+\begin{center}\small\begin{tabular}{lrrrrrr}\toprule
+Model & Peak $K_o$ & Rise 25--75 & Decay 75--25 & EF & $t_{\chi=0.5}$ & $\chi(30s)$\\
+ & (mM) & (s) & (s) & & (s) &\\\midrule
+D1 & 11.071 & 8.444 & 7.195 & 0.852 & not reached & $\ll0.01$\\
+D2 & 11.145 & 8.041 & 5.773 & 0.718 & 25.752 & $>0.999$\\
+D3 & 15.260 & 10.869 & 11.439 & 1.052 & not reached & $\ll0.01$\\
+V1 & 12.465 & 6.566 & 4.683 & 0.713 & 0.983 & $>0.999$\\\bottomrule
+\end{tabular}\end{center}
+
+D2 supplies an example of a DH-like model whose gate is recruited within the 30-s challenge, whereas D1 and D3 remain below recruitment. All four responses recover after the input ends. These observations should be retained together; selecting only the one DH trajectory that opens would change the model-inventory question.
+
+The example does not establish that distal recruitment caused every observed decline. The source changes at 30 s. At the 15-mM example, the integrated 75--25\% decay budget in D1 and D2 contains net membrane release opposing removal by the reservoir; in V1 local uptake supplies approximately 84\% of the corresponding net decline. The remainder is exchange. Fractions can exceed one or be negative because the budget includes opposing processes. Therefore the waveform's ``clearance rate'' is a net kinetic descriptor, not automatically an astrocytic uptake flux.
+
+\subsection*{Baseline and initialization are an additional empirical constraint}
+The archived initial state has $V_a=-89$ mV, $K_a=135$ mM, $K_o=4.8$ mM, and zero initial pathway coordinates. It is not a verified common stationary state for all four implementations under the new external protocol. The final 5-s pre-input averages in the 0.1-s$^{-1}$ example are approximately 5.86, 5.92, 4.60 and 3.79 mM. Matched no-load controls retain further drift over the observation window, most prominently in D1/D2.
+
+We export both raw baseline-referenced waveform metrics and a \emph{separate} stimulated-minus-no-load diagnostic. The latter is useful for attributing an evoked change, but cannot be silently substituted for the experimentally defined potassium phenotype. The source and baseline mapping must be checked before these traces become a tissue prediction. No intrinsic conductance, threshold, geometry, clock or initial hidden memory was retuned to make the curves resemble the data.
+
+\figpage{figures/Figure_B_Thirty_Second_Protocol.pdf}{Figure B. Finite-duration potassium responses}{A--B: cumulative and 7200-s generic responses under the same 30-s input; the vertical line marks return of the external bath to 4.8 mM. C: recruitment, including delayed opening and later closure of D2. D--F: the complete five-bath cumulative-model series at exchange 0.1 s$^{-1}$, not just the highlighted 25-mM example. Peak amplitude is relative to the final 5-s pre-input mean. Missing decay crossings remain missing rather than receiving a fitted or favourable value. These are model-waveform metrics under a declared input, not animal-level estimates or a tissue fit.}
+
+\section*{6. Which population-pipeline quantities can be calculated now?}
+The source handoff's quantities can be applied to a model $K_o(t)$ whenever their events exist, using matching baseline and time-window rules. The exact experimental extractor was not provided, so this package supplies a transparent counterpart rather than claiming byte-for-byte reproduction of that analysis.
+
+For baseline $K_b$, peak $K_p$ and $A=K_p-K_b>0$, define $K_f=K_b+fA$. Linear interpolation gives the rising $25/75\%$ and falling $75/25\%$ crossing times. Then
+\[
+R_\uparrow=\frac{0.5A}{T_\uparrow},\qquad
+R_\downarrow=\frac{0.5A}{T_\downarrow},\qquad
+EF=\frac{R_\uparrow}{R_\downarrow}=\frac{T_\downarrow}{T_\uparrow}.
+\]
+Unobserved crossings produce missing/censored measures. An uninterrupted elevated plateau generally does not have the same decay-to-baseline descriptor as a finite transient. Adaptation relative to a new asymptote would require a separately named metric.
+
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+Quantity & Model counterpart & Extra requirement for population comparison\\\midrule
+Peak, rise, decay, $t_{1/e}$ & Directly from a positive, sufficiently observed transient & Identical baseline, peak and crossing conventions\\
+EF & Direct ratio when both intervals exist & Match input protocol; dimensionlessness does not remove source dependence\\
+Decay $\tau$ & A declared decay fit can be made & Same fit function/window/QC as experiment; current export's log-linear 75--25 fit is only a diagnostic\\
+Exposure and undershoot & Direct with a declared reference/window & Separate initial drift, actual recovery and pump interpretation\\
+Recovery/load and clearance/load slopes & Descriptive model input-grid analysis & Correct definition of load and matched comparison domain\\
+Robustness & $|d\log EF/d\log L|$ on an explicit load family & Well-defined $L$; no substitution of output peak for imposed challenge without labelling\\
+Resilience and vulnerability & Can be evaluated against a supplied reference & Healthy animal-level amplitude-conditioned model and protocol mapping\\\bottomrule
+\end{tabularx}
+
+The handoff's VoltagePXP is electrode voltage; it is not astrocyte membrane voltage. The model's $K_o$ maps first to the concentration domain, ExactHistoricalK. Recreating VoltagePXP needs the historical electrode transfer function. A nonlinear calibration can change fractional-amplitude crossing times, so equality of voltage-domain and concentration-domain EF should not be presumed.
+
+A global time compression would multiply both rates by the same factor and leave EF unchanged while altering the actual rise/decay times, exposure and $\tau$. Thus matching EF alone cannot resolve an erroneous time scale.
+
+\section*{7. Does this require an explicit neuronal $K_n(t)$?}
+\textbf{No neuronal model is required to calculate the waveform metrics.} Nor is a spiking network necessary for a first prescribed-input test. A finite, explicitly specified source is enough to generate a transient that can be measured by those definitions.
+
+\textbf{A defensible tissue comparison does require an input description.} A continuously elevated reservoir is not interchangeable with a 30-s neuronal challenge. The clean extension separates evoked potassium release from background exchange:
+\[
+\dot K_o=q_n(t)+\epsilon_0(K_b-K_o)-\beta J_t.
+\]
+Here $q_n(t)$ is in model-normalized concentration/time units. Its shape and scale can be prescribed as a hypothesis before any coupled-neuron model is introduced. With $\epsilon$ fixed, a bath pulse is already algebraically equivalent to this form:
+\[
+q_n(t)=\epsilon[B(t)-K_b].
+\]
+The equivalent $B(t)$ is a computational expression, not necessarily the concentration of a real experimental bath. The intrinsic astrocyte equations do not need changing to distinguish the source and sink contributions.
+
+\subsection*{Equal prescribed dose does not give equal EF}
+We tested three 30-s source envelopes with the same concentration-equivalent prescribed dose, $\int_0^{30}q_n(t)dt=15.6$ mM: uniform, front-loaded and back-loaded. The latter two use an explicitly hypothetical 10-s envelope scale and exact normalization. They are not inferred from Kabeer's LFP. Net reservoir delivery can differ because the loss term depends on $K_o$.
+
+For D1, unchanged intrinsic parameters yield EF approximately 15.08, 1.10 and 0.258 for front-loaded, uniform and back-loaded input. For V1 the corresponding values are approximately 5.33, 0.837 and 0.444. The front-loaded response begins its measured decline while release is still positive. These comparisons directly demonstrate that EF cannot isolate intrinsic buffering from unknown source timing.
+
+As a further control, the package applies a prescribed 0.52-mM/s source for 30 s with the weaker basal exchange $\epsilon_0=0.003$ s$^{-1}$, rather than tying loading and washout to the same raised-bath strength. D1/D2 do not complete the 25\% return within the 150-s post-input window; their EF is missing. D3 and V1 have finite decay intervals of approximately 56.0 and 5.36 s. This is a stated source-sensitivity experiment, not a new fit or a regional biological significance test.
+
+A source obtained by solving backwards from the same target trace,
+\[
+q_n(t)=\dot K_o+\epsilon_0(K_o-K_b)+\beta J_t,
+\]
+would be an inferred input, not an independent prediction. The forward test needs an independently constrained input family, sensitivity analysis or held-out protocol. A matched LFP integral alone does not uniquely supply this waveform. A closed neuron--glia model becomes necessary when the question is feedback on neuronal activity/excitability, not merely the numerical extraction of EF.
+
+\figpage{figures/Figure_C_Input_Timing_and_Metrics.pdf}{Figure C. Input timing and the meaning of waveform metrics}{A: exactly matched prescribed excess dose, with three temporal envelopes. B--C: unchanged D1 and V1 model responses. D: EF changes despite fixed intrinsic models and equal total prescribed dose; falling while release continues is flagged in the tables. E: the explicitly prescribed source with a separate weaker basal exchange. F: no-load controls for the finite-bath example show that the initial state is not a common verified equilibrium. Subtracting those controls is exported as a diagnostic rather than replacing the raw phenotype.}
+
+\section*{8. Numerical procedure, completed work and verification}
+There are 424 timing-grid trajectories (240 finite pulses, 120 sustained comparisons, 48 no-load controls and 16 shaped inputs), 48 explicitly prescribed-source trajectories, 20 added cumulative long-time trajectories, and 12 intermediate-exchange uninterrupted 600-s checks. These are model evaluations, not independent biological observations. Twelve further trajectory replays test solver/sampling and original-coordinate agreement.
+
+The unchanged archived current and gate implementation is wrapped in exact $(V,X,K_o,T)$ coordinates at fixed $\beta$. Native time is milliseconds. Finite protocols are integrated separately on the preparation, input and recovery intervals, preserving state at the switching times. Main integration uses SciPy \texttt{solve\_ivp}, LSODA, relative tolerance $10^{-8}$, absolute tolerance $10^{-10}$ and maximum internal step 250 ms. Saved output is every 100 ms. The separate long cumulative checks reuse the preceding audited long-time solver settings.
+
+Screening events preserve the prior model concentration/voltage bounds; they are numerical/model-domain screens, not biological viability thresholds. No main new timing/source run triggered a screening event. The original long strong-source D2 boundary remains part of the prior sustained analysis, not erased by the finite pulse.
+
+Independent Radau replays use tighter tolerances, a 100-ms maximum step and 20-ms output. The maximum checked concentration difference is below $3.7\times10^{-7}$ mM. Crossing-interval differences under finer output are below 0.02 s in those examples. Four literal original-$G$ coordinate replays agree within $2\times10^{-7}$ mM. Direct algebraic balance and equal-dose identities are also checked. The test suite contains 19 passing tests. These checks support numerical consistency of the declared experiments, not experimental calibration of their new input values.
+
+Feature extraction follows the definitions in Section 6 and \texttt{analysis/metrics.py}. A baseline-referenced peak at or below $10^{-4}$ mM is a numerical no-evocation flag, not an empirical detection threshold. The 75--25\% log-linear fit exports its $R^2$ separately. Missing crossings remain explicit in \texttt{metric\_status}.
+
+\section*{9. What is finalized, and what the population handoff still needs}
+The version comparison, balance analysis and seconds-scale protocol illustration are complete. The cumulative formulation retains the long-time recovery regime; its short-time behaviour closely matches the generic formulations under matched input. The finite 30-s source produces returning waveforms, while the balance audit shows when that return depends on extracellular exchange rather than distal recruitment. The three DH implementations remain distinct, including one that recruits within the 30-s high challenge and two that do not.
+
+An empirical parameter estimate and a definitive population match require: (i) the actual protocol manifest with onset/offset, sampling and frequency/duration labels; (ii) \texttt{02\_primary\_animal\_phenotypes.csv} and the healthy-reference exports; (iii) the original kinetic extractor and fit/QC conventions; (iv) calibrated example traces with baseline and observation windows; and (v) a declared input/observation mapping. The handoff names these products but does not include their numerical contents.
+
+Keep the uninterrupted-source analysis as a sustained-load/throughflow experiment and the finite-source analysis as a protocol-response experiment. No original manuscript, upstream acceptance, source labels or operator selection has been overwritten. The present figure files are a standalone add-on pending agreement on the population input mapping.
+
+\section*{Sources and reproducible records}
+{\small
+\textbf{[1]} User-supplied \emph{K-Buffering Population Analysis Pipeline -- Handoff Summary.docx}, two pages. Metric definitions and biological hierarchy; no train-duration catalogue.\par
+\textbf{[2]} Kiani N, Abubakar K, Petanjek TL, Esclapez M, Ivanov A, Bernard C. \emph{Dorso-Ventral and Night-Day Regulation of Extracellular K+ Dynamics in Mouse Hippocampal Astrocytes}. Glia, 2026;74:e70201. doi:10.1002/glia.70201. Supplied full text, Methods 2.3 and Fig 1.\par
+\textbf{[3]} User-supplied \emph{K\_Recovery\_Balance\_Diagnostic.zip}. Exact model source, four-model registry, prior sustained trajectories and verified roots.\par
+\textbf{[4]} SciPy official \texttt{solve\_ivp} documentation, \url{https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html}. The numerical runtime version is saved in \texttt{environment.json}.\par
+Every new table and plot is derived from the supplied model and the explicit \texttt{PROTOCOL.json}. The figure manifest binds panels to files; the source manifest preserves the copied input hashes.
+
+}
+\figpage{figures/Supplement_S1_Cumulative_All_Baths.pdf}{Supplement S1. Cumulative model across all sustained bath levels}{The newly completed cumulative runs use the prior audit's initialization, weak exchange 0.003 s$^{-1}$, and a ten-hour upper observation limit. The bath remains on. Curves at lower loading can remain unrecruited or slowly drifting; they are not all stationary states. These panels characterize the limiting model regimes and are deliberately separated from the 30-s protocol figures.}
+\figpage{figures/Supplement_S2_Recruitment_and_Recovery.pdf}{Supplement S2. Recruitment and recovery mechanisms}{A--B: recorded generic and new cumulative weak-source responses at 25 mM. Shorter memory can yield repeated excursions or a different recruited state. C: local physical-mode relaxation times near the verified fully recruited generic stationary states; the numerically saturated gate decouples the slow memory mode. D: signed contributions to the 75--25\% recovery budget in the 15-mM finite-input example. Negative local uptake is membrane release; the decline is not assigned entirely to astrocytic uptake.}
+\figpage{figures/Supplement_S3_Finite_Input_All_Baths.pdf}{Supplement S3. Complete finite-input trajectory family}{All five loading levels are retained for each cumulative-model implementation at exchange 0.1 s$^{-1}$. The source returns to the baseline reservoir at 30 s. Absolute curves and baseline/control diagnostics are both available in the numerical bundle. These panels do not provide animal-level uncertainty or evidence that the chosen source levels reproduce the population dataset.}
+\figpage{figures/Supplement_S4_Intermediate_Continuous.pdf}{Supplement S4. Intermediate continuous replenishment}{The same intrinsic models and matched initial preparation are compared at an uninterrupted 25-mM bath with exchange 0.1 s$^{-1}$. Cumulative and both generic formulations are shown; the 30-s line is only a reference. D1/D3 adapt after delayed recruitment, D2 continues accumulating, and V1 approaches an elevated plateau. No endpoint is labelled baseline return simply because the trace falls. The full native-time arrays and stationary drift measures are retained.}
+\end{document}

@@ -1,0 +1,212 @@
+% Extended potassium analysis (thesis extension). All labels use the ch2k prefix.
+\KSection{Potassium dynamics, recruitable reserve and transfer to other states}
+\label{ch2k:results}
+
+The membrane analysis identified a repertoire of experimentally compatible astrocytic implementations rather than a unique buffering mechanism. Here we ask what that repertoire implies for extracellular potassium: how its responses depend on the potassium supply, when an initially weakly engaged distal pathway becomes consequential, and which aspects of regulation remain stable under increased load or loss of a mechanism. The analysis distinguishes \emph{the response expressed at a given load} from \emph{the capacity that can be recruited as the challenge changes}. A configuration can show a higher concentration or a longer recovery at one operating point without having exhausted its distal buffering resources.
+
+This question is broader than finding pairs with nearly identical potassium waveforms. The compatible repertoire established mechanistic alternatives under membrane constraints; the three DH-like and one VH-like jointly supported models provide detailed examples linked to the pharmacology; and the twelve DH-like and eight VH-like whole-cell models describe the heterogeneity of responses to load and perturbation. Available reserve can also be tested \emph{within one implementation} by allowing or preventing the engagement of an otherwise unchanged pathway, so that reserve does not require two model cells to share the same baseline response. A baseline-matched pair test, which required close potassium profiles with distant mechanisms, found no such pair in this panel (Fig.~\ref{ch2k:supp42}).
+
+The model parameters, the membrane-based membership and the regional labels were those of the article; potassium data were not used to refit them. The coupling-loss and time-of-day experiments retain positive Kir conductance and report the variants with and without background potassium conductance separately. Tables and figures describe model realizations, not biological replicates.
+
+\KSubsection{Sustained concentration, recruited adaptation and post-input recovery are distinct dynamical outcomes}
+\label{ch2k:balances}
+
+The concentration balances show why superficially different potassium trajectories can arise from the same local--distal organization. Let $J_t>0$ denote uptake across the local astrocytic membrane, $J_s>0$ distal export in the model's intracellular-volume normalization, and $\beta=\omega_a/\omega_o$. Under a reservoir concentration $B(t)$ and exchange coefficient $\epsilon$,
+\begin{equation}
+\dot K_o=\epsilon[B(t)-K_o]-\beta J_t,\qquad
+\dot K_a=J_t-J_s .
+\label{ch2k:physical}
+\end{equation}
+The original, cumulative formulation uses $X=T+S$, $K_a=K_{a0}+X$ and $K_o=K_{o0}-\beta T+G$, with $\dot T=J_t$, $\dot S=-J_s$ and $\dot G=\epsilon(B-K_o)$. In the compensated generic formulation,
+\begin{equation}
+\dot T=J_t+\lambda_s S,\quad
+\dot S=-J_s-\lambda_s S,\quad
+Y=G+\beta S,\quad
+\dot Y=\epsilon(B-K_o)-\beta J_s .
+\label{ch2k:generic}
+\end{equation}
+The compensation preserves Eq.~\eqref{ch2k:physical}. The coordinate $Y$ is a change of variables, but a positive $\lambda_s$ also changes the memory that controls recruitment, so the generic formulation is not merely a relabelling of the original dynamics (Fig.~\ref{ch2k:supp2}). Coupling the model to a reservoir makes it an open system whose stationary states can carry a net flux \cite{hubel2014a}.
+
+Three response regimes follow. First, an elevated plateau can coexist with continuing uptake and export. A stationary state with nonzero flux satisfies
+\begin{equation}
+J_t^*=J_s^*=J^*>0,\qquad
+\epsilon(B-K_o^*)=\beta J^*,
+\label{ch2k:throughflow}
+\end{equation}
+together with the membrane current balance. Strong replenishment can place this balance close to the elevated reservoir concentration, so a high plateau does not by itself indicate that buffering has stopped. Second, potassium can fall while the supply continues when $\beta J_t>\epsilon(B-K_o)$. Recruitment of distal export can unload the astrocyte and change the conditions for local entry; export does not bypass the local membrane to remove potassium directly from the extracellular space. Third, after a finite input ends, exchange with the reservoir becomes a removal term whenever $K_o$ exceeds the basal reservoir concentration. These descending phases have different mechanistic meanings even when the curves look alike.
+
+Matched simulations demonstrate the distinction (Fig.~\ref{ch2k:balancefig}). At $\epsilon=1\,\mathrm{s}^{-1}$, continued replenishment maintained elevated potassium even with substantial recruitment, and removing the generic relaxation did not lower the concentration: the cumulative and 300-s-relaxation trajectories differed by at most approximately 0.0034\,mM. At $\epsilon=0.003\,\mathrm{s}^{-1}$, by contrast, the same four intrinsic implementations admitted lower stationary concentrations. For a maintained 25-mM reservoir, the stationary concentrations of the generic formulation were 6.415, 6.703, 4.972 and 3.560\,mM for D1, D2, D3 and V1. These values were obtained by solving the stationary equations and checking local stability, not by reading the last sample of a trace. Across all twenty models, a strong uninterrupted supply ($\epsilon=1\,\mathrm{s}^{-1}$) raised the concentration at 180\,s to 18.4--23.5\,mM with a 25-mM reservoir, whereas under a weak supply ($\epsilon=0.003\,\mathrm{s}^{-1}$) it remained between 3.3 and 6.6\,mM at every reservoir level (Figs.~\ref{ch2k:supp12}, \ref{ch2k:supp13}, \ref{ch2k:supp15} and \ref{ch2k:supp16}).
+
+The low-supply examples are long-time diagnostics (Fig.~\ref{ch2k:supp1}). Their cumulative DH-like peaks occurred after approximately 3,796, 613 and 1,418\,s. They establish the existence of a recruited, low-concentration stationary regime, not recovery within a 30-s tissue stimulation. An intermediate exchange of $0.1\,\mathrm{s}^{-1}$ advanced the adaptation of D1 and D3 to peaks at about 155 and 84\,s, but the continuing supply was then balanced at higher concentrations (Fig.~\ref{ch2k:supp4}). A larger input can recruit a pathway sooner while also increasing the supply that the pathway must accommodate.
+
+\Kfig{source_figures/DYN/Figure_A_Model_Versions_and_Balance.pdf}{Supply strength and model memory distinguish different potassium regimes.}{Strongly replenished ($\epsilon=1\,\mathrm{s}^{-1}$) and weakly replenished ($\epsilon=0.003\,\mathrm{s}^{-1}$) cumulative responses to a maintained 25-mM reservoir; signed supply and uptake during maintained and finite inputs in D3; recruitment reached at 30\,s as a function of $\epsilon$; and the maximum difference between the cumulative and generic formulations over 180\,s. These are different input experiments, not rescaled versions of one trajectory. Background potassium conductance is zero.}{ch2k:balancefig}
+\Kfig{source_figures/BAL/Constant_Bath_Recovery_Trajectories.pdf}{A lower stationary concentration can be reached without turning the supply off.}{Long-time trajectories of the generic formulation for several reservoir concentrations, including the matched 25-mM comparison, on their original time axis. An apparent return toward a lower concentration is not assumed to equal the initial 4.8-mM value, and trajectories still in transition are not assigned an equilibrium.}{ch2k:longfig}
+
+\KSubsection{An initially weakly engaged distal pathway provides recruitable reserve}
+\label{ch2k:reserve}
+
+The distinction between expressed performance and available capacity is explicit in the transfer term,
+\begin{equation}
+J_s=\alpha_s X\chi(T) I_{K,\mathrm{gap}},\qquad
+\chi(T)=\left[1+\exp\{(T_{50}-T)\kappa\}\right]^{-1}.
+\label{ch2k:gate}
+\end{equation}
+The junctional current contributes to the membrane balance even when recruitment is weak, so a locally dominated ionic response should not be interpreted as an electrically isolated astrocyte. Likewise, a small $\chi$ marks an unengaged part of the model pathway; it is not a measurement of closed connexin channels or of a finite anatomical storage volume.
+
+To isolate recruitment, the four jointly supported models were compared under identical maintained input in three conditions: dynamic recruitment, recruitment held at its value after a common 20-s preparation, and full recruitment ($\chi=1$). Only the factor entering $J_s$ was controlled; Kir, background conductance, electrical coupling, geometry, conversion coefficients and input were unchanged. The background potassium conductance was $g_{K,a}=5$ (model units), and Kir conductance was positive. Both the cumulative and the 7,200-s generic formulations were evaluated at 10 and 25\,mM with $\epsilon=0.1\,\mathrm{s}^{-1}$ for 600\,s.
+
+At 10\,mM, D1 remained almost entirely unrecruited during the window, whereas forcing the pathway open lowered its end-of-window potassium from 9.475 to 7.464\,mM (Fig.~\ref{ch2k:supp87}; Figs.~\ref{ch2k:supp89}--\ref{ch2k:supp91} show D2, D3 and V1 at the same load). This reserve is \emph{available in the formulation but not mobilized by that challenge}. At 25\,mM, D1 recruited at about 152\,s and adapted after its peak; D3 recruited at about 88\,s and approached the fully recruited reference. D2 recruited much earlier, at about 26\,s, yet continued to accumulate potassium under the sustained input. Access to a pathway, the timing of access and the throughput that the coupled system can sustain are therefore separate properties (Figs.~\ref{ch2k:reservefig} and \ref{ch2k:reserveflows}).
+
+\begin{table}[H]\centering\small
+\caption{Recruitment benefit at a common 180-s time point during a maintained 25-mM reservoir. Positive concentration differences indicate less extracellular accumulation when the same pathway is allowed to recruit. Distal differences are signed integrals in the model's intracellular concentration normalization, not a measured anatomical capacity. Values are for the cumulative formulation; the 7,200-s generic formulation gives the same concentration differences to within 0.0001\,mM.}\label{ch2k:reservetable}
+\begin{tabular}{lrr}\toprule
+Model & $K_o^{\rm held}-K_o^{\rm dynamic}$ (mM) & Additional net distal export (mM)\\\midrule
+D1 & 1.038 & 29.451\\
+D2 & 2.067 & 64.264\\
+D3 & 5.820 & 154.966\\
+V1 & 0.066 & 2.313\\\bottomrule
+\end{tabular}
+\end{table}
+
+The paired benefit across models and loads is summarized in Fig.~\ref{ch2k:supp92}, and the signed flux balance of D1 in Fig.~\ref{ch2k:supp88}. The comparison remained consequential beyond this common time point. In the cumulative D3 simulation, dynamic recruitment reduced the 600-s concentration from 24.333\,mM with recruitment held to 14.643\,mM. The held-recruitment simulations of D1 and D2 reached the admissible intracellular concentration ($K_a=400$\,mM) at approximately 430\,s and were stopped, whereas their dynamic counterparts completed the window with lower intracellular loading. These bounds are numerical limits, not biological thresholds. D2 nevertheless ended the dynamic run at $K_o=19.523$\,mM and $K_a=356.828$\,mM: recruitment provided additional throughput without guaranteeing a low extracellular concentration under indefinite supply.
+
+The initially engaged V1 showed much less difference between dynamic and held recruitment. This does not show that VH-like models have less total capacity; it shows that \emph{the additional benefit of recruitment depends on how much of the pathway is already engaged}. A high-threshold configuration can show unfavourable kinetics at low load while retaining a sizeable pathway that can be mobilized, whereas a highly engaged configuration can provide effective early support with little additional headroom. Neither property is captured by ranking one baseline, one decay constant or one EF value.
+
+\Kfour{figures/R_D1_B25.pdf}{figures/R_D2_B25.pdf}{figures/R_D3_B25.pdf}{figures/R_V1_B25.pdf}{Recruitable reserve tested without changing the electrical pathway.}{Top row, D1 and D2; bottom row, D3 and V1. Solid, dynamic recruitment; dashed, recruitment held at its value after the 20-s preparation; dotted, full recruitment. The reservoir remains at 25\,mM throughout, with $\epsilon=0.1\,\mathrm{s}^{-1}$ and $g_{K,a}=5$ (shown as ``passive $g_K=5$''). A cross (``screening boundary'') marks where a simulation was stopped at the admissible intracellular concentration; trajectories are not extrapolated beyond it. All three conditions share the same initial state and the same Kir and background conductances.}{ch2k:reservefig}
+\Ktwo{figures/R_gate_timing.pdf}{figures/R_D3_flows.pdf}{Activation and realized throughput are distinct components of reserve.}{Upper, recruitment of the four models under the same maintained 25-mM reservoir. Lower, local uptake, distal export and reservoir supply divided by $\beta$ in D3, in the same intracellular-volume normalization. A transient excess of export unloads the cell; extracellular potassium falls only when local uptake exceeds replenishment, Eq.~\eqref{ch2k:physical}.}{ch2k:reserveflows}
+
+\KSubsection{Finite inputs reveal potassium transients on the tissue-stimulation timescale}
+\label{ch2k:finite}
+
+Kiani and colleagues measured tissue potassium kinetics during a 10-Hz, 30-s stimulation train \cite{rr-kiani}. We used the same duration to define a finite input: a 30-s elevation of the reservoir followed by basal exchange, which produced rising and falling potassium transients in both formulations. The amplitude and exchange of this input are model assumptions. It is not a simulation of a resolved neuronal spike train, and it is not a fit of neuronal potassium release to field potentials.
+
+The cumulative and generic formulations were closely matched during the finite input. Across the four models, the largest difference during the 30-s input was 0.001232\,mM for the 300-s relaxation and 0.000054\,mM for the 7,200-s relaxation; over the full 180-s observation, the maxima were 0.014946 and 0.000669\,mM. These differences are specific to the protocol: the longer relaxation can still alter recruitment and stationary behaviour after a brief response has ended. The complete five-load input families of the four models are shown in Fig.~\ref{ch2k:supp3}, and the differences between the formulations across all twenty models in Figs.~\ref{ch2k:supp28}--\ref{ch2k:supp30}.
+
+With a 25-mM reservoir and $\epsilon=0.1\,\mathrm{s}^{-1}$, the four cumulative models had EF values of 0.852, 0.718, 1.052 and 0.713 for D1, D2, D3 and V1, while their peaks and absolute kinetics differed (Fig.~\ref{ch2k:finitefig}). D2 and V1 reached half recruitment during the input; D1 and D3 did not. The return of a DH-like transient after the input therefore cannot by itself be taken as evidence that its distal reserve had been recruited.
+
+This experiment provides tissue-level predictions of the astrocytic contribution under a defined input: the responding unit interacts with an effective syncytium while potassium is supplied through its extracellular environment. A prescribed input isolates the astrocytic question; reconstructing neuronal release and its feedback is a separate, coupled-model task (Appendix~A).
+
+\Kfig{source_figures/DYN/Figure_B_Thirty_Second_Protocol.pdf}{Cumulative and generic responses to a common 30-s challenge.}{Potassium trajectories of the four models in the cumulative and 7,200-s generic formulations, recruitment, peak against input, 75--25\% recovery interval and EF. The 150-s post-input interval is an observation choice. The 25-mM input is a high-load model challenge, not an estimate of tissue concentration. Background potassium conductance is zero.}{ch2k:finitefig}
+
+\KSubsection{A kinetic repertoire is structured across models without collapsing to one performance ranking}
+\label{ch2k:landscape}
+
+We placed all twenty whole-cell models in a projection defined by the recruitment midpoint $T_{50}$, $\log g_{\rm Kir}$ and the log of the local-to-distal conversion ratio $\alpha_t/\alpha_s=g_t/g_s$ (shown as $\alpha_1/\alpha_2$). Each model keeps a fixed position, while its feature strip represents increasing load. This separates the configuration of the mechanism from its load-dependent outcome. The projection does not contain all the parameters that vary, and no response surface was interpolated between the twenty points (Figs.~\ref{ch2k:supp5}--\ref{ch2k:supp7}, \ref{ch2k:supp23} and \ref{ch2k:supp24}).
+
+Peak potassium increased with load in every model (Figs.~\ref{ch2k:supp8}, \ref{ch2k:supp9}, \ref{ch2k:supp11}, \ref{ch2k:supp25} and \ref{ch2k:supp26}). Fitted decay $\tau$ decreased across the available loads in nine DH-like models, was nonmonotonic in D1 and D2, and was available at only one load in D6; it increased with load in all eight VH-like models (Figs.~\ref{ch2k:supp10}, \ref{ch2k:supp14}, \ref{ch2k:supp18} and \ref{ch2k:supp27}). Peak ranges nevertheless overlapped substantially: at 25\,mM they were 6.779--15.260\,mM for the DH-like and 8.131--12.465\,mM for the VH-like models. Direct $t_{1/e}$ also overlapped between groups, even where fitted $\tau$ gave a more separated pattern. These are ensemble descriptors, not confidence intervals for regional animals. Relative to matched no-input simulations, the concentration 180\,s after input onset remained elevated in the DH-like models, by up to 0.92\,mM in D1 at 25\,mM, but had returned in the VH-like models (Fig.~\ref{ch2k:supp17}).
+
+Different recovery descriptors can rank the same models differently because the falling phases are not monoexponential. V1, for example, had a fitted $\tau$ below those of D1 and D2 but a direct $t_{1/e}$ above them. Both descriptors are therefore reported, with the crossing and the fitting interval defined separately. Missing returns remain missing; the lowest load does not provide a complete recovery profile for every model.
+
+Parameter proximity and response similarity also group the models differently. Clustered by their parameter coordinates, V1 and V2 join the DH-like models; clustered by their potassium responses, they join the other VH-like models (Figs.~\ref{ch2k:supp19}--\ref{ch2k:supp22}). In these three coordinates, models that are close can therefore differ in their potassium kinetics, and models that are distant can behave alike; the potassium response thus mirrors the degeneracy found for the membrane response in the article.
+
+D2 and V1 had almost the same balance at the highest short-pulse challenge (EF 0.718 and 0.713), despite different peaks, recruitment midpoints and recruitment timing. Comparable balance does not require identical waveforms, and it does not specify how much additional redistribution can be mobilized. Similar values of the accumulation--recovery balance can coexist with different peaks, end-of-window concentrations and absolute speeds, and a stable balance across loads does not show that all available pathways were engaged or that the model can sustain an indefinitely increasing input. The constellation and fixed-row maps describe these complementary properties rather than reducing them to one regional efficiency score (Figs.~\ref{ch2k:constellationfig} and \ref{ch2k:heatmapfig}).
+
+\Kfig{source_figures/CONST/twenty_3D_peak.pdf}{Fixed mechanistic constellations and load-dependent potassium outcomes.}{Projection of the twenty whole-cell models. Point identity is fixed; the five-square strips encode peak potassium at the five reservoir concentrations. The axes show only three effective coordinates ($T_{50}$, shown as gate midpoint; $g_{\rm Kir}$; and $\alpha_t/\alpha_s$, shown as $\alpha_1/\alpha_2$). All twenty models met the CONTROL whole-cell criteria; the four marked models also met the joint pharmacological criterion.}{ch2k:constellationfig}
+\Kfour{source_figures/CONST/heatmap_peak_pulse_eps0.1_cumulative.pdf}{source_figures/CONST/heatmap_gate_pulse_eps0.1_cumulative.pdf}{source_figures/CONST/heatmap_t1e_pulse_eps0.1_cumulative.pdf}{source_figures/CONST/heatmap_endpoint_pulse_eps0.1_cumulative.pdf}{Load changes kinetics and pathway engagement differently.}{Peak, recruitment, direct recovery and end-of-window concentration in a fixed model order. Missing recovery values are masked, not set to zero. The concentration at 180\,s is not an equilibrium or the pre-input baseline. Five loads, cumulative formulation, $g_{K,a}=0$.}{ch2k:heatmapfig}
+
+\KSubsection{Input timing and exchange determine which aspect of buffering a waveform descriptor captures}
+\label{ch2k:input}
+
+For an excess peak amplitude $A$, let $T_\uparrow$ be the rising 25--75\% interval and $T_\downarrow$ the falling 75--25\% interval. Following the definitions used for the tissue recordings (Appendix~B),
+\begin{equation}
+R=\frac{0.5A}{T_\uparrow},\quad
+C=\frac{0.5A}{T_\downarrow},\quad
+EF=\frac{R}{C}=\frac{T_\downarrow}{T_\uparrow},\quad
+\phi=\log EF .
+\label{ch2k:EF}
+\end{equation}
+A high EF expresses rapid accumulation relative to disappearance. It is not a measure of energetic efficiency, an intrinsic uptake constant or a scalar ranking of healthy function. The amplitude factor cancels, but amplitude-dependent dynamics and input timing remain in the two intervals.
+
+An equal-dose experiment shows this dependence within fixed models. For the same 15.6-mM prescribed excess-input integral delivered over 30\,s, front-loaded, uniform and back-loaded inputs gave EF values of approximately 15.08, 1.10 and 0.258 in D1, and 5.33, 0.837 and 0.444 in V1, with no change of conductances or recruitment parameters. All three profiles are reported rather than the one that gives a preferred balance.
+
+A finite reservoir can be written as a prescribed input plus basal exchange,
+\begin{equation}
+\dot K_o=q_n(t)+\epsilon_0(K_b-K_o)-\beta J_t,
+\label{ch2k:inputeq}
+\end{equation}
+with $q_n(t)=\epsilon[B(t)-K_b]$ when both reservoir descriptions share the same $\epsilon$. Writing the terms separately makes clear that increasing the input amplitude is not the same manipulation as changing the washout. It also specifies the interface needed for tissue comparisons: a neuronal input can be imposed without a spiking network, whereas feedback of potassium onto neuronal activity requires a coupled model.
+
+The absolute decline can itself contain opposing contributions. In a 15-mM finite-input example, local membrane release opposed reservoir removal in D1 and D2 during the descending interval, whereas V1 obtained about 84\% of its net decline from local uptake. Waveform resemblance therefore does not identify the removal mechanism; flux accounting, matched no-input runs and absolute exposure are needed for interpretation (Fig.~\ref{ch2k:inputfig}).
+
+\Kfig{source_figures/DYN/Figure_C_Input_Timing_and_Metrics.pdf}{Input shape changes the observed balance without changing the astrocyte.}{Equal-dose input profiles, the resulting D1 and V1 potassium trajectories, EF sensitivity, separate supply and removal responses, and no-input controls. A fixed input integral does not impose identical net delivery after state-dependent exchange. These inputs are hypotheses, not inferred neuronal release profiles.}{ch2k:inputfig}
+
+\KSubsection{Substantial coupling loss changes the potassium burden while leaving distinguishable forms of robustness}
+\label{ch2k:pharmacology}
+
+The primary coupling-loss experiment applied the same factor of 0.5 to the effective junctional permeability $P_{K,\mathrm{gap}}$ of all twenty models, together with the distal-conversion factor 0.866955 and the recruitment-midpoint shift 8.888186\,mM of the earlier coupling intervention; halving $P_{K,\mathrm{gap}}$ alone served as a comparison. The combined intervention retained 10\% of each model's Kir coefficient, and the graded Kir series remained strictly positive. The background potassium conductance $g_{K,a}=5$ (model units) defined a separate model variant, compared with the original $g_{K,a}=0$; this variant was not re-evaluated against the membrane recordings.
+
+The common inputs used reservoir concentrations of 5, 10, 12.5, 15, 20 and 25\,mM with the same 30-s pulse and exchange. A six-load burden distance summarized peak, exposure and end-of-window residual. A more extensive recovery vector was evaluated over the five higher loads, because missing low-load crossings cannot be replaced by arbitrary values. The covariance scale was estimated under CONTROL, shared between regions and held fixed across perturbations.
+
+With $g_{K,a}=5$, the median paired burden distances were 0.951 in the DH-like and 1.005 in the VH-like models after the coupling intervention, and 0.956 and 1.375 after the additional Kir reduction. These are changes of each fixed model from its own baseline profile; they quantify the resistance of the chosen output profile, not capacity in isolation or biological acceptance probabilities. The finite-ensemble interval for the regional median difference included zero in the full six-load comparison, so individual-model responses and their load dependence remain primary (Figs.~\ref{ch2k:drugwaves}--\ref{ch2k:drugfeatures}). The baseline distances between models that define this scale, and the paired recovery displacements, are shown in Figs.~\ref{ch2k:supp31}--\ref{ch2k:supp33}.
+
+\begin{table}[H]\centering\small
+\caption{Regional model medians at the common 25-mM challenge with $g_{K,a}=5$. Changes in a dimensionless balance must be read together with burden and absolute recovery.}\label{ch2k:drugtable}
+\begin{tabular}{llrrrr}\toprule
+Region & Condition & Peak (mM) & $t_{1/e}$ (s) & Exposure (mM\,s) & EF\\\midrule
+DH & CONTROL & 8.625 & 7.229 & 202.0 & 1.039\\
+DH & Coupling reduction & 11.220 & 9.318 & 256.0 & 0.994\\
+DH & Additional Kir reduction & 11.279 & 9.304 & 257.4 & 0.993\\
+VH & CONTROL & 10.887 & 3.208 & 201.6 & 0.728\\
+VH & Coupling reduction & 14.054 & 4.621 & 269.6 & 0.758\\
+VH & Additional Kir reduction & 15.392 & 4.969 & 310.1 & 0.800\\\bottomrule
+\end{tabular}
+\end{table}
+
+Halving coupling increased the median burden in both groups, and the additional partial Kir reduction had a larger incremental median effect in the VH-like models. Local uptake remained active: the VH-like median signed local contribution to the descending interval was approximately 54\% under the combined condition, compared with about 77\% in CONTROL (Fig.~\ref{ch2k:supp35}). The experiment therefore probes the interaction of active local entry, network support and exchange, not the exchange-only limit reached when both membrane potassium currents are removed. End-of-window concentrations, graded reductions of junctional permeability and of Kir conductance, a permeability-only comparison, no-input-adjusted profiles and an alternative input protocol are shown in Figs.~\ref{ch2k:supp34}, \ref{ch2k:supp36}, \ref{ch2k:supp37} and \ref{ch2k:supp39}--\ref{ch2k:supp41}.
+
+Load robustness was defined by the signed and absolute slopes of $\log EF$ against the observed relative peak, with slopes against the prescribed input amplitude reported separately. A small absolute slope indicates an invariant accumulation--recovery balance over the comparison range; it does not indicate low exposure or unused capacity. The earlier near-complete Kir reduction illustrates the point: EF approached invariance with amplitude as the extracellular dynamics approached the exchange-only equation (Figs.~\ref{ch2k:supp55}--\ref{ch2k:supp85}). The analytic limit with both membrane potassium currents removed is kept only as a limiting control (Fig.~\ref{ch2k:supp86}).
+
+\Ktwo{source_figures/K50/A21_DH_waveforms.pdf}{source_figures/K50/A22_VH_waveforms.pdf}{Potassium transients under substantial coupling loss and partial Kir suppression.}{DH-like and VH-like pointwise model medians at the 25-mM challenge. These are medians of twelve and eight fixed models, not biological traces. CONTROL, 50\% coupling and 10\%-Kir conditions share input and observation windows; $g_{K,a}=5$ (shown as $g_K=5$).}{ch2k:drugwaves}
+\Ktwo{source_figures/K50/A02_paired_burden.pdf}{source_figures/K50/A08_EF_robustness.pdf}{Profile preservation and balance invariance are different measurements.}{Upper, paired burden changes in both background-conductance variants, each with its own CONTROL scale; distances in the two variants are not in common physical units. Lower, absolute slopes of EF against peak with $g_{K,a}=5$, with individual model points.}{ch2k:drugdist}
+\Kfour{source_figures/K50/A05_peak.pdf}{source_figures/K50/A06_t1e.pdf}{source_figures/K50/A07_EF.pdf}{source_figures/K50/A09_exposure.pdf}{A multicomponent load response replaces a universal efficiency ranking.}{Regional medians of peak, direct recovery, EF and positive exposure across loads for the twenty models. Signed changes are retained; a smaller distance or a flatter EF curve does not indicate improvement in every component. Missing crossing-based descriptors keep their original eligibility.}{ch2k:drugfeatures}
+
+\KSubsection{Return after restoration and reference-conditioned recovery add different information about reserve}
+\label{ch2k:return}
+
+We distinguished a persistent altered state from return after a transient perturbation. In the restoration experiment, the model was prepared under CONTROL, perturbed during the 30-s input and returned to CONTROL parameters without resetting its state or recruitment. Return was measured relative to the simultaneously evolving, unperturbed trajectory of the same model, not to an assumed universal resting concentration.
+
+With $g_{K,a}=5$ and the 25-mM input, all twelve DH-like and all eight VH-like models returned to, and remained within, 5\% of the CONTROL evoked amplitude during the 150-s follow-up. Median return times were 11.216\,s in the DH-like and 7.175\,s in the VH-like models after the coupling challenge, and 11.210 and 8.014\,s after the combined challenge. These finite-window return times describe recovery after restoration of a mechanism; they do not replace the displacement during a persistent intervention (Fig.~\ref{ch2k:returnfig}).
+
+The tissue analysis defines resilience differently: as recovery that is faster or slower than an amplitude- and protocol-conditioned healthy reference (Appendix~B). With the sign used there,
+\begin{equation}
+e=\widehat{\log t_{1/e}}_{\mathrm{reference}}-\log t_{1/e},
+\qquad
+v=-\operatorname{slope}(e,\log A_{\mathrm{rel}}).
+\label{ch2k:resilience}
+\end{equation}
+Positive $e$ denotes recovery faster than the reference, and positive $v$ denotes deterioration as the challenge increases. Here the reference was fitted to CONTROL models, holding out the tested model and flagging extrapolation beyond the reference amplitude range. Experimental resilience was not estimated from simulated controls. The resulting model-reference vulnerability slopes are shown in Fig.~\ref{ch2k:supp38}.
+
+These definitions organize reserve without reducing it to one number. Available pathway capacity, load-dependent recruitment, preservation under persistent inhibition and recovery after restoration can differ within the same implementation. A system may sustain a moderate transient through its already engaged pathway, recruit additional export under a longer challenge, and still become limited by local entry or by replenishment at higher demand. This is the mechanistic content of reserve examined here.
+
+\Ktwo{source_figures/K50/A14_restoration.pdf}{source_figures/K50/A15_reference_support.pdf}{Return after restoration and reference support.}{Upper, return to the matched CONTROL trajectory after parameters are restored without resetting the state. Lower, number of model--load records within the amplitude range of the CONTROL-model reference. These counts concern model records, not biological sample size; predictions outside the reference range are not converted into resilience estimates.}{ch2k:returnfig}
+
+\KSubsection{Coupling-only transformations to other times of day fail to reproduce the tissue changes}
+\label{ch2k:zt}
+
+The final experiment transformed the ZT3 models toward ZT8 and ZT15 using measured changes in network accessibility. In the deposited tracer data of the regional study \cite{rr-kiani,kiani2026data}, the geometric-mean ratios of dye-coupled cell counts relative to the same region at ZT3 were 1.101 and 1.271 for DH at ZT8 and ZT15, and 0.873 and 0.848 for VH (Fig.~\ref{ch2k:supp43}). The primary mapping applied these ratios to $P_{K,\mathrm{gap}}$; alternative mappings acted through an attenuated permeability change or through $\alpha_s$. These are explicit hypotheses linking an observation to a model parameter, not measurements of permeability or of anatomical connectivity. Each state used the same input and was prepared independently.
+
+With $g_{K,a}=5$ and the primary mapping, the DH-like median peak at the 25-mM input changed from 8.625\,mM at ZT3 to 8.298 and 7.846\,mM at ZT8 and ZT15, and the VH-like median from 10.887 to 11.651 and 11.809\,mM. EF and absolute recovery changed differently (Figs.~\ref{ch2k:zt3d} and \ref{ch2k:ztwaves}); the parameter projection, per-state summaries and EF across loads are given in Figs.~\ref{ch2k:supp44}--\ref{ch2k:supp49}, \ref{ch2k:supp52} and \ref{ch2k:supp53}. Sensitivity to the preparation protocol, to a hypothetical protein-based change in Kir at ZT15 and to the model formulation is shown in Figs.~\ref{ch2k:supp50}, \ref{ch2k:supp51} and \ref{ch2k:supp54}. The connected points are separate state comparisons, not longitudinal recordings of one cell or a fitted circadian oscillator.
+
+These changes run opposite to the tissue observations, in which DH accumulation increased by about 72\% from ZT3 to ZT15 and the ventral excess in accumulation diminished later in the day \cite{rr-kiani}. A change in coupling alone, read from tracer counts, therefore does not reproduce the time-of-day change in potassium kinetics. The result is informative negative evidence. It shows that dye coupling cannot be read as a single coupling-strength parameter---just as MFA required a transformation of several effective parameters---and that each state has to be inferred from its own observables, for which tissue potassium signals and their descriptors are the natural choice.
+
+Unpublished electrical and tracer measurements from the same laboratory support the need for alternative mappings: large changes in tracer counts coexisted with modest, cohort-dependent changes in apparent current--voltage relations, and access resistance limits the interpretation of the latter as intrinsic or network conductance (N.~Kiani, unpublished data). The data therefore call for consistency across several observables rather than an identity between dye count, total admittance and $P_{K,\mathrm{gap}}$.
+
+\Kfig{source_figures/K50/Z02_3D_kinetics.pdf}{Time-of-day transformations form model-specific paths in potassium-response space.}{Pre-input concentration, peak concentration and $\log EF$. Each connected triplet belongs to one model under the same 25-mM pulse. The primary mapping changes effective permeability with Kir fixed. Points are independent preparations, not a continuously simulated day.}{ch2k:zt3d}
+\Ktwo{source_figures/K50/Z04_DH_time_ZT.pdf}{source_figures/K50/Z05_VH_time_ZT.pdf}{Network-supported potassium signals across the three sampled states.}{DH-like and VH-like time--ZT--concentration views. Solid lines, pointwise model medians; dotted lines, model interquartile ranges. These are predictions under a controlled input; neither the input nor the potassium outcome was fitted to tissue recordings.}{ch2k:ztwaves}
+\Ktwo{source_figures/K50/Z11_EF_heatmap.pdf}{source_figures/K50/Z12_mapping_sensitivity.pdf}{The complete load profile and the observation-to-parameter mapping both matter.}{Upper, EF for all twenty models at six loads per state, in a fixed model order. Lower, comparison of alternative mappings: translating tracer accessibility into electrical support or into transfer availability has different short-pulse consequences. Missing EF is not a zero response.}{ch2k:ztloads}
+
+\KSubsection{Measurement uncertainty can be propagated without refitting potassium}
+\label{ch2k:uncertainty}
+
+The absence of a detected time-of-day effect on Kir current does not require every temporal change in Kir to be set to zero. We kept the fixed-Kir comparison and added the direction of the apparent barium-sensitive current fractions in the unpublished measurements: means of 32.3, 30.9 and 30.3\% for DH and 20.5, 17.1 and 19.3\% for VH at ZT3, ZT8 and ZT15. The within-region ratios were applied to $g_{\rm Kir}$ as a sensitivity analysis, with DH factors of 0.957 and 0.938 and VH factors of 0.834 and 0.941. These factors were computed from rounded means; a current fraction is not an isolated channel conductance, and no unavailable current or protein variance was assigned to it.
+
+For the deposited tracer records, 5,000 resamples of acquisition dates within each ZT kept the records of both regions from the same date together and used the same resampled ZT3 reference for both later contrasts. Dates were treated as proxies for recording sessions, not as identified animals. The resulting 2.5--97.5 percentile ranges of the ratios were 0.891--1.308 for DH at ZT8, 1.053--1.649 for DH at ZT15, 0.753--1.056 for VH at ZT8 and 0.671--1.178 for VH at ZT15. The deposited and unpublished cohorts have different allocations to ZT and were not pooled.
+
+Twenty-four preselected joint realizations of the tracer ratios, together with the central realization, were propagated through all twenty models, six loads and matched no-input conditions at ZT8 and ZT15. The same regional transformation was used for every load of a model, giving 7,000 additional simulations, all within the admissible state range. The displayed ranges are the ranges over these 24 realizations; they are neither joint 95\% parameter intervals nor biological prediction intervals.
+
+The current-fraction adjustment changed DH-like peaks very little in this short-pulse setting: the median paired increment over the fixed-Kir transfer was below 0.001\,mM at 25\,mM. In the VH-like models, the median paired increments were 0.044\,mM at ZT8 and 0.014\,mM at ZT15. This modest effect depends on the chosen coefficients and mapping and does not establish that Kir is constant across the day.
+
+Uncertainty in the measured ratios had a broader effect. The sampled range of the VH-like median peak at ZT15, for example, was 9.715--12.821\,mM, spanning the ZT3 median of 10.887\,mM, and the DH-like range at ZT8 also spanned its ZT3 median. The direction of a central state path is therefore not guaranteed over the measurement uncertainty. The analysis nevertheless shows how uncertainty in measured state-associated properties translates into uncertainty in the potassium response at fixed input, without choosing parameters to reproduce a desired tissue waveform (Figs.~\ref{ch2k:uncertaintyfig} and \ref{ch2k:supp93}--\ref{ch2k:supp97}).
+
+\Ktwo{figures/U_coupling_intervals.pdf}{figures/U_3D_region.pdf}{Measurement uncertainty is different from variation among model cells.}{Upper, session-resampled percentile intervals for the tracer ratios. Lower, central state paths informed by the current fractions, and the response clouds of the sampled tracer realizations, each summarized across the regional model group. No protein or current covariance was assumed, and no sampled factor was selected using potassium outcomes. ``Source scenarios'' on the panels are the sampled tracer realizations.}{ch2k:uncertaintyfig}
+\Ktwo{figures/U_DH_waveforms.pdf}{figures/U_VH_waveforms.pdf}{State-transfer trajectories with propagated tracer uncertainty under a common input.}{Central regional model-median curves at ZT8 and ZT15, with ranges across 24 sampled tracer transformations. The current-fraction factors are fixed at their central values. The shading is not an animal-level confidence interval and does not include uncertainty in the mapping from dye coupling to permeability or from current fraction to Kir conductance. ``Source-scenario range'' on the panels is the range across the sampled tracer realizations.}{ch2k:uncertaintywaves}

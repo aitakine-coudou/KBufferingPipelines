@@ -1,0 +1,19 @@
+{
+  "TotalErrors": 59,
+  "FilesWithErrors": 29,
+  "Reason": "ValueError('buffer is smaller than requested size')",
+  "EmptyNumericWaves": 59,
+  "AllDeclaredZeroPointsAndZeroDimensions": true,
+  "AllInLFPFolders": true,
+  "PrimaryStandardWaveNames": 0,
+  "WaveNames": [
+    "Average",
+    "PS1 end",
+    "PS1 start"
+  ],
+  "Cause": "Existing reader computes np.prod(()) == 1 and requests one numeric sample for a zero-point wave with no payload.",
+  "PrimaryKVoltageTrialIdentitiesPresent": 704,
+  "StoredHistoricalIdentitiesPresent": 700,
+  "KnownHistoricalMissingIdentities": "250424_VH_5Hz_and_2p5Hz_repeat1_and2;neverstored",
+  "ReaderCodeChanged": false
+}

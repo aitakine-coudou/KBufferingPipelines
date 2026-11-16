@@ -1,0 +1,159 @@
+{
+  "Workbook": "Kabeer_data/Control Experiment/ZT3/231002/Pop_Spike Analysis 2.xlsx",
+  "WorkbookSHA256": "2f1543dc10930a4213d4f7ecdbf5da238fb75c5d9f6d2b548c34a3a89f0abbef",
+  "PackageMembers": [
+    "[Content_Types].xml",
+    "_rels/.rels",
+    "xl/_rels/workbook.xml.rels",
+    "xl/workbook.xml",
+    "xl/worksheets/sheet4.xml",
+    "xl/worksheets/_rels/sheet4.xml.rels",
+    "xl/worksheets/_rels/sheet1.xml.rels",
+    "xl/worksheets/sheet2.xml",
+    "xl/worksheets/sheet3.xml",
+    "xl/worksheets/sheet1.xml",
+    "xl/theme/theme1.xml",
+    "xl/styles.xml",
+    "xl/sharedStrings.xml",
+    "xl/calcChain.xml",
+    "xl/printerSettings/printerSettings1.bin",
+    "docProps/app.xml",
+    "docProps/core.xml",
+    "xl/printerSettings/printerSettings2.bin"
+  ],
+  "AlgorithmCapablePackageMembers": [],
+  "DefinedNames": [],
+  "SheetNames": [
+    {
+      "name": "Integral",
+      "sheetId": "1",
+      "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId1"
+    },
+    {
+      "name": "Sheet2",
+      "sheetId": "4",
+      "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId2"
+    },
+    {
+      "name": "Sheet1",
+      "sheetId": "3",
+      "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId3"
+    },
+    {
+      "name": "PSP & PS",
+      "sheetId": "2",
+      "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId4"
+    }
+  ],
+  "StringsWithMethodTerms": [
+    "Integral",
+    "PSP"
+  ],
+  "FormulaCount": 40,
+  "DistinctFormulaStrings": [
+    "",
+    "(E2-B2)/E2*100",
+    "(E3-B3)/E3*100",
+    "B10/0.0025567",
+    "B2/0.00082002",
+    "B4/0.00082002",
+    "B8/0.0025567",
+    "B9/0.0025567",
+    "E10/0.070902",
+    "E2/0.196941",
+    "E3/0.196941",
+    "E8/0.070902",
+    "E9/0.070902",
+    "I10/0.003779",
+    "I2/0.001186",
+    "I3/0.001186",
+    "I4/0.001186",
+    "I8/0.003779",
+    "I9/0.003779",
+    "L10/0.057934",
+    "L2/0.0724277",
+    "L3/0.0724277",
+    "L8/0.057934",
+    "L9/0.057934"
+  ],
+  "WorksheetCellsExtracted": 392,
+  "CommentsAndDrawings": [],
+  "AlgorithmSignatureHits": [],
+  "NeighborArchive": {
+    "Path": "Kabeer_data/Control Experiment/ZT3/231003.zip",
+    "SHA256": "d883a40e789b8ac398f7a89f87a3db99971101917f779f8f51400a5d2858a8d3",
+    "Members": [
+      {
+        "Name": "231003/",
+        "Bytes": 0
+      },
+      {
+        "Name": "231003/slice2_DHC.dat",
+        "Bytes": 79118616
+      },
+      {
+        "Name": "231003/.DS_Store",
+        "Bytes": 6148
+      },
+      {
+        "Name": "__MACOSX/231003/._.DS_Store",
+        "Bytes": 120
+      },
+      {
+        "Name": "231003/calibration/",
+        "Bytes": 0
+      },
+      {
+        "Name": "231003/231003_Experiment.pxp",
+        "Bytes": 331692508
+      },
+      {
+        "Name": "231003/slice1_VHC.dat",
+        "Bytes": 79118616
+      },
+      {
+        "Name": "231003/Notebook_03-Oct-2023.docx",
+        "Bytes": 15406
+      },
+      {
+        "Name": "231003/23o03001.abf",
+        "Bytes": 19927552
+      },
+      {
+        "Name": "231003/23o03002.abf",
+        "Bytes": 21877248
+      },
+      {
+        "Name": "231003/calibration/.DS_Store",
+        "Bytes": 6148
+      },
+      {
+        "Name": "__MACOSX/231003/calibration/._.DS_Store",
+        "Bytes": 120
+      },
+      {
+        "Name": "231003/calibration/K1 231002.rlt",
+        "Bytes": 59209
+      },
+      {
+        "Name": "231003/calibration/23o03000_reduced_1.bak",
+        "Bytes": 28672
+      },
+      {
+        "Name": "231003/calibration/K2 231010.rlt",
+        "Bytes": 44903
+      },
+      {
+        "Name": "231003/calibration/23o03000_reduced_1.abf",
+        "Bytes": 28672
+      },
+      {
+        "Name": "231003/calibration/23o03000.abf",
+        "Bytes": 526336
+      }
+    ],
+    "ProcedureCandidates": [
+      "231003/Notebook_03-Oct-2023.docx"
+    ]
+  }
+}

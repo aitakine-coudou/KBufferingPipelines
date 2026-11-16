@@ -1,0 +1,24 @@
+{
+  "Status": "NO_VERIFIED_PRIMARY_CORRECTION",
+  "MissingHistoricalProtocolTrials": 4,
+  "Existing10HzHistoricalTrialsRetained": 4,
+  "ExistingVoltageTrialsRetained": 8,
+  "ConditionalCandidatePromoted": false,
+  "RawFilesChanged": false,
+  "R9Overwritten": false,
+  "PhysicalConcentrationCertified": false,
+  "RemainingQuestion": "For VH K2, provide the actual pre-calibration zero/reference and processing state for the5Hz20/2.5Hz40 voltage, or preserved calibrated output/XY export that establishes it. Same-session equation alone does not establish those missing input states.",
+  "Evidence": {
+    "PXP": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Epileptic Experiment/ZT15/250424/250424_ZT15_Pilo_Experiment.pxp",
+    "PXP_SHA256": "76da1172291289cbe8e370090aacbb82f50f5707afe2101d38687a74ce397230",
+    "R9ConditionalLineageSHA256": "be3aa1772a179ac85bc50ec4ac49349dcc19eda8bbf9b612d8affd46a938e574",
+    "HistoryLineCount": 612,
+    "ParseWarningCount": 2,
+    "DuplicateFullPaths": 0
+  },
+  "NativeFixedFilterResidualRMSEMax": 0.0003729049357377,
+  "DiagnosticRawDerivativeCorrelationRange": [
+    0.0187230964451291,
+    0.0685746471070813
+  ]
+}

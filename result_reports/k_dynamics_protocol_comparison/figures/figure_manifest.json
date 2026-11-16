@@ -1,0 +1,92 @@
+[
+  {
+    "name": "Figure_A_Model_Versions_and_Balance",
+    "title": "A. Model version, supply and recruitment are different controls",
+    "panels": [
+      "figures/panels/F1_Strong_replenishment.pdf",
+      "figures/panels/F1_Weak_replenishment.pdf",
+      "figures/panels/F1_balance_sustained.pdf",
+      "figures/panels/F1_balance_pulse.pdf",
+      "figures/panels/F1_recruitment_budget.pdf",
+      "figures/panels/F1_version_effect.pdf"
+    ],
+    "file": "figures/Figure_A_Model_Versions_and_Balance.pdf",
+    "sha256": "9dfc97d9e3cd44560f41efe8847a76e01738b1dffb83029a5be5316d33fe287e"
+  },
+  {
+    "name": "Figure_B_Thirty_Second_Protocol",
+    "title": "B. Finite input separates recruitment and post-input recovery",
+    "panels": [
+      "figures/panels/F2_curves_inf.pdf",
+      "figures/panels/F2_curves_7200.0.pdf",
+      "figures/panels/F2_gate.pdf",
+      "figures/panels/F2_peak.pdf",
+      "figures/panels/F2_decay.pdf",
+      "figures/panels/F2_EF.pdf"
+    ],
+    "file": "figures/Figure_B_Thirty_Second_Protocol.pdf",
+    "sha256": "2320492bb85c07a8020e6fb62ee3df6af7183489e2601eea72276a9ae8308725"
+  },
+  {
+    "name": "Figure_C_Input_Timing_and_Metrics",
+    "title": "C. Input timing and buffering jointly determine waveform metrics",
+    "panels": [
+      "figures/panels/F3_inputs.pdf",
+      "figures/panels/F3_inputshape_D1.pdf",
+      "figures/panels/F3_inputshape_V1.pdf",
+      "figures/panels/F3_shapeEF.pdf",
+      "figures/panels/F3_explicit_source.pdf",
+      "figures/panels/F3_baseline.pdf"
+    ],
+    "file": "figures/Figure_C_Input_Timing_and_Metrics.pdf",
+    "sha256": "55e7cf89a6bc7402935ff7705a69cc1709c222825b4a4c838d00c3c782a6c09f"
+  },
+  {
+    "name": "Supplement_S1_Cumulative_All_Baths",
+    "title": "S1. Long-time limiting analysis; not a physiological-duration trace",
+    "panels": [
+      "figures/panels/S1_D1.pdf",
+      "figures/panels/S1_D2.pdf",
+      "figures/panels/S1_D3.pdf",
+      "figures/panels/S1_V1.pdf"
+    ],
+    "file": "figures/Supplement_S1_Cumulative_All_Baths.pdf",
+    "sha256": "b0492c35c8a03c41e83e4dcd030662e8964f7d8ab89c609bf3b048042f754ac3"
+  },
+  {
+    "name": "Supplement_S2_Recruitment_and_Recovery",
+    "title": "S2. Recruitment memory and extracellular recovery must be separated",
+    "panels": [
+      "figures/panels/S2_memory_D1.pdf",
+      "figures/panels/S2_memory_D3.pdf",
+      "figures/panels/S2_physical_modes.pdf",
+      "figures/panels/S2_recovery_budgets.pdf"
+    ],
+    "file": "figures/Supplement_S2_Recruitment_and_Recovery.pdf",
+    "sha256": "d94fdc0f818c4516051d3ac3efd0a6ace37d528dfcbdb17687365fdd1b39753d"
+  },
+  {
+    "name": "Supplement_S3_Finite_Input_All_Baths",
+    "title": "S3. Complete cumulative-model input family at 0.1 per second exchange",
+    "panels": [
+      "figures/panels/S3_D1.pdf",
+      "figures/panels/S3_D2.pdf",
+      "figures/panels/S3_D3.pdf",
+      "figures/panels/S3_V1.pdf"
+    ],
+    "file": "figures/Supplement_S3_Finite_Input_All_Baths.pdf",
+    "sha256": "11e4f86199f056766f8a5f0661803771fff8b93261588dd71c4136f209c10ccc"
+  },
+  {
+    "name": "Supplement_S4_Intermediate_Continuous",
+    "title": "S4. Intermediate supply changes timing and end concentration together",
+    "panels": [
+      "figures/panels/S4_D1.pdf",
+      "figures/panels/S4_D2.pdf",
+      "figures/panels/S4_D3.pdf",
+      "figures/panels/S4_V1.pdf"
+    ],
+    "file": "figures/Supplement_S4_Intermediate_Continuous.pdf",
+    "sha256": "84d9a095755577331b5e614143091f1764aee626405f0bd27eeb8b4859c9b4ed"
+  }
+]

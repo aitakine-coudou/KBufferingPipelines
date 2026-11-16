@@ -1,0 +1,35 @@
+                                 sid  r display_id  n_qualifying_scenarios                                         intrinsic_parameter_hash
+            S33_11d6cd87c1fc82f5683d DH         D1                      12 471144c0f25f69dd5b6540d7f44d9a25442739ae2f4aac6e2cf69c15af643797
+            S33_736608721f52c3da8b68 DH         D2                       9 685f44cf5d7b2a92f111d4f091de08db2b003109b4bbad13e8f3069ff83dd627
+            S33_794da7aac28246ed1104 DH         D3                       3 fd02a911431c3ad30dfe11c26224f1d4b1520f8ad39147cb1e70ac6de60c334c
+CONTROL_175nA_CONTROL_175nA_trial234 VH         V1                      12 6b3e6658fd8eeb0f053bee6535878251ba1c26b65dc3b2934616ec65c7f6567e
+validation D1 LSODA {'display_id': 'D1', 'test': 'LSODA_tighter_vs_primary', 'max_abs_Ko_mM': 4.06819930098834e-06, 'max_abs_Ka_mM': 8.41635385029349e-05, 'max_abs_gate': 1.420483795033789e-06}
+validation D1 Radau {'display_id': 'D1', 'test': 'Radau_tighter_vs_primary', 'max_abs_Ko_mM': 4.139793288615579e-06, 'max_abs_Ka_mM': 8.564395946564218e-05, 'max_abs_gate': 1.4380309577566308e-06}
+validation D2 LSODA {'display_id': 'D2', 'test': 'LSODA_tighter_vs_primary', 'max_abs_Ko_mM': 2.2736047355920164e-07, 'max_abs_Ka_mM': 4.715521782827636e-06, 'max_abs_gate': 6.945318342665985e-08}
+validation D2 Radau {'display_id': 'D2', 'test': 'Radau_tighter_vs_primary', 'max_abs_Ko_mM': 2.3203503474178433e-07, 'max_abs_Ka_mM': 4.811466965293221e-06, 'max_abs_gate': 7.253991474165389e-08}
+validation D3 LSODA {'display_id': 'D3', 'test': 'LSODA_tighter_vs_primary', 'max_abs_Ko_mM': 3.433428709342934e-06, 'max_abs_Ka_mM': 4.606407975416005e-05, 'max_abs_gate': 6.055446325481384e-07}
+validation D3 Radau {'display_id': 'D3', 'test': 'Radau_tighter_vs_primary', 'max_abs_Ko_mM': 3.495612709514262e-06, 'max_abs_Ka_mM': 4.690513497962456e-05, 'max_abs_gate': 6.188219187075461e-07}
+validation V1 LSODA {'display_id': 'V1', 'test': 'LSODA_tighter_vs_primary', 'max_abs_Ko_mM': 5.406345060521289e-08, 'max_abs_Ka_mM': 9.410686629962584e-08, 'max_abs_gate': 9.77708594640525e-09}
+SUMMARY ROOTS
+ display_id phenotype  B_mM  eps_per_ms  tau_s       V_mV      Ka_mM    Ko_mM     X_mM       T_mM        S_mM  gate  Jt_mM_per_s  Js_mM_per_s  bath_supply_mM_per_s  ECS_uptake_mM_per_s  full_rhs_residual  max_real_eigenvalue_per_ms  required_tau_for_chi_ge_0p75_s
+        D1        DH    25    0.000003   7200 -79.007693 138.762307 6.414541 3.762307 327.655315 -323.893008   1.0     0.044985     0.044985              0.055756             0.055756       1.993308e-14               -1.388889e-07                     2922.599069
+        D2        DH    25    0.000003   7200 -78.644626 142.968980 6.703487 7.968980 326.826472 -318.857492   1.0     0.044286     0.044286              0.054890             0.054890       2.737758e-17               -1.388889e-07                      387.496613
+        D3        DH    25    0.000003   7200 -85.363563 137.750190 4.972485 2.750190 415.011429 -412.261239   1.0     0.057259     0.057259              0.060083             0.060083       8.042672e-14               -1.388889e-07                     1189.891310
+        V1        VH    25    0.000003   7200 -93.513660 135.389299 3.559889 0.389299 446.700902 -446.311603   1.0     0.061988     0.061988              0.064320             0.064320       3.650072e-16               -1.388889e-07                       57.309351
+CHECKS
+ display_id                                       test  max_abs_Ko_mM  max_abs_Ka_mM  max_abs_gate  max_abs_RHS_error
+        D1                   LSODA_tighter_vs_primary   4.068199e-06   8.416354e-05  1.420484e-06                NaN
+        D1                   Radau_tighter_vs_primary   4.139793e-06   8.564396e-05  1.438031e-06                NaN
+        D1              exact_physical_coordinate_RHS            NaN            NaN           NaN       4.029963e-13
+        D1 cumulative_vs_generic_original_high_supply   4.527189e-06            NaN           NaN                NaN
+        D2                   LSODA_tighter_vs_primary   2.273605e-07   4.715522e-06  6.945318e-08                NaN
+        D2                   Radau_tighter_vs_primary   2.320350e-07   4.811467e-06  7.253991e-08                NaN
+        D2              exact_physical_coordinate_RHS            NaN            NaN           NaN       2.911388e-13
+        D2 cumulative_vs_generic_original_high_supply   8.388468e-07            NaN           NaN                NaN
+        D3                   LSODA_tighter_vs_primary   3.433429e-06   4.606408e-05  6.055446e-07                NaN
+        D3                   Radau_tighter_vs_primary   3.495613e-06   4.690513e-05  6.188219e-07                NaN
+        D3              exact_physical_coordinate_RHS            NaN            NaN           NaN       2.386459e-13
+        D3 cumulative_vs_generic_original_high_supply   3.374378e-03            NaN           NaN                NaN
+        V1                   LSODA_tighter_vs_primary   5.406345e-08   9.410687e-08  9.777086e-09                NaN
+        V1              exact_physical_coordinate_RHS            NaN            NaN           NaN       8.934085e-14
+        V1 cumulative_vs_generic_original_high_supply   1.438964e-05            NaN           NaN                NaN

@@ -1,0 +1,68 @@
+{
+  "version": "3.3.6-differential-sensitivity-profile-audit",
+  "stages": [
+    "profile-bootstrap",
+    "bootstrap-candidates"
+  ],
+  "no_new_ODE_phases": [
+    "preflight",
+    "rescore",
+    "profile-bootstrap",
+    "bootstrap-candidates",
+    "bootstrap-targeted",
+    "review",
+    "figures",
+    "bootstrap-barium",
+    "final-review",
+    "final-figures"
+  ],
+  "targeted_ODE_phases": [
+    "old-mfa",
+    "mfa-ray",
+    "barium-zero"
+  ],
+  "strict_acceptance": "fixed 7-D chi-square radius",
+  "predictive_diagnostic": "current/region-specific empirical LOO-CV radius",
+  "whole_profile_primary": "equal-current regional Gaussian log-likelihood margin",
+  "whole_profile_sensitivity": "inverse empirical LOO-CV radius-squared weighting",
+  "hypotheses": [
+    "H0 identical point",
+    "H1 shared direction/different magnitude",
+    "H2 shared family/separate points",
+    "H3 independent family/point"
+  ]
+}
+
+=== profile-bootstrap ===
+{
+  "stage": "joint_whole_cell_profile_bootstrap",
+  "status": "PASS",
+  "bootstrap_reps": 1000,
+  "conditions": [
+    "BARIUM",
+    "MFA"
+  ],
+  "sampling_unit": "whole experimental cell profile; stratified by condition and region",
+  "classifier_models": [
+    "shrinkage_LDA",
+    "shrinkage_QDA"
+  ],
+  "n_registry_scopes": 24,
+  "n_new_ODE_simulations": 0,
+  "registry": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/tables/stage33_ds_joint_profile_bootstrap.pkl"
+}
+
+=== bootstrap-candidates ===
+{
+  "output_prefix": "stage33_ds_bootstrap_candidate",
+  "n_unique_candidate_points": 41,
+  "n_source_profile_rows": 1312,
+  "classifiers": [
+    "LDA",
+    "QDA"
+  ],
+  "bootstrap_sampling": "joint_whole_cell_profile_bootstrap",
+  "n_new_ODE_simulations": 0,
+  "stage": "bootstrap_candidate_profile_scoring",
+  "status": "PASS"
+}

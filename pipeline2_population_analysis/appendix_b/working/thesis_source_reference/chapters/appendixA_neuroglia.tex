@@ -1,0 +1,314 @@
+%% =====================================================================
+%% Appendix A -- An exploratory neuron--glia unit
+%% Input from chapters/appendix.tex inside the appendices environment.
+%% Figures: figures/appendixA/ (panels/ are crops of the original simulation
+%% outputs; fig_arc.pdf and fig_design.pdf are TikZ schematics, sources in src/).
+%% References specific to this appendix: chapters/appendixA_references.bib.
+%% The astrocyte equations are not restated; they are referenced in Chapter 2.
+%% =====================================================================
+
+\raggedbottom % avoid stretched vertical glue on pages with large floats
+\providecommand{\Kbath}{K_{\mathrm{bath}}}
+\providecommand{\appAlab}[1]{\textsf{\textbf{#1}}}
+% Items that could not be confirmed from the available material are flagged in the PDF.
+\providecommand{\appATV}[1]{{\color{Maroon}\footnotesize[TO VERIFY: #1]}}
+
+\chapter[An Exploratory Neuron--Glia Unit]{An Exploratory Neuron--Glia Unit: Astrocytic K$^+$ Buffering and Neuronal Resilience}
+\chaptermark{Neuron--glia unit}
+\label{app:ngu}
+\label{ch:ngu}% kept so that existing references to the former Chapter 3 resolve
+
+\begin{frshaded}
+\noindent\textbf{Status.} This appendix reports work in progress: a neuron--glia unit built from the astrocyte model of Chapter~2 and a K$^+$-sensitive neuron, its basic dynamics, one designed simulation experiment and one ongoing experiment. The model has not been fitted to neuronal recordings, and the results are statements about the model under the explored conditions. The appendix is a proof of concept for extending Chapter~2 to neuron--astrocyte feedback.
+\end{frshaded}
+
+%% ---------------------------------------------------------------------
+\section{Scope}
+\label{appA:scope}
+
+Chapter~2 drove the astrocyte with a prescribed K$^+$ input. This isolates the astrocytic mechanisms but leaves out their effect on the cells that release K$^+$.
+The neuron--glia unit closes this loop at the smallest scale at which feedback exists: one neuron, one astrocyte, their shared extracellular space, the syncytial reference of Chapter~2 and an external reservoir.
+It is the third analysis pipeline of the thesis (Fig.~\ref{fig:appA-arc}): it takes astrocytic configurations from Chapter~2 and is designed to return predictions of $[\mathrm{K}^+]_o$ under neuronal drive that can be compared with the tissue descriptors of Appendix~B.
+
+Two questions motivate it.
+The Introduction proposed that $[\mathrm{K}^+]_o$ contributes to the slow variable that carries a neuron across activity regimes, so that astrocytic buffering is a candidate determinant of how close a circuit operates to those transitions (Section~\ref{sec:model-survey}).
+Chapter~2 showed that astrocytic configurations equivalent in their membrane response can differ in their K$^+$ handling (Section~\ref{ch2:closing-discussion}); the unit asks whether such differences matter for the neuronal activity they permit.
+The aim here is to establish, by example, how the unit can be used to study degeneracy, robustness, resilience and vulnerability across the neuron--astrocyte loop.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/appendixA/fig_arc.pdf}
+\caption[Position of the neuron--glia unit in the thesis]{Position of the neuron--glia unit in the thesis. Solid arrows: inputs to pipeline~3; dashed arrows: planned exchanges (predictions returned by pipeline~3, and descriptors common to model and tissue). The dashed outline marks the tissue analysis of Appendix~B. Original schematic.}
+\label{fig:appA-arc}
+\end{figure}
+
+%% ---------------------------------------------------------------------
+\section{Model}
+\label{appA:model}
+
+\paragraph{Neuron.}
+The neuron is the single-compartment model of \textcite{depannemaecker2022}, with parameters in Table~\ref{tab:appA-neuron}:
+\begin{equation}
+\begin{aligned}
+C_m\dot V &= -\left(I_{\mathrm{Na}}+I_{\mathrm{K}}+I_{\mathrm{Cl}}+I_{\mathrm{pump}}\right), &
+\dot n &= \frac{n_\infty(V)-n}{\tau_n},\\
+\Delta\dot K_i &= -\frac{\gamma}{\omega_i}\left(I_{\mathrm{K}}-2I_{\mathrm{pump}}\right), &
+I_{\mathrm{Cl}}&=g_{\mathrm{Cl}}(V-E_{\mathrm{Cl}}),\\
+I_{\mathrm{K}}&=\left(g_{\mathrm{K},l}+g_{\mathrm{K}}n\right)(V-E_{\mathrm{K}}), & &\\
+I_{\mathrm{Na}}&=\left(g_{\mathrm{Na},l}+g_{\mathrm{Na}}m_\infty(V)h(n)\right)(V-E_{\mathrm{Na}}), & &\\
+I_{\mathrm{pump}}&=\rho\left[1+e^{(\theta_{\mathrm{Na}}-Na_i)/\sigma_{\mathrm{Na}}}\right]^{-1}\left[1+e^{(\theta_{\mathrm{K}}-K_o)/\sigma_{\mathrm{K}}}\right]^{-1}, & &
+\end{aligned}
+\label{eq:appA-neuron}
+\end{equation}
+with sigmoidal $m_\infty$ and $n_\infty$, $h(n)=1.1-[1+e^{-8(n-0.4)}]^{-1}$, Nernst potentials with $v_T=26.64$\,mV, fixed chloride concentrations, $K_i=K_{i0}+\Delta K_i$, $Na_i=Na_{i0}-\Delta K_i$ and $Na_o=Na_{o0}+\beta_n\Delta K_i$, where $\beta_n=\omega_i/\omega_o$.
+\appATV{whether the coupled code retains $h(n)$ in $I_{\mathrm{Na}}$}
+Coupled to a reservoir alone, the neuron rests below about 6--7\,mM and, as $\Kbath$ increases, fires tonically, bursts (12.5\,mM), produces seizure-like events (16\,mM) and sustained ictal activity (about 17.5\,mM), and enters depolarization block above about 18\,mM \parencite{depannemaecker2022}.
+
+\begin{table}[htb]
+\centering
+\caption[Parameters of the neuron]{Parameters of the neuron \parencite{depannemaecker2022}; names of the original code in parentheses.}
+\label{tab:appA-neuron}
+\footnotesize
+\begin{tabular}{llll}
+\toprule
+$C_m$, $\tau_n$ & 1, 4\,ms & $g_{\mathrm{Na}}$, $g_{\mathrm{Na},l}$ & 40, 0.02\,nS \\
+$g_{\mathrm{K}}$, $g_{\mathrm{K},l}$ & 22, 0.12\,nS & $g_{\mathrm{Cl}}$, $\rho$ & 7.5\,nS, 250\,pA \\
+$\omega_i$, $\omega_o$ & 2160, 720\,$\mu$m$^3$ & $\gamma$, $\epsilon$ & 0.04, $10^{-3}$\,ms$^{-1}$ \\
+$\theta_m$, $\sigma_m$ (Cmna, DCmna) & $-24$, 12\,mV & $\theta_n$, $\sigma_n$ (Cnk, DCnk) & $-19$, 18\,mV \\
+$\theta_{\mathrm{Na}}$, $\sigma_{\mathrm{Na}}$ (Cnap, DCnap) & 21, 2\,mM & $\theta_{\mathrm{K}}$, $\sigma_{\mathrm{K}}$ (Ckp, DCkp) & 5.5, 1\,mM \\
+$K_{i0}$, $K_{o0}$ & 130, 4.8\,mM & $Na_{i0}$, $Na_{o0}$; $Cl_{i0}$, $Cl_{o0}$ & 16, 138; 5, 112\,mM \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Astrocyte and coupling.}
+The astrocyte is the model of Chapter~2 (Section~\ref{m5.-general-biophysical-equations-and-the-finite-delivery-protocol}), with membrane potential $V_a$, cumulative local uptake $T$, cumulative distal transfer $S$ and recruitment $\chi(T)$ of midpoint $T_{50}$ and steepness $\kappa$ (Eq.~\ref{ch2k:gate}); in the code and figure labels, $T$, $S$, $T_{50}$ and $\kappa$ appear as K\_a\_t, K\_a\_s, Z\_th and Z\_s.
+The two cells share one extracellular compartment, which exchanges K$^+$ with the reservoir:
+\begin{equation}
+K_o=K_{o0}-\beta_n\Delta K_i-\beta_aT+G,\qquad \dot G=\epsilon(\Kbath-K_o),\qquad \beta_a=\omega_a/\omega_o,
+\label{eq:appA-Ko}
+\end{equation}
+so that
+\begin{equation}
+\dot K_o=\frac{\beta_n\gamma}{\omega_i}\left(I_{\mathrm{K}}-2I_{\mathrm{pump}}\right)-\beta_aJ_t+\epsilon(\Kbath-K_o),
+\label{eq:appA-balance}
+\end{equation}
+with $J_t$ the local uptake rate of Chapter~2.
+Neuronal release raises $K_o$, local uptake lowers it and exchange relaxes it toward the reservoir; distal transfer unloads the astrocyte and lowers $K_o$ only by sustaining local uptake (Eq.~\ref{ch2k:physical}).
+
+\paragraph{Consequence for rest.}
+Without the astrocyte ($T\equiv0$), a stationary state requires $K_o=\Kbath$: the neuron experiences the regime that the reservoir selects.
+With the astrocyte and a resting neuron ($I_{\mathrm{K}}=2I_{\mathrm{pump}}$), a stationary $K_o$ requires $\epsilon(\Kbath-K_o)=\beta_aJ_t$, and a stationary astrocytic K$^+$ requires $J_t=J_s$; this is the through-flow condition of Chapter~2 (Eq.~\ref{ch2k:throughflow}).
+At steady state, a neuron can therefore rest below the reservoir concentration only if the astrocyte sustains a transcellular flux from the extracellular space to the syncytial reference.
+Net local loading without distal transfer can hold $K_o$ down only transiently.
+The recruitment parameters thus decide when such a flux is established, and hence how long, and through which regimes, the neuron is exposed to near-reservoir K$^+$.
+
+\paragraph{Numerics.}
+The model was implemented in Python and integrated with the explicit Euler method at a fixed step of 0.01\,ms; simulations lasted 150\,s unless stated otherwise.
+The figures reproduce the original simulation outputs.
+Verification against an adaptive stiff solver is pending.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/appendixA/panels/A_schematic.jpg}
+\caption[Architecture of the neuron--glia unit]{Architecture of the neuron--glia unit. Neuron (N) and astrocyte (A) share the extracellular space (ECS), which exchanges K$^+$ with the reservoir; the astrocyte connects to the syncytial reference (SYNC) through its junctional current. Reservoir exchange is the linear term of Eq.~\eqref{eq:appA-Ko}; the transporter icon at the reservoir is pictorial. Schematic created with BioRender.com.}
+\label{fig:appA-schematic}
+\end{figure}
+
+%% ---------------------------------------------------------------------
+\section{Basic Dynamics}
+\label{appA:dynamics}
+
+\paragraph{Time scales.}
+$V$, $V_a$ and $n$ evolve on the millisecond scale; $\Delta K_i$, $K_o$ and $G$ over seconds ($1/\epsilon\approx1$\,s); astrocytic loading and recruitment over tens of seconds to minutes.
+This hierarchy, shown in Fig.~\ref{fig:appA-repertoire}A, mirrors the fast--slow--ultraslow decomposition of phenomenological seizure models \parencite{jirsa2014,saggio2020}.
+
+\paragraph{The recruitment threshold decides the outcome.}
+With the same neuron, the same reservoir and all other parameters identical, changing only the recruitment threshold $T_{50}$ (Z\_th) changed the neuronal pattern reached within the same 150-s window (Fig.~\ref{fig:appA-repertoire}B,~C).
+Both trajectories share the initial tonic phase and diverge after the first transition to bursting, at about 35\,s: one enters sustained oscillations resembling sustained ictal activity (B), the other terminates after a sequence of bursts and returns to rest (C).
+The threshold also sets where $K_o$ ends up (Fig.~\ref{fig:appA-repertoire}D): at the end of the simulation, $K_o$ increased with $\Kbath$ and, from about 10\,mM upward, with $T_{50}$.
+At $\Kbath=20$\,mM it ranged from about 7.5\,mM ($T_{50}=100$\,mM) to about 12.5\,mM ($T_{50}\geq300$\,mM), with little change above 300\,mM.
+Earlier recruitment therefore held the neuron further below the reservoir concentration within the window.
+
+\begin{figure}[tbp]
+\centering
+\appAlab{A}\\[1pt]
+\includegraphics[width=0.9\textwidth]{figures/appendixA/panels/A_timescales.jpg}\\[4pt]
+\begin{minipage}[t]{0.53\textwidth}
+\appAlab{B}\\[1pt]
+\includegraphics[width=\linewidth]{figures/appendixA/panels/A_rep_sia_csi.jpg}\\[2pt]
+\appAlab{C}\\[1pt]
+\includegraphics[width=\linewidth]{figures/appendixA/panels/A_rep_rest_csi.jpg}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.44\textwidth}
+\appAlab{D}\\[1pt]
+\includegraphics[width=\linewidth]{figures/appendixA/panels/A_heatmap_Ko.jpg}
+\end{minipage}
+\caption[Time scales, recruitment threshold and neuronal outcome]{Time scales, recruitment threshold and neuronal outcome. (A)~From top: $V$, $\Delta K_i$, $G$ and $K_o$ (mM) at $\Kbath=15$\,mM; time axis as in the original output ($10^6$ samples). (B,~C)~Neuronal membrane potential (mV; time in ms) for two configurations that differ only in $T_{50}$: sustained oscillation (B) and return to rest (C). (D)~$K_o$ (mM) at the end of the simulation against $\Kbath$ (mM) and $T_{50}$ (Z\_th, mM). \appATV{time base of A}}
+\label{fig:appA-repertoire}
+\end{figure}
+
+\paragraph{Return to rest on a through-flow state.}
+In Fig.~\ref{fig:appA-repertoire}A, activity ends with $K_o$ near 7\,mM, well below the 15-mM reservoir, while $G$ keeps increasing linearly: by Eq.~\eqref{eq:appA-balance}, the astrocyte keeps taking up K$^+$ at a constant rate.
+In the return-to-rest simulations examined, $I_{\mathrm{Kir}}$ and $I_{K,\mathrm{gap}}$ then remained constant and nonzero while $T$ increased linearly, the signature of the through-flow state above.
+The return to rest coincided with the establishment of a sustained transcellular flux, not with the end of astrocytic activity.
+
+\paragraph{Slow loading and response to stimulation.}
+In Fig.~\ref{fig:appA-slow}, high-frequency bursting gave way to about two minutes of low-frequency spiking during which $T$ rose while $S$ stayed near zero, $V_a$ depolarized and $\Kbath-K_o$ fell toward zero.
+At about 115\,s a stimulation mimicking tissue stimulation was applied, visible as the abrupt increase of $\Kbath-K_o$ (Fig.~\ref{fig:appA-slow}B): the neuron re-entered bursting, distal transfer was recruited ($S$ fell) and the astrocyte unloaded.
+The slow loading suggests, as a hypothesis, that the state of the astrocytic store is a candidate slow variable alongside $[\mathrm{K}^+]_o$; the stimulation probes how the loaded unit responds to an additional challenge.
+The correspondence with the Epileptor, in which a slow permittivity variable builds up during the seizure and terminates it \parencite{jirsa2014}, is not one to one.
+It can be tested by projecting the slow variables onto the bifurcation structure of the fast neuronal subsystem \parencite{depannemaecker2022}.
+
+\paragraph{Weak local entry.}
+With $g_{\mathrm{Kir}}$ at the lower end and $P_K$ at the upper end of the explored ranges ($g_{\mathrm{Kir}}=1$, $P_K=0.025$, $T_{50}=101$\,mM, $\kappa=4.3$\,mM$^{-1}$), the neuron ended in a depolarized state near $-22$\,mV (Fig.~\ref{fig:appA-localdistal}).
+$I_{\mathrm{Kir}}$ changed sign within each cycle, so local exchange buffered fluctuations without net uptake.
+A high junctional permeability did not compensate, consistent with Eq.~\eqref{eq:appA-balance}.
+
+\begin{figure}[tbp]
+\centering
+\begin{minipage}[t]{0.49\textwidth}
+\appAlab{A}\\[1pt]
+\includegraphics[width=\linewidth]{figures/appendixA/panels/A_slow_potentials.jpg}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\appAlab{B}\\[1pt]
+\includegraphics[width=\linewidth]{figures/appendixA/panels/A_slow_currents.jpg}
+\end{minipage}\\[4pt]
+\begin{minipage}[t]{0.6\textwidth}
+\appAlab{C}\\[1pt]
+\includegraphics[width=\linewidth]{figures/appendixA/panels/A_slow_concentrations.jpg}
+\end{minipage}
+\caption[Slow astrocytic loading and response to stimulation]{Slow astrocytic loading and response to a stimulation applied at about 115\,s (time in s). (A)~Membrane and reversal potentials. (B)~Neuronal and astrocytic currents, and $\Kbath-K_o$ (bottom). (C)~Concentrations, including $T$ and $S$ (bottom).}
+\label{fig:appA-slow}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\appAlab{A}\\[1pt]
+\includegraphics[width=0.72\textwidth]{figures/appendixA/panels/A_ld_trace.jpg}\\[4pt]
+\begin{minipage}[t]{0.49\textwidth}
+\appAlab{B}\\[1pt]
+\includegraphics[width=\linewidth]{figures/appendixA/panels/A_ld_Ikir.jpg}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\appAlab{C}\\[1pt]
+\includegraphics[width=\linewidth]{figures/appendixA/panels/A_ld_Igap.jpg}
+\end{minipage}
+\caption[Weak local entry ends in depolarization]{Weak local entry ends in depolarization ($g_{\mathrm{Kir}}=1$, $P_K=0.025$, $T_{50}=101$\,mM, $\kappa=4.3$\,mM$^{-1}$). (A)~$V$ (mV). (B)~$I_{\mathrm{Kir}}$ and (C)~$I_{K,\mathrm{gap}}$ against $K_o$ (model units).}
+\label{fig:appA-localdistal}
+\end{figure}
+
+%% ---------------------------------------------------------------------
+\clearpage
+\section[Designed Experiment: Compensation by Astrocytic Recruitment]{Designed Experiment: Compensation of an Incremental K$^+$ Challenge by Astrocytic Recruitment}
+\label{appA:compensation}
+
+\paragraph{Rationale.}
+A neuron can preserve its activity under a changed environment by two routes (Fig.~\ref{fig:appA-design}).
+In the intrinsic route the neuron changes: many combinations of conductances produce the same activity \parencite{prinz2004,goaillard2021}, activity-dependent regulation can move a neuron among them \parencite{oleary2014}, and for the neuron used here, distinct combinations of $g_{\mathrm{Na}}$, $g_{\mathrm{K}}$ and $g_{\mathrm{Cl}}$ traverse the same K$^+$-driven sequence of bifurcations at different thresholds \parencite{cafaro2025}.
+From that study we took neuronal configurations that return to rest at increasingly high $\Kbath$ in the unit without astrocytic contribution ($A_0$: astrocytic parameters set to zero, so that the astrocyte is out of the circuit; Fig.~\ref{fig:appA-design}A).
+In the extrinsic route the neuron is fixed and its environment is regulated; for K$^+$, astrocytic buffering is a candidate regulator \parencite{bellot-saez2021,kiani2026}.
+We asked whether, with the neuron fixed instead, changing only the load-dependent part of the astrocyte model, the recruitment parameters $T_{50}$ and $\kappa$, is sufficient to preserve quiescence as $\Kbath$ is raised in small steps (Fig.~\ref{fig:appA-design}B).
+
+The design follows temperature-compensation studies of the pyloric circuit \parencite{alonso2020}.
+There, models with different maximal conductances and temperature sensitivities preserved the rhythm between 10 and 25\,$^\circ$C, while the contributions of their currents, visualized with currentscapes \parencite{alonso2019}, changed gradually; the authors proposed that resilient function may involve moving smoothly among cellular mechanisms.
+Here the perturbation is $\Kbath$, the preserved output is return to rest, and the read-out is the set of neuronal currents, including the pump.
+One difference matters: those models kept fixed parameters across temperature, whereas here the parameters may differ between levels.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/appendixA/fig_design.pdf}
+\caption[Two routes to preserving neuronal quiescence]{Two routes to preserving neuronal quiescence under an incremental K$^+$ challenge. (A)~Intrinsic: neuronal configurations $N_i$ from \textcite{cafaro2025}, differing in $g_{\mathrm{Na}}$, $g_{\mathrm{K}}$ and $g_{\mathrm{Cl}}$, return to rest at increasing $\Kbath$ without astrocytic contribution ($A_0$, astrocytic parameters set to zero). (B)~Extrinsic, tested here: the same neuron with astrocytes ($A_i$) differing only in $T_{50}$ and $\kappa$. Original schematic.}
+\label{fig:appA-design}
+\end{figure}
+
+\paragraph{Protocol and classification.}
+The neuron and all astrocytic parameters except $T_{50}$ and $\kappa$ were fixed at a reference configuration.
+$\Kbath$ took ten values from 12.5 to 17\,mM in 0.5-mM steps, spanning bursting, seizure-like events and the approach to sustained ictal activity in the neuron alone \parencite{depannemaecker2022}.
+At each level, $T_{50}\in[125,375]$\,mM and $\kappa\in[0.015,0.045]$\,mM$^{-1}$ ($\pm50\%$ around 250\,mM and 0.03\,mM$^{-1}$) were sampled on a $20\times20$ grid, giving 4000 simulations of 150\,s from the same initial state.
+A trace was classified as resting when, over its final 20\%, the mean absolute sample-to-sample change was below 0.01\,mV, the final potential lay between $-75$ and $-65$\,mV and the standard deviation was below 0.7\,mV (Fig.~\ref{fig:appA-classification}A,~B).
+The final potential alone is not sufficient: a trace that ends between two bursts can lie inside the resting window (Fig.~\ref{fig:appA-classification}C).
+Resting traces were grouped by normalized feature distance (threshold 0.2), and representatives sharing a final potential within 1\,mV were chosen by farthest-first selection in normalized $(T_{50},\kappa)$; these select examples for display, not a statistical sample.
+
+\begin{figure}[tbp]
+\centering
+\appAlab{A}\\[1pt]
+\includegraphics[width=0.74\textwidth]{figures/appendixA/panels/A_class_hist_all.jpg}\\[3pt]
+\appAlab{B}\\[1pt]
+\includegraphics[width=0.74\textwidth]{figures/appendixA/panels/A_class_hist_sub.jpg}\\[3pt]
+\appAlab{C}\\[1pt]
+\includegraphics[width=0.5\textwidth]{figures/appendixA/panels/A_class_groups.jpg}
+\caption[End-state classification]{End-state classification. (A)~Relative position of the last spike and final potential over the sweep (dashed: resting window). (B)~Final gradient, final potential and final standard deviation for a subset of simulations, with the thresholds used. (C)~Groups 1 and 2: similar trajectories that return to rest. Group 3: trajectories still bursting at 150\,s whose final potential lies inside the resting window; grouping them with groups 1 and 2 would be a misclassification, which the final-gradient and standard-deviation criteria of B prevent. Legends give $\Kbath$ (mM), $T_{50}$ (Zth) and $\kappa$ (Zs); time in ms.}
+\label{fig:appA-classification}
+\end{figure}
+
+\paragraph{Results.}
+At every level from 12.5 to 17\,mM, the grid contained configurations in which the neuron returned to rest within 150\,s (Figs.~\ref{fig:appA-classification}C, groups 1 and 2, and~\ref{fig:appA-currents}); neuron, reservoir and all other parameters were unchanged.
+Within the model, the two recruitment parameters were therefore sufficient to decide whether the same neuron returned to rest under the same challenge.
+The routes to rest differed, from short tonic episodes to long episodes ending in bursts.
+Persistent activity also occurred at every level, and from about 15.5\,mM some persistent trajectories alternated bursts with depolarized plateaus.
+Similar trajectories arose at different levels from different parameters, for example at 12.5 and 14\,mM with $T_{50}=243$--270\,mM, and at 15--17\,mM with $T_{50}=151$--230\,mM.
+
+Because local loading in these simulations (of the order of 7--22\,mM) stays far below $T_{50}$, $\chi\simeq e^{-\kappa(T_{50}-T)}$ throughout and varies by at most a factor $e^{\kappa T}\lesssim3$ within the window; recruitment is set mainly by the product $\kappa T_{50}$.
+The representatives that recovered had $\kappa T_{50}$ between 4.0 and 6.4 ($\chi(0)\approx2\times10^{-3}$--$2\times10^{-2}$); those that remained active had 10.9--15.1 ($\chi(0)<2\times10^{-5}$).
+$T_{50}$ alone separates the same ten configurations (recovered $\leq270$\,mM, persistent $\geq283$\,mM), so the full outcome map is needed to tell the two coordinates apart.
+
+In the resting configurations (Fig.~\ref{fig:appA-currents}), the peak sodium, potassium and chloride currents were similar across configurations and levels.
+The configurations differed in the duration of the active phase and in the transient load on the Na$^+$/K$^+$ pump, and all currents converged to nearly the same terminal values at each level.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/appendixA/panels/A_currents_12p5_14p5.jpg}\\[4pt]
+\includegraphics[width=\textwidth]{figures/appendixA/panels/A_currents_15_17.jpg}
+\caption[Neuronal currents of resting configurations across $\Kbath$]{Neuronal currents of configurations that return to rest, at $\Kbath=12.5$--14.5\,mM (upper block) and 15--17\,mM (lower block). Rows: $I_{\mathrm{Na}}$, $I_{\mathrm{K}}$, $I_{\mathrm{Cl}}$, $I_{\mathrm{pump}}$ (model units; the lower block shares the axes of the upper). Colours: up to four representatives per level, differing only in $T_{50}$ and $\kappa$, not matched across columns. Time in integration steps ($1.5\times10^7=150$\,s).}
+\label{fig:appA-currents}
+\end{figure}
+
+\paragraph{Interpretation.}
+The experiment establishes sufficiency; four points remain open before it can be read as compensation in the sense of \textcite{alonso2020}.
+\emph{Robustness or adaptation:} if some configurations rest at every level, a fixed astrocyte confers robustness \parencite{alonso2020,oleary2016}; if the resting sets at low and high levels are disjoint, recruitment must be retuned with the load \parencite{oleary2014}.
+Intersecting the resting sets of the existing grid answers this; at least one configuration, $(T_{50},\kappa)=(164.5\,\mathrm{mM},0.0387\,\mathrm{mM}^{-1})$, rested at both 15 and 15.5\,mM.
+\emph{Smoothness:} representatives were reselected at each level, and 16\,mM differs from its neighbours, so Fig.~\ref{fig:appA-currents} does not test smoothness; that requires a compensation path through the resting sets and currentscapes along it \parencite{alonso2019}.
+\emph{Equivalence or degeneracy:} the configurations differ only in two parameters of one mechanism, and equal $\kappa T_{50}$ gives nearly equal recruitment at these loads; this is parameter compensation within a mechanism, not degeneracy in the sense of Chapter~2 (Section~\ref{m11.-realized-mechanism-vectors-and-degeneracy-categories}).
+\emph{Finite window:} rest was assessed at 150\,s; time to recovery and total exposure to pathological activity are the more informative quantities.
+
+%% ---------------------------------------------------------------------
+\section{Ongoing Experiment and Outlook}
+\label{appA:outlook}
+
+\paragraph{Latent vulnerability.}
+The next step asks whether configurations that lead to the same neuronal rest pattern through similar trajectories---the same neuron with different astrocytic recruitment parameters, as classified above---are differently vulnerable to further challenges.
+The stimulation of Fig.~\ref{fig:appA-slow}B provides the protocol: stimulations of increasing intensity applied to these configurations, with the tolerated intensity and the recovery as read-outs.
+This follows the observation that circuits and models with similar baseline activity can respond differently to perturbation \parencite{marder2011,powell2021,cafaro2025} (Section~\ref{sec:degeneracy-homeostasis}).
+An ongoing grid extends the test to local and distal mechanisms varied together: $g_{\mathrm{Kir}}\in[1,200]$ (8 values, linear), $P_K\in[3\times10^{-7},3\times10^{-2}]$ (8, logarithmic), $\kappa\in[0.005,5]$\,mM$^{-1}$ (8, linear) and $T_{50}\in[20,300]$\,mM (8, linear), that is, 4096 configurations per challenge level, placed on the local--distal axes $D_F$ and $D_I$ of Chapter~2 (Section~\ref{m13.-regional-mechanistic-archetypes-and-completion-of-the-repertoire}).
+Section~\ref{appA:dynamics} suggests two failure modes: weak local entry, and late recruitment with slow loading.
+
+\paragraph{Links to Chapter~2 and Appendix~B.}
+Appendix~B defines robustness, resilience and vulnerability from the $[\mathrm{K}^+]_o$ recordings of K.~Abubakar in DH and VH \parencite{kiani2026}, and Chapter~2 applied the same descriptors to the K$^+$ dynamics predicted by the astrocyte model (Eqs.~\ref{ch2k:EF} and~\ref{ch2k:resilience}).
+With the full neuron--glia unit, the next step is to implement the DH-like and VH-like configurations retrieved in Chapter~2 and to combine them with neurons at different levels of excitability, as classified by \textcite{cafaro2025}.
+This would resemble DH and VH neuroglial tissue at the cell level and allow the transformation of the full set of descriptors to be followed across conditions, with neuronal release replacing the prescribed input of Eq.~\eqref{ch2k:inputeq}.
+Buffering descriptors could then be coupled to descriptors of neuronal activity, such as the onset and offset bifurcations that define seizure dynamotypes \parencite{saggio2020,cafaro2025}, to explore how astrocytic K$^+$ buffering contributes to health and pathology.
+The model and methods established here are intended to provide this mechanistic mapping.
+
+\paragraph{From a unit to populations.}
+The neuron has been reduced to a mean-field model of a population \parencite{rabuffo2026} implemented in The Virtual Brain \parencite{sanzleon2013}.
+Adding the astrocytic variables would give a glia-aware neural mass model for whole-brain simulations \parencite{jirsa2017}, and  will let us ask how the astrocytic regulation of $[\mathrm{K}^+]_o$ contribute in comprising the distance of a circuit from critical transitions \parencite{kramer2012,hengen2024}.
+
+%% ---------------------------------------------------------------------
+\section{Limitations and Summary}
+\label{appA:summary}
+
+The unit is uncalibrated and minimal: it has not been fitted to neuronal recordings; it lacks spatial structure, synaptic input, astrocytic Na$^+$/K$^+$-ATPase, cotransporters and volume changes; its cumulative recruitment memory makes recruitment eventually complete under maintained supply; and the two subsystems keep the constants and units of their original formulations.
+Integration used a fixed-step Euler scheme, end states were classified heuristically over a finite window, and representatives were selected for display.
+
+Within these limits, three points emerge.
+At steady state, an astrocyte can hold a resting neuron below the reservoir concentration only by sustaining a transcellular flux, and in the simulations the return to rest coincided with such a state.
+Recruitment of distal transfer determines when that flux is established, and in the explored regime it is governed mainly by $\kappa T_{50}$.
+With the neuron fixed, changing $T_{50}$ and $\kappa$ alone was sufficient to restore quiescence across a 4.5-mM range of $\Kbath$.
+Whether this reflects robustness or adaptation, whether the underlying currents change smoothly, and whether configurations that reach the same rest pattern differ in their vulnerability to stimulation are the questions the analyses above are designed to answer.
+
+\paragraph{Code availability.}
+The neuron--glia code and simulation outputs will be archived with the corresponding article. \appATV{repository}
+
+\flushbottom % restore the class default after this appendix

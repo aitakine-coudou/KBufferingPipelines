@@ -1,0 +1,12 @@
+1/4 BARIUM S33_11d6cd87c1fc82f5683d gamma=0.0 errors=0
+2/4 BARIUM S33_11d6cd87c1fc82f5683d gamma=1.0 errors=0
+3/4 BARIUM CONTROL_175nA_CONTROL_175nA_trial179 gamma=0.0 errors=0
+4/4 BARIUM CONTROL_175nA_CONTROL_175nA_trial179 gamma=1.0 errors=0
+{
+  "status": "PASS_EXECUTION_NOT_BIOLOGICAL_ACCEPTANCE",
+  "n_BARIUM_simulations": 24,
+  "gamma_zero_and_one_checked": true,
+  "seconds_per_simulation": 0.04363772915773249,
+  "rough_one_worker_hours_for_total_plan": 0.5105614311454701,
+  "gamma_one_is_BARIUM_protocol_control_NOT_MFA_reproducibility_test": true
+}

@@ -1,0 +1,24 @@
+crossfit: db 1/6 MFA_100nA.db | rows=300 | accepted=300 | failed=0
+crossfit: db 2/6 MFA_125nA.db | rows=300 | accepted=1 | failed=0
+crossfit: db 3/6 MFA_150nA.db | rows=300 | accepted=78 | failed=0
+crossfit: db 4/6 MFA_175nA.db | rows=300 | accepted=35 | failed=0
+crossfit: db 5/6 MFA_50nA.db | rows=300 | accepted=4 | failed=0
+crossfit: db 6/6 MFA_75nA.db | rows=300 | accepted=1 | failed=0
+{
+  "pipeline_version": "3.1.0-source-phenotype-completion",
+  "stage": "crossfit",
+  "runtime_seconds": 112.54351997375488,
+  "source_conditions": [
+    "MFA"
+  ],
+  "n_requested_rows": 1800,
+  "n_prediction_rows": 1800,
+  "n_CONTROL_accepted": 419,
+  "n_new_simulation_failures": 0,
+  "accepted_source_phenotype_counts": {
+    "AMBIGUOUS": 405,
+    "VH_PROXIMAL": 12,
+    "DH_LIKE": 1,
+    "VH_LIKE_RECRUITED": 1
+  }
+}

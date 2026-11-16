@@ -1,0 +1,54 @@
+{
+  "Schema": "Pipeline2-R9-ScientificAcceptance-20261018-1",
+  "NumericalReleaseReady": true,
+  "NumericalAnalysisStatus": "ACCEPTED_WITH_EXPLICIT_QUALIFICATIONS",
+  "PhysicalConcentrationCertified": false,
+  "AbsoluteRestingPotassiumEstablished": false,
+  "AnalysisRunID": "pipeline2_full_advanced_r9_20261017T183242Z",
+  "FinalDatabaseDirectory": "05_corrected_database",
+  "PrimarySourceDirectory": "03_supported_extension",
+  "Animals": 45,
+  "AnimalRegionsPerDomain": 88,
+  "ScalarMetrics": 23,
+  "MetricRecords": 16192,
+  "EligibleMetricRecords": 15183,
+  "MissingMetricRecords": 1009,
+  "FrozenAnalysisManifestSHA256": "4d7d434a8ae4bd7b18b80264fbe1582a14a0d3544dab22b1021974914f73f70f",
+  "Accepted": [
+    "supported animal-level scalar and challenge computations in separate V/hKU domains",
+    "actual sample-size, technical-repeat, paired-region and multiplicity contracts",
+    "consistent scalar/challenge/reference/phenotype-vector/figure interfaces"
+  ],
+  "AcceptedWithQualifications": [
+    "historical hKU comparisons conditional on session transformation; V amplitudes gain dependent",
+    "sparse 3\u20134-point challenge fits and small animal groups",
+    "healthy-reference estimates only within matched healthy load support",
+    "reference intervals conditional on successful refits; six have low valid-refit fractions",
+    "32 nested multivariate distances exploratory only",
+    "date-folder biological identities and independent cross-ZT cohort assumption",
+    "legacy source/context fields require exact lineage and the release companion crosswalk"
+  ],
+  "DeferredOrNonEstimable": [
+    "16 historical 240325 Smooth60 outputs",
+    "4 low-frequency 250424 VH historical trial states",
+    "all other source/QC failures and unsupported healthy-reference opportunities",
+    "independent physical mM, physical delta-K and absolute resting K certification"
+  ],
+  "BlockingNumericalDefectsForThisFrozenDelivery": [],
+  "UnsafeOutsideAcceptedScope": [
+    "legacy non-nested manifold retains a demonstrated leakage failure",
+    "presence-derived joint verification fields are not general source-certification gates",
+    "old diagnostic versions, unsupported PIs, conditional calibration candidates and source-rejected finite values must not enter primary inference"
+  ],
+  "R10Created": false,
+  "ScientificStatisticsRerun": false,
+  "RawEdits": false,
+  "GitStaged": false,
+  "GitCommitted": false,
+  "RemainingAcquisitionQuestions": [
+    "240325: historical Igor version/build and original V_doOrigBinomSmooth setting, plus a same-runtime data-independent Smooth60 impulse export or an explicitly identified pre/post pair.",
+    "250424 VH: actual low-frequency input zero/reference and processing state, or preserved calibrated output/XY export establishing it.",
+    "231003 K1 physical certification: final eight-row XY/solution assignment with total versus added K, tag convention and common preprocessing/reference state.",
+    "231003 physical certification: recorded calibration K_raw to experimental Kext/K_ref electrical/reference transfer and physical meaning of experimental V=0."
+  ]
+}

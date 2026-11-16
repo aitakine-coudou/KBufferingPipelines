@@ -1,0 +1,27 @@
+/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/audit_population_replay_precision_r9.py:44: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  finite=d[d.ReplayCandidateValue.notna()];summary=dict(FailedWaves=len(failed),FiniteMismatchingWaves=int(failed.MaxAbsoluteError.notna().sum()),UnavailableInputStates=int(failed.MaxAbsoluteError.isna().sum()),EndpointRows=len(d),QCChanges=int(finite.QCDecisionChanged.fillna(False).sum()),NoThresholdOrToleranceChanges=True,NoPrimaryAdmissionChanged=True,AllPhysicalAdmission=False)
+{
+  "FailedWaves": 21,
+  "FiniteMismatchingWaves": 18,
+  "UnavailableInputStates": 3,
+  "EndpointRows": 294,
+  "QCChanges": 0,
+  "NoThresholdOrToleranceChanges": true,
+  "NoPrimaryAdmissionChanged": true,
+  "AllPhysicalAdmission": false
+}
+Metric
+AccumulationRate_25_75             0.000183
+ClearanceRate_75_25                0.000607
+DecayTime_75_25_s                  0.311761
+EF_AccumulationOverClearance       0.020556
+LogEF_AccumulationOverClearance    0.021706
+PeakAmplitude                      0.005340
+PositiveExposure                   0.103223
+PositiveExposurePerPeak_s          0.253688
+RiseTime_25_75_s                   0.029693
+T1e_Direct_s                       0.014631
+TauDecay_s                         0.101151
+UndershootMagnitude                0.000541
+UndershootPerPeak                  0.002546
+UndershootPresence                 0.000000

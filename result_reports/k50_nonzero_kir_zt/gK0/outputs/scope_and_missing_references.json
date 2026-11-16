@@ -1,0 +1,12 @@
+{
+  "experimental_healthy_reference": "NOT_SUPPLIED; experimental ResilienceResidual and Vulnerability NOT calculated",
+  "model_reference": "CONTROL-only leave-one-model-out OLS, absolute amplitude main and relative CONTROL reference-load sensitivity; extrapolation flagged",
+  "reference_fit_objects_required": [
+    "saved healthy models/design coding",
+    "baseline and extraction QC rules",
+    "protocol correspondence and calibrated concentration domain"
+  ],
+  "conditional_MFA_membership": "not applied in this study; all20 original CONTROL-qualified cells simulated",
+  "basin_stability": "not computed; no attractor perturbation probability asserted",
+  "restoration": "finite-time return toward matching unperturbed trajectory, not proof of asymptotic return of the full cumulative state"
+}

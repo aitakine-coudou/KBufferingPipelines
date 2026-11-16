@@ -1,0 +1,23 @@
+{
+  "scan": {
+    "stage": "multicurrent_stimulation_scan",
+    "profile": "pilot",
+    "n_sources": 1,
+    "n_rows": 150,
+    "n_failures": 0,
+    "design_signature": "d417c6c6656168046d0053141b4f2fad786e1c66156e1e987b60c16720ba295a",
+    "checkpoint_namespace": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_quickcheck/checkpoints/stimulation_pilot_d417c6c665616804"
+  },
+  "postprocess": {
+    "stage": "stimulation_profile_postprocess",
+    "profile": "pilot",
+    "n_sources": 1,
+    "n_core": 1,
+    "n_core_gate_policy_pass": 1,
+    "n_DH_core_gate_pass": 1,
+    "n_VH_core_gate_pass": 0
+  }
+}
+
+/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/stage33/stimulation.py:327: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  base = pd.concat([base, vh], ignore_index=True, sort=False)

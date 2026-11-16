@@ -1,0 +1,65 @@
+  1/40 Pd19a7fd81ac7d3bd45dc3b: rows=120, errors=0
+  2/40 P8bf45e93741d02ea490502: rows=120, errors=0
+  3/40 Pce5d8584791df1a785a2e0: rows=120, errors=0
+  4/40 Pbaaaaa80c04136eb085997: rows=120, errors=0
+  5/40 P7857edbe3e1008a5545648: rows=120, errors=0
+  6/40 P7fd48a4154a820ca045da1: rows=120, errors=0
+  7/40 P5eefd138f2aa22e8148ef2: rows=120, errors=0
+  8/40 P6cae147cdf455c68839a24: rows=120, errors=0
+  9/40 P696968eb501e9eed907e36: rows=120, errors=0
+  10/40 Pece950ff70ca555b27573a: rows=120, errors=0
+  11/40 P19880e4928e8db637cf6fb: rows=120, errors=0
+  12/40 Pcc5f38c363f7d65ccbca5a: rows=120, errors=0
+  13/40 Pa0fa20a9b8c9b3b0c99206: rows=120, errors=0
+  14/40 P2289b8b139e820a272119e: rows=120, errors=0
+  15/40 P97b119142bfb5da80f0491: rows=120, errors=0
+  16/40 P450a0c63af4f4068ad711f: rows=120, errors=0
+  17/40 Pc32cea2db8fd23f7d4b92d: rows=120, errors=0
+  18/40 Pa62fc1689d15ccac77bbb3: rows=120, errors=0
+  19/40 P0cafea16e608a04e4420a4: rows=120, errors=0
+  20/40 P62175b9171a657ac31b772: rows=120, errors=0
+  21/40 Pcfea491db4fc374a443128: rows=120, errors=0
+  22/40 P06b375b767d24fa4accca0: rows=120, errors=0
+  23/40 Pa3cd842be533f3159ba720: rows=120, errors=0
+  24/40 Pb414aaf8211d03c3d54962: rows=120, errors=0
+  25/40 P05ec5f2b6eb4c1f39f83ad: rows=120, errors=0
+  26/40 P229a6e3fbe6b1b30feec03: rows=120, errors=0
+  27/40 P985440f72195e71252760c: rows=120, errors=0
+  28/40 Pd0998174a9332e8484c4d3: rows=120, errors=0
+  29/40 Pb1ba777a3ad8750fb8a174: rows=120, errors=0
+  30/40 Pa9b6a0a3c2075285ace982: rows=120, errors=0
+  31/40 Pd3a32ccf5c3dc8a88063db: rows=120, errors=0
+  32/40 Pa00ce9b96d63a343d38f05: rows=120, errors=0
+  33/40 P6a29786ec17431ff736c13: rows=120, errors=0
+  34/40 Pd3b293b5ab954b895c2077: rows=120, errors=0
+  35/40 P527ace7f41b8f141446a90: rows=120, errors=0
+  36/40 P843699d18d7a9b92472c0b: rows=120, errors=0
+  37/40 P4a1aa315875b3a171c6b03: rows=120, errors=0
+  38/40 P17e0316f81d6b9794ea366: rows=120, errors=0
+  39/40 P4fa07682e9006ab100001a: rows=120, errors=0
+  40/40 P7680ab600b8a59f4f621a6: rows=120, errors=0
+{
+  "status": "STOP_REVIEW_REQUIRED",
+  "cohort": "all20_fixed_sources",
+  "source_count": 20,
+  "point_count": 40,
+  "regions": {
+    "DH": {
+      "minimum": -0.08736308335643382,
+      "maximum": 0.0012734032176125996,
+      "target_low": 0.5817862755782327,
+      "target_high": 1.8547736414965998,
+      "overlap": false
+    },
+    "VH": {
+      "minimum": -0.08659550057810109,
+      "maximum": 0.031901459029119186,
+      "target_low": -0.4428496085714288,
+      "target_high": 0.6043014173061216,
+      "overlap": true
+    }
+  },
+  "any_tested_joint_peak_compatible": false,
+  "reason": "A necessary empirical reachability check, not proof of feasibility or impossibility.",
+  "no_new_bound_or_acceptance_relaxation": true
+}

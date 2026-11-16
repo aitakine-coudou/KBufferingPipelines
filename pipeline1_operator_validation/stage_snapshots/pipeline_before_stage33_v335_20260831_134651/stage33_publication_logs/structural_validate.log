@@ -1,0 +1,12 @@
+{
+  "stage": "structural",
+  "profile": "full",
+  "status": "PASS",
+  "n_rows": 560,
+  "n_robust": 509,
+  "n_errors": 0,
+  "n_DH_rows": 480,
+  "n_DH_robust": 480,
+  "n_VH_rows": 80,
+  "n_VH_robust": 29
+}

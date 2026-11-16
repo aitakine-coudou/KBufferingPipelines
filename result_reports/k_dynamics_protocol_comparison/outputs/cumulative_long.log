@@ -1,0 +1,21 @@
+D1_cumulative_B5_weak peak 6.081241870545438 end 5.022651638015127 gate 2.3128962989708908e-234 event none
+D1_cumulative_B10_weak peak 9.92604661667059 end 9.92604661667059 gate 4.979062266179959e-81 event none
+D1_cumulative_B15_weak peak 12.515540264394417 end 6.266286865710599 gate 1.0 event none
+D1_cumulative_B20_weak peak 12.575389697410913 end 6.34013602545655 gate 1.0 event none
+D1_cumulative_B25_weak peak 12.630363421669927 end 6.414541485741453 gate 1.0 event none
+D2_cumulative_B5_weak peak 6.165826467011849 end 5.023958773756995 gate 3.986169389994073e-75 event none
+D2_cumulative_B10_weak peak 7.347763021127669 end 6.318704949309986 gate 1.0 event none
+D2_cumulative_B15_weak peak 7.394926247841493 end 6.4444510812114615 gate 1.0 event none
+D2_cumulative_B20_weak peak 7.434226125313327 end 6.572676696935015 gate 1.0 event none
+D2_cumulative_B25_weak peak 7.471920194744143 end 6.703486810215963 gate 1.0 event none
+D3_cumulative_B5_weak peak 4.998752301642509 end 4.998752301642509 gate 6.980236299226762e-29 event none
+D3_cumulative_B10_weak peak 9.106741113250749 end 4.6390105766990475 gate 1.0 event none
+D3_cumulative_B15_weak peak 9.349872672828397 end 4.756124304091445 gate 1.0 event none
+D3_cumulative_B20_weak peak 9.501273683337402 end 4.866577585376534 gate 1.0 event none
+D3_cumulative_B25_weak peak 9.643490796520197 end 4.972484738218063 gate 1.0 event none
+V1_cumulative_B5_weak peak 4.8 end 3.3380465176258665 gate 1.0 event none
+V1_cumulative_B10_weak peak 4.8 end 3.3940888045448276 gate 1.0 event none
+V1_cumulative_B15_weak peak 4.8 end 3.4487151767044226 gate 1.0 event none
+V1_cumulative_B20_weak peak 4.8 end 3.5039145287831372 gate 1.0 event none
+V1_cumulative_B25_weak peak 4.8 end 3.559888847905224 gate 1.0 event none
+DONE 20

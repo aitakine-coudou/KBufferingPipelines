@@ -1,0 +1,12 @@
+{
+  "n_db_files": 18,
+  "n_loaded_trials": 5400,
+  "n_simulated": 5400,
+  "n_accepted_threshold": 1396,
+  "top_n_per_db": 300,
+  "threshold_mode": "min_max",
+  "min_pass_fraction": 0.7,
+  "sim_dt_ms": 5.0,
+  "umap_available": false,
+  "representative_key": "BARIUM_175nA_trial8788"
+}

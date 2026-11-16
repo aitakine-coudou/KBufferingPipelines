@@ -1,0 +1,9 @@
+numpy
+pandas
+scipy
+matplotlib
+statsmodels
+patsy
+reportlab
+Pillow
+pytest

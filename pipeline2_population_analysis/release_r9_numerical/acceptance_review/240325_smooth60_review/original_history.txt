@@ -1,0 +1,897 @@
+  Igor text load from "VH_10Hz10_1.itx"
+  waves: VH_10Hz10_1_1_6_1_1
+  Igor text load from "VH_10Hz10_1.itx"
+  waves: VH_10Hz10_1_1_6_1_2
+  Igor text load from "VH_10Hz10_2.itx"
+  waves: VH_10Hz10_2_1_12_1_1
+  Igor text load from "VH_10Hz10_2.itx"
+  waves: VH_10Hz10_2_1_12_1_2
+  Igor text load from "VH_100Hz_1.itx"
+  waves: VH_100Hz_1_1_4_1_1
+  Igor text load from "VH_100Hz_1.itx"
+  waves: VH_100Hz_1_1_4_1_2
+  Igor text load from "VH_100Hz_2.itx"
+  waves: VH_100Hz_2_1_10_1_1
+  Igor text load from "VH_100Hz_2.itx"
+  waves: VH_100Hz_2_1_10_1_2
+  Igor text load from "VH_Cond_100Hz.itx"
+  waves: VH_Cond_100Hz_1_2_1_1
+  Igor text load from "VH_Cond_100Hz.itx"
+  waves: VH_Cond_100Hz_1_2_1_2
+  Igor text load from "VH_10Hz30_1.itx"
+  waves: VH_10Hz30_1_1_8_1_1
+  Igor text load from "VH_10Hz30_1.itx"
+  waves: VH_10Hz30_1_1_8_1_2
+  Igor text load from "VH_10Hz30_2.itx"
+  waves: VH_10Hz30_2_1_14_1_1
+  Igor text load from "VH_10Hz30_2.itx"
+  waves: VH_10Hz30_2_1_14_1_2
+  Igor text load from "VH_5Hz20_1.itx"
+  waves: VH_5Hz20_1_1_16_1_1
+  Igor text load from "VH_5Hz20_1.itx"
+  waves: VH_5Hz20_1_1_16_1_2
+  Igor text load from "VH_5Hz20_2.itx"
+  waves: VH_5Hz20_2_1_20_1_1
+  Igor text load from "VH_5Hz20_2.itx"
+  waves: VH_5Hz20_2_1_20_1_2
+  Igor text load from "VH_2_5Hz40_1.itx"
+  waves: VH_2_5Hz40_1_1_18_1_1
+  Igor text load from "VH_2_5Hz40_1.itx"
+  waves: VH_2_5Hz40_1_1_18_1_2
+  Igor text load from "VH_2_5Hz40_2.itx"
+  waves: VH_2_5Hz40_2_1_22_1_1
+  Igor text load from "VH_2_5Hz40_2.itx"
+  waves: VH_2_5Hz40_2_1_22_1_2
+  Igor text load from "DH_Cond_100Hz.itx"
+  waves: DH_Cond_100Hz_1_2_1_1
+  Igor text load from "DH_Cond_100Hz.itx"
+  waves: DH_Cond_100Hz_1_2_1_2
+  Igor text load from "DH_100Hz_1.itx"
+  waves: DH_100Hz_1_1_4_1_1
+  Igor text load from "DH_100Hz_1.itx"
+  waves: DH_100Hz_1_1_4_1_2
+  Igor text load from "DH_100Hz_2.itx"
+  waves: DH_100Hz_2_1_10_1_1
+  Igor text load from "DH_100Hz_2.itx"
+  waves: DH_100Hz_2_1_10_1_2
+  Igor text load from "DH_10Hz10_1.itx"
+  waves: DH_10Hz10_1_1_6_1_1
+  Igor text load from "DH_10Hz10_1.itx"
+  waves: DH_10Hz10_1_1_6_1_2
+  Igor text load from "DH_10Hz10_2.itx"
+  waves: DH_10Hz10_2_1_12_1_1
+  Igor text load from "DH_10Hz10_2.itx"
+  waves: DH_10Hz10_2_1_12_1_2
+  Igor text load from "DH_10Hz30_1.itx"
+  waves: DH_10Hz30_1_1_8_1_1
+  Igor text load from "DH_10Hz30_1.itx"
+  waves: DH_10Hz30_1_1_8_1_2
+  Igor text load from "DH_10Hz30_2.itx"
+  waves: DH_10Hz30_2_1_14_1_1
+  Igor text load from "DH_10Hz30_2.itx"
+  waves: DH_10Hz30_2_1_14_1_2
+  Igor text load from "DH_5Hz40_1.itx"
+  waves: DH_5Hz40_1_1_16_1_1
+  Igor text load from "DH_5Hz40_1.itx"
+  waves: DH_5Hz40_1_1_16_1_2
+  Igor text load from "DH_5Hz40_2.itx"
+  waves: DH_5Hz40_2_1_20_1_1
+  Igor text load from "DH_5Hz40_2.itx"
+  waves: DH_5Hz40_2_1_20_1_2
+  Igor text load from "DH_2_5Hz40_1.itx"
+  waves: DH_2_5Hz40_1_1_18_1_1
+  Igor text load from "DH_2_5Hz40_1.itx"
+  waves: DH_2_5Hz40_1_1_18_1_2
+  Igor text load from "DH_2_5Hz40_2.itx"
+  waves: DH_2_5Hz40_2_1_22_1_1
+  Igor text load from "DH_2_5Hz40_2.itx"
+  waves: DH_2_5Hz40_2_1_22_1_2
+�Rename DH_5Hz40_1_1_16_1_1,DH_5Hz20_1_LFP; ;DelayUpdate
+�Rename DH_5Hz40_1_1_16_1_2,DH_5Hz20_1_K; ;DelayUpdate
+�Rename DH_5Hz40_2_1_20_1_1,DH_5Hz20_2_LFP; ;DelayUpdate
+�Rename DH_5Hz40_2_1_20_1_2,DH_5Hz20_2_K; 
+�Rename DH_Cond_100Hz_1_2_1_1,DH_Cond_100Hz_LFP; ;DelayUpdate
+�Rename DH_Cond_100Hz_1_2_1_2,DH_Cond_100Hz_K; ;DelayUpdate
+�Rename DH_100Hz_1_1_4_1_1,DH_100Hz_1_LFP; ;DelayUpdate
+�Rename DH_100Hz_1_1_4_1_2,DH_100Hz_1_K; ;DelayUpdate
+�Rename DH_100Hz_2_1_10_1_1,DH_100Hz_2_LFP; ;DelayUpdate
+�Rename DH_100Hz_2_1_10_1_2,DH_100Hz_2_K; ;DelayUpdate
+�Rename DH_10Hz10_1_1_6_1_1,DH_10Hz10_1_LFP; ;DelayUpdate
+�Rename DH_10Hz10_1_1_6_1_2,DH_10Hz10_1_K; ;DelayUpdate
+�Rename DH_10Hz10_2_1_12_1_1,DH_10Hz10_2_LFP; ;DelayUpdate
+�Rename DH_10Hz10_2_1_12_1_2,DH_10Hz10_2_K; ;DelayUpdate
+�Rename DH_10Hz30_1_1_8_1_1,DH_10Hz30_1_LFP; ;DelayUpdate
+�Rename DH_2_5Hz40_1_1_18_1_1,DH_2_5Hz40_1_LFP; ;DelayUpdate
+�Rename DH_2_5Hz40_1_1_18_1_2,DH_2_5Hz40_1_K; ;DelayUpdate
+�Rename DH_2_5Hz40_2_1_22_1_1,DH_2_5Hz40_2_LFP; ;DelayUpdate
+�Rename DH_2_5Hz40_2_1_22_1_2,DH_2_5Hz40_2_K; 
+�Rename VH_10Hz10_1_1_6_1_1,VH_10Hz10_1_LFP; ;DelayUpdate
+�Rename VH_10Hz10_1_1_6_1_2,VH_10Hz10_1_K; ;DelayUpdate
+�Rename VH_10Hz10_2_1_12_1_1,VH_10Hz10_2_LFP; ;DelayUpdate
+�Rename VH_10Hz10_2_1_12_1_2,VH_10Hz10_2_K; ;DelayUpdate
+�Rename VH_100Hz_1_1_4_1_1,VH_100Hz_1_LFP; ;DelayUpdate
+�Rename VH_100Hz_1_1_4_1_2,VH_100Hz_1_K; ;DelayUpdate
+�Rename VH_100Hz_2_1_10_1_1,VH_100Hz_2_LFP; ;DelayUpdate
+�Rename VH_100Hz_2_1_10_1_2,VH_100Hz_2_K; ;DelayUpdate
+�Rename VH_Cond_100Hz_1_2_1_1,VH_Cond_100Hz_LFP; ;DelayUpdate
+�Rename VH_Cond_100Hz_1_2_1_2,VH_Cond_100Hz_K; ;DelayUpdate
+�Rename VH_10Hz30_1_1_8_1_1,VH_10Hz30_1_LFP; ;DelayUpdate
+�Rename VH_10Hz30_1_1_8_1_2,VH_10Hz30_1_K; ;DelayUpdate
+�Rename VH_10Hz30_2_1_14_1_1,VH_10Hz30_2_LFP; ;DelayUpdate
+�Rename VH_10Hz30_2_1_14_1_2,VH_10Hz30_2_K; ;DelayUpdate
+�Rename VH_5Hz20_1_1_16_1_1,VH_5Hz20_1_LFP; ;DelayUpdate
+�Rename VH_5Hz20_1_1_16_1_2,VH_5Hz20_1_K; ;DelayUpdate
+�Rename VH_5Hz20_2_1_20_1_1,VH_5Hz20_2_LFP; ;DelayUpdate
+�Rename VH_5Hz20_2_1_20_1_2,VH_5Hz20_2_K; ;DelayUpdate
+�Rename VH_2_5Hz40_1_1_18_1_1,VH_2_5Hz40_1_LFP; ;DelayUpdate
+�Rename VH_2_5Hz40_1_1_18_1_2,VH_2_5Hz40_1_K; ;DelayUpdate
+�Rename VH_2_5Hz40_2_1_22_1_1,VH_2_5Hz40_2_LFP; ;DelayUpdate
+�Rename VH_2_5Hz40_2_1_22_1_2,VH_2_5Hz40_2_K; 
+�Display VH_10Hz10_1_K,DH_10Hz10_1_K
+�ModifyGraph rgb(VH_10Hz10_1_K)=(0,0,0)
+�Rename DH_10Hz30_1_1_8_1_2,DH_10Hz30_1_K; ;DelayUpdate
+�Rename DH_10Hz30_2_1_14_1_1,DH_10Hz30_2_LFP; ;DelayUpdate
+�Rename DH_10Hz30_2_1_14_1_2,DH_10Hz30_2_K; 
+�Display VH_10Hz30_1_K,DH_10Hz30_1_K
+�ModifyGraph rgb(VH_10Hz30_1_K)=(0,0,0)
+�Display VH_5Hz20_1_K,DH_5Hz20_1_K
+�ModifyGraph rgb(VH_5Hz20_1_K)=(0,0,0)
+�Display VH_2_5Hz40_1_K,DH_2_5Hz40_1_K
+�ModifyGraph rgb(VH_2_5Hz40_1_K)=(0,0,0)
+�Display VH_100Hz_1_K,DH_100Hz_1_K
+�ModifyGraph rgb(VH_100Hz_1_K)=(0,0,0),rgb(DH_100Hz_1_K)=(65280,0,0)
+�Duplicate/O DH_10Hz10_1_K, K_DH_10Hz10_1
+�K_DH_10Hz10_1=4.33*exp('DH_10Hz10_2_K'/0.286)-4.576
+�Duplicate/O DH_10Hz10_2_K, K_DH_10Hz10_2
+�K_DH_10Hz10_1=4.33*exp('DH_10Hz10_1_K'/0.286)-4.576
+�K_DH_10Hz10_2=4.33*exp('DH_10Hz10_2_K'/0.286)-4.576
+�Display K_DH_10Hz10_1,K_DH_10Hz10_2
+�KillWaves  K_DH_10Hz10_1,K_DH_10Hz10_2
+�Duplicate/O DH_10Hz10_1_K, K_DH_10Hz10_1
+�K_DH_10Hz10_1=4.46*exp('DH_10Hz10_1_K'/0.288)-1.11
+�Duplicate/O DH_10Hz10_2_K, K_DH_10Hz10_2
+�K_DH_10Hz10_2=4.46*exp('DH_10Hz10_2_K'/0.288)-1.11
+�Display K_DH_10Hz10_1,K_DH_10Hz10_2
+�Duplicate/O VH_10Hz10_1_K, K_VH_10Hz10_1
+�K_VH_10Hz10_1=4.46*exp('VH_10Hz10_1_K'/0.288)-1.11
+�Duplicate/O VH_10Hz10_2_K, K_VH_10Hz10_2
+�K_VH_10Hz10_2=4.46*exp('VH_10Hz10_2_K'/0.288)-1.11
+�AppendToGraph K_VH_10Hz10_1,K_VH_10Hz10_2
+�ModifyGraph rgb(K_VH_10Hz10_1)=(0,0,0),rgb(K_VH_10Hz10_2)=(0,0,0)
+�Duplicate/O VH_10Hz30_1_K, K_VH_10Hz30_1
+�K_VH_10Hz10_2=4.46*exp('VH_10Hz10_2_K'/0.288)-1.11
+�K_VH_10Hz30_1=4.46*exp('VH_10Hz30_1_K'/0.288)-1.11
+�Duplicate/O VH_10Hz30_2_K, K_VH_10Hz30_2
+�K_VH_10Hz30_2=4.46*exp('VH_10Hz30_2_K'/0.288)-1.11
+�Duplicate/O DH_10Hz30_1_K, K_DH_10Hz30_1
+�K_DH_10Hz30_1=4.46*exp('DH_10Hz30_1_K'/0.288)-1.11
+�Duplicate/O DH_10Hz30_2_K, K_DH_10Hz30_2
+�K_DH_10Hz30_2=4.46*exp('DH_10Hz30_2_K'/0.288)-1.11
+�Display K_VH_10Hz30_1,K_VH_10Hz30_2,K_DH_10Hz30_1,K_DH_10Hz30_2
+�ModifyGraph rgb(K_VH_10Hz30_1)=(0,0,0),rgb(K_VH_10Hz30_2)=(0,0,0)
+�Duplicate/O DH_5Hz20_1_K, K_DH_5Hz20_1
+�K_DH_5Hz20_1=4.46*exp('DH_5Hz20_1_K'/0.288)-1.11
+�Duplicate/O DH_5Hz20_2_K, K_DH_5Hz20_2
+�K_DH_5Hz20_2=4.46*exp('DH_5Hz20_2_K'/0.288)-1.11
+�Duplicate/O VH_5Hz20_1_K, K_VH_5Hz20_1
+�K_VH_5Hz20_1=4.46*exp('VH_5Hz20_1_K'/0.288)-1.11
+�Duplicate/O VH_5Hz20_2_K, K_VH_5Hz20_2
+�K_VH_5Hz20_2=4.46*exp('VH_5Hz20_2_K'/0.288)-1.11
+�Display K_DH_5Hz20_1,K_DH_5Hz20_2,K_VH_5Hz20_1,K_VH_5Hz20_2
+�ModifyGraph rgb(K_VH_5Hz20_1)=(0,0,0),rgb(K_VH_5Hz20_2)=(0,0,0)
+�Duplicate/O VH_2_5Hz40_1_K, K_VH_2_5Hz40_1
+�K_VH_2_5Hz40_1=4.46*exp('VH_2_5Hz40_1_K'/0.288)-1.11
+�Duplicate/O VH_2_5Hz40_2_K, K_VH_2_5Hz40_2
+�K_VH_2_5Hz40_2=4.46*exp('VH_2_5Hz40_2_K'/0.288)-1.11
+�Duplicate/O DH_2_5Hz40_1_K, K_DH_2_5Hz40_1
+�K_DH_2_5Hz40_1=4.46*exp('DH_2_5Hz40_1_K'/0.288)-1.11
+�Duplicate/O DH_2_5Hz40_2_K, K_DH_2_5Hz40_2
+�K_DH_2_5Hz40_2=4.46*exp('DH_2_5Hz40_2_K'/0.288)-1.11
+�Display K_VH_2_5Hz40_1,K_VH_2_5Hz40_2,K_DH_2_5Hz40_1,K_DH_2_5Hz40_2
+�RemoveFromGraph K_DH_2_5Hz40_1
+�ModifyGraph rgb(K_VH_2_5Hz40_1)=(0,0,0),rgb(K_VH_2_5Hz40_2)=(0,0,0)
+�Duplicate/O DH_100Hz_1_K, K_DH_100Hz_1
+�K_DH_100Hz_1=4.46*exp('DH_100Hz_1_K'/0.288)-1.11
+�Duplicate/O DH_100Hz_2_K, K_DH_100Hz_2
+�K_DH_100Hz_2=4.46*exp('DH_100Hz_2_K'/0.288)-1.11
+�Duplicate/O VH_100Hz_1_K, K_VH_100Hz_1
+�K_VH_100Hz_1=4.46*exp('VH_100Hz_1_K'/0.288)-1.11
+�Duplicate/O VH_100Hz_2_K, K_VH_100Hz_2
+�K_VH_100Hz_2=4.46*exp('VH_100Hz_2_K'/0.288)-1.11
+�Display K_DH_100Hz_1,K_DH_100Hz_2,K_VH_100Hz_1,K_VH_100Hz_2
+�ModifyGraph rgb(K_VH_100Hz_1)=(0,0,0),rgb(K_VH_100Hz_2)=(0,0,0)
+�Display DH_10Hz10_1_LFP
+�ShowInfo
+�Display VH_10Hz10_1_LFP
+�HideInfo
+�ShowInfo
+�PopSpike("VH_10Hz10_1_LFP",300022,100,300,10,1)
+�PopSpike("VH_10Hz10_2_LFP",300022,100,300,10,1)
+�PopSpike("VH_10Hz30_1_LFP",300022,300,300,10,1)
+�PopSpike("VH_10Hz30_2_LFP",300022,300,300,10,1)
+�PopSpike("VH_5Hz20_1_LFP",300022,100,300,10,1)
+�PopSpike("VH_5Hz20_2_LFP",300022,100,300,10,1)
+�PopSpike("VH_2_5Hz40_1_LFP",300022,100,300,10,1)
+�PopSpike("VH_2_5Hz40_2_LFP",300022,100,300,10,1)
+�PopSpike("DH_10Hz30_1_LFP",300022,300,300,10,1)
+�PopSpike("DH_10Hz30_2_LFP",300022,300,300,10,1)
+�PopSpike("DH_10Hz10_2_LFP",300022,100,300,10,1)
+�PopSpike("DH_10Hz10_1_LFP",300022,100,300,10,1)
+�PopSpike("DH_5Hz20_1_LFP",300022,100,300,10,1)
+�PopSpike("DH_5Hz20_2_LFP",300022,100,300,10,1)
+�PopSpike("DH_2_5Hz40_1_LFP",300022,100,300,10,1)
+�PopSpike("DH_2_5Hz40_2_LFP",300022,100,300,10,1)
+�Display K_DH_10Hz10_1
+�Smooth 60, K_DH_10Hz10_1,K_DH_10Hz10_2,K_VH_10Hz10_1,K_VH_10Hz10_2,K_VH_10Hz30_1;DelayUpdate
+�Smooth 60, K_VH_10Hz30_2,K_DH_10Hz30_1,K_DH_10Hz30_2,K_DH_5Hz20_1,K_DH_5Hz20_2;DelayUpdate
+�Smooth 60, K_VH_5Hz20_1,K_VH_5Hz20_2,K_VH_2_5Hz40_1,K_VH_2_5Hz40_2,K_DH_2_5Hz40_1;DelayUpdate
+�Smooth 60, K_DH_2_5Hz40_2,K_DH_100Hz_1,K_DH_100Hz_2,K_VH_100Hz_1,K_VH_100Hz_2
+�ShowInfo
+�WaveStats/R=[pcsr(A),pcsr(B)] K_DH_10Hz10_1
+  V_npnts= 3543; V_numNaNs= 0; V_numINFs= 0; V_avg= 4.34874; 
+  V_Sum= 15407.6; V_sdev= 0.974163; V_rms= 4.45649; 
+  V_adev= 0.859205; V_skew= 0.695821; V_kurt= -1.08957; 
+  V_minloc= 60.15; V_maxloc= 37.06; V_min= 3.26105; 
+  V_max= 6.19345; V_startRow= 2570; V_endRow= 6112; 
+�CurveFit/M=2/W=0 exp_XOffset, K_DH_10Hz10_1[4008,13541]/D
+  Fit converged properly
+  Curve fit with data subrange:
+	K_DH_10Hz10_1[4008,13541]
+  fit_K_DH_10Hz10_1= W_coef[0]+W_coef[1]*exp(-(x-W_fitConstants[0])/W_coef[2])
+  W_coef={3.269,2.3965,6.1476}
+  W_fitConstants={40.08}
+  V_chisq= 81.3625;V_npnts= 9534;V_numNaNs= 0;V_numINFs= 0;
+  V_startRow= 4008;V_endRow= 13541;
+  W_sigma={0.0011,0.00744,0.0293}
+  Coefficient values � one standard deviation
+  	y0 	=3.269 � 0.0011
+  	A  	=2.3965 � 0.00744
+  	tau	=6.1476 � 0.0293
+  Constant:
+  	X0	=40.08
+�RemoveFromGraph K_DH_10Hz10_1,fit_K_DH_10Hz10_1
+�AppendToGraph K_DH_10Hz10_2
+�WaveStats/R=[pcsr(A),pcsr(B)] K_DH_10Hz10_2
+  V_npnts= 2557; V_numNaNs= 0; V_numINFs= 0; V_avg= 4.96889; 
+  V_Sum= 12705.5; V_sdev= 1.1649; V_rms= 5.10356; V_adev= 1.04408; 
+  V_skew= 0.123897; V_kurt= -1.39623; V_minloc= 47.69; 
+  V_maxloc= 37.21; V_min= 2.13289; V_max= 6.80767; 
+  V_startRow= 2556; V_endRow= 5112; 
+�CurveFit/M=2/W=0 exp_XOffset, K_DH_10Hz10_2[4029,13318]/D
+  Fit converged properly
+  Curve fit with data subrange:
+	K_DH_10Hz10_2[4029,13318]
+  fit_K_DH_10Hz10_2= W_coef[0]+W_coef[1]*exp(-(x-W_fitConstants[0])/W_coef[2])
+  W_coef={3.4491,2.8575,4.2738}
+  W_fitConstants={40.29}
+  V_chisq= 110.122;V_npnts= 9290;V_numNaNs= 0;V_numINFs= 0;
+  V_startRow= 4029;V_endRow= 13318;
+  W_sigma={0.00125,0.0105,0.0235}
+  Coefficient values � one standard deviation
+  	y0 	=3.4491 � 0.00125
+  	A  	=2.8575 � 0.0105
+  	tau	=4.2738 � 0.0235
+  Constant:
+  	X0	=40.29
+�RemoveFromGraph K_DH_10Hz10_2,fit_K_DH_10Hz10_2
+�AppendToGraph K_VH_10Hz10_1
+�WaveStats/R=[pcsr(A),pcsr(B)] K_VH_10Hz10_1
+  V_npnts= 3768; V_numNaNs= 0; V_numINFs= 0; V_avg= 4.26176; 
+  V_Sum= 16058.3; V_sdev= 1.26999; V_rms= 4.44691; 
+  V_adev= 1.10843; V_skew= 0.799614; V_kurt= -0.924884; 
+  V_minloc= 24.36; V_maxloc= 39.98; V_min= 2.86695; 
+  V_max= 7.11915; V_startRow= 2286; V_endRow= 6053; 
+�CurveFit/M=2/W=0 exp_XOffset, K_VH_10Hz10_1[3969,15297]/D
+  Fit converged properly
+  Curve fit with data subrange:
+	K_VH_10Hz10_1[3969,15297]
+  fit_K_VH_10Hz10_1= W_coef[0]+W_coef[1]*exp(-(x-W_fitConstants[0])/W_coef[2])
+  W_coef={2.9525,3.5235,5.4805}
+  W_fitConstants={39.69}
+  V_chisq= 95.7733;V_npnts= 11329;V_numNaNs= 0;V_numINFs= 0;
+  V_startRow= 3969;V_endRow= 15297;
+  W_sigma={0.000962,0.00784,0.0183}
+  Coefficient values � one standard deviation
+  	y0 	=2.9525 � 0.000962
+  	A  	=3.5235 � 0.00784
+  	tau	=5.4805 � 0.0183
+  Constant:
+  	X0	=39.69
+�RemoveFromGraph K_VH_10Hz10_1,fit_K_VH_10Hz10_1
+�AppendToGraph K_VH_10Hz10_2
+�WaveStats/R=[pcsr(A),pcsr(B)] K_VH_10Hz10_2
+  V_npnts= 3714; V_numNaNs= 0; V_numINFs= 0; V_avg= 4.23996; 
+  V_Sum= 15747.2; V_sdev= 1.32019; V_rms= 4.44068; 
+  V_adev= 1.15895; V_skew= 0.764112; V_kurt= -1.01381; 
+  V_minloc= 64.09; V_maxloc= 37.84; V_min= 2.91806; 
+  V_max= 6.74622; V_startRow= 2745; V_endRow= 6458; 
+�CurveFit/M=2/W=0 exp_XOffset, K_VH_10Hz10_2[4036,14595]/D
+  Fit converged properly
+  Curve fit with data subrange:
+	K_VH_10Hz10_2[4036,14595]
+  fit_K_VH_10Hz10_2= W_coef[0]+W_coef[1]*exp(-(x-W_fitConstants[0])/W_coef[2])
+  W_coef={2.9604,3.0473,5.1496}
+  W_fitConstants={40.36}
+  V_chisq= 66.9983;V_npnts= 10560;V_numNaNs= 0;V_numINFs= 0;
+  V_startRow= 4036;V_endRow= 14595;
+  W_sigma={0.000864,0.00701,0.0177}
+  Coefficient values � one standard deviation
+  	y0 	=2.9604 � 0.000864
+  	A  	=3.0473 � 0.00701
+  	tau	=5.1496 � 0.0177
+  Constant:
+  	X0	=40.36
+�RemoveFromGraph K_VH_10Hz10_2,fit_K_VH_10Hz10_2
+�AppendToGraph K_VH_10Hz30_1
+�WaveStats/R=[pcsr(A),pcsr(B)] K_VH_10Hz30_1
+  V_npnts= 5517; V_numNaNs= 0; V_numINFs= 0; V_avg= 4.61485; 
+  V_Sum= 25460.1; V_sdev= 1.4176; V_rms= 4.82763; V_adev= 1.32358; 
+  V_skew= -0.126496; V_kurt= -1.61555; V_minloc= 77.79; 
+  V_maxloc= 43; V_min= 2.47596; V_max= 6.7639; V_startRow= 2354; 
+  V_endRow= 7870; 
+�CurveFit/M=2/W=0 exp_XOffset, K_VH_10Hz30_1[6031,16682]/D
+  Fit converged properly
+  Curve fit with data subrange:
+	K_VH_10Hz30_1[6031,16682]
+  fit_K_VH_10Hz30_1= W_coef[0]+W_coef[1]*exp(-(x-W_fitConstants[0])/W_coef[2])
+  W_coef={2.6662,2.4557,4.2877}
+  W_fitConstants={60.31}
+  V_chisq= 174.4;V_npnts= 10652;V_numNaNs= 0;V_numINFs= 0;
+  V_startRow= 6031;V_endRow= 16682;
+  W_sigma={0.00135,0.0123,0.0319}
+  Coefficient values � one standard deviation
+  	y0 	=2.6662 � 0.00135
+  	A  	=2.4557 � 0.0123
+  	tau	=4.2877 � 0.0319
+  Constant:
+  	X0	=60.31
+�RemoveFromGraph K_VH_10Hz30_1,fit_K_VH_10Hz30_1
+�AppendToGraph K_VH_10Hz30_2
+�WaveStats/R=[pcsr(A),pcsr(B)] K_VH_10Hz30_2
+  V_npnts= 5581; V_numNaNs= 0; V_numINFs= 0; V_avg= 4.66593; 
+  V_Sum= 26040.6; V_sdev= 1.45623; V_rms= 4.88786; 
+  V_adev= 1.36906; V_skew= -0.145584; V_kurt= -1.65124; 
+  V_minloc= 80.94; V_maxloc= 38.09; V_min= 2.43958; 
+  V_max= 6.86648; V_startRow= 2558; V_endRow= 8138; 
+�CurveFit/M=2/W=0 exp_XOffset, K_VH_10Hz30_2[6016,15678]/D
+  Fit converged properly
+  Curve fit with data subrange:
+	K_VH_10Hz30_2[6016,15678]
+  fit_K_VH_10Hz30_2= W_coef[0]+W_coef[1]*exp(-(x-W_fitConstants[0])/W_coef[2])
+  W_coef={2.7182,2.6268,4.3459}
+  W_fitConstants={60.16}
+  V_chisq= 127.309;V_npnts= 9663;V_numNaNs= 0;V_numINFs= 0;
+  V_startRow= 6016;V_endRow= 15678;
+  W_sigma={0.00129,0.011,0.0271}
+  Coefficient values � one standard deviation
+  	y0 	=2.7182 � 0.00129
+  	A  	=2.6268 � 0.011
+  	tau	=4.3459 � 0.0271
+  Constant:
+  	X0	=60.16
+�RemoveFromGraph K_VH_10Hz30_2,fit_K_VH_10Hz30_2
+�AppendToGraph K_DH_10Hz30_1
+�WaveStats/R=[pcsr(A),pcsr(B)] K_DH_10Hz30_1
+  V_npnts= 5384; V_numNaNs= 0; V_numINFs= 0; V_avg= 4.56628; 
+  V_Sum= 24584.8; V_sdev= 1.04051; V_rms= 4.68331; 
+  V_adev= 0.929736; V_skew= 0.130155; V_kurt= -1.35148; 
+  V_minloc= 77.33; V_maxloc= 37.43; V_min= 2.89302; 
+  V_max= 6.45864; V_startRow= 2422; V_endRow= 7805; 
+�CurveFit/M=2/W=0 exp_XOffset, K_DH_10Hz30_1[5922,15268]/D
+  Fit converged properly
+  Curve fit with data subrange:
+	K_DH_10Hz30_1[5922,15268]
+  fit_K_DH_10Hz30_1= W_coef[0]+W_coef[1]*exp(-(x-W_fitConstants[0])/W_coef[2])
+  W_coef={3.1368,1.7719,5.1561}
+  W_fitConstants={59.22}
+  V_chisq= 86.7755;V_npnts= 9347;V_numNaNs= 0;V_numINFs= 0;
+  V_startRow= 5922;V_endRow= 15268;
+  W_sigma={0.00113,0.00847,0.0373}
+  Coefficient values � one standard deviation
+  	y0 	=3.1368 � 0.00113
+  	A  	=1.7719 � 0.00847
+  	tau	=5.1561 � 0.0373
+  Constant:
+  	X0	=59.22
+�RemoveFromGraph K_DH_10Hz30_1,fit_K_DH_10Hz30_1
+�AppendToGraph K_DH_10Hz30_2
+�WaveStats/R=[pcsr(A),pcsr(B)] K_DH_10Hz30_2
+  V_npnts= 6111; V_numNaNs= 0; V_numINFs= 0; V_avg= 4.34045; 
+  V_Sum= 26524.5; V_sdev= 1.04189; V_rms= 4.46372; 
+  V_adev= 0.955597; V_skew= 0.208925; V_kurt= -1.42815; 
+  V_minloc= 78.29; V_maxloc= 37.28; V_min= 2.69144; 
+  V_max= 6.36114; V_startRow= 2570; V_endRow= 8680; 
+�CurveFit/M=2/W=0 exp_XOffset, K_DH_10Hz30_2[5909,15277]/D
+  Fit converged properly
+  Curve fit with data subrange:
+	K_DH_10Hz30_2[5909,15277]
+  fit_K_DH_10Hz30_2= W_coef[0]+W_coef[1]*exp(-(x-W_fitConstants[0])/W_coef[2])
+  W_coef={3.0745,1.9065,5.9808}
+  W_fitConstants={59.09}
+  V_chisq= 74.1931;V_npnts= 9369;V_numNaNs= 0;V_numINFs= 0;
+  V_startRow= 5909;V_endRow= 15277;
+  W_sigma={0.00107,0.00727,0.0349}
+  Coefficient values � one standard deviation
+  	y0 	=3.0745 � 0.00107
+  	A  	=1.9065 � 0.00727
+  	tau	=5.9808 � 0.0349
+  Constant:
+  	X0	=59.09
+�RemoveFromGraph K_DH_10Hz30_2,fit_K_DH_10Hz30_2
+�AppendToGraph K_DH_5Hz20_1
+�WaveStats/R=[pcsr(A),pcsr(B)] K_DH_5Hz20_1
+  V_npnts= 4872; V_numNaNs= 0; V_numINFs= 0; V_avg= 4.11819; 
+  V_Sum= 20063.8; V_sdev= 0.74962; V_rms= 4.18585; 
+  V_adev= 0.684963; V_skew= 0.321856; V_kurt= -1.48705; 
+  V_minloc= 74.27; V_maxloc= 46.47; V_min= 2.84012; 
+  V_max= 5.68663; V_startRow= 2638; V_endRow= 7509; 
+�CurveFit/M=2/W=0 exp_XOffset, K_DH_5Hz20_1[5032,14235]/D
+  Fit converged properly
+  Curve fit with data subrange:
+	K_DH_5Hz20_1[5032,14235]
+  fit_K_DH_5Hz20_1= W_coef[0]+W_coef[1]*exp(-(x-W_fitConstants[0])/W_coef[2])
+  W_coef={3.195,1.4106,7.2506}
+  W_fitConstants={50.32}
+  V_chisq= 57.0889;V_npnts= 9204;V_numNaNs= 0;V_numINFs= 0;
+  V_startRow= 5032;V_endRow= 14235;
+  W_sigma={0.000992,0.00584,0.0471}
+  Coefficient values � one standard deviation
+  	y0 	=3.195 � 0.000992
+  	A  	=1.4106 � 0.00584
+  	tau	=7.2506 � 0.0471
+  Constant:
+  	X0	=50.32
+�RemoveFromGraph K_DH_5Hz20_1,fit_K_DH_5Hz20_1
+�AppendToGraph K_DH_5Hz20_2
+�WaveStats/R=[pcsr(A),pcsr(B)] K_DH_5Hz20_2
+  V_npnts= 6043; V_numNaNs= 0; V_numINFs= 0; V_avg= 3.37385; 
+  V_Sum= 20388.2; V_sdev= 0.652823; V_rms= 3.43641; 
+  V_adev= 0.588531; V_skew= 0.60609; V_kurt= -1.29019; 
+  V_minloc= 81.97; V_maxloc= 40.56; V_min= 2.62044; 
+  V_max= 4.57039; V_startRow= 2530; V_endRow= 8572; 
+�CurveFit/M=2/W=0 exp_XOffset, K_DH_5Hz20_2[4879,14791]/D
+  Fit converged properly
+  Curve fit with data subrange:
+	K_DH_5Hz20_2[4879,14791]
+  fit_K_DH_5Hz20_2= W_coef[0]+W_coef[1]*exp(-(x-W_fitConstants[0])/W_coef[2])
+  W_coef={2.7369,1.511,7.0622}
+  W_fitConstants={48.79}
+  V_chisq= 50.0425;V_npnts= 9913;V_numNaNs= 0;V_numINFs= 0;
+  V_startRow= 4879;V_endRow= 14791;
+  W_sigma={0.000844,0.00534,0.0387}
+  Coefficient values � one standard deviation
+  	y0 	=2.7369 � 0.000844
+  	A  	=1.511 � 0.00534
+  	tau	=7.0622 � 0.0387
+  Constant:
+  	X0	=48.79
+�RemoveFromGraph K_DH_5Hz20_2,fit_K_DH_5Hz20_2
+�AppendToGraph K_VH_5Hz20_1
+�WaveStats/R=[pcsr(A),pcsr(B)] K_VH_5Hz20_1
+  V_npnts= 4097; V_numNaNs= 0; V_numINFs= 0; V_avg= 4.18197; 
+  V_Sum= 17133.5; V_sdev= 0.867697; V_rms= 4.27102; 
+  V_adev= 0.815063; V_skew= -0.00145341; V_kurt= -1.72137; 
+  V_minloc= 27.59; V_maxloc= 40.06; V_min= 2.89795; 
+  V_max= 5.40058; V_startRow= 2570; V_endRow= 6666; 
+�CurveFit/M=2/W=0 exp_XOffset, K_VH_5Hz20_1[5169,14167]/D
+  Fit converged properly
+  Curve fit with data subrange:
+	K_VH_5Hz20_1[5169,14167]
+  fit_K_VH_5Hz20_1= W_coef[0]+W_coef[1]*exp(-(x-W_fitConstants[0])/W_coef[2])
+  W_coef={2.9997,1.2968,4.7635}
+  W_fitConstants={51.69}
+  V_chisq= 53.708;V_npnts= 8999;V_numNaNs= 0;V_numINFs= 0;
+  V_startRow= 5169;V_endRow= 14167;
+  W_sigma={0.000917,0.00707,0.0391}
+  Coefficient values � one standard deviation
+  	y0 	=2.9997 � 0.000917
+  	A  	=1.2968 � 0.00707
+  	tau	=4.7635 � 0.0391
+  Constant:
+  	X0	=51.69
+�RemoveFromGraph K_VH_5Hz20_1,fit_K_VH_5Hz20_1
+�AppendToGraph K_VH_5Hz20_2
+�WaveStats/R=[pcsr(A),pcsr(B)] K_VH_5Hz20_2
+  V_npnts= 4863; V_numNaNs= 0; V_numINFs= 0; V_avg= 4.06293; 
+  V_Sum= 19758; V_sdev= 0.853446; V_rms= 4.15158; 
+  V_adev= 0.793873; V_skew= 0.30357; V_kurt= -1.6174; 
+  V_minloc= 72.68; V_maxloc= 42.07; V_min= 3.03093; 
+  V_max= 5.43964; V_startRow= 2430; V_endRow= 7292; 
+�CurveFit/M=2/W=0 exp_XOffset, K_VH_5Hz20_2[5019,15277]/D
+  Fit converged properly
+  Curve fit with data subrange:
+	K_VH_5Hz20_2[5019,15277]
+  fit_K_VH_5Hz20_2= W_coef[0]+W_coef[1]*exp(-(x-W_fitConstants[0])/W_coef[2])
+  W_coef={3.087,1.7868,5.1737}
+  W_fitConstants={50.19}
+  V_chisq= 56.8321;V_npnts= 10259;V_numNaNs= 0;V_numINFs= 0;
+  V_startRow= 5019;V_endRow= 15277;
+  W_sigma={0.000823,0.00653,0.0284}
+  Coefficient values � one standard deviation
+  	y0 	=3.087 � 0.000823
+  	A  	=1.7868 � 0.00653
+  	tau	=5.1737 � 0.0284
+  Constant:
+  	X0	=50.19
+�RemoveFromGraph K_VH_5Hz20_2,fit_K_VH_5Hz20_2
+�AppendToGraph K_VH_2_5Hz40_1
+�WaveStats/R=[pcsr(A),pcsr(B)] K_VH_2_5Hz40_1
+  V_npnts= 6526; V_numNaNs= 0; V_numINFs= 0; V_avg= 3.81538; 
+  V_Sum= 24899.1; V_sdev= 0.485717; V_rms= 3.84616; 
+  V_adev= 0.450258; V_skew= -0.448277; V_kurt= -1.48164; 
+  V_minloc= 84.7; V_maxloc= 42.13; V_min= 2.93594; V_max= 4.52802; 
+  V_startRow= 2226; V_endRow= 8751; 
+�CurveFit/M=2/W=0 exp_XOffset, K_VH_2_5Hz40_1[7002,15639]/D
+  Fit converged properly
+  Curve fit with data subrange:
+	K_VH_2_5Hz40_1[7002,15639]
+  fit_K_VH_2_5Hz40_1= W_coef[0]+W_coef[1]*exp(-(x-W_fitConstants[0])/W_coef[2])
+  W_coef={3.0213,1.0295,4.2432}
+  W_fitConstants={70.02}
+  V_chisq= 30.8264;V_npnts= 8638;V_numNaNs= 0;V_numINFs= 0;
+  V_startRow= 7002;V_endRow= 15639;
+  W_sigma={0.000717,0.00579,0.0358}
+  Coefficient values � one standard deviation
+  	y0 	=3.0213 � 0.000717
+  	A  	=1.0295 � 0.00579
+  	tau	=4.2432 � 0.0358
+  Constant:
+  	X0	=70.02
+�RemoveFromGraph K_VH_2_5Hz40_1,fit_K_VH_2_5Hz40_1
+�AppendToGraph K_VH_2_5Hz40_2
+�WaveStats/R=[pcsr(A),pcsr(B)] K_VH_2_5Hz40_2
+  V_npnts= 6195; V_numNaNs= 0; V_numINFs= 0; V_avg= 3.93031; 
+  V_Sum= 24348.3; V_sdev= 0.479662; V_rms= 3.95947; 
+  V_adev= 0.43642; V_skew= -0.548076; V_kurt= -1.34269; 
+  V_minloc= 84.91; V_maxloc= 46.82; V_min= 2.93476; 
+  V_max= 4.70105; V_startRow= 2570; V_endRow= 8764; 
+�CurveFit/M=2/W=0 exp_XOffset, K_VH_2_5Hz40_2[7037,16804]/D
+  Fit converged properly
+  Curve fit with data subrange:
+	K_VH_2_5Hz40_2[7037,16804]
+  fit_K_VH_2_5Hz40_2= W_coef[0]+W_coef[1]*exp(-(x-W_fitConstants[0])/W_coef[2])
+  W_coef={3.1293,0.93482,3.9083}
+  W_fitConstants={70.37}
+  V_chisq= 45.2946;V_npnts= 9768;V_numNaNs= 0;V_numINFs= 0;
+  V_startRow= 7037;V_endRow= 16804;
+  W_sigma={0.000752,0.00687,0.0426}
+  Coefficient values � one standard deviation
+  	y0 	=3.1293 � 0.000752
+  	A  	=0.93482 � 0.00687
+  	tau	=3.9083 � 0.0426
+  Constant:
+  	X0	=70.37
+�RemoveFromGraph K_VH_2_5Hz40_2,fit_K_VH_2_5Hz40_2
+�AppendToGraph K_DH_2_5Hz40_1
+�WaveStats/R=[pcsr(A),pcsr(B)] K_DH_2_5Hz40_1
+  V_npnts= 5019; V_numNaNs= 0; V_numINFs= 0; V_avg= 4.12703; 
+  V_Sum= 20713.5; V_sdev= 0.325531; V_rms= 4.13984; 
+  V_adev= 0.263085; V_skew= -1.00797; V_kurt= -0.108505; 
+  V_minloc= 30.13; V_maxloc= 43.67; V_min= 3.30333; 
+  V_max= 4.71652; V_startRow= 2891; V_endRow= 7909; 
+�CurveFit/M=2/W=0 exp_XOffset, K_DH_2_5Hz40_1[7028,11149]/D
+  Fit converged properly
+  Curve fit with data subrange:
+	K_DH_2_5Hz40_1[7028,11149]
+  fit_K_DH_2_5Hz40_1= W_coef[0]+W_coef[1]*exp(-(x-W_fitConstants[0])/W_coef[2])
+  W_coef={3.1938,0.86173,6.2322}
+  W_fitConstants={70.28}
+  V_chisq= 22.3126;V_npnts= 4122;V_numNaNs= 0;V_numINFs= 0;
+  V_startRow= 7028;V_endRow= 11149;
+  W_sigma={0.0018,0.00589,0.0789}
+  Coefficient values � one standard deviation
+  	y0 	=3.1938 � 0.0018
+  	A  	=0.86173 � 0.00589
+  	tau	=6.2322 � 0.0789
+  Constant:
+  	X0	=70.28
+�RemoveFromGraph K_DH_2_5Hz40_1,fit_K_DH_2_5Hz40_1
+�AppendToGraph K_DH_2_5Hz40_2
+�WaveStats/R=[pcsr(A),pcsr(B)] K_DH_2_5Hz40_2
+  V_npnts= 7085; V_numNaNs= 0; V_numINFs= 0; V_avg= 3.52414; 
+  V_Sum= 24968.5; V_sdev= 0.424596; V_rms= 3.54962; 
+  V_adev= 0.389362; V_skew= -0.157142; V_kurt= -1.36088; 
+  V_minloc= 88.56; V_maxloc= 47.78; V_min= 2.57182; 
+  V_max= 4.61235; V_startRow= 1811; V_endRow= 8895; 
+�CurveFit/M=2/W=0 exp_XOffset, K_DH_2_5Hz40_2[6945,15299]/D
+  Fit converged properly
+  Curve fit with data subrange:
+	K_DH_2_5Hz40_2[6945,15299]
+  fit_K_DH_2_5Hz40_2= W_coef[0]+W_coef[1]*exp(-(x-W_fitConstants[0])/W_coef[2])
+  W_coef={2.8198,0.97717,6.0591}
+  W_fitConstants={69.45}
+  V_chisq= 66.2047;V_npnts= 8355;V_numNaNs= 0;V_numINFs= 0;
+  V_startRow= 6945;V_endRow= 15299;
+  W_sigma={0.00116,0.00722,0.0696}
+  Coefficient values � one standard deviation
+  	y0 	=2.8198 � 0.00116
+  	A  	=0.97717 � 0.00722
+  	tau	=6.0591 � 0.0696
+  Constant:
+  	X0	=69.45
+�RemoveFromGraph K_DH_2_5Hz40_2,fit_K_DH_2_5Hz40_2
+�AppendToGraph K_DH_100Hz_1
+�WaveStats/R=[pcsr(A),pcsr(B)] K_VH_100Hz_1
+  V_npnts= 2918; V_numNaNs= 0; V_numINFs= 0; V_avg= 3.57133; 
+  V_Sum= 10421.1; V_sdev= 0.748565; V_rms= 3.64891; 
+  V_adev= 0.530224; V_skew= 2.1006; V_kurt= 3.63957; 
+  V_minloc= 29.5; V_maxloc= 31.35; V_min= 2.88625; V_max= 6.33004; 
+  V_startRow= 2291; V_endRow= 5208; 
+�CurveFit/M=2/W=0 exp_XOffset, K_DH_100Hz_1[3548,12708]/D
+  Fit converged properly
+  Curve fit with data subrange:
+	K_DH_100Hz_1[3548,12708]
+  fit_K_DH_100Hz_1= W_coef[0]+W_coef[1]*exp(-(x-W_fitConstants[0])/W_coef[2])
+  W_coef={3.3876,0.21735,9.9499}
+  W_fitConstants={35.48}
+  V_chisq= 53.0592;V_npnts= 9161;V_numNaNs= 0;V_numINFs= 0;
+  V_startRow= 3548;V_endRow= 12708;
+  W_sigma={0.00106,0.00482,0.367}
+  Coefficient values � one standard deviation
+  	y0 	=3.3876 � 0.00106
+  	A  	=0.21735 � 0.00482
+  	tau	=9.9499 � 0.367
+  Constant:
+  	X0	=35.48
+�RemoveFromGraph K_DH_100Hz_1,fit_K_DH_100Hz_1
+�AppendToGraph K_DH_100Hz_2
+�WaveStats/R=[pcsr(A),pcsr(B)] K_DH_100Hz_2
+  V_npnts= 3193; V_numNaNs= 0; V_numINFs= 0; V_avg= 3.74835; 
+  V_Sum= 11968.5; V_sdev= 0.284364; V_rms= 3.75912; 
+  V_adev= 0.192934; V_skew= 2.12769; V_kurt= 4.53517; 
+  V_minloc= 51.89; V_maxloc= 31.02; V_min= 3.33778; 
+  V_max= 5.02688; V_startRow= 2091; V_endRow= 5283; 
+�CurveFit/M=2/W=0 exp_XOffset, K_DH_100Hz_2[3312,11596]/D
+  Fit converged properly
+  Curve fit with data subrange:
+	K_DH_100Hz_2[3312,11596]
+  fit_K_DH_100Hz_2= W_coef[0]+W_coef[1]*exp(-(x-W_fitConstants[0])/W_coef[2])
+  W_coef={3.5994,0.58529,3.6557}
+  W_fitConstants={33.12}
+  V_chisq= 38.961;V_npnts= 8285;V_numNaNs= 0;V_numINFs= 0;
+  V_startRow= 3312;V_endRow= 11596;
+  W_sigma={0.00083,0.00715,0.0666}
+  Coefficient values � one standard deviation
+  	y0 	=3.5994 � 0.00083
+  	A  	=0.58529 � 0.00715
+  	tau	=3.6557 � 0.0666
+  Constant:
+  	X0	=33.12
+�RemoveFromGraph K_DH_100Hz_2,fit_K_DH_100Hz_2
+�AppendToGraph K_VH_100Hz_1
+�WaveStats/R=[pcsr(A),pcsr(B)] K_VH_100Hz_1
+  V_npnts= 3056; V_numNaNs= 0; V_numINFs= 0; V_avg= 3.5438; 
+  V_Sum= 10829.9; V_sdev= 0.741653; V_rms= 3.62055; 
+  V_adev= 0.520411; V_skew= 2.15233; V_kurt= 3.90624; 
+  V_minloc= 29.5; V_maxloc= 31.35; V_min= 2.88625; V_max= 6.33004; 
+  V_startRow= 2431; V_endRow= 5486; 
+�CurveFit/M=2/W=0 exp_XOffset, K_VH_100Hz_1[3059,11808]/D
+  Fit converged properly
+  Curve fit with data subrange:
+	K_VH_100Hz_1[3059,11808]
+  fit_K_VH_100Hz_1= W_coef[0]+W_coef[1]*exp(-(x-W_fitConstants[0])/W_coef[2])
+  W_coef={3.0652,3.3664,3.924}
+  W_fitConstants={30.59}
+  V_chisq= 52.3881;V_npnts= 8750;V_numNaNs= 0;V_numINFs= 0;
+  V_startRow= 3059;V_endRow= 11808;
+  W_sigma={0.000913,0.00779,0.0135}
+  Coefficient values � one standard deviation
+  	y0 	=3.0652 � 0.000913
+  	A  	=3.3664 � 0.00779
+  	tau	=3.924 � 0.0135
+  Constant:
+  	X0	=30.59
+�RemoveFromGraph K_VH_100Hz_1,fit_K_VH_100Hz_1
+�AppendToGraph K_VH_100Hz_2
+�WaveStats/R=[pcsr(A),pcsr(B)] K_VH_100Hz_2
+  V_npnts= 2557; V_numNaNs= 0; V_numINFs= 0; V_avg= 3.68414; 
+  V_Sum= 9420.33; V_sdev= 0.904653; V_rms= 3.79354; 
+  V_adev= 0.655157; V_skew= 1.94783; V_kurt= 2.901; 
+  V_minloc= 51.56; V_maxloc= 31.13; V_min= 2.92877; 
+  V_max= 6.87905; V_startRow= 2758; V_endRow= 5314; 
+�CurveFit/M=2/W=0 exp_XOffset, K_VH_100Hz_2[3192,10897]/D
+  Fit converged properly
+  Curve fit with data subrange:
+	K_VH_100Hz_2[3192,10897]
+  fit_K_VH_100Hz_2= W_coef[0]+W_coef[1]*exp(-(x-W_fitConstants[0])/W_coef[2])
+  W_coef={3.0614,2.768,3.6041}
+  W_fitConstants={31.92}
+  V_chisq= 58.6041;V_npnts= 7706;V_numNaNs= 0;V_numINFs= 0;
+  V_startRow= 3192;V_endRow= 10897;
+  W_sigma={0.0011,0.00916,0.0178}
+  Coefficient values � one standard deviation
+  	y0 	=3.0614 � 0.0011
+  	A  	=2.768 � 0.00916
+  	tau	=3.6041 � 0.0178
+  Constant:
+  	X0	=31.92
+�Display K_VH_10Hz30_1,K_VH_10Hz30_2,K_DH_10Hz30_1,K_DH_10Hz30_2
+�ModifyGraph rgb(K_VH_10Hz30_1)=(0,0,0),rgb(K_VH_10Hz30_2)=(0,0,0)
+�Smooth/EVEN/B 100, K_DH_10Hz10_2,K_VH_10Hz30_1,K_VH_10Hz30_2,K_DH_10Hz30_1
+�Display K_DH_10Hz30_1,K_DH_10Hz30_2
+�AppendToGraph K_VH_10Hz30_1,K_VH_10Hz30_2
+�ModifyGraph rgb(K_VH_10Hz30_1)=(0,15872,65280),rgb(K_VH_10Hz30_2)=(0,15872,65280)
+�Execute/P/Q/Z "INSERTINCLUDE <Waves Average>";Execute/P/Q/Z "COMPILEPROCEDURES ";Execute/P/Q/Z "MakeWavesAveragePanel()"
+�RemoveFromGraph Average
+�KillWaves  Average
+�Rename Average,VH_10H30s_av; 
+�Rename Average,DH_10Hz30s_av; 
+�Display K_VH_100Hz_2,VH_10H30s_av
+�RemoveFromGraph K_VH_100Hz_2
+�AppendToGraph DH_10Hz30s_av
+�ModifyGraph lsize=2,rgb(VH_10H30s_av)=(0,15872,65280)
+�Label left "[K+]ext.mM"
+�SavePICT/E=-5/B=72
+�ModifyGraph rgb(VH_10H30s_av)=(65280,0,0)
+�ModifyGraph rgb(DH_10Hz30s_av)=(0,15872,65280)
+�SavePICT/E=-5/B=72
+�ModifyGraph rgb=(65280,0,0)
+�ModifyGraph rgb(VH_10H30s_av)=(0,15872,65280)
+�Display K_DH_10Hz10_1,K_DH_10Hz10_2,K_VH_100Hz_1,K_VH_100Hz_2
+�RemoveFromGraph K_VH_100Hz_1,K_VH_100Hz_2
+�AppendToGraph K_VH_10Hz10_1,K_VH_10Hz10_2
+�Execute/P/Q/Z "INSERTINCLUDE <Waves Average>";Execute/P/Q/Z "COMPILEPROCEDURES ";Execute/P/Q/Z "MakeWavesAveragePanel()"
+�Rename Average,'240325_DH_10Hz10s_av'; 
+�Rename Average,'240325_VH_10Hz10s_av'; 
+�RemoveFromGraph K_DH_10Hz10_1,K_DH_10Hz10_2,K_VH_10Hz10_1,K_VH_10Hz10_2
+�Display K_DH_5Hz20_1,K_DH_5Hz20_2,K_VH_5Hz20_1,K_VH_5Hz20_2
+�Smooth/EVEN/B 100, K_DH_10Hz10_1,K_DH_10Hz10_2,K_VH_10Hz10_1,K_VH_10Hz10_2;DelayUpdate
+�Smooth/EVEN/B 100, K_VH_10Hz30_1,K_VH_10Hz30_2,K_DH_10Hz30_1,K_DH_10Hz30_2;DelayUpdate
+�Smooth/EVEN/B 100, K_DH_5Hz20_1,K_DH_5Hz20_2,K_VH_5Hz20_1,K_VH_5Hz20_2;DelayUpdate
+�Smooth/EVEN/B 100, K_VH_2_5Hz40_1,K_VH_2_5Hz40_2,K_DH_2_5Hz40_1,K_DH_2_5Hz40_2;DelayUpdate
+�Smooth/EVEN/B 100, K_DH_100Hz_1,K_DH_100Hz_2,K_VH_100Hz_1,K_VH_100Hz_2
+�Rename Average,'240325_VH_5Hz20s_av'; 
+�Rename Average,'240325_DH_5Hz20s_av'; 
+�AppendToGraph '240325_VH_5Hz20s_av','240325_DH_5Hz20s_av'
+�RemoveFromGraph K_DH_5Hz20_1,K_DH_5Hz20_2,K_VH_5Hz20_1,K_VH_5Hz20_2,'240325_VH_5Hz20s_av','240325_DH_5Hz20s_av'
+�AppendToGraph K_VH_2_5Hz40_1,K_VH_2_5Hz40_2,K_DH_2_5Hz40_1,K_DH_2_5Hz40_2
+�RemoveFromGraph K_DH_2_5Hz40_1
+�Execute/P/Q/Z "INSERTINCLUDE <Waves Average>";Execute/P/Q/Z "COMPILEPROCEDURES ";Execute/P/Q/Z "MakeWavesAveragePanel()"
+�Rename Average,'240325_DH_2.5Hz_av'; 
+�Rename Average,'240325_VH_2.5Hz_av'; 
+�AppendToGraph '240325_DH_2.5Hz_av','240325_VH_2.5Hz_av'
+�RemoveFromGraph K_VH_2_5Hz40_1,K_VH_2_5Hz40_2,K_DH_2_5Hz40_2,'240325_DH_2.5Hz_av','240325_VH_2.5Hz_av'
+�AppendToGraph K_DH_100Hz_1,K_DH_100Hz_2,K_VH_100Hz_1,K_VH_100Hz_2
+�Rename Average,'240325_VH_100Hz_av'; 
+�Rename Average,'240325_DH_100Hz_av'; 
+�AppendToGraph '240325_VH_100Hz_av','240325_DH_100Hz_av'
+  Igor text load from "DH_Single_After.itx"
+  waves: DH_Single_After_2_2_1_1
+  Igor text load from "DH_Single_B4.itx"
+  waves: DH_Single_B4_2_1_1_1
+  Igor text load from "VH_Single_After.itx"
+  waves: VH_Single_After_2_2_1_1
+  Igor text load from "VH_Single_B4.itx"
+  waves: VH_Single_B4_2_1_1_1
+�Rename DH_Single_After_2_2_1_1,DH_Single_After; ;DelayUpdate
+�Rename DH_Single_B4_2_1_1_1,DH_Single_B4; ;DelayUpdate
+�Rename VH_Single_After_2_2_1_1,VH_Single_After; ;DelayUpdate
+�Rename VH_Single_B4_2_1_1_1,VH_Single_B4; 
+�print area('K_VH_10Hz30_1', 30,60)
+  173.66
+�print     173.66-(3.5*30)
+  68.66
+�print area('K_VH_10Hz30_2', 30,60)
+  176.702
+�print       176.702-(3.5*30)
+  71.702
+�print area('K_DH_10Hz30_1', 30,60)
+  161.183
+�print         161.183-(3.5*30)
+  56.183
+�print area('K_DH_10Hz30_2', 30,60)
+  158.528
+�print           158.528-(3.5*30)
+  53.528
+�print area('K_DH_10Hz10_1', 30,40)
+  55.3785
+�print             55.3785-(3.5*10)
+  20.3785
+�print area('K_DH_10Hz10_2', 30,40)
+  60.2642
+�print               60.2642-(3.5*10)
+  25.2642
+�print area('K_VH_10Hz10_1', 30,40)
+  58.8939
+�print                 58.8939-(3.5*10)
+  23.8939
+�print area('K_VH_10Hz10_2', 30,40)
+  59.3831
+�print                   59.3831-(3.5*10)
+  24.3831
+�print area('K_VH_5Hz20_1', 30,50)
+  98.7939
+�print                     98.7939-(3.5*20)
+  28.7939
+�print area('K_VH_5Hz20_2', 30,50)
+  98.5699
+�print                       98.5699-(3.5*20)
+  28.5699
+�print area('K_DH_5Hz20_1', 30,50)
+  97.5809
+�print                         97.5809-(3.5*20)
+  27.5809
+�print area('K_DH_5Hz20_2', 30,50)
+  83.5091
+�print                           83.5091-(3.5*20)
+  13.5091
+�print area('K_DH_2_5Hz40_1', 30,70)
+  170.062
+�print                             170.062-(3.5*40)
+  30.062
+�print area('K_DH_2_5Hz40_2', 30,70)
+  154.217
+�print                               154.217-(3.5*40)
+  14.217
+�print area('K_VH_2_5Hz40_1', 30,70)
+  166.521
+�print                                 166.521-(3.5*40)
+  26.521
+�print area('K_VH_2_5Hz40_2', 30,70)
+  169.865
+�print                                   169.865-(3.5*40)
+  29.865
+�print area('K_VH_100Hz_1', 30,31)
+  4.8454
+�print                                     4.8454-(3.5*1)
+  1.3454
+�print area('K_VH_100Hz_2', 30,31)
+  5.15079
+�print                                       5.15079-(3.5*1)
+  1.65079
+�print area('K_DH_100Hz_1', 30,31)
+  3.97987
+�print                                         3.97987-(3.5*1)
+  0.47987
+�print area('K_DH_100Hz_2', 30,31)
+  4.39304
+�print                                           4.39304-(3.5*1)
+  0.89304
+�Display DH_Single_B4
+�ShowInfo
+�WaveStats/R=[pcsr(A),pcsr(B)] DH_Single_B4
+  V_npnts= 311; V_numNaNs= 0; V_numINFs= 0; V_avg= 0.000129726; 
+  V_Sum= 0.0403447; V_sdev= 0.000163907; V_rms= 0.000208825; 
+  V_adev= 0.000126255; V_skew= -0.291425; V_kurt= 1.19785; 
+  V_minloc= 0.0157; V_maxloc= 0.0188; V_min= -0.000443698; 
+  V_max= 0.000452676; V_startRow= 111; V_endRow= 421; 
+�RemoveFromGraph DH_Single_B4
+�AppendToGraph DH_Single_After
+�WaveStats/R=[pcsr(A),pcsr(B)] DH_Single_After
+  V_npnts= 363; V_numNaNs= 0; V_numINFs= 0; V_avg= 0.000173943; 
+  V_Sum= 0.0631412; V_sdev= 0.000241583; V_rms= 0.000297419; 
+  V_adev= 0.000175857; V_skew= -1.01144; V_kurt= 4.25686; 
+  V_minloc= 0.015; V_maxloc= 0.0176; V_min= -0.000926416; 
+  V_max= 0.000642815; V_startRow= 118; V_endRow= 480; 
+�RemoveFromGraph DH_Single_After
+�AppendToGraph VH_Single_B4
+�WaveStats/R=[pcsr(A),pcsr(B)] VH_Single_B4
+  V_npnts= 311; V_numNaNs= 0; V_numINFs= 0; V_avg= 0.000197526; 
+  V_Sum= 0.0614307; V_sdev= 0.000141141; V_rms= 0.000242638; 
+  V_adev= 0.000117809; V_skew= 0.0592077; V_kurt= -0.536659; 
+  V_minloc= 0.0148; V_maxloc= 0.0181; V_min= -0.000192629; 
+  V_max= 0.000459364; V_startRow= 107; V_endRow= 417; 
+�RemoveFromGraph VH_Single_B4
+�AppendToGraph VH_Single_After
+�WaveStats/R=[pcsr(A),pcsr(B)] VH_Single_After
+  V_npnts= 326; V_numNaNs= 0; V_numINFs= 0; V_avg= 0.0002791; 
+  V_Sum= 0.0909866; V_sdev= 0.000221041; V_rms= 0.000355818; 
+  V_adev= 0.000164521; V_skew= -2.13966; V_kurt= 8.05713; 
+  V_minloc= 0.0139; V_maxloc= 0.0229; V_min= -0.000919808; 
+  V_max= 0.000548222; V_startRow= 110; V_endRow= 435; 
+�Edit 'VH_10Hz10_1_LFP_PSP integral','VH_10Hz10_1_LFP integral';DelayUpdate
+�AppendToTable 'VH_10Hz10_2_LFP_PSP integral','VH_10Hz10_2_LFP integral';DelayUpdate
+�AppendToTable 'VH_10Hz30_1_LFP_PSP integral','VH_10Hz30_1_LFP integral';DelayUpdate
+�AppendToTable 'VH_10Hz30_2_LFP_PSP integral','VH_10Hz30_2_LFP integral';DelayUpdate
+�AppendToTable 'VH_5Hz20_1_LFP_PSP integral','VH_5Hz20_1_LFP integral';DelayUpdate
+�AppendToTable 'VH_5Hz20_2_LFP_PSP integral','VH_5Hz20_2_LFP integral';DelayUpdate
+�AppendToTable 'VH_2_5Hz40_1_LFP_PSP integral','VH_2_5Hz40_1_LFP integral';DelayUpdate
+�AppendToTable 'VH_2_5Hz40_2_LFP_PSP integral','VH_2_5Hz40_2_LFP integral';DelayUpdate
+�AppendToTable 'DH_10Hz30_1_LFP_PSP integral','DH_10Hz30_1_LFP integral';DelayUpdate
+�AppendToTable 'DH_10Hz30_2_LFP_PSP integral','DH_10Hz30_2_LFP integral';DelayUpdate
+�AppendToTable 'DH_10Hz10_2_LFP_PSP integral','DH_10Hz10_2_LFP integral';DelayUpdate
+�AppendToTable 'DH_10Hz10_1_LFP_PSP integral','DH_10Hz10_1_LFP integral';DelayUpdate
+�AppendToTable 'DH_5Hz20_1_LFP_PSP integral','DH_5Hz20_1_LFP integral';DelayUpdate
+�AppendToTable 'DH_5Hz20_2_LFP_PSP integral','DH_5Hz20_2_LFP integral';DelayUpdate
+�AppendToTable 'DH_2_5Hz40_1_LFP_PSP integral','DH_2_5Hz40_1_LFP integral';DelayUpdate
+�AppendToTable 'DH_2_5Hz40_2_LFP_PSP integral','DH_2_5Hz40_2_LFP integral'

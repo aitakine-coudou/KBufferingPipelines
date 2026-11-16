@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_r9_acceptance_20261018T143225Z/interfaces/review_r9_qc_evidence.py", line 57, in <module>
+    for i,proto in enumerate(PRIMARY[:3],1):
+                             ^^^^^^^
+NameError: name 'PRIMARY' is not defined

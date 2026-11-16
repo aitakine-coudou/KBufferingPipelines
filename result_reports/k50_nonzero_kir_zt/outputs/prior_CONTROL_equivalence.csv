@@ -1,0 +1,8 @@
+feature,n_matched,valid_pairs,max_abs_difference,missing_pattern_identical
+baseline,520,520,0.0,True
+absolute_peak,520,520,0.0,True
+amplitude,520,520,0.0,True
+end,520,520,0.0,True
+t1e,520,350,0.0,True
+EF,520,334,0.0,True
+AUC,520,520,0.0,True

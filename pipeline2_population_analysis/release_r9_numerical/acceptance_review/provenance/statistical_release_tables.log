@@ -1,0 +1,22 @@
+{
+  "Database": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/05_corrected_database",
+  "NumericalStatus": "ACCEPTED_WITH_QUALIFICATIONS_PENDING_OTHER_SOURCE_REFERENCE_RELEASE_CHECKS",
+  "PhysicalConcentrationCertification": "NOT_CERTIFIED; historical agreement and numerical consistency do not establish physical mM",
+  "NAnimals": 45,
+  "NAnimalRegions": 88,
+  "NMetricRows": 16192,
+  "NEligible": 15183,
+  "ScalarContrasts": 7728,
+  "ChallengeContrasts": 672,
+  "PrimaryAdjustedPBelow005": 0,
+  "SecondaryScalarAdjustedPBelow005": 0,
+  "ChallengeAdjustedPBelow005": 0,
+  "ReferenceAcceptance": {
+    "DESCRIPTIVE_POINT_ONLY_LOW_N": 21,
+    "ACCEPTED_WITH_QUALIFICATIONS_CONDITIONAL_REFERENCE_INTERVAL": 17,
+    "NON_ESTIMABLE": 16,
+    "CONDITIONAL_INTERVAL_LOW_REFIT_FRACTION": 6
+  },
+  "StatisticalAnalysisRerun": false,
+  "SourceFilesModified": false
+}

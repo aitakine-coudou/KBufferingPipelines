@@ -1,0 +1,10 @@
+Condition,ZT,DateCode,Region,ProtocolID,Repeat,SeriesRange,CalibrationID,Action,Source,Notes
+Control,3,230925,*,*,*,*,SAME_AS_230926,USE,230926 calibration/PXP equation,Confirmed by Kabeer.
+Epileptic,8,240515,DH,100Hz_1s,1;2,004;010,K4_290424,K_SENSITIVITY_ONLY,24515001.abf + PXP history,100 Hz excluded from primary K.
+Epileptic,8,240515,DH,10Hz_10s,1;2,006;012,K4_290424,USE,24515001.abf + PXP history,Before interruption.
+Epileptic,8,240515,DH,10Hz_30s,1,008,K4_290424,USE,24515001.abf + PXP history,Before interruption.
+Epileptic,8,240515,DH,10Hz_30s,2,014,NONE,EXCLUDE_TRIAL,Notebook/acquirer clarification,Interrupted due to sensor malformation; one usable trial is sufficient.
+Epileptic,8,240515,DH,5Hz_20s,1;2,016;020,K1_POST_SWITCH,USE_DAT_FALLBACK,Infer K1 from paired post-switch PXP raw/stored K or PXP history,Valid after sensor replacement.
+Epileptic,8,240515,DH,2.5Hz_40s,1;2,018;022,K1_POST_SWITCH,USE_DAT_FALLBACK,Infer K1 from paired post-switch PXP raw/stored K or PXP history,Valid after sensor replacement.
+Epileptic,8,240515,VH,*,*,*,K1_POST_SWITCH,USE,Post-switch main PXP paired raw/stored K + history,All analytical VH protocols after replacement; ignore 100 Hz in primary K.
+Epileptic,15,250424,VH,5Hz_20s;2.5Hz_40s,1;2,016;018;020;022,SAME_DATE_VH_SENSOR,USE_DAT_OR_PXP_RAW_FALLBACK,Infer from same-date paired VH raw/stored K; then PXP history/RLT/calibration ABF,Stored calibrated PXP waves absent; raw voltage exists.

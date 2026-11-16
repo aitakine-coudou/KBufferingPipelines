@@ -1,0 +1,36 @@
+........FF                                                               [100%]
+=================================== FAILURES ===================================
+_____ test_exact_label_statistic_is_translation_and_scale_stable[1024.0-0] _____
+
+power = 0, offset = 1024.0
+
+    @pytest.mark.parametrize('power', [-20, 0, 20])
+    @pytest.mark.parametrize('offset', [-1024., 0., 1024.])
+    def test_exact_label_statistic_is_translation_and_scale_stable(power, offset):
+        a = np.array([1., 2., 6.]); b = np.array([8., 10., 14.])
+        for statistic in ['mean', 'variance']:
+            expected = label_permutation(a, b, statistic=statistic)['PValue']
+            result = label_permutation((a+offset)*2.**power, (b+offset)*2.**power, statistic=statistic)
+>           assert result['PValue'] >= 1/result['PermutationDraws']
+E           assert 0.0 >= (1 / 20)
+
+pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_population_inference_r9.py:289: AssertionError
+____ test_exact_label_statistic_is_translation_and_scale_stable[1024.0-20] _____
+
+power = 20, offset = 1024.0
+
+    @pytest.mark.parametrize('power', [-20, 0, 20])
+    @pytest.mark.parametrize('offset', [-1024., 0., 1024.])
+    def test_exact_label_statistic_is_translation_and_scale_stable(power, offset):
+        a = np.array([1., 2., 6.]); b = np.array([8., 10., 14.])
+        for statistic in ['mean', 'variance']:
+            expected = label_permutation(a, b, statistic=statistic)['PValue']
+            result = label_permutation((a+offset)*2.**power, (b+offset)*2.**power, statistic=statistic)
+>           assert result['PValue'] >= 1/result['PermutationDraws']
+E           assert 0.0 >= (1 / 20)
+
+pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_population_inference_r9.py:289: AssertionError
+=========================== short test summary info ============================
+FAILED pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_population_inference_r9.py::test_exact_label_statistic_is_translation_and_scale_stable[1024.0-0]
+FAILED pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_population_inference_r9.py::test_exact_label_statistic_is_translation_and_scale_stable[1024.0-20]
+2 failed, 8 passed, 22 deselected in 0.82s

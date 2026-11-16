@@ -1,0 +1,11 @@
+{
+  "FullNumericalRoundingMatches": 32,
+  "ExactProtocolLabelSubset": 24,
+  "Qualified20vs40SecondLabelConflictSubset": 8,
+  "PSPOnlyNumericalRoundingMatches": 0,
+  "TotalArrayComparisons": 64,
+  "DirectArraySumsAndArrayIdentitiesAgreeWithOtherAgent": true,
+  "NoFittedGains": true,
+  "NoPhysicalUnitsOrCovariateAdmissionClaim": true,
+  "Passed": true
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "filename": "K50_Pharmacology_Trajectories_gK0.zip",
+    "bytes": 373660173,
+    "sha256": "a4c6805273025d78d1e0be7064c029a9344bebc404331a9c5400d0ed387dd54c",
+    "files": 5120
+  },
+  {
+    "filename": "K50_Pharmacology_Trajectories_gK5.zip",
+    "bytes": 391981253,
+    "sha256": "eab730cf881945635616157b3dbc028e83cb1f7f40dbccd4520c82e1984c352b",
+    "files": 5120
+  },
+  {
+    "filename": "K50_ZT_Trajectories_gK0.zip",
+    "bytes": 396423886,
+    "sha256": "86c86a5672ebe755e17815e5bcda8a6c2a3345ea592614f8e74df4cb418e474c",
+    "files": 4160
+  },
+  {
+    "filename": "K50_ZT_Trajectories_gK5.zip",
+    "bytes": 416078763,
+    "sha256": "0cd3a17ccdccee50eb8c516c29b0ef828df509fbfab47fd36d514b54b27e4bd1",
+    "files": 4160
+  }
+]

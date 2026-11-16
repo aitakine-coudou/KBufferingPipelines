@@ -1,0 +1,16 @@
+{
+  "n_selected": 6,
+  "coord_error_max": 4.558168754442704e-06,
+  "V_rmse_tau7200_max": 5.571360259440623e-05,
+  "Ko_rmse_tau7200_max": 2.0961979952568305e-06,
+  "neutral_Vpeak_range": 0.16189750526561397,
+  "neutral_Js_range": 0.013081100653565544,
+  "parameter_pair_V_rmse_min": 0.2609231044097634,
+  "parameter_pair_V_rmse_max": 0.932020623056412,
+  "parameter_pair_Ko_rmse_max": 0.1303266172550908,
+  "ness_rows": 187,
+  "ness_max_residual": 2.3823049204558654e-07,
+  "jax_fd_max_relative_error": 4.880005977011987e-07,
+  "poincare_spectral_radius": 0.7899494375825502,
+  "poincare_fixed_residual": 8.534514588827858e-06
+}

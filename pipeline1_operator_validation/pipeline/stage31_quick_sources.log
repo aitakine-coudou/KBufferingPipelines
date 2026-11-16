@@ -1,0 +1,14 @@
+{
+  "pipeline_version": "3.1.0-source-phenotype-completion",
+  "stage": "source_selection",
+  "runtime_seconds": 0.2756030559539795,
+  "n_combined_eligible_sources": 1334,
+  "n_selected_sources": 23,
+  "n_DH_sources": 11,
+  "n_VH_sources": 12,
+  "n_strict_spatial_sources": 0,
+  "n_source_shortages": 1,
+  "source_origin_counts": {
+    "current_robust_CONTROL_ensemble": 23
+  }
+}

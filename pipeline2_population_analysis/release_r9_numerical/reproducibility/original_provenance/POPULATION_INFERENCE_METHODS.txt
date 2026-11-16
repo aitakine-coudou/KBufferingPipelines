@@ -1,0 +1,77 @@
+R9 population inference methods and interpretation
+
+Input: previously source-admitted, metric-specific QC long tables. No recordings,
+calibration equations, waveform processing or source selection occur here.
+AnimalID must belong to only one Condition/ZT cell. Technical trial IDs must be
+unique; units must agree with animal aggregates. Missing rows are retained.
+
+Estimators: log(EF) for EF_AccumulationOverClearance; arithmetic other metrics.
+Animal-level EF geometric means are already computed upstream. Other animal
+aggregates use their approved available-case technical mean. Positive EF is
+required; no invalid logarithm substitution is permitted.
+
+Resampling: 20,000 animal bootstrap draws, base seed 20261017; SHA256 stable seed
+derived separately for every domain/protocol/metric/contrast. Paired DH/VH
+terms are first reduced to one VH-DH difference per complete animal. Marginal
+regional comparisons retain measured single-region animals. Cross-ZT cells are
+independent; no date-folder pairing across ZT is assumed. Exact independent
+label allocations and paired sign flips are enumerated up to 100,000; otherwise
+100,000 Monte Carlo draws use the plus-one p correction. Exchangeability and
+paired-difference symmetry remain assumptions, not consequences of execution.
+
+Cross-ZT interaction nulls do not permit arbitrary raw-label permutation in
+the presence of main effects. Four independent animal cells are bootstrapped
+separately; pointwise percentile CIs and centered-bootstrap two-sided p-values
+are explicitly approximate. The three-way interaction contrasts condition
+effects on within-animal VH-DH differences between independent ZTs. Optional
+paired-DV HC3 and marginal animal-cluster model coefficients are separately
+qualified asymptotic sensitivities, with rank/robust-variance failures visible.
+
+Multiplicity: per domain, the 15 primary 10Hz30 EF within-ZT contrasts use Holm.
+All other protocol/metric and cross-ZT contrasts share the declared secondary
+BH family. Challenge and reference components use separately named BH families.
+Unavailable declared tests count as p=1 only during adjustment; their reported
+p-values remain missing. These are named families, not one experiment-wide
+adjustment. All confidence intervals remain pointwise, not simultaneous.
+
+Group statistics distinguish Center (geometric EF, arithmetic others), raw
+arithmetic Mean, median/IQR, between-animal SD, inference-scale SD and mean CI.
+Prediction intervals describe a new animal under a labelled normal/log-normal
+model; they are not CIs for the mean. No normal prediction interval is assigned
+to the bounded undershoot-presence proportion. Secondary EF posterior tables
+reuse the existing Jeffreys-prior normal-logEF model with 50,000 draws; constant
+or fewer-than-two observations do not produce a new posterior certificate.
+
+Technical repeatability is stratified by domain, ZT, condition, region,
+protocol, metric and units. It uses only valid independent repeats, all valid
+repeats for pooled within-animal residual variance, and first two sorted valid
+repeats for Bland-Altman differences. ICC(1,1) requires at least three repeated
+animals; the unbalanced effective n0 is used. Negative ICC values are retained.
+ICC bootstrap samples animal repeat blocks. No missing technical variance is
+borrowed from a different group. The separate MoM biological SD subtracts
+technical variance/number of valid repeats from animal-aggregate variance;
+negative estimates are displayed before descriptive truncation to zero.
+
+Dispersion: SD ratios and bootstrap CI are on the established inference scale.
+Zero resampled Control SD makes a ratio undefined. Counts are exported and the
+finite-draw bootstrap interval is explicitly conditional, not an unconditional
+variance-ratio certificate. A separate F interval assumes independent normal
+animal values and is omitted for bounded presence/zero variances. The legacy
+raw-value variance-label p-value assumes full distribution exchangeability; it
+does not isolate equal variance when group means differ. Interpret it only as
+a qualified sensitivity, not independent proof of biological heterodispersion.
+
+Reference-derived quantities in this module are conditional on supplied
+reference estimates. The reference module separately propagates uncertainty
+from Control/reference training. The two outputs must not be conflated.
+
+All-contrast leave-one-animal-out output recomputes only point estimates after
+removing the animal's complete contribution. It adds no significance tests.
+
+Verification: synthetic metadata-only contracts check duplicate rejection,
+strict required booleans, no cross-ZT identity assumptions, positive/finite
+metrics, vectorized/loop estimator equality, exact label/sign enumeration,
+deterministic seeds and row order, complete-pair denominators, preserved
+single-region animals/missing groups, 15-test Holm denominators, interaction
+directions and cells, technical-stratum isolation/negative ICC, orphan/unit
+rejection, complete-animal influence and model cluster counts.

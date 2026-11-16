@@ -1,0 +1,74 @@
+{
+  "PolicySHA256": "a8609c7205b89eba3258d3e361af422132468fcc1b81f69046ca71ab1a907492",
+  "InputSHA256": {
+    "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/05_corrected_database/animal_protocol_metrics.csv": "982730da2f41514a01311f320dc7af261c531ce76b6679376760a2025f5e5cac",
+    "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/05_corrected_database/per_trial_metric_eligibility.csv": "e9f3185e0e1c0a4e05d2ad865da77baae688d14d5d5869eb36947279540ced12",
+    "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/05_corrected_database/trial_features.csv": "5f71adb634c9a2ae2fe26099c38175f24a574754a41ad6de7a29966c11af203f",
+    "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/05_corrected_database/animal_challenge_fits.csv": "b49570677c0225dd08a0e10ff1fc00a80cda87f947a8bcb8ab3682652aeb29dc",
+    "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/05_corrected_database/joint_challenge_protocols.csv": "ae9f6b8b37035ba3c7c6588ad30b427094a91ca362910e3dea296dca56520183",
+    "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/05_corrected_database/joint_peak_T1e_long.csv": "b34676a572c995b9cf085af4f0b8d6721978848488bec91f7aa97a38a8be436e",
+    "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/05_corrected_database/challenge_metric_long.csv": "30dd6604992040aa7e7f82ea5ecc75605242a9dd54ef98254966c0ded4f512ad"
+  },
+  "SourceLedgerSHA256": "e0de38eabcfa8f56a40193ebc72e713d65b2d0c45217924cc6fd1c44dfaa25ab",
+  "BiologicalAnimals": 45,
+  "AnimalRegionsPerDomain": 88,
+  "DesignProtocolSlotsPerDomain": 352,
+  "AnalysisDomains": [
+    "HistoricalAppliedK",
+    "VoltagePXP"
+  ],
+  "Status": "PASS",
+  "Aggregation": {
+    "MaximumAggregateOrTechnicalError": 2.842170943040401e-14,
+    "OneValidTrialAnimalProtocolMetrics": 2531,
+    "AnimalProtocolMetricRows": 16192,
+    "MetricCount": 23
+  },
+  "EFIdentity": {
+    "EligibleEFTrials": 1295,
+    "MaximumEFRateIdentityError": 4.4924064468432334e-12,
+    "MaximumEFTimeIdentityError": 3.552713678800501e-15
+  },
+  "JointTrialsAndSlopes": {
+    "EstimatedChallengeFits": 1022,
+    "MaximumJointAggregateError": 3.552713678800501e-15,
+    "MaximumNumPySlopeOrInterceptError": 1.7577050925865478e-12,
+    "JointReferenceRows": 1408
+  },
+  "SourceProvenance": {
+    "AdmittedUniqueSourceTrials": 1373,
+    "AggregateSelectedLineageRecords": 27835,
+    "SourceFilesCheckedByExistenceOnly": 47,
+    "ExplicitFrozenSourceSchemaAliasRows": {
+      "SourceFile": 400,
+      "SourceSHA256": 400,
+      "CalibrationExpressionFromSelectedExpression": 200
+    },
+    "CanonicalSourceFieldsRecoveredFromPreservedR7FeatureFields": 0,
+    "CanonicalHistoricalExpressionMissingAdmittedTraceRows": 0,
+    "AggregateCanonicalLineageMissingFields": {},
+    "MetadataInterfaceStatus": "COMPLETE_CANONICAL_PROVENANCE",
+    "RawRecordingsDecoded": false,
+    "PhysicalCalibrationCertified": false
+  },
+  "NumericalValidationStatus": "PASS",
+  "ProtocolInference": {
+    "GroupSummaryRows": 2208,
+    "ContrastRows": 7728,
+    "MaximumInferenceCenterOrContrastError": 2.842170943040401e-14,
+    "MaximumMultiplicityAdjustmentError": 1.0419443086107094e-13,
+    "FiniteSamplePValuesStrictlyPositive": true
+  },
+  "ChallengeInference": {
+    "GroupSummaryRows": 192,
+    "ContrastRows": 672,
+    "MaximumInferenceCenterOrContrastError": 4.440892098500626e-16,
+    "MaximumMultiplicityAdjustmentError": 5.162537064506978e-15,
+    "FiniteSamplePValuesStrictlyPositive": true
+  },
+  "ScopeLimits": [
+    "metadata/numerical interface checks, not physical calibration certification",
+    "source paths/hashes crosschecked against saved ledger; raw recordings not opened",
+    "bootstrap intervals/permutation p-values not independently recomputed by this validator"
+  ]
+}

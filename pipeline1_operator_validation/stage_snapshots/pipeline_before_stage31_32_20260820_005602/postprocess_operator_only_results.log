@@ -1,0 +1,24 @@
+{
+  "pipeline_version": "2.3.0-operator-only-postprocess",
+  "n_MFA_grid_rows": 1800,
+  "n_MFA_Ba_grid_rows": 10800,
+  "n_combined_operator_grid_rows": 12600,
+  "n_unique_source_configurations": 30,
+  "n_source_currents": 6,
+  "n_global_shared_strata": 12,
+  "n_biological_anchor_strata": 12,
+  "n_leave_one_out_detail_rows": 360,
+  "n_leave_one_out_summary_rows": 12,
+  "leave_one_out_unit": "configuration, not entire current"
+}
+
+Saved:
+/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage2/tables/operator_grid_results.csv
+/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage2/tables/operator_grid_summary.csv
+/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage2/tables/operator_best_per_configuration_region.csv
+/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage2/tables/operator_shared_point_all_scores.csv
+/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage2/tables/operator_global_shared_best.csv
+/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage2/tables/operator_global_shared_summary.csv
+/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage2/tables/operator_biological_anchor_summary.csv
+/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage2/tables/operator_leave_one_configuration_out.csv
+/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage2/tables/operator_leave_one_out_summary.csv

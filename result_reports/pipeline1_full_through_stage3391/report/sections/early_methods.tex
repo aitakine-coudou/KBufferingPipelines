@@ -1,0 +1,246 @@
+\section{Study design and evidence hierarchy}
+The complete workflow was implemented as a series of prespecified inferential gates. The observable phenomenon was first defined from experimental membrane traces. Cell-to-cell variability was then converted into multivariate acceptance regions. A fixed old candidate pool was resimulated and rescored; no old acceptance labels were inherited. Physical-sanity and structural tests removed invalid or coordinate-sensitive solutions. Robust trajectories were characterized by realized currents, fluxes, recruitment, and stationary-state behavior. Pairwise and identifiability analyses distinguished non-unique inference from mechanism-level diversity. The initial perturbation panel was then stress-tested, its source-coverage limitation was diagnosed, and a separate source-completion stage was performed before the final shared-operator experiment.
+
+Five distinct evidence concepts were maintained. \emph{Structural state degeneracy} denotes equivalent physical concentrations represented by different cumulative allocation coordinates. \emph{Practical non-identifiability} denotes parameter vectors that cannot be distinguished adequately from the observed features. \emph{Observational equivalence with hidden-function divergence} denotes voltage-equivalent configurations predicting different latent \(\Ko\). \emph{Model-internal functional-degeneracy candidates} preserve voltage and model-internal \(\Ko\) behavior through distinct robust mechanisms. \emph{Different observable function} denotes configurations or pairs outside the experimental voltage-equivalence boundary. Regional source phenotype is an additional directional construct used to design a forward perturbation test; it is not a direct single-cell molecular measurement.
+
+
+\section{Experimental K-pump dataset and preprocessing}
+The dataset comprised 37 ATF files, each treated as one independent patched astrocyte. Six iontronic-pump currents---50, 75, 100, 125, 150, and 175 nA---were repeated within each cell, producing 222 traces. The ledger contained 11 CONTROL, 13 MFA, and 13 MFA-plus-barium cells, with 19 DH and 18 VH cells.
+
+ATF files were parsed into time, membrane response, patch-command, and pump-command channels. Condition labels were inferred through mutually exclusive filename rules in which MFA-plus-barium labels were resolved before MFA, and region labels were inferred from DH/VH tokens. A complete-ledger assertion required six sweeps per processed cell and no unknown condition or region. Stimulus onset and offset were obtained from the command channel when available and otherwise from response transitions.
+
+Transient artifacts were detected with robust local residual rules and condition-aware exclusion windows. Short isolated events could be interpolated or excluded from kinetic windows, but continuous portions of traces were not replaced wholesale. The pipeline saved per-file and per-sweep quality-control products and used downsampled trajectories only for visualization; feature extraction used the validated analysis resolution.
+
+
+\section{Common membrane-kinetic feature extraction}
+The same implementation was used for experimental and simulated voltage. The primary feature vector was
+\begin{equation}
+F_V=\left(\Delta V_{\mathrm{peak}},s_{\mathrm{rise}},\tau_{\mathrm{rise}},s_{\mathrm{plateau}},s_{\mathrm{decay}},\tau_{\mathrm{decay}},\Delta V_{\mathrm{undershoot}}\right)^\top.
+\end{equation}
+Baseline was estimated robustly from a guarded pre-stimulation window. Peak depolarization was the maximum stimulation voltage relative to baseline. Rise time used the 63.2\% crossing, and rise slope used the 20--80\% interval,
+\begin{equation}
+s_{\mathrm{rise}}=\frac{0.6\Delta V_{\mathrm{peak}}}{t_{80}-t_{20}}.
+\end{equation}
+Plateau slope was obtained by linear regression in a guarded late/central stimulation window. Decay was referenced to the robust stimulation-end level. Decay time used the 63.2\% descent, and decay slope used the 80--20\% descent interval. Undershoot magnitude was
+\begin{equation}
+\Delta V_{\mathrm{undershoot}}=\max\left(0,V_{\mathrm{baseline}}-V_{\min,\mathrm{post}}\right).
+\end{equation}
+Auxiliary timing and terminal features were retained for diagnostics but were excluded from the primary covariance when availability or finite-duration sensitivity was inferior.
+
+
+\section{Regional statistics and experimental covariance}
+For each primary feature, mixed-effects models included region, centered current, and their interaction with a random intercept for cell. Benjamini--Hochberg correction was applied across feature/term families. Current-specific multivariate DH--VH separation was calculated by permuting region labels on the seven-feature vectors.
+
+For each condition/current/scope, the experimental center \(\mu\) and Ledoit--Wolf covariance \(\Sigma\) were estimated \cite{ledoitwolf2004}. Candidate distance was
+\begin{equation}
+d_M(F)=\sqrt{(F-\mu)^\top\Sigma^+(F-\mu)}.
+\end{equation}
+The primary seven-dimensional boundary was
+\begin{equation}
+d_M\leq\sqrt{\chi^2_{7,0.95}}=3.7506.
+\end{equation}
+Normalized distance was \(d_{\mathrm{norm}}=d_M/d_{\mathrm{threshold}}\). CONTROL used pooled covariance; MFA and MFA-plus-barium retained separate DH and VH covariances. Bootstrap and cross-validation distances were saved as threshold diagnostics.
+
+
+\section{Old Optuna databases and fixed candidate screen}
+The simulation pool came from 18 SQLite Optuna studies: three conditions by six currents. Completed, finite, non-penalty trials were decoded from study distributions and merged with fixed study-level parameters \cite{akiba2019}. The first 300 objective-ranked candidates per database were resimulated, giving 5,400 configurations. Raw simulation outputs included full parameters, primary voltage features, latent \(\Ko\) features, current integrals, physical-domain extrema, and mechanism metrics. Experimental acceptance was recomputed from the final covariance registry.
+
+
+\section{Minimal astrocyte potassium-buffering model}
+The finite piecewise model uses
+\begin{equation}
+z=(\Va,T,S,G)^\top,\qquad T=\Delta K_{a,t},\qquad S=\Delta K_{a,s},
+\end{equation}
+with total intracellular loading
+\begin{equation}
+X=T+S,\qquad \Ka=K_{a0}+X,
+\end{equation}
+and extracellular potassium
+\begin{equation}
+\Ko=K_{o0}-\beta_aT+G,\qquad \beta_a=\frac{\omega_a}{\omega_o}.
+\end{equation}
+The membrane equation is
+\begin{equation}
+C_{m,a}\dot\Va=-\left(\IKir+I_{K,a}+I_{l,a}+\Igap\right).
+\end{equation}
+The nominal Kir current is
+\begin{equation}
+\IKir=A g_{\mathrm{Kir}}\sqrt{\Ko}(\Va-\EKa)
+\left[1+\exp\left(\frac{\Va-\EKa}{19.2}\right)\right]^{-1},
+\end{equation}
+with
+\begin{equation}
+\EKa=\frac{RT}{F}\ln\frac{\Ko}{\Ka}.
+\end{equation}
+The reduced leak is \(I_{l,a}=g_{l,a}(\Va-E_{l,a})\). Gap-junction electrical coupling is represented by a GHK-type current with \(\Pkgap=d_{\mathrm{gap}}P_K\). Near zero voltage difference, the implementation uses the analytic limit to avoid cancellation. The electrical current can remain nonzero when total intracellular loading is zero, supporting the intended separation between immediate electrical coupling and delayed ionic recruitment.
+
+Positive local uptake and spatial export rates are written
+\begin{equation}
+\Jt=-\alpha_t(\IKir+I_{K,a}),
+\end{equation}
+\begin{equation}
+\Js=\alpha_sX\chi(T)\Igap,
+\end{equation}
+with
+\begin{equation}
+\chi(T)=\left[1+\exp((Z_t-T)Z_s)\right]^{-1}.
+\end{equation}
+The original pathway-coordinate equations are
+\begin{equation}
+\dot T=\Jt,\qquad \dot S=-\Js,\qquad \dot G=\epsilon\left(K_{\mathrm{bath}}(t)-\Ko\right).
+\end{equation}
+The piecewise K-pump protocol is a switched nonautonomous forcing sequence; states remain continuous at switching times while the vector field changes.
+
+
+\section{Coordinate transformation, regularization, and sustained-state analysis}
+The total-gain coordinate
+\begin{equation}
+Y=G+\beta_aS
+\end{equation}
+rewrites extracellular potassium as
+\begin{equation}
+\Ko=K_{o0}-\beta_aX+Y.
+\end{equation}
+A slow compensated pathway-memory relaxation yields
+\begin{align}
+\dot T&=\Jt+\lambda_sS,\\
+\dot S&=-\Js-\lambda_sS,\\
+\dot Y&=\epsilon(K_{\mathrm{bath}}-\Ko)-\beta_a\Js,
+\end{align}
+so that
+\begin{equation}
+\dot X=\Jt-\Js,
+\qquad
+\dot\Ko=\epsilon(K_{\mathrm{bath}}-\Ko)-\beta_a\Jt.
+\end{equation}
+The \(\lambda_s\) terms redistribute pathway memory while cancelling from the physical intracellular balance. For finite protocols with \(\lambda_sT_{\mathrm{protocol}}\ll1\), the regularized and original trajectories remain compatible; under sustained forcing, the transformed state can approach a bounded stationary state.
+
+The original coordinate transformation
+\begin{equation}
+T\mapsto T+q,\qquad S\mapsto S-q,\qquad G\mapsto G+\beta_aq
+\end{equation}
+preserves \(X\) and \(\Ko\), with tangent
+\begin{equation}
+v_0=(0,1,-1,\beta_a)^\top.
+\end{equation}
+Where the vector field remains unchanged along this direction, the Jacobian has a zero mode. Numerical Jacobians were calculated by finite differences around transformed equilibrium roots. A stable nonzero-flux NESS has zero transformed-state derivatives but \(\Jt=\Js\neq0\) and a matching bath/source balance.
+
+
+\section{Five-part structural robustness}
+Every accepted configuration was assessed under: (1) exact trajectory equivalence of \(G\) and \(Y\) coordinates; (2) finite-pulse compatibility for pathway-memory timescales of 300, 1,800, and 7,200 s; (3) physical-output stability under initial perturbations along \(v_0\); (4) compatibility across original signed, smooth positive-part, and saturating positive recruitment-loading closures; and (5) preservation of robust mechanism quantities and labels. A configuration passed only when it passed in every experimental scope in which it had been accepted. Repeated numerical failure was recorded as unresolved, not silently recoded as non-robust.
+
+
+\section{Realized mechanism and recruitment coordinates}
+Robust electrical quantities over a declared window \(W\) were
+\begin{equation}
+Q_{\mathrm{Kir}}=\int_W|\IKir(t)|dt,
+\qquad
+Q_{\mathrm{gap}}=\int_W|\Igap(t)|dt.
+\end{equation}
+Signed flux budgets integrated positive local uptake and negative spatial-state derivative as spatial export. The principal Stage-2 mechanism vector was
+\begin{equation}
+M_6=\left(\log_{10}Q_{\mathrm{Kir}},\log_{10}Q_{\mathrm{gap}},\log_{10}\frac{Q_{\mathrm{Kir}}}{Q_{\mathrm{gap}}},\langle\Va-\EKa\rangle,f_{\mathrm{gap}},f_{\mathrm{Kir}}\right).
+\end{equation}
+Stage 3.1 added explicit recruitment measures. The fraction of available spatial ionic redistribution actually used was
+\begin{equation}
+A_{dK_s}=\frac{\int|\dot S_{\mathrm{actual}}|dt}{\int|\dot S_{\mathrm{fully\ open}}|dt+\varepsilon}.
+\end{equation}
+The delay between electrical gap current and ionic redistribution was estimated from threshold-crossing times. Effective spatial geometry was represented by
+\begin{equation}
+\alpha_t=\frac{g_t\Sigma_a}{\omega_aF},\qquad
+\alpha_s=\frac{g_s\Sigma_a}{\omega_aF},\qquad
+\rho_\alpha=\frac{\alpha_s}{\alpha_t}=\frac{g_s}{g_t}.
+\end{equation}
+
+
+\section{Pairwise degeneracy and effective-parameter distance}
+Pairwise analysis was restricted to the same condition, current, and accepted scope. Observable equivalence was tested in the relevant experimental Mahalanobis geometry. Latent \(\Ko\) and robust mechanism vectors were standardized before distance calculation. Category assignment followed the decision order described in the Results.
+
+Stage 3 augmented each pair with independent effective-coordinate distance. Positive quantities were log transformed, median centered, and divided by the IQR within the applicable current/family group. The primary effective distance was
+\begin{equation}
+d_{P,\mathrm{eff}}(i,j)=\sqrt{\frac{1}{q}\sum_{k=1}^{q}\left(\widetilde P_{ik}-\widetilde P_{jk}\right)^2}.
+\end{equation}
+Algebraically dependent coordinates were not included simultaneously; for example, \(d\), \(p_k\), and \(\Pkgap=d p_k\) were not treated as three independent dimensions. A farthest-first coverage procedure calculated prototype counts versus radius rather than imposing one universal biological distance threshold.
+
+
+\section{Observable and latent sensitivity analyses}
+For coordinate \(\theta_j\), symmetric log-coordinate perturbations estimated
+\begin{equation}
+S_{ij}\approx\frac{F_i(\theta_j e^h)-F_i(\theta_j e^{-h})}{2h}.
+\end{equation}
+The observable FIM for scope covariance \(\Sigma_V\) was
+\begin{equation}
+F_V=S_V^\top\Sigma_V^{-1}S_V.
+\end{equation}
+Four bases were evaluated: the existing full 11-coordinate diagnostic; an intrinsic raw seven-coordinate basis; an intrinsic effective six-coordinate basis \((g_{\mathrm{Kir}},\Pkgap,\alpha_s,\rho_\alpha,T_{50},\kappa_\chi)\); and a data-selected consensus subset of at most seven columns chosen through sensitivity magnitude, collinearity control, and pivoted matrix selection. Positive numerical rank used the declared eigenvalue tolerance; eigenspectrum span was \(\log_{10}(\lambda_{\max}/\lambda_{\min,+})\).
+
+Latent outputs comprised predicted \(\Ko\) kinetics, current integrals, local/spatial flux, gate recruitment, recruitment delay, available/recruited spatial capacity, and selected sustained-state outputs. Each output was robustly centered and IQR scaled before calculating the mechanism sensitivity matrix \(S_M\) and Gram matrix \(G_M=S_M^\top S_M\). Because no matched cell-level covariance exists for these latent outputs, \(G_M\) was not described as experimental Fisher information.
+
+
+\section{Stage-3 hierarchical source stress test}
+Five existing mechanism anchors were retained at each current: best objective, most local, most spatial available, most balanced, and maximin diverse. All robust CONTROL configurations were assigned to their nearest anchor in standardized mechanism space. Sources within each neighbourhood were then selected to span effective-parameter and predicted-\(\Ko\) distances. This produced a balanced 300-source stress panel. The panel was used to diagnose source-space limitations, not to estimate the prevalence of biological phenotypes.
+
+The exploratory configuration-dependent operator first selected an individually best operator point for each source and fitted a multivariate Ridge regression from baseline source descriptors to operator coordinates. Predicted coordinates were snapped to the nearest simulated point and evaluated under held-out neighbourhood/current splits. Because this procedure assigns different numerical operators to different sources and did not improve robust generalization, it was retained only as a secondary diagnostic.
+
+
+\section{Stage-3.1 baseline phenotype registry}
+Baseline phenotype was evaluated on the unperturbed CONTROL configuration. At each current, four Kiani-inspired directional quantities and eight model-internal recruitment/mechanism quantities were compared with robust CONTROL quantiles. The spatial-readiness score averaged percentile ranks of local/spatial balance, Kir/gap balance, \(A_{dK_s}\), gate end, recruitment latency, coupling, Kir fraction, \(\alpha_s\), \(\Pkgap\), and \(g_{\mathrm{Kir}}\). Recruitment-active status required gate or \(A_{dK_s}\) values above current-specific quantiles and a non-negligible absolute value.
+
+Configurations were labelled VH-like recruited when directional VH agreement and spatial readiness exceeded declared thresholds and recruitment was active; VH-proximal when readiness was elevated but the full criterion was not met; DH-like when DH directional agreement and a local/mixed/balanced mode criterion were met; remaining configurations were ambiguous. These labels were used to define baseline source groups, not post-operator outcomes.
+
+
+\section{MFA-to-CONTROL cross-fit}
+All decoded MFA-database configurations were resimulated using the CONTROL protocol. They were rescored against pooled CONTROL covariance and current physical-sanity constraints. Their original MFA optimization status was not retained as evidence. CONTROL-accepted cross-fit sources were then reclassified with the same baseline phenotype registry and subjected to structural validation before entering the candidate source pool.
+
+
+\section{Mechanism-directed source enrichment}
+Candidate parents were drawn from CONTROL-accepted original or cross-fit sources proximal to the desired spatial phenotype. Low-discrepancy designs perturbed independent effective coordinates. Primary families varied \(\Pkgap\), \(\alpha_s\) or \(\rho_\alpha\), gate midpoint, and gate slope with nominal \(g_{\mathrm{Kir}}\). Exploratory families also varied Kir rectification, and one sensitivity branch reduced \(g_{\mathrm{Kir}}\). Synthetic candidates were accepted only when they passed pooled CONTROL covariance, physical sanity, and the complete structural audit. Perturbation-region covariance was deliberately excluded from source synthesis to preserve the downstream forward-test character.
+
+
+\section{Stage-3.1 source-library selection}
+DH-like and VH-like eligible pools were selected separately within current. Continuous effective coordinates and latent mechanism/\(\Ko\) quantities were robustly scaled. A deterministic maximin procedure selected parameter-distinct representatives, with declared bonuses for source stability, phenotype strength, and objective quality. Original source origin and phenotype class were retained. The intended maximum was 30 sources per region/current; shortages were recorded explicitly.
+
+
+\section{Stage-3.2 shared operator registry}
+The final registry contained 20 operator families. Six MFA families varied \(\Pkgap\), either \(\alpha_s\) or \(\rho_\alpha\), and optional recruitment midpoint or slope. Six MFA-plus-barium fixed-conductance families added bidirectional Kir-rectification coordinates while keeping \(g_{\mathrm{Kir}}\) fixed. Six families tested \(g_{\mathrm{Kir}}\) reduction with nominal rectification, and two tested combined \(g_{\mathrm{Kir}}\) reduction plus rectification.
+
+Kir rectification was represented as
+\begin{equation}
+R(x)=\left[1+\exp\left(\frac{x-V_{\mathrm{shift}}}{s_{\mathrm{rect}}}\right)\right]^{-1},\qquad x=\Va-\EKa.
+\end{equation}
+The bidirectional search used rectification slope factors 0.5--2 and shifts \(-30\) to \(+30\) mV. An audit probe compared inward/outward availability at fixed driving-force values and classified whether a tested point reduced or strengthened inward rectification. This audit did not replace direct simulation of the Kir current.
+
+
+\section{Global low-discrepancy screen and local refinement}
+For each family, the full screen used 192 Sobol points plus identity and a prespecified biological anchor. The same numerical point was applied to every source. With 266 sources and 20 families, the screen generated 1,032,080 predictions. The postprocessor grouped source-level simulations by operator point and calculated shared DH/VH performance. Leading points from every family were retained as local refinement seeds. Thirty-two local Sobol points per family were then sampled around the leading regions, producing 170,240 additional predictions. Completed source/family jobs were checkpointed independently; failed simulations remained explicit in the output.
+
+
+\section{Shared-operator scoring and regional specificity}
+For each DH-like source, the expected scope was DH; for each VH-like source, it was VH. Expected pass fractions \(p_{\mathrm{DH}}\) and \(p_{\mathrm{VH}}\) were calculated separately. The primary score was
+\begin{equation}
+p_{\mathrm{balanced}}=\min(p_{\mathrm{DH}},p_{\mathrm{VH}}),
+\end{equation}
+which prevents the larger or easier phenotype from dominating. Ties were resolved by overall expected pass, post-operator mechanistic-direction fraction, median expected-region normalized distance, and operator complexity.
+
+Regional outcomes were classified as expected-region specific, wrong-region only, joint, or neither. Joint required both DH and VH acceptance. Joint responses were labelled expected-region closer when
+\begin{equation}
+d_{\mathrm{other}}-d_{\mathrm{expected}}\geq0.05,
+\end{equation}
+and otherwise as joint overlap. The joint category therefore reflects covariance-envelope overlap rather than simultaneous biological identity.
+
+Post-operator mechanism scoring was calculated relative to the source and asked whether the intervention moved the appropriate current, coupling, recruitment, or Kir quantities in the expected blocker direction. It was not used to redefine the baseline phenotype.
+
+
+\section{Stimulation-vector validation}
+Cross-current validation froze intrinsic model parameters and varied only
+\begin{equation}
+u_j=(K_{\mathrm{bath,middle},j},\epsilon_{\mathrm{eff}}),\qquad \epsilon_{\mathrm{eff}}=\epsilon\epsilon_{\mathrm{middle}}.
+\end{equation}
+Current-specific bath grids spanned the calibration value plus or minus 1 mM; effective-exchange values were derived from completed old trials. Configuration-specific best, globally shared, leave-one-configuration-out, and nominal-anchor evidence levels were reported separately.
+
+
+\section{Reproducibility, checkpoints, and figure provenance}
+Every critical stage used fail-fast assertions on row counts, configuration keys, feature dimensions, source/library coverage, physical domains, structural-error fields, operator-family registry, and checkpoint schemas. Long calculations were resumable at configuration or source/family granularity. Stage-2, Stage-3, and Stage-3.1/3.2 outputs were written to separate roots. Source hashes and final archive checksums were generated after validation.
+
+
+This draft preserves the archived primary tables and references the historical report figures with their original analysis scopes. New completion figures are rebuilt from the supplied Stage-3.3 source, Stage-3.3.8 reachability, and Stage-3.3.9 conditional-barium outputs. The input register identifies the file and version behind each new source product; plotting does not rerun the ODE.

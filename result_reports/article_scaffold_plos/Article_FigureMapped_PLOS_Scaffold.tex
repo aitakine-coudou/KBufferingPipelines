@@ -1,0 +1,132 @@
+
+\documentclass[10pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{caption}
+\graphicspath{{figures/main/}{figures/supplementary/}{figures/source_panels/}}
+\title{Experimentally constrained membrane kinetics reveal latent local--spatial modes of astrocytic potassium buffering}
+\author{Draft figure-mapped manuscript scaffold for PLOS Computational Biology}
+\date{Generated from the supplied revision pipelines}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Astrocytes regulate extracellular potassium through local membrane mechanisms and spatial redistribution through coupled networks, yet the observable membrane response of a patched astrocyte is only a low-dimensional projection of these hidden processes. Here we organize the revised manuscript around an experimental-first and model-constrained logic. Replicated iontronic K-pump recordings define the observable feature envelope. A reduced local--spatial model is then used to ask which latent combinations of Kir-like membrane entry, gap-junctional electrical coupling, recruited spatial redistribution, and extracellular exchange can reproduce those features. Accepted model ensembles are interpreted conservatively: non-unique parameter sets are not treated as proof of biological degeneracy unless they also correspond to distinct latent flux structures, hidden $K_o$ recovery phenotypes, or perturbation responses. The figure set below maps each generated pipeline output to the corresponding section of a PLOS Computational Biology-style article.
+\end{abstract}
+
+\section*{Author Summary}
+Neuronal activity releases potassium into the extracellular space, and astrocytes help restore potassium to a range compatible with circuit excitability. The same astrocyte voltage response can arise from different hidden balances between local uptake and spatial redistribution through the astrocytic syncytium. This manuscript organization uses experimental membrane features as the target, a reduced model as the explanatory device, and hidden $K_o$ recovery plus virtual perturbations as falsifiable predictions.
+
+\section{Introduction}
+The introduction should frame extracellular potassium regulation as a neuro-glial control problem rather than as a housekeeping process. At the computational level, the tissue must regulate $K_o$ transients in a way that preserves state-appropriate neuronal excitability. At the biological implementation level, this regulation depends on Kir4.1 channels, Na$^+$/K$^+$-ATPase, connexin-mediated coupling, extracellular-space geometry, and state-dependent syncytial organization. At the algorithmic/dynamical level, effective buffering emerges from the kinetic relation between $K_o$ accumulation and recovery, mediated by local membrane entry and recruited spatial redistribution. The final introduction paragraph should state the main hypothesis: experimentally similar membrane kinetics may correspond to distinct latent local--spatial buffering strategies, and candidate degeneracy should be inferred only when these strategies make different hidden $K_o$ or perturbation predictions.
+
+\section{Results}
+
+\subsection{Experimental K-pump responses define the observable feature space}
+This section should open the Results. The scientific message is that experimental membrane kinetics define the target phenomenon. The Marr role is biological implementation observed through experimental data, plus the computational target for the model. The analysis should report dataset structure, representative traces, baseline correction, current dependence, pharmacology, and feature extraction for peak depolarization, rise time, decay time, plateau slope, undershoot, and recovery.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth,height=0.76\textheight,keepaspectratio]{Fig01_Experimental_Target_and_Feature_Space.png}
+\caption{\textbf{Experimental K-pump responses define the observable feature space.} Experimental K-pump recordings define the observable membrane-kinetic feature space used to constrain the model. Representative traces illustrate control, gap-junction-blocked, and Kir/gap-junction-blocked conditions; population feature summaries quantify peak, rise, decay, undershoot, and plateau-drift behavior across K-pump current. This section establishes the experimental target before model inference.}
+\label{fig:experimental_target}
+\end{figure}
+
+\subsection{A reduced local--spatial model maps membrane kinetics onto latent K$^+$ buffering coordinates}
+This section introduces the model as a reduced explanatory formalism, not as an anatomically complete syncytium. The scientific message is that the model separates observable membrane voltage from latent local and spatial potassium coordinates. The Marr role is algorithmic/dynamical level linked to biological implementation. Expand this section with state variables, reconstructed $K_a$ and $K_o$, current-to-concentration conversion, Kir-like current, passive K$^+$ current, leak closure, gap-junctional current, and the recruitment term $\chi_K(K_t)$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth,height=0.76\textheight,keepaspectratio]{Fig02_Reduced_Local_Spatial_Model.png}
+\caption{\textbf{Reduced local--spatial model and latent K$^+$ coordinates.} The model is a reduced projection of local and spatial potassium buffering. It separates local membrane-entry capacity, immediate gap-junctional electrical coupling, available spatial transfer capacity, and recruited ionic redistribution. The recruitment coordinate is treated as a latent dynamical variable, not as a direct measurement of connexin state or extracellular potassium.}
+\label{fig:reduced_model}
+\end{figure}
+
+\subsection{The model reproduces experimental membrane features with quantified residual structure}
+This section is the primary validation step. The scientific message is that the model is accepted only if it reproduces the experimental feature envelope. The Marr role is technical method serving the computational target. Expand this section with RMSE, NRMSE, MAE, $R^2$, feature-normalized error, pass fractions, plateau-slope residuals, overshoot diagnostics, and a transparent statement about any systematic residual structure.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth,height=0.76\textheight,keepaspectratio]{Fig03_Model_Fit_and_Residual_Diagnostics.png}
+\caption{\textbf{Quantitative model validation and residual diagnostics.} Trace-level and feature-level metrics replace purely visual model validation. Residual structure, plateau drift, rise overshoot, RMSE, feature pass fraction, and recovery-time diagnostics identify where the reduced model captures the experimental feature envelope and where residual artifacts remain.}
+\label{fig:fit_diagnostics}
+\end{figure}
+
+\subsection{Feature-level validation across current, pharmacology, and replicate structure}
+This section turns experimental variability into acceptance rules. The scientific message is that fitting a single representative trace is insufficient; the model must reproduce feature distributions across current and pharmacology. The Marr role is technical method constraining the algorithmic/dynamical level. Expand with q05--q95 and min--max threshold definitions, accepted counts, pass fractions, and sensitivity of conclusions to threshold choice.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth,height=0.76\textheight,keepaspectratio]{Fig04_Feature_Threshold_Filtering.png}
+\caption{\textbf{Feature-threshold acceptance of old model ensembles.} Experimental feature envelopes are converted into reproducible acceptance rules for the screened model ensemble. The threshold layer distinguishes qualitative trace fitting from quantitative acceptance and makes explicit which conditions are well captured by the existing ensemble and which require model-variant refinement.}
+\label{fig:threshold_filtering}
+\end{figure}
+
+\subsection{Experimental constraints define accepted parameter manifolds rather than a unique solution}
+This section is the inference boundary. The scientific message is that non-unique accepted fits first indicate constrained non-identifiability or parameter compensation, not yet biological degeneracy. The Marr role is technical methodology and algorithmic inference. Expand with raw parameters, effective parameters, source-space clustering, cluster validation metrics, and parameter-range contraction after thresholding.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth,height=0.76\textheight,keepaspectratio]{Fig05_Accepted_Parameter_Manifolds.png}
+\caption{\textbf{Accepted parameter manifolds and source-space validation.} Accepted configurations occupy constrained but non-unique parameter regions. The analysis treats dimensionality reduction as visualization and validates structure in original and effective parameter spaces, thereby separating non-identifiability and parameter compensation from candidate mechanistic degeneracy.}
+\label{fig:parameter_manifolds}
+\end{figure}
+
+\subsection{Accepted solutions separate into latent local--spatial buffering modes}
+This section is the first mechanistic result. The scientific message is that similar observable membrane kinetics can arise from different hidden local--spatial buffering strategies. The Marr role is algorithmic/dynamical level. Expand with local flux scores, spatial flux scores, Kir/gap current ratios, recruitment-gate metrics, available versus recruited spatial capacity, and all-condition mechanistic mode maps.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth,height=0.76\textheight,keepaspectratio]{Fig06_Local_Spatial_Mechanistic_Modes.png}
+\caption{\textbf{Latent local--spatial mechanistic modes.} Accepted membrane responses can be decomposed into latent local--spatial buffering coordinates. Mechanistic scores and parameter maps show how local membrane entry, gap-junctional electrical coupling, spatial recruitment, and $K_o$ dynamics vary across accepted solutions despite similar observable voltage features.}
+\label{fig:mechanistic_modes}
+\end{figure}
+
+\subsection{Hidden $K_o$ recovery envelopes define effective buffering phenotypes}
+This section replaces the old qualitative homeostasis figure. The scientific message is that functional buffering degeneracy should be stated as a model-internal, protocol-specific $K_o$ recovery analysis. The Marr role is computational/functional level linked back to algorithmic mechanisms. Expand with $K_o$ recovery classes, recovery time, final error, overshoot/undershoot criteria, input-current dependence, mechanistic-mode association, and effective buffering efficiency.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth,height=0.76\textheight,keepaspectratio]{Fig07_Ko_Recovery_and_Effective_Buffering.png}
+\caption{\textbf{Hidden $K_o$ recovery classes and effective buffering phenotypes.} Model-internal $K_o$ trajectories are classified into recovery phenotypes and linked to input current and latent local--spatial mechanisms. This figure reframes homeostatic degeneracy as a constrained, model-internal recovery analysis under the K-pump protocol rather than as proof of complete tissue homeostasis.}
+\label{fig:ko_recovery}
+\end{figure}
+
+\subsection{Dynamical-system atlas of the reduced vector field}
+This section characterizes the reduced ODE system beyond trace fitting. The scientific message is that recruitment and local--spatial balance have dynamical consequences that can be tested by ablation. The Marr role is algorithmic/dynamical level. Expand with local Jacobians, approximate equilibria, eigenmodes, frozen-gate tests, dynamic versus closed/open recruitment, and parameter transition maps.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth,height=0.76\textheight,keepaspectratio]{Fig08_Dynamical_Atlas_and_Gate_Ablations.png}
+\caption{\textbf{Dynamical atlas and spatial-recruitment ablations.} The reduced vector field is characterized using representative trajectories, frozen-gate ablations, and local stability estimates. Closed, dynamic, and fully open recruitment simulations test whether the sigmoidal spatial-transfer coordinate has distinct dynamical consequences.}
+\label{fig:dynamical_atlas}
+\end{figure}
+
+\subsection{Virtual perturbations make the degeneracy hypothesis falsifiable}
+This section should close the Results. The scientific message is that candidate degeneracy becomes meaningful when distinct hidden modes make different perturbation predictions. The Marr role is algorithmic/dynamical level tested against biological perturbations. Expand with virtual MFA, virtual Ba$^{2+}$, combined perturbations, kinetic perturbation operators, and comparisons to experimental feature envelopes.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth,height=0.76\textheight,keepaspectratio]{Fig09_Virtual_Perturbation_and_Falsifiability.png}
+\caption{\textbf{Virtual perturbation and falsifiability of latent buffering modes.} Accepted latent modes are challenged using virtual gap-junction and Kir perturbation operators. These model perturbations are not treated as exact molecular pharmacology; they serve as falsifiable tests of whether inferred local--spatial strategies predict distinct shifts in membrane kinetics and hidden $K_o$ recovery.}
+\label{fig:virtual_perturbation}
+\end{figure}
+
+\section{Discussion}
+The Discussion should begin with the reduced claim: experimentally constrained astrocyte membrane kinetics can be reproduced by distinct latent local--spatial model modes, and these modes predict different hidden $K_o$ recovery phenotypes and perturbation responses. The second block should define effective buffering as a kinetic relation, not a single mechanism. The third should distinguish non-identifiability, parameter compensation, and candidate degeneracy. The fourth should connect the model to astrocyte heterogeneity and state-dependent syncytial buffering. The final block should state limitations: no full 3D syncytium, no explicit full NKA/Na/Cl/pH/volume model, latent rather than directly measured $K_o$ trajectories, and incomplete pharmacological specificity of virtual perturbation operators.
+
+\section{Materials and Methods}
+Methods should include animal/slice preparation, iontronic K-pump recordings, dataset ledger, feature extraction, reduced model equations, parameter registry, optimization and accepted-ensemble filtering, fit metrics, hidden $K_o$ reconstruction, local--spatial scores, clustering/stability analysis, $K_o$ recovery classification, virtual pharmacology, and reproducibility/code/data availability. Keep the technical method here; do not let it replace the scientific narrative in Results.
+
+\section*{Supplementary figure package}
+The folder includes grouped supplementary composites and all deduplicated source plots. The manifest CSV in the package maps every generated source plot to its proposed manuscript section and supporting figure group.
+
+\input{manifests/figure_section_map.tex}
+
+\end{document}

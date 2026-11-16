@@ -1,0 +1,7 @@
+{
+  "stage": "origin_current_seed_selection",
+  "profile": "pilot",
+  "n_unique_seeds": 8,
+  "n_origin_strata": 5,
+  "total_shortage": 172
+}

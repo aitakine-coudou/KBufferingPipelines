@@ -1,0 +1,118 @@
+ M extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/requirements.txt
+ M extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/cli.py
+ M extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/ingress.py
+ M extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/local_trace.py
+ M extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/pipeline.py
+ M extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/plotting.py
+ M extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/statistics.py
+ M pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/run_clarified_full_dataset.sh
+ M pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/analyze_robustness_non100hz.py
+ M pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/audit_abf_sources.py
+ M pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/calibrate_dat_from_history.py
+ M pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/extract_calibration_provenance.py
+ M pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/extract_dat_primary_protocols.py
+ M pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/final_preflight.py
+ M pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/reconcile_sources.py
+ M pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_clarified_v2.py
+ M pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_cohort_ingress_r1.py
+?? Kabeer_data/
+?? Kabeer_data_essential/
+?? Pipline2_original_promt.pdf
+?? context/
+?? extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE.zip
+?? extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/.venv-r2/
+?? extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/config/manual_qc.csv.before_230925_restore
+?? extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/doctor.json
+?? extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/
+?? extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full.egg-info/
+?? extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/applied_calibration.py
+?? extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/calibration_contract.py
+?? extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/challenge_slopes.py
+?? extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/historical_zt3.py
+?? extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/interfaces.py
+?? extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/metric_eligibility.py
+?? extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/population_analysis_r9.py
+?? extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/population_inference_r9.py
+?? extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/population_manifold_r9.py
+?? extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/population_reference_r9.py
+?? extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/run_lifecycle.py
+?? extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/scoped_zt3.py
+?? extra-analysis/ZT3_CONTROL_PILO_PXP_UPDATED_FULL_ANALYSIS.zip
+?? extra-analysis/ZT3_CONTROL_PILO_WITH_250401_UPDATED_ANALYSIS.zip
+?? extra-analysis/ZT3_CONTROL_PXP_COMPLETE_DELIVERY.zip
+?? handover/PIPELINE2_231003_K1_CALIBRATION_CHAIN_REPORT.md
+?? handover/PIPELINE2_231003_PHYSICAL_REFERENCE_R7_REPORT.md
+?? handover/PIPELINE2_APPLIED_CALIBRATION_RECONSTRUCTION_REPORT.md
+?? handover/PIPELINE2_FINALIZATION_EXECUTION_REPORT.md
+?? handover/PIPELINE2_FULL_ADVANCED_R9_REPORT.md
+?? handover/PIPELINE2_HISTORICAL_ZT3_R7_REPORT.md
+?? handover/PIPELINE2_ZT3_EXCEL_VS_PXP_R8_AUDIT.md
+?? handover/PIPELINE2_ZT3_EXECUTION_REPORT.md
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2.zip
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/config/Cohort_Final.csv.before_final_policy
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/analyze_historical_zt3_r7.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/analyze_population_manifold_r9.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/analyze_population_r9.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/analyze_population_reference_r9.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/analyze_provisional_r2.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/analyze_zt3_scoped.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/audit_231003_calibration_chain.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/audit_dat_channel_admission_r2.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/audit_historical_precision_r7.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/audit_physical_reference_r7.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/audit_population_replay_precision_r9.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/audit_zt3_calibration.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/audit_zt3_excel_comparison_r8.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/build_population_source_extensions_r9.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/diagnose_230925_r2.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/diagnose_250424_r2.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/export_population_delivery_r9.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/extract_historical_zt3_r7.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/extract_original_zt3_excel_r8.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/extract_population_r9.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/extract_zt3_scoped.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/final_preflight.py.before_boolean_fix
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/final_preflight.py.before_final_policy
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/noise_sensitivity_population_r9.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/reconstruct_applied_calibration.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/sensitivity_population_r9.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/summarize_population_r9.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/validate_population_r9.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/verify_231003_acquisition_mapping.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_231003_calibration_chain.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_applied_calibration_reconstruction.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_clarified_v2.py.before_240515_exclusion
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_dat_channel_admission_r2.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_historical_zt3_r7.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_population_analysis_r9.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_population_extraction_r9.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_population_inference_r9.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_population_manifold_r9.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_population_reference_r9.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_population_validation_r9.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_r2_abf_metadata.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_r2_calibration_gate.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_r2_interfaces.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_r2_provisional.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_r2_pxp_source.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_r2_qc_contracts.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_r2_reference_limitations.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_r2_statistics.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_zt3_analysis.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_zt3_calibration_application.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_zt3_calibration_contract.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_zt3_challenge_slopes.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_zt3_excel_comparison_r8.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_zt3_metric_eligibility.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_zt3_producer_evidence.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_zt3_scope.py
+?? pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_zt3_source_evidence.py
+?? pipeline/K_BUFFERING_FULL_DATASET_PIPELINE.zip
+?? "updated_handover/KABEER_RESOLVED_DATA_LEDGER_2026-10-13 (1).md"
+?? updated_handover/Pipeline2_Oct13_Addendum.zip
+?? updated_handover/figures_intro.zip
+?? updated_handover/intro.tex
+?? updated_handover/intro_audit_notes.md
+?? updated_handover/intro_preview.pdf
+?? updated_handover/synthesis_pieces.pdf
+?? updated_handover/synthesis_pieces.tex

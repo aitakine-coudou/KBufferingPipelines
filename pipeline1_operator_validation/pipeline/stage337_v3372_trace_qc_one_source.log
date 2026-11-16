@@ -1,0 +1,8 @@
+{
+  "sidecar_version": "3.3.7-v337.2-trace-qc-and-secondary-sensitivity-repair",
+  "status": "PASS_WITH_REPLAY_WARNINGS",
+  "n_candidates": 1,
+  "n_sources_total": 1,
+  "new_ODE_calls_requested": 12,
+  "primary_results_modified": false
+}

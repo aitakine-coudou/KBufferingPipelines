@@ -1,0 +1,11 @@
+{
+  "source": "GitHub.fetch_file base64 response for Nari-KIANI/Glia_3740732_Data/Coupling.csv",
+  "reported_blob_sha": "0ef7f3bfe8f96d344ee103b59d014e3a939c6386",
+  "decoded_blob_sha": "0ef7f3bfe8f96d344ee103b59d014e3a939c6386",
+  "bytes": 1687,
+  "sha256": "fb0e6aa102e6df3271b065817188a92c27968761cddcf2c0875358e7a60deb85",
+  "byte_transfer": "Direct decoded base64 tool response",
+  "blob_match": true,
+  "mapping_warning": "Raw lognormal group center ratios, not reproduction of published posterior intervals nor measured Pgap ratios",
+  "microscopy_status": "README mentions Microscopy.csv; actual fetch returned404"
+}

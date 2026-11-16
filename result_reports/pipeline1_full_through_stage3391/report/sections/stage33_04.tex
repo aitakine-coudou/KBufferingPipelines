@@ -1,0 +1,15 @@
+\section{The same intrinsic source spans six currents through a frozen CONTROL-only stimulation profile}
+\subsection*{Aim and inferential role}
+A source-specific stimulation calibration accounts for uncertain external loading without changing the intrinsic mechanism. In the Stage-3.3 design, each current explores a permitted bath/exchange grid, and dynamic programming chooses a near-nominal smooth path. Independent best-per-current choices are an upper-bound diagnostic, not the final Core rule \cite{state}.
+\begin{analysisbox}{Data products and calculations}
+\path{baseline_canonical.csv.gz}: 120 rows with source ID, region, current, seven voltage features, $K_{\mathrm{bath,middle}}$, and effective stimulation exchange. This report reads the frozen path, not the rejected grid nodes. The input parameters may vary with current, but are not retuned after drug application.
+\end{analysisbox}
+\reportpair{03_stimulation/Kbath_middle_mM_DH}{03_stimulation/Kbath_middle_mM_VH}{Frozen external stimulation paths}{Each line is one source's saved bath-potassium calibration over the six currents. The corresponding exchange-coordinate values remain in the frozen baseline table. These calibration curves are not inferred pharmacological effects.}
+\subsection*{What the figure shows and what it means}
+The source-specific external forcing is visible rather than hidden inside the intrinsic parameter vector. This guards against counting the same intrinsic source at different inputs as multiple independent mechanisms. It also constrains the perturbation experiment: a drug transformation must work with the already established CONTROL stimulation profile.
+
+The six-current baseline feature plots compare source medians and finite-ensemble ranges with the pooled CONTROL mean and cell SD. These descriptive bands are not replacements for the multivariate criterion. An individual feature lying outside an SD band need not fail multivariate acceptance, and an apparently close one-dimensional plot need not imply a complete seven-feature match.
+\begin{messagebox}{Result conclusion}
+The frozen 120-row profile table establishes the whole-cell unit used downstream. The stricter test is coherent current coverage of one intrinsic source, not a collection of independently optimized current-specific fits.
+\end{messagebox}
+

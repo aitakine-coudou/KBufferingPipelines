@@ -1,0 +1,27 @@
+q,r,outcome,n_rows,lane
+BARIUM,DH,Expected + other,78,strict
+BARIUM,DH,Expected only,391,strict
+BARIUM,DH,Neither,511,strict
+BARIUM,DH,Other only,4,strict
+BARIUM,VH,Expected + other,6,strict
+BARIUM,VH,Neither,287,strict
+BARIUM,VH,Other only,19,strict
+MFA,DH,Expected + other,396,strict
+MFA,DH,Expected only,199,strict
+MFA,DH,Neither,19,strict
+MFA,DH,Other only,34,strict
+MFA,VH,Neither,372,strict
+MFA,VH,Other only,132,strict
+BARIUM,DH,Expected + other,120,predictive
+BARIUM,DH,Expected only,506,predictive
+BARIUM,DH,Neither,358,predictive
+BARIUM,VH,Expected + other,18,predictive
+BARIUM,VH,Neither,167,predictive
+BARIUM,VH,Other only,127,predictive
+MFA,DH,Expected + other,607,predictive
+MFA,DH,Expected only,19,predictive
+MFA,DH,Other only,22,predictive
+MFA,VH,Expected + other,298,predictive
+MFA,VH,Expected only,126,predictive
+MFA,VH,Neither,11,predictive
+MFA,VH,Other only,69,predictive

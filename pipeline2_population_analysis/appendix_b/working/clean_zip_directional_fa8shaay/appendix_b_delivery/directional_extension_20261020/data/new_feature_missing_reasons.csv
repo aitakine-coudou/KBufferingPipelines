@@ -1,0 +1,11 @@
+Metric,Eligible,Reason,Count
+FractionPeakRemainingAtOffset,False,PEAK_NOT_STRICTLY_DURING_TRAIN,6
+FractionPeakRemainingAtOffset,False,SOURCE_NOT_VERIFIED,6
+FractionPeakRemainingAtOffset,True,PASS_ACCEPTED_GATES,164
+PeakBeforeOffset,False,SOURCE_NOT_VERIFIED,6
+PeakBeforeOffset,True,PASS_ACCEPTED_GATES,170
+Terminal10sMedianResponse,False,SOURCE_NOT_VERIFIED,6
+Terminal10sMedianResponse,False,UNRESOLVED_NEGATIVE_END,37
+Terminal10sMedianResponse,True,PASS_ACCEPTED_GATES,133
+TimeOfPeakFromOnset_s,False,SOURCE_NOT_VERIFIED,6
+TimeOfPeakFromOnset_s,True,PASS_ACCEPTED_GATES,170

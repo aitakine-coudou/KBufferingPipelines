@@ -1,0 +1,16 @@
+{
+  "stage": "experimental_classifier_calibration",
+  "feature_names": [
+    "peak_depolarization_mV",
+    "rise_slope_mV_per_s",
+    "rise_tau_s",
+    "plateau_slope_mV_per_s",
+    "decay_slope_mV_per_s",
+    "decay_tau_s",
+    "undershoot_magnitude_mV"
+  ],
+  "n_LOO_rows": 444,
+  "LDA_accuracy": 0.7387387387387387,
+  "QDA_accuracy": 0.7612612612612613,
+  "bootstrap_reps": 50
+}

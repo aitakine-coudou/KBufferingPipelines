@@ -1,0 +1,33 @@
+{
+  "Version": "2026-09-02-source-reconciled-v2",
+  "DriveCandidateDateFolders": 47,
+  "PrimaryIncludedAnimals": 46,
+  "PrimaryExcludedAnimals": [
+    {
+      "Condition": "Control",
+      "ZT": 3,
+      "DateCode": "250401",
+      "Reason": "Absent from Kabeer's final Control-ZT3 Excel ledger; 240430 and 240502 are the later intended additions"
+    }
+  ],
+  "HumanClarificationsRemaining": 0,
+  "ResolvedPXPOverrides": [
+    ["Control", 8, "240213", "Redo_Experiment_13.pxp"],
+    ["Control", 8, "240214", "Redo_Experiment_14.pxp"],
+    ["Epileptic", 8, "240515", "240515_Pilo_Experiment.pxp"],
+    ["Epileptic", 8, "250415", "250415_ZT8_Pilo_Experiment.pxp"]
+  ],
+  "PrimaryKProtocols": ["2.5Hz_40s", "5Hz_20s", "10Hz_10s", "10Hz_30s"],
+  "PrimaryRobustnessMinimumProtocols": 3,
+  "OneUsableTrialAllowed": true,
+  "Use100HzInPrimaryK": false,
+  "RemainingAutomatedGates": [
+    "Fresh local extraction of Control ZT3 240430 and 240502",
+    "Pilo ZT8 240515 K4-to-K1 segment calibration and exclusion of interrupted DH 10Hz30 repeat 2",
+    "Pilo ZT15 250424 VH 5Hz/2.5Hz calibrated fallback",
+    "Smoothing stability for 230925, 250505 and 250506",
+    "250506 VH stratum-oriens sensitivity",
+    "250415 leave-one-animal-out sensitivity because no notebook is available"
+  ],
+  "Verdict": "NO FURTHER KABEER QUESTION BLOCKS THE ANALYSIS; FINAL RUN IS PERMITTED ONLY AFTER LOCAL AUTOMATED GATES PASS"
+}

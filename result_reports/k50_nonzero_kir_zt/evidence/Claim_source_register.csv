@@ -1,0 +1,8 @@
+source,used_for,role
+User request,Pgap factor0.5; nonzero Kir; positive-passive sensitivity,"specified experiment, not observed potency"
+"Kiani et al., Glia2026, DOI10.1002/glia.70201, Figure2",ZT coupling motivation,primary paper
+"Author Coupling.csv, blob0ef7f3bfe8f96d344ee103b59d014e3a939c6386",raw regional geometric-mean time ratios,source data; no model-output fitting
+Kiani Figure3G/section3.2.2.3,functional Kir fixed in primary ZT mapping,"null modelling choice consistent with no detected time effect, not proof of exact constancy"
+Kiani Figure4D/section3.2.3,ZT15 VH protein proxy1.274 sensitivity,protein observation; conductance translation hypothetical
+Previous model demonstration,native passivegK=5,unrefitted model sensitivity
+Detailed Pipeline2 handoff,EF/resilience/vulnerability definitions,reference signs; healthy-animal fit objects not supplied

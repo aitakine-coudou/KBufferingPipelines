@@ -1,0 +1,13 @@
+Control 2
+Weak gap coupling 0
+Strong gap coupling 2
+Kir blockade 2
+High Kir 2
+Closed redistribution gate 1
+Residual recruitment 2
+Passive K conductance 2
+scan dgap_factor done
+scan gkir_factor done
+scan r0 done
+scan tau_s done
+DONE 13 130 2

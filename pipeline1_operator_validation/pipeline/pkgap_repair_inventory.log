@@ -1,0 +1,8 @@
+{
+  "status": "INVENTORY_COMPLETE",
+  "tables": 39,
+  "consumer_lines": 115,
+  "heavy_counts_requested": true,
+  "ode_calls": 0,
+  "existing_results_modified": 0
+}

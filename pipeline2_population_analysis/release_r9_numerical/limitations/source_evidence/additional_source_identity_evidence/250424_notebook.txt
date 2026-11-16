@@ -1,0 +1,61 @@
+FVB mouse 29 g
+The aim of the experiment is to measure the K release during different profiles of the network activity evoked by train stimulation in dorsal and ventral slice (ZT15 Pilo Experiment).
+K sensor K2 made on 18/04/2025  
+Slice1 Dorsal
+stim +50µA,
+K+ is recorded with 10kHz time resolution
+001 single 
+002 100Hz 1s train conditioning
+003 single 
+004 1st 10Hz, 10s, appearance of spontaneous activity
+005 single
+06 1st 2.5Hz 40s
+07 single
+08 1st 100Hz 1s train, 
+09 single
+011 1st 5Hz 20s
+012 single
+013 1st 10Hz30s train, 
+014 single
+015 2nd 10Hz, 10s
+016 single 
+017 2nd 2.5Hz 40s
+018 Single
+019 2nd 100Hz 1s train
+020 2nd 5Hz 20s
+021 Single
+022 2nd 10Hz30s train, 
+023 Single
+024 Contin
+025 Single
+Before next slice recording the sensor was calibrated twice 002 and 003.abf files. The 003 seems to be more correct
+
+Slice 2 Ventral, stim 120µA, new K sens.electrode, K2 made April 10th
+K+ is recorded with 10kHz time resolution
+stim 120µA
+001 single 
+002 100Hz 1s train conditioning
+003 single 
+004 1st 10Hz, 10s
+005 single
+06 1st 2.5Hz 40s
+07 single
+08 1st 100Hz 1s train, 
+09 single
+011 1st 5Hz 20s
+012 single
+013 1st 10Hz30s train, 
+014 single
+015 2nd 10Hz, 10s
+016 single 
+017 2nd 2.5Hz 40s
+018 Single
+019 2nd 100Hz 1s train
+020 2nd 5Hz 20s
+021 Single
+022 2nd 10Hz30s train, 
+023 Single
+…………………………………………………………Barium Added……………………………………………………………………
+No Appearance of IEAs after 15 minutes of Barium application
+024 Contin
+025 Single

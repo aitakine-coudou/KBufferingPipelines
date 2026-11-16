@@ -1,0 +1,11 @@
+{
+  "n_trials": 5400,
+  "n_accepted": 1396,
+  "n_cluster_metric_rows": 36,
+  "spaces_clustered": [
+    "effective_parameter",
+    "mechanistic_score",
+    "original_parameter"
+  ],
+  "umap_available": false
+}

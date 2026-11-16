@@ -1,0 +1,31 @@
+  Leave-one-source-out CONTROL_175nA_CONTROL_175nA_trial179
+  Leave-one-source-out CONTROL_175nA_CONTROL_175nA_trial234
+  Leave-one-source-out S33_11d6cd87c1fc82f5683d
+  Leave-one-source-out S33_1bc6eeae03120bca5261
+  Leave-one-source-out S33_1ec3c56c10ac45100c76
+  Leave-one-source-out S33_25db6b7affe712fc691e
+  Leave-one-source-out S33_36907ee7ba22366978ab
+  Leave-one-source-out S33_401d14f01db53a2a8569
+  Leave-one-source-out S33_55fcc057b3f5f0cd3503
+  Leave-one-source-out S33_60fa5c5000bc2cf41e39
+  Leave-one-source-out S33_6ba5c1b03f06f03ef13f
+  Leave-one-source-out S33_736608721f52c3da8b68
+  Leave-one-source-out S33_794da7aac28246ed1104
+  Leave-one-source-out S33_b7544632b6c4cb55824d
+  Leave-one-source-out SYNTH_100nA_37d8f324b6eddc9951
+  Leave-one-source-out SYNTH_100nA_832d88432bc5476e7a
+  Leave-one-source-out SYNTH_100nA_bb094547a0cc3e6cf1
+  Leave-one-source-out SYNTH_100nA_db9bca456e662420ca
+  Leave-one-source-out SYNTH_125nA_f1462bde34722b9872
+  Leave-one-source-out SYNTH_150nA_ac5bba852d6e5bdebd
+{
+  "stage": "ray-loso",
+  "status": "PASS",
+  "n_held_source_evaluations": 200,
+  "validation": {
+    "stage": "ray-loso",
+    "status": "PASS",
+    "n_evaluations": 200
+  },
+  "elapsed_seconds": 1.7927950830198824
+}

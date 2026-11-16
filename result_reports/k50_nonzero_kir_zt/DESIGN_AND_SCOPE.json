@@ -1,0 +1,38 @@
+{
+  "production_counts": {
+    "gK0_interventions": 2560,
+    "gK5_interventions": 2560,
+    "ZT_and_mapping_comparators": 4160,
+    "total": 9280
+  },
+  "baseline_model_count": 20,
+  "DH": 12,
+  "VH": 8,
+  "primary_passive_variant": 5,
+  "native_passive_values": [
+    0,
+    5
+  ],
+  "Pkgap_fraction": 0.5,
+  "primary_remaining_Kir_fraction": 0.1,
+  "all_Kir_fractions": [
+    1,
+    0.6,
+    0.3,
+    0.1,
+    0.03,
+    0.01
+  ],
+  "ZT_states": [
+    3,
+    8,
+    15
+  ],
+  "no_oscillator": true,
+  "no_same_experimental_cell_longitudinal_claim": true,
+  "dye_to_parameter_mapping_is_assumption": true,
+  "primary_functional_Kir_fixed_across_ZT": true,
+  "protein_proxy_only_ZT15": true,
+  "no_new_K_fit_or_source_selection": true,
+  "manuscript_untouched": true
+}

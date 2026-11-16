@@ -1,0 +1,45 @@
+{
+  "pipeline_version": "2026.08.21",
+  "static_compile": "PASS",
+  "shell_syntax": "PASS",
+  "unit_tests": {
+    "status": "PASS",
+    "tests_run": 5
+  },
+  "representative_two_domain_smoke": {
+    "status": "PASS",
+    "animals": 2,
+    "trace_rows": 80,
+    "protocol_rows": 40,
+    "domains": ["VoltagePXP", "ExactHistoricalK"],
+    "failed_animals": 0,
+    "matched_cross_domain_protocol_rows": 20,
+    "matched_cross_domain_primary_rows": 4,
+    "matched_cross_domain_robustness_rows": 4
+  },
+  "zt3_regression_240319": {
+    "status": "PASS",
+    "matched_traces": 20,
+    "maximum_relative_difference": {
+      "PeakAmplitude": 0.0,
+      "RiseTime_25_75_s": 0.0,
+      "DecayTime_75_25_s": 0.0,
+      "EF_AccumulationOverClearance": 0.0,
+      "T1e_Direct_s": 0.0,
+      "TauDecay_s": 0.0
+    }
+  },
+  "missing_region_smoke_250128": {
+    "status": "PASS",
+    "regions": ["DH"],
+    "trace_rows": 20,
+    "protocol_rows": 10,
+    "failed_animals": 0
+  },
+  "drive_audit": {
+    "candidate_animal_folders": 45,
+    "cells": 6,
+    "remote_full_pxp_parse_complete": false,
+    "reason": "Several PXP files exceed the Drive connector raw-download size limit; local preflight/extraction is required."
+  }
+}

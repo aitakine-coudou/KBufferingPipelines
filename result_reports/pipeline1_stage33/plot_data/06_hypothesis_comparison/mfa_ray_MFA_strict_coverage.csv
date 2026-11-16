@@ -1,0 +1,6 @@
+candidate_id,hypothesis,balanced_ge6,balanced_ge5,balanced_ge4,peak_compatible
+d853c7d11ad122e8224def82,H0,0.0,0.0,0.0,False
+411c1d3144a268231018af1f,H2,0.0,0.0,0.0,False
+85070ff65c9bfa9993aa9ded,H1_SAMPLED_APPROXIMATE,0.0,0.0,0.0,False
+d3e9fabfb892be17680d1159,H1_ORDERED_SAMPLED_APPROXIMATE,0.0,0.0,0.0,False
+ac9906755a465b31dee8d6f9,H3,0.0,0.0,0.0,False

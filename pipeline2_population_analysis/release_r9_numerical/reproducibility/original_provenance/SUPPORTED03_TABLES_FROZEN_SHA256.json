@@ -1,0 +1,15 @@
+{
+  "03_supported_extension/expected_trial_slots.csv": "d2d7ab183a734bb3ebb93a838afdbad02006b6b20b482ad23a3b9372304ad195",
+  "03_supported_extension/voltage_trial_features.csv": "b9452b89cf4dcee3445526844905a3af04e6a6958e738dc4c1300e57761e245c",
+  "03_supported_extension/source_decision_ledger.csv": "e0de38eabcfa8f56a40193ebc72e713d65b2d0c45217924cc6fd1c44dfaa25ab",
+  "03_supported_extension/included_manifest.csv": "48671e3b4267d954dd68136a56781b3b06ed7afec3d6b6f6b748976788c75b3a",
+  "03_supported_extension/input_sha256.csv": "6d1b34b8337beb5d81ec462043777e35b65758c2aedc6304a8c1649972056940",
+  "03_supported_extension/expected_protocol_metric_slots.csv": "6f40c438d98cbc55f1b33126313f14c9c38b1b4c104e3c750f60f54de247774d",
+  "03_supported_extension/per_trial_metric_eligibility.csv": "0b4dd7c19119a30a8ff6048004a46888b4ad96567a813a5ac462125cb22ccd5c",
+  "03_supported_extension/historical_per_trial_metric_eligibility.csv": "54bdc0a9a08724f8d1ed16a8127c9b9ea913fa7cf8882d3132c8098804692891",
+  "03_supported_extension/historical_trial_features.csv": "09b74f16e8ef815793196fb0431a588f7d44ee2a89ac9e1fd246f7087ea93d9d",
+  "03_supported_extension/voltage_per_trial_metric_eligibility.csv": "bafd62b5c7d3c54bc9407d214368fc668dd6b1409bdcfab14f0901444f778b53",
+  "03_supported_extension/expected_protocol_slots.csv": "92449a17664513d3c89c46d1db64935a5b4e7997985cbef908e40c39e6c9b074",
+  "03_supported_extension/per_wave_reconstruction.csv": "c013a80f045a0c823e16f2c2eca374d0ab045b50ffad603caf22a64922e74236",
+  "03_supported_extension/wave_candidates.csv": "cc8824fb520ec07789c4fa73ab2f788c7f4ca8205ac0688b1b5f3011a0b29431"
+}

@@ -1,0 +1,14 @@
+  baseline/CONTROL_unmodified_raw: rows=120, errors=0
+  baseline/CONTROL_repaired_identity: rows=120, errors=0
+{
+  "status": "PASS",
+  "simulation_rows": 240,
+  "paired_feature_and_mechanism_checks": 1320,
+  "nonidentical_paired_values": 0,
+  "raw_source_parameters_changed": 0,
+  "qualifier_dt_ms": 50.0,
+  "operator_dt_ms": 25.0,
+  "historical_reference_tolerance_mismatches": 0,
+  "note": "Source qualification remains the original frozen result. This exact paired replay verifies that the repair changes no source physics. Historical baseline differences are reported separately, not interpreted as a Pkgap repair effect.",
+  "baseline_sha": "33c1ac7912c57c911db10593295700c3814c01e54aaf8c15a7153fb689be65d0"
+}

@@ -1,0 +1,10 @@
+{
+  "MatchedStandardTrials": 8,
+  "FullIntegralSumsWithinRecordedRounding": 8,
+  "PSPOnlySumsWithinRecordedRounding": 0,
+  "NoGainFit": true,
+  "NoReintegration": true,
+  "PhysicalUnitsCertifiedByThisCheck": false,
+  "MaximumAbsoluteExcelDiscrepancy": 4.88525177880228e-08,
+  "AllArrayIdentitiesAndFloat64SumsMatchExport": true
+}

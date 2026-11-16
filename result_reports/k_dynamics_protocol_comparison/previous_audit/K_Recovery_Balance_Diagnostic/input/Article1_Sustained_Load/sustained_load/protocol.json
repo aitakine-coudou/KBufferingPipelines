@@ -1,0 +1,71 @@
+{
+  "model_file": "reference_code/astrodeg/model.py",
+  "selection_file": "tables/terminal_model_inventory.csv",
+  "bath_levels_mM": [
+    5.0,
+    10.0,
+    15.0,
+    20.0,
+    25.0
+  ],
+  "basal_reference_mM": 4.8,
+  "epsilon_per_ms": 0.001,
+  "load_coordinate": "epsilon_per_s * Kbath_mM; epsilon_per_s=1, so numeric levels are5,10,15,20,25 mM/s",
+  "net_exchange": "epsilon_per_ms*(Kbath_mM-Ko_mM); positive term and linear loss both retained",
+  "primary_memory_tau_s": 300.0,
+  "sensitivity_memory_tau_s": [
+    1800.0,
+    7200.0
+  ],
+  "memory_setting_basis": "astrodeg.config.PipelineConfig lambda_s_timescales_s=(300,1800,7200); previous sustained regularized audit uses min(timescales). Previously tested on pulse profiles, not a high-load stability guarantee.",
+  "primary_duration_ms": 180000.0,
+  "extended_duration_ms": 900000.0,
+  "duration_basis": "180s is the prior sustained-audit observation window;900s is an additional, declared persistence check of three primary memory times.",
+  "coordinates": "Y",
+  "recruitment_loading": "original_signed",
+  "residual_r0": 0.0,
+  "initial_state": {
+    "V_mV": -89.0,
+    "T_mM": 0.0,
+    "S_mM": 0.0,
+    "Y_mM": 0.0
+  },
+  "exposure_timing": "Constant elevated bath at t=0; no offset; separate initial-value experiment at every load, not a ramp or continuation.",
+  "intrinsic_parameters": "Unmodified CONTROL primitive parameters; no MFA or barium transformation.",
+  "geometry": "Each selected model retains its archived wa/wo; no geometry retuning.",
+  "integrator": "scipy.integrate.solve_ivp(method=LSODA), original RHS",
+  "rtol": 1e-08,
+  "atol": 1e-10,
+  "max_step_ms": 1000.0,
+  "output_grid": "25ms through10000ms;100ms through180000ms;1000ms thereafter; event root retained",
+  "stopping_bounds": {
+    "Ko_mM": [
+      0.5,
+      30.0
+    ],
+    "Ka_mM": [
+      50.0,
+      400.0
+    ],
+    "V_mV": [
+      -150.0,
+      50.0
+    ],
+    "max_abs_cumulative_mM": 100000.0
+  },
+  "bounds_basis": "Previously documented ensemble concentration/voltage screen. Boundary arrival is out-of-screen-domain censoring, not empirical cell death.",
+  "tail_fraction": 0.1,
+  "settling_band_mM": 0.01,
+  "post_peak_min_drop_mM": 0.01,
+  "slope_stationarity_threshold_mM_per_ms": 1e-06,
+  "gate_midpoint": 0.5,
+  "gate_open": 0.75,
+  "comparison_units": "Deterministic model implementations:3DH and1VH; no population significance or biological confidence interval.",
+  "model_sha256": "d29d87fb26596a63b3cc70f09db511e360313830d43eadad07d9fc35239feeb5",
+  "selected_inventory_sha256": "1fd355c73351b3ed0495bb73889cc17f1876ba18267fb0f4fe3bec629724000f",
+  "dependencies": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pandas": "2.2.3"
+  }
+}

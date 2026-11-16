@@ -1,0 +1,9 @@
+{
+  "stage": "source_manifold",
+  "n_edges_audited": 84,
+  "n_simulations": 1260,
+  "n_structural_tests": 661,
+  "n_audited_corridors": 16,
+  "median_edge_accept_fraction": 0.5333333333333333,
+  "median_structural_robust_fraction": 1.0
+}

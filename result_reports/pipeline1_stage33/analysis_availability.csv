@@ -1,0 +1,16 @@
+stage,available,details,required_to_complete
+Experimental observation layer,True,37-cell frozen feature table and 54 saved radius entries.,
+3.3 source freeze,True,20 retained-source records with qualification counts; all-candidate attrition tables not supplied.,
+3.3 enrichment and excluded-source attrition,False,Retained records cannot reconstruct search yield or exclusion denominators.,stage33_*enrichment*; stage33_source_multicurrent_qualification_full.csv; source-freeze coverage tables
+3.3 regularized stimulation paths,True,120 frozen profile points. The rejected 5×5 grids and independent-best node costs are unavailable.,
+3.3.7 peak-signature targets,True,"Full-cohort frozen GEE estimates and 2,000-draw bootstrap available.",
+3.3.5 Sobol / 3.3.7 rescoring,True,"48 convergence jobs (2,359,296 rows) plus pilot, old point and exact MFA ray; no raw trajectory replay is performed.",
+3.3.6 / 3.3.7 classifiers and source omission,True,Recorded annotations and exact-ray source-omission summaries available; classifiers do not rank primary matches.,
+Experimental membrane time series,True,35-cell earlier trace snapshot; two additional DH CONTROL time series not supplied.,
+Model CONTROL / MFA / MFA+Ba time series,False,0 recorded trajectory bundles found. No ODE calls made.,trace_overlay_v3372/<candidate>/model_trajectories.csv.gz plus replay_feature_check.csv
+Enrichment attrition,False,Exact upstream result table absent from the provided inputs.,stage33_DH_enrichment_predictions_full.csv.gz
+Multicurrent pre-freeze qualification,False,Exact upstream result table absent from the provided inputs.,stage33_source_multicurrent_qualification_full.csv
+Source-manifold edges,False,Exact upstream result table absent from the provided inputs.,stage33_source_manifold_edges.csv
+Proposal-prior focused bounds,False,Exact upstream result table absent from the provided inputs.,stage33_operator_focused_bounds.csv
+Locked sequential MFA → MFA+Ba calculation,False,Sequential results generated only when the actual saved table is supplied. Simultaneous BARIUM rows are not substituted.,locked_MFA.json; sequential score tables; source-current results; replay receipts
+Stage3.3.8 reachability / heavy screen / basin results,False,No final-search numerical result is inferred from implementation instructions. See supplied file inventory.,"Complete Stage338 result tree, including reachability gate, screen leaders, basin and sequential outputs"

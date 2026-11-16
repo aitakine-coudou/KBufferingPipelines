@@ -1,0 +1,16 @@
+{
+  "profile": "pilot",
+  "phase": "final",
+  "n_combined_prediction_rows": 50,
+  "n_shared_score_rows": 30,
+  "n_global_best_rows": 3,
+  "n_Pareto_rows": 24,
+  "n_generalized_predictions": 15,
+  "n_pipeline2_handoff_rows": 10,
+  "figures": [
+    "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage3_quickcheck/figures/operators_stage3_pilot/MFA_global_shared_pass_fraction.png",
+    "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage3_quickcheck/figures/operators_stage3_pilot/generalized_operator_model_comparison.png",
+    "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage3_quickcheck/figures/operators_stage3_pilot/state_dependent_cross_validation.png",
+    "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage3_quickcheck/figures/operators_stage3_pilot/preferred_operator_families.png"
+  ]
+}

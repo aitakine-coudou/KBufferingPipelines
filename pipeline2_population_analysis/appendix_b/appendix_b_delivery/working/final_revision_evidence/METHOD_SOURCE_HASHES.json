@@ -1,0 +1,30 @@
+{
+  "releases/PIPELINE2_R9_NUMERICAL_RELEASE_20261018/reproducibility/original_provenance/source_final_snapshot/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/local_trace.py": {
+    "sha256": "04c882116cd8498196977e592c65b3fb7b5e15cfbe005d4e7d40f50ff9c46941",
+    "lines": 2604
+  },
+  "releases/PIPELINE2_R9_NUMERICAL_RELEASE_20261018/reproducibility/original_provenance/source_final_snapshot/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/pipeline.py": {
+    "sha256": "30f01761b010318931cb9b10f2e0831c9f5a7304c7962d96dbf3b0c83a8b642c",
+    "lines": 607
+  },
+  "releases/PIPELINE2_R9_NUMERICAL_RELEASE_20261018/reproducibility/original_provenance/source_final_snapshot/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/metric_eligibility.py": {
+    "sha256": "ef163ff36ed6e61c6893221f446df00ab1ba18ab248bd82f21e139cb0f387644",
+    "lines": 152
+  },
+  "releases/PIPELINE2_R9_NUMERICAL_RELEASE_20261018/reproducibility/original_provenance/source_final_snapshot/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/population_reference_r9.py": {
+    "sha256": "9129207ac42375ae0fecc327de44468e218ee3e988de336e8810fbb7b12e2172",
+    "lines": 546
+  },
+  "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_report_repair_20261018T215959Z/waveforms_parts/part3/executed_sources/local_trace.py": {
+    "sha256": "04c882116cd8498196977e592c65b3fb7b5e15cfbe005d4e7d40f50ff9c46941",
+    "lines": 2604
+  },
+  "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_report_repair_20261018T215959Z/waveforms_parts/part3/executed_sources/pipeline.py": {
+    "sha256": "30f01761b010318931cb9b10f2e0831c9f5a7304c7962d96dbf3b0c83a8b642c",
+    "lines": 607
+  },
+  "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_report_repair_20261018T215959Z/waveforms_parts/part3/executed_sources/processed_waveform_report_repair.py": {
+    "sha256": "f74ef0dcdfc6630bb8c493b9486c12f36953f559d37a5e662fc3e2792dcb0740",
+    "lines": 212
+  }
+}

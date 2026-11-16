@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "sources": {
+    "DH": 12,
+    "VH": 8
+  },
+  "dt_ms": 25.0,
+  "prior_reachability_STOP_is_not_an_error_for_this_branch": true,
+  "primary_success": "MFA endpoint compatibility; peak signature kept separate",
+  "protected_files": 206
+}

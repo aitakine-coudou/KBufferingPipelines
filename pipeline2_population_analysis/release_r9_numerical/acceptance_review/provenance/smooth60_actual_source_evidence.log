@@ -1,0 +1,43 @@
+{
+  "AnimalID": "Control_ZT15_240325",
+  "PrimaryHistoricalWaves": 16,
+  "SourceIdentityMatches": 16,
+  "DocumentedOriginalBinomialBranchStrictPass": 0,
+  "HeldOutOriginalBranchPass": 0,
+  "VoltageChecks": 20,
+  "FixedG9VoltageChecksStrictPass": 20,
+  "PersistentOrigBinomToggleOccurrences": [],
+  "IndependentNum60MultipassBoxSpecificationFound": false,
+  "ArbitraryKernelSearchPerformed": false,
+  "AnyCoefficientGainOffsetFitted": false,
+  "PhysicalCalibrationAdmitted": false,
+  "PrimaryHistoricalAdmissionChanged": false,
+  "R10MeasurementCorrectionSupported": false,
+  "RecordTypes": {
+    "unknown": 33,
+    "history": 1,
+    "wave": 142,
+    "folder_start": 4,
+    "folder_end": 4,
+    "wave_error": 2,
+    "recreation": 1,
+    "procedure": 1
+  }
+}
+         OutputWave  StrictPassed  MaxAbsoluteError     RMSE
+ root:K_DH_10Hz10_1         False          0.001008 0.000162
+ root:K_DH_10Hz10_2         False          0.000444 0.000028
+ root:K_VH_10Hz10_1         False          0.001005 0.000160
+ root:K_VH_10Hz10_2         False          0.000795 0.000132
+ root:K_VH_10Hz30_1         False          0.000194 0.000021
+ root:K_VH_10Hz30_2         False          0.000138 0.000020
+ root:K_DH_10Hz30_1         False          0.000185 0.000026
+ root:K_DH_10Hz30_2         False          0.001158 0.000156
+  root:K_DH_5Hz20_1         False          0.001579 0.000179
+  root:K_DH_5Hz20_2         False          0.000985 0.000151
+  root:K_VH_5Hz20_1         False          0.001481 0.000157
+  root:K_VH_5Hz20_2         False          0.000813 0.000132
+root:K_VH_2_5Hz40_1         False          0.000936 0.000142
+root:K_VH_2_5Hz40_2         False          0.000866 0.000136
+root:K_DH_2_5Hz40_1         False          0.044586 0.002347
+root:K_DH_2_5Hz40_2         False          0.000987 0.000153

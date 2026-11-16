@@ -1,0 +1,5 @@
+dataset,input_rows,n_points,n_profiles,n_failed_simulations,strict_distance_discrepancies
+convergence,2359296,49152,393216,0,0
+mfa_ray,2520,21,420,0,0
+old_mfa,120,1,20,0,0
+pilot,37440,312,6240,0,0

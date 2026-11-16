@@ -1,0 +1,21 @@
+{
+  "Status": "PASS",
+  "FilesSHA256": {
+    "figure_source/FIGURE_B1_EXPORT_REPORT.md": "e57b692442e851d327ef02bb7ec442a6b0100109d7759bd2b687309ed8f48465",
+    "figure_source/FIGURE_B1_NUMERICAL_VALIDATION.json": "f0013a6409413b4bc0a52790a02f3aa59378c1cbb4b295c488045c1ccfbdc0fd",
+    "figure_source/FIGURE_B1_VISUAL_QA.json": "a645e250d35c0f20ef311650c0e9534a8f6b4d3db91b572b4ef7e4bc4758597d",
+    "figure_source/PLOTTED_COORDINATE_CHECKS.json": "725b83c3c189da9ba6613118009b8d4c91ff64a5ad1d5660199342755fc224b9",
+    "figure_source/figure_b1_caption.txt": "084a59b5e0838be4b66420638656c7c5df3a35eff5506dfc0756a24bcbb63d10",
+    "figure_source/figure_b1_pdf_render-1.png": "4ced210fce19ca4fea74481b3f6dbe0cc1d29fdb8897a620f6ffb4d0bfd07fd3",
+    "figure_source/figure_b1_render.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "figure_source/group_centers.csv": "d6ad0b10cccafd35adc78c4a02385d6a7a96063217e1668f02d3ee24f396964a",
+    "figure_source/panel_actual_n.csv": "a95059cee6625ee92d52aaae8e09ffc3860ec017abb05b2ce56c835def9e5f59",
+    "figure_source/plot_figure_b1.py": "c18a44cfad63d0239816723283a0652fbb04983f61ffae9ccc81f48029be527d",
+    "figure_source/processed_curves.npz": "713e0c0572e8f716a5a33214d0b503e6305d196290c8bb6bdb1ed3e25b252b5a",
+    "figure_source/processed_inputs_manifest.json": "4f6bc40f45f69b66c6de248f6b2aa2c5ceb2714af070b3352096ab26a5bc1b45",
+    "figure_source/validate_figure_b1.py": "3465a7a100a2d0b602ce6f891db7558d24ff938353a210d8caec36a7cc837e3b",
+    "figures/figure_b1.pdf": "7837012cb281b8b9076deb64526215a111215075d5ba397825a66f1c8fb42477",
+    "figures/figure_b1.png": "a799682cc3bbc88f191f4c17852cfdc846f56546acea1f494827de084030058f"
+  },
+  "NoExistingScientificOutputsChanged": true
+}

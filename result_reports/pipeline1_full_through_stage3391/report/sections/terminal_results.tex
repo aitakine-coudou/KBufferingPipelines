@@ -1,0 +1,168 @@
+\chapter{Results: reachability and the completed conditional barium branch}
+
+\section{The all-source reachability audit stops the proposed final peak-constrained search}
+\label{sec:reachability}
+\subsection*{Aim and inferential role}
+The retrospective operator cloud showed that acceptable MFA endpoints need not undergo the required DH transformation. Before increasing sampling density in the same permitted bounds, Stage 3.3.8 tested the extremal allowed spatial/gate transformations on all 20 sources. A reachability audit is a necessary diagnostic, not a mathematical proof that a nonlinear image is bounded by its corners.
+
+\begin{analysisbox}{Source products and calculations}
+\path{inputs/stage338/reachability_gate.json} and \path{reachability_point_regions.csv}. Forty operator points, twenty sources and six currents give 4,800 archived endpoint evaluations. The comparison uses the primary regional mean peak loading-slope changes.
+\end{analysisbox}
+The archived DH range was $[-0.087363,\;0.001273]$ mV/sweep, entirely below its experimental bootstrap interval $[0.581786,\;1.854774]$. The VH range, $[-0.086596,\;0.031901]$, overlapped the much broader experimental interval $[-0.442850,\;0.604301]$. No tested point passed the complete joint peak criterion. The recorded gate was \path{STOP_REVIEW_REQUIRED} \cite{archive338}.
+
+\newfigure{N07_reachability}{Stage-3.3.8 sampled reachability on all twenty sources}{Each marker is a recorded regional peak-profile change for one boundary operator. Shaded ranges denote experimental mean-contrast bootstrap intervals. The DH sampled range does not reach its target; VH near-zero responses remain compatible with its interval. This is a sampled-range result, not continuous-space impossibility.}
+
+\subsection*{What the figure shows and what it means}
+The issue at this point is not that all transformed traces are outside the data, nor that VH must be forced to have a large drug effect. The DH ensemble requires a much larger change in peak current dependence than the tested interventions produce. Denser low-discrepancy coverage may improve resolution but is not, by itself, evidence that this gap can be closed.
+
+The intended final global screen, local refinement, exact-ray enlargement and basin confirmation were conditional on the gate. Their planned budgets belong to the implementation history; no completed outcomes from those proposed heavy stages are assigned to this archived result.
+\begin{negativebox}{Result conclusion}
+The stronger peak-constrained whole-panel experiment remains unresolved within the tested domain. The recorded stop is retained. The following conditional barium analysis changes the question explicitly rather than claiming to have passed this gate.
+\end{negativebox}
+
+\section{Stage 3.3.9 freezes first-layer MFA-compatible sources before adding barium}
+\label{sec:catalogue}
+\subsection*{Aim and inferential role}
+A source can be a legitimate expected-region MFA endpoint even when its population transformation does not explain the full experimental peak signature. Stage 3.3.9 therefore asks a narrower question: \emph{conditional on first-layer MFA compatibility, can one additional Kir-reduction factor produce joint MFA and MFA-plus-barium compatibility?} Peak and classifier evidence are retained separately and do not determine admission.
+
+\begin{analysisbox}{Source products and calculations}
+\path{frozen_aliases.csv}, \path{frozen_operators.csv}, \path{frozen_scenarios.csv}, \path{freeze_summary.json}. The catalogue imports all 40 Stage-3.3.8 reachability aliases plus 40 saved Stage-3.3.7 MFA-finalist aliases. This is not every historical Sobol point.
+\end{analysisbox}
+Eighty aliases collapsed to 35 numerical MFA operators and 34 source-scoped scenarios. Twenty-four scenarios used the same numerical MFA map for DH and VH; ten used different region-level maps. Twenty-nine scenarios retained the original 12-DH/8-VH scope, while five retained the four-DH/four-VH diagnostic scope. A duplicate numerical mapping is simulated once, while its historical aliases remain visible \cite{archive339}.
+
+\newfigure{N08_catalogue}{Aliases, numerical operators and source-scoped scenarios}{An alias is a provenance reference, not an independent model or experiment. The source set is part of a scenario's identity: a mapping evaluated on an eight-source diagnostic population is not promoted to a twenty-source result.}
+
+\subsection*{What the figure shows and what it means}
+The design is broader than choosing one favorable MFA winner, but it remains finite and selected from prior calculations. It contains both identical regional interventions and more flexible region-specific maps without reoptimizing MFA after seeing barium. The catalogue has 540 unique admitted operator--source pairs across coverage strata; this number is not a biological sample size.
+\begin{messagebox}{Result conclusion}
+The archived conditional experiment has an explicit finite catalogue, source scope and intervention history. Its successes must be described as conditional on those inputs.
+\end{messagebox}
+
+\section{Frozen admission separates full profiles from partial-profile sensitivities}
+\subsection*{Aim and inferential role}
+Conditional analysis can be misleading if unsuccessful cases are removed after the second drug. The MFA-eligible subset is therefore fixed before barium, separately for each scenario, acceptance lane and current-coverage threshold.
+
+\begin{analysisbox}{Admission rule}
+A full-profile entrant has six expected-region MFA passes. Separate sensitivity strata use at least five or at least four passes. DH/VH overlap is acceptable. The strict and empirical-predictive lanes are independent; a lane with no eligible source in one region has an undefined two-region conditional score.
+\end{analysisbox}
+All 34 scenarios had nonempty MFA-entry populations in both regions for the predictive 6/6 stratum. Under strict acceptance, every scenario lacked eligible VH sources even at the partial thresholds. Consequently, the strict two-region conditional statistic is not estimable; reporting it as a zero conditional success rate would conflate lack of entrants with failure of a subsequent intervention.
+
+\newfigure{N09_mfa_admission}{MFA admission populations before the barium step}{Counts are fixed by scenario and lane before barium. The predictive panel contains variable DH/VH denominators; the strict panel has no VH entrants. The source populations for partial coverage are different from the 6/6 primary population.}
+
+\subsection*{What the figure shows and what it means}
+A small conditional denominator can yield an apparently high fraction. That fraction answers a legitimate but narrower question than the fraction of the original source panel. Both quantities are therefore carried into every reported barium outcome.
+\begin{messagebox}{Result conclusion}
+MFA admission is a design condition rather than an after-the-fact rescue. No source that fails the subsequent barium test disappears from its frozen denominator.
+\end{messagebox}
+
+\section{One shared incremental Kir factor yields a restricted joint predictive subset}
+\label{sec:gamma}
+\subsection*{Aim and inferential role}
+The second intervention changes only the effective Kir conductance relative to the already transformed source. The same incremental factor $\gamma$ is used for DH and VH within a scenario; there is no per-source or per-current tuning.
+
+\begin{analysisbox}{Recorded workload}
+The gamma grid is
+\[
+\{0,\;10^{-6},\;10^{-5},\;10^{-4},\;0.0003,\;0.001,\;0.003,\;0.01,\;0.03,\;0.1,\;0.3,\;0.6,\;1\}.
+\]
+The recorded branch contains 7,020 unique operator--source--gamma jobs and 42,120 barium source-current endpoints, plus 120 CONTROL replay and 3,240 MFA replay calls. These are computational counts, not independent observations.
+\end{analysisbox}
+
+Twelve of the 34 scenarios achieved nonzero joint success in both regions for the primary predictive 6/6 stratum. Every such primary positive occurred at the sampled $\gamma=0.0003$. No scenario achieved success in every frozen eligible source or every original source \cite{archive339}.
+
+\newfigure{N10_gamma_landscape}{Conditional joint predictive success over the frozen gamma grid}{Rows are the 34 source-scoped scenarios, and columns are the thirteen shared incremental Kir factors. For 6/6 predictive entry and joint success, nonzero two-region balance appears only at the sampled factor 0.0003. A narrow positive grid column is not proof of a continuous robustness basin.}
+
+\subsection*{What the figure shows and what it means}
+The archived conditional signal is concentrated at very strong effective Kir reduction, consistent with the earlier requirement for near-total suppression. The analysis does not penalize a factor for being near zero. It also does not infer a molecular concentration--response curve from this effective reduced-model coordinate.
+
+No-primary-success at exact zero does not establish that Kir must remain nonzero physiologically. It says only that exact zero did not meet this archived endpoint criterion on this grid and these frozen source scenarios.
+\begin{messagebox}{Result conclusion}
+The conditional branch records a restricted two-region joint endpoint subset. It does not establish a general all-source operator or a robust interval around the sampled positive gamma.
+\end{messagebox}
+
+\section{Conditional fractions must be read together with original-panel denominators}
+\label{sec:denominators}
+\subsection*{Aim and inferential role}
+The maximum fraction in the catalogue comes from a diagnostic source subset. Reporting only that maximum would overstate evidence for the complete 20-source panel.
+
+\begin{table}[H]\centering\footnotesize
+\caption{All twelve primary positive scenarios at $\gamma=0.0003$. The first three count columns give DH/VH source counts. $B_{\mathrm{cond}}$ uses the frozen MFA-eligible denominator; $B_{\mathrm{orig}}$ uses the original scenario denominator. Stable short labels S01--S34 are mapped to exact identifiers in the source register.}
+\resizebox{\textwidth}{!}{\input{../tables/new/conditional_positive.tex}}
+\end{table}
+
+In S01, the original scope contains four DH and four VH sources. MFA admission leaves three DH and one VH; barium joint success retains two DH and one VH. Thus conditional balance is $\min(2/3,1/1)=2/3$, whereas original-scope balance is $\min(2/4,1/4)=1/4$.
+
+For S02, the complete scope contains twelve DH and eight VH sources. The frozen entrants are nine DH and two VH, with three DH and one VH joint successes. Conditional balance is $\min(3/9,1/2)=1/3$, but original-panel balance is $\min(3/12,1/8)=1/8$. Four of twenty original sources succeed overall. S03 has the same successful counts but only one VH entrant, again illustrating why denominator reporting is necessary.
+
+
+\begin{table}[H]\centering\small
+\caption{Frozen numerical MFA transformations for the three leading primary scenarios. The same MFA point is applied to both regions in each listed scenario. Kir is unchanged by MFA; the second step multiplies it by the shared $\gamma$. Values shown are rounded display values, with exact factors retained in the source CSV.}
+\begin{tabular}{lrrrrrr}
+\toprule
+Scenario & $f_{\Pkgap}$ & $f_{\alpha_s}$ & $f_{\rho_\alpha}$ & $\Delta T_{50}$ (mM) & $f_\kappa$ & $f_{\mathrm{Kir}}$\\\midrule
+S01 & 0.8627 & 0.7930 & 1 & 0 & 0.8524 & 1\\
+S02 & 0.9864 & 0.8670 & 1 & 8.8882 & 1 & 1\\
+S03 & 0.9936 & 0.4371 & 1 & 0 & 0.4924 & 1\\
+\bottomrule
+\end{tabular}
+\end{table}
+These leading scenarios use one shared numerical MFA point for DH and VH before the common Kir factor. Their conditional success therefore does not require a separate MFA point for each region, although other entries in the catalogue permit that flexibility. The distinction remains partial-versus-general source coverage, not simply shared-versus-unshared pharmacology.
+
+\newfigure{N11_denominators}{Conditional and original-scope views of the same positive counts}{The two sets of bars summarize identical successful source counts using different prespecified denominators. A single successful VH source contributes 100\% conditional VH success when there is one entrant, but only 12.5\% in an original eight-VH panel.}
+
+\subsection*{What the figure shows and what it means}
+A conditional fraction is not intrinsically invalid or inferior. It addresses the subgroup already compatible with MFA, which is the declared aim of this branch. The error would be to relabel it as a universal fraction or to compare the eight-source maximum directly with a twenty-source result without qualification.
+\begin{messagebox}{Result conclusion}
+The strongest full-panel statement is a partial conditional mapping with three DH and one VH joint successes in the leading scenarios. The archive does not support a $66.7\%$ full-panel success claim.
+\end{messagebox}
+
+\section{Partial-profile sensitivity and source recurrence delimit the apparent generality}
+\subsection*{Aim and inferential role}
+The analysis retains partial coverage as a sensitivity rather than renaming it a full-cell match. It also counts unique successful sources, not their repeated appearances under different aliases or gamma values.
+
+\newfigure{N12_coverage_sensitivity}{Six-current primary coverage versus partial-profile sensitivity}{There are 12 scenarios with nonzero joint predictive balance at the 6/6 criterion, 21 at the at-least-5 criterion, and 25 at the at-least-4 criterion. Admission populations change with the threshold; the maximum conditional fraction therefore need not increase monotonically when coverage is relaxed.}
+
+The corresponding maximum conditional balanced fractions are $2/3$, $1/3$ and $0.625$. The different denominators explain the nonmonotone maxima. A source passing four common MFA/barium currents is not evidence of a complete six-current profile.
+
+Across all primary positive scenario/gamma combinations, the union includes all twelve DH identities but only one VH identity:
+\path{CONTROL_175nA_CONTROL_175nA_trial234}.
+This is a union over different mappings, not one mapping that passes all those sources simultaneously.
+
+\newfigure{N13_success_identity}{Unique-source recurrence in the primary conditional positives}{Repeated acceptance of one source in many scenarios does not create multiple independent sources. The concentration of VH success in one identity limits the scope of regional generalization even when several catalogue scenarios are positive.}
+
+\newfigure{N16_fullpanel_current_matrix}{Current-resolved joint acceptance in a leading full-panel scenario}{The matrix shows the fixed MFA-eligible sources of S02 at $\gamma=0.0003$. Each marked cell passes the expected-region criterion in both MFA and combined perturbation at that same current. The source-level 6/6 test is the rowwise intersection, not separate totals from unrelated currents.}
+\begin{messagebox}{Result conclusion}
+The conditional archive contains genuine repeated model-source successes under its declared rule, but VH support is concentrated and complete profile coverage remains limited. Partial thresholds are informative descriptive sensitivities rather than interchangeable success definitions.
+\end{messagebox}
+
+\section{Endpoint compatibility does not erase the separate peak-transformation result}
+\label{sec:two-layer}
+\subsection*{Aim and inferential role}
+The conditional branch deliberately does not use the peak signature to admit sources or select gamma. Nevertheless, the final combined state can still be compared with the experimental total CONTROL-to-MFA+Ba population contrast. That comparison must remain visible rather than being discarded because the first layer improved.
+
+\begin{analysisbox}{Source products and second-layer scope}
+\path{BARIUM_peak_second_layer_only.csv}. The primary predictive analysis contains 34 scenarios $\times$ 13 gamma values = 442 scenario--gamma records, each with three regional contrast components. Mean changes are evaluated on the \emph{frozen MFA-entry cohort}, not on a post-barium cherry-picked survivor subset.
+\end{analysisbox}
+
+In S01 at $\gamma=0.0003$, the model total peak loading-slope changes are approximately $-1.3384$ for DH and $-1.9571$ for VH. Both lie outside their corresponding experimental intervals. Their difference is $+0.6187$, which does lie inside the DD interval. Thus the correct sign of a regional difference can arise from two incorrect regional changes.
+
+\newfigure{N14_second_layer_example}{Why a correct delta-of-delta alone is insufficient}{The same leading conditional endpoint scenario is compared with DH, VH and DH-minus-VH experimental mean-contrast intervals. Its DD is compatible, but its individual regional shifts are not. The three components are therefore reported together.}
+
+Six of the 442 scenario--gamma records pass all three peak comparisons, but none has nonzero primary joint endpoint success in both regions. Conversely, the twelve primary endpoint-positive scenario--gamma records fail at least one complete peak comparison. The intersection is zero.
+
+\newfigure{N15_two_layer_intersection}{First-layer endpoint and second-layer peak evidence remain separate}{Twelve primary records are endpoint-positive without a complete peak match, six are complete peak matches without primary endpoint positivity, and none passes both. This separation does not retroactively revoke the first-layer conditional result; it limits the claim that both aspects are explained by the same mapping.}
+\begin{messagebox}{Result conclusion}
+The archived conditional branch advances the endpoint question without solving the stronger transformation question. The result is appropriately reported as partial conditional kinetic compatibility, not a complete regional mechanistic explanation.
+\end{messagebox}
+
+\section{The gamma-one protocol control and final handoff preserve causal scope}
+\subsection*{Aim and inferential role}
+Adding a barium condition changes more than a label in a report. The archived runtime evaluates a condition-specific protocol, so $\gamma=1$ is the no-extra-Kir-change \emph{BARIUM-protocol} control, not a replay of the MFA waveform.
+
+\newfigure{N17_gamma_profiles}{Gamma profiles in three leading scenarios}{Regional joint fractions are shown across the complete sampled grid. The $\gamma=1$ comparison tests whether no additional Kir reduction within the combined protocol already provides compatibility. Its role is distinct from CONTROL or MFA admission.}
+For every primary predictive scenario, the archived balanced conditional score at $\gamma=1$ is zero. The positive records at $\gamma=0.0003$ therefore improve upon that within-protocol control. The result does not prove a molecular drug effect or an experimentally observed within-cell transition: it remains a cumulative model-parameter transformation under separately specified condition protocols.
+
+The terminal handoff should preserve original source IDs, phenotype labels, source scope, frozen stimulation settings, MFA operator aliases, shared gamma, both acceptance lanes, current-level intersection masks and both denominators. Latent potassium predictions remain predictions. A successful code execution or export is not a claim that all biological hypotheses were satisfied.
+\begin{messagebox}{Integrated terminal result}
+The completed archived pipeline supplies an experimentally constrained and mechanistically characterized source ensemble, a partial early shared MFA map, a stricter whole-cell phenotype test, a peak-transformation limitation exposed by reachability, and a restricted conditional MFA-plus-barium endpoint subset. These conclusions coexist without requiring either universal success or wholesale rejection of the model.
+\end{messagebox}

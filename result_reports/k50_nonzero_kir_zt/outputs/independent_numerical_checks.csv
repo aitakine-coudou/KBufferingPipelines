@@ -1,0 +1,15 @@
+check_id,kind,mid,formulation,max_Ko_error_mM,max_voltage_error_mV,event
+pharma:D1:cumulative,Radau_rtol1e-10,D1,cumulative,4.916787741393591e-07,1.6446114159407443e-06,none
+pharma:D1:generic7200,Radau_rtol1e-10,D1,generic7200,4.849847865529e-07,1.6294208933231857e-06,none
+pharma:D3:cumulative,Radau_rtol1e-10,D3,cumulative,1.7249366734972682e-07,4.71849901373389e-07,none
+pharma:D3:generic7200,Radau_rtol1e-10,D3,generic7200,1.726934328871721e-07,4.718079509302697e-07,none
+pharma:V1:cumulative,Radau_rtol1e-10,V1,cumulative,1.8989272980718397e-06,4.145427297430615e-06,none
+pharma:V1:generic7200,Radau_rtol1e-10,V1,generic7200,1.8989496730625888e-06,4.145229368646142e-06,none
+pharma:V8:cumulative,Radau_rtol1e-10,V8,cumulative,3.709079372526958e-07,8.154845829722035e-07,none
+pharma:V8:generic7200,Radau_rtol1e-10,V8,generic7200,3.7620356962975166e-07,8.430536411196954e-07,none
+literal:D1,literal_G_Radau_rtol1e-9,D1,cumulative,3.7516923612201936e-07,1.0908760259553674e-06,none
+literal:V1,literal_G_Radau_rtol1e-9,V1,cumulative,8.384225758106822e-08,4.0528647105020355e-07,none
+ZT15:D1,ZT15_Radau_rtol1e-10,D1,cumulative,2.4727165737203904e-07,1.0425798109281459e-06,none
+ZT15:D3,ZT15_Radau_rtol1e-10,D3,cumulative,1.8906080612168807e-07,2.8853902733771974e-07,none
+ZT15:V1,ZT15_Radau_rtol1e-10,V1,cumulative,3.8560271420351455e-07,7.514350599535646e-07,none
+ZT15:V8,ZT15_literal_G_Radau_rtol1e-9_after_retry,V8,cumulative,2.0677007306346695e-07,7.780355559816599e-07,none

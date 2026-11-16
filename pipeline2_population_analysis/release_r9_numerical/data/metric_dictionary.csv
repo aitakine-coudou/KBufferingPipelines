@@ -1,0 +1,47 @@
+Domain,Metric,Units,OperationalDefinition,QCContract
+HistoricalAppliedK,PeakAmplitude,hKU,Positive evoked peak relative to the recording-specific corrected baseline; existing filtered peak median,per_trial_metric_eligibility.csv; source and metric gates required
+HistoricalAppliedK,RiseTime_25_75_s,s,Time from 25% to75% of that peak on the monotone rise envelope,per_trial_metric_eligibility.csv; source and metric gates required
+HistoricalAppliedK,DecayTime_75_25_s,s,Time from75% to25% on the monotone post-peak decay envelope,per_trial_metric_eligibility.csv; source and metric gates required
+HistoricalAppliedK,AccumulationRate_25_75,hKU/s,0.5 × peak / rise time,per_trial_metric_eligibility.csv; source and metric gates required
+HistoricalAppliedK,ClearanceRate_75_25,hKU/s,0.5 × peak / decay time; positive clearance magnitude,per_trial_metric_eligibility.csv; source and metric gates required
+HistoricalAppliedK,EF_AccumulationOverClearance,dimensionless,Accumulation rate / clearance rate = decay time / rise time at compatible25–75% definitions,per_trial_metric_eligibility.csv; source and metric gates required
+HistoricalAppliedK,LogEF_AccumulationOverClearance,dimensionless,Natural log of valid positive EF_AC,per_trial_metric_eligibility.csv; source and metric gates required
+HistoricalAppliedK,T1e_Direct_s,s,"Direct post-peak time to peak/e; observed crossing, distinct from fitted tau",per_trial_metric_eligibility.csv; source and metric gates required
+HistoricalAppliedK,TauDecay_s,s,"Existing exponential decay fit; optimizer convergence, ≥8 points and R²≥0.8 required",per_trial_metric_eligibility.csv; source and metric gates required
+HistoricalAppliedK,PositiveExposure,hKU*s,Positive AUC from stimulus onset to stimulus offset+120s; complete fixed window and baseline/end QC,per_trial_metric_eligibility.csv; source and metric gates required
+HistoricalAppliedK,PositiveExposurePerPeak_s,s,Positive exposure divided by the same eligible peak,per_trial_metric_eligibility.csv; source and metric gates required
+HistoricalAppliedK,UndershootPresence,dimensionless,Observed detection state under the existing return/end/window/threshold QC; animal mean is a technical-trial proportion,per_trial_metric_eligibility.csv; source and metric gates required
+HistoricalAppliedK,UndershootMagnitude,hKU,Positive magnitude of detected negative excursion; nondetection is not filled with zero magnitude,per_trial_metric_eligibility.csv; source and metric gates required
+HistoricalAppliedK,UndershootPerPeak,dimensionless,Detected undershoot magnitude divided by valid peak,per_trial_metric_eligibility.csv; source and metric gates required
+HistoricalAppliedK,TimeToPeakFromStim_s,s,Peak time minus stimulus onset,per_trial_metric_eligibility.csv; source and metric gates required
+HistoricalAppliedK,T50_Direct_s,s,"Direct post-peak time to half peak, under source/peak/window gates",per_trial_metric_eligibility.csv; source and metric gates required
+HistoricalAppliedK,BuskilaAccumulationRate_10_90,hKU/s,0.8 × peak /10–90% rise duration; valid ordered landmarks,per_trial_metric_eligibility.csv; source and metric gates required
+HistoricalAppliedK,BuskilaClearanceRate_90_10,hKU/s,0.8 × peak /90–10% decay duration; valid ordered landmarks,per_trial_metric_eligibility.csv; source and metric gates required
+HistoricalAppliedK,PeakOverTau_ClearanceRate,hKU/s,Peak / admitted fitted tau; separate estimator from direct75–25% clearance,per_trial_metric_eligibility.csv; source and metric gates required
+HistoricalAppliedK,NegativeExposureMagnitude,hKU*s,Existing fixed-window magnitude of negative AUC with full exposure/end QC,per_trial_metric_eligibility.csv; source and metric gates required
+HistoricalAppliedK,AUC_NegativePositive_Ratio_Fixed,dimensionless,Negative AUC magnitude / positive AUC for the same complete fixed window,per_trial_metric_eligibility.csv; source and metric gates required
+HistoricalAppliedK,EBF_AccumulationDominance,dimensionless,"(Accumulation rate−clearance rate)/(accumulation rate+clearance rate); bounded(−1,1)",per_trial_metric_eligibility.csv; source and metric gates required
+HistoricalAppliedK,ReturnDelayFromPeak_s,s,Observed return-to-baseline time minus peak time,per_trial_metric_eligibility.csv; source and metric gates required
+VoltagePXP,PeakAmplitude,V,Positive evoked peak relative to the recording-specific corrected baseline; existing filtered peak median,per_trial_metric_eligibility.csv; source and metric gates required
+VoltagePXP,RiseTime_25_75_s,s,Time from 25% to75% of that peak on the monotone rise envelope,per_trial_metric_eligibility.csv; source and metric gates required
+VoltagePXP,DecayTime_75_25_s,s,Time from75% to25% on the monotone post-peak decay envelope,per_trial_metric_eligibility.csv; source and metric gates required
+VoltagePXP,AccumulationRate_25_75,V/s,0.5 × peak / rise time,per_trial_metric_eligibility.csv; source and metric gates required
+VoltagePXP,ClearanceRate_75_25,V/s,0.5 × peak / decay time; positive clearance magnitude,per_trial_metric_eligibility.csv; source and metric gates required
+VoltagePXP,EF_AccumulationOverClearance,dimensionless,Accumulation rate / clearance rate = decay time / rise time at compatible25–75% definitions,per_trial_metric_eligibility.csv; source and metric gates required
+VoltagePXP,LogEF_AccumulationOverClearance,dimensionless,Natural log of valid positive EF_AC,per_trial_metric_eligibility.csv; source and metric gates required
+VoltagePXP,T1e_Direct_s,s,"Direct post-peak time to peak/e; observed crossing, distinct from fitted tau",per_trial_metric_eligibility.csv; source and metric gates required
+VoltagePXP,TauDecay_s,s,"Existing exponential decay fit; optimizer convergence, ≥8 points and R²≥0.8 required",per_trial_metric_eligibility.csv; source and metric gates required
+VoltagePXP,PositiveExposure,V*s,Positive AUC from stimulus onset to stimulus offset+120s; complete fixed window and baseline/end QC,per_trial_metric_eligibility.csv; source and metric gates required
+VoltagePXP,PositiveExposurePerPeak_s,s,Positive exposure divided by the same eligible peak,per_trial_metric_eligibility.csv; source and metric gates required
+VoltagePXP,UndershootPresence,dimensionless,Observed detection state under the existing return/end/window/threshold QC; animal mean is a technical-trial proportion,per_trial_metric_eligibility.csv; source and metric gates required
+VoltagePXP,UndershootMagnitude,V,Positive magnitude of detected negative excursion; nondetection is not filled with zero magnitude,per_trial_metric_eligibility.csv; source and metric gates required
+VoltagePXP,UndershootPerPeak,dimensionless,Detected undershoot magnitude divided by valid peak,per_trial_metric_eligibility.csv; source and metric gates required
+VoltagePXP,TimeToPeakFromStim_s,s,Peak time minus stimulus onset,per_trial_metric_eligibility.csv; source and metric gates required
+VoltagePXP,T50_Direct_s,s,"Direct post-peak time to half peak, under source/peak/window gates",per_trial_metric_eligibility.csv; source and metric gates required
+VoltagePXP,BuskilaAccumulationRate_10_90,V/s,0.8 × peak /10–90% rise duration; valid ordered landmarks,per_trial_metric_eligibility.csv; source and metric gates required
+VoltagePXP,BuskilaClearanceRate_90_10,V/s,0.8 × peak /90–10% decay duration; valid ordered landmarks,per_trial_metric_eligibility.csv; source and metric gates required
+VoltagePXP,PeakOverTau_ClearanceRate,V/s,Peak / admitted fitted tau; separate estimator from direct75–25% clearance,per_trial_metric_eligibility.csv; source and metric gates required
+VoltagePXP,NegativeExposureMagnitude,V*s,Existing fixed-window magnitude of negative AUC with full exposure/end QC,per_trial_metric_eligibility.csv; source and metric gates required
+VoltagePXP,AUC_NegativePositive_Ratio_Fixed,dimensionless,Negative AUC magnitude / positive AUC for the same complete fixed window,per_trial_metric_eligibility.csv; source and metric gates required
+VoltagePXP,EBF_AccumulationDominance,dimensionless,"(Accumulation rate−clearance rate)/(accumulation rate+clearance rate); bounded(−1,1)",per_trial_metric_eligibility.csv; source and metric gates required
+VoltagePXP,ReturnDelayFromPeak_s,s,Observed return-to-baseline time minus peak time,per_trial_metric_eligibility.csv; source and metric gates required

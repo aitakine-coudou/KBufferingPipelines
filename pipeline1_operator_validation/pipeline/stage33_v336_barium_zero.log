@@ -1,0 +1,48 @@
+{
+  "version": "3.3.6-differential-sensitivity-profile-audit",
+  "stages": [
+    "barium-zero"
+  ],
+  "no_new_ODE_phases": [
+    "preflight",
+    "rescore",
+    "profile-bootstrap",
+    "bootstrap-candidates",
+    "bootstrap-targeted",
+    "review",
+    "figures",
+    "bootstrap-barium",
+    "final-review",
+    "final-figures"
+  ],
+  "targeted_ODE_phases": [
+    "old-mfa",
+    "mfa-ray",
+    "barium-zero"
+  ],
+  "strict_acceptance": "fixed 7-D chi-square radius",
+  "predictive_diagnostic": "current/region-specific empirical LOO-CV radius",
+  "whole_profile_primary": "equal-current regional Gaussian log-likelihood margin",
+  "whole_profile_sensitivity": "inverse empirical LOO-CV radius-squared weighting",
+  "hypotheses": [
+    "H0 identical point",
+    "H1 shared direction/different magnitude",
+    "H2 shared family/separate points",
+    "H3 independent family/point"
+  ]
+}
+
+=== barium-zero ===
+{
+  "stage": "BARIUM_exact_zero_near_zero_Kir_sweep",
+  "status": "PASS",
+  "n_base_points": 4,
+  "n_gki_values": 7,
+  "n_sources": 20,
+  "n_predictions": 3360,
+  "n_failures": 0,
+  "design_signature": "affe1653d3e7f706e2d074609de32f72fa53da6fc46cbd2b9e5f456b6889d334",
+  "checkpoint_namespace": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/differential_sensitivity_v336/barium_zero_sweep_affe1653d3e7f706",
+  "new_ODE_simulations": 3360,
+  "caveat": "This is a direct CONTROL-to-BARIUM diagnostic. The final causal combined-perturbation analysis remains sequential after MFA is frozen."
+}

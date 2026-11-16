@@ -1,0 +1,41 @@
+{
+  "Status": "ALL_FINAL_ACCEPTANCE_REPORTS_INCLUDED_BEFORE_FINAL_FREEZE",
+  "InitialPackageVerification": {
+    "PackageSHA256Checks": "PASS",
+    "CohortAndDatabase": "PASS",
+    "PhenotypeVectorConsistency": "PASS",
+    "PhysicalConcentrationCertification": false,
+    "FilesVerified": 781,
+    "MetricRecords": 16192,
+    "EligibleMetricRecords": 15183
+  },
+  "InitialCopyManifestSHA256": "bfdf940693f39185015c21df1c3d90cfd1511ce306928f301bffa962d5fe019e",
+  "FinalReportsAdded": [
+    {
+      "Path": "acceptance_review/interfaces/R9_DATABASE_REFERENCE_INTERFACE_ACCEPTANCE.md",
+      "SHA256": "7dc33f36a1fc6a43a149d337058952cdf13ab9147fe2f4d5d1f103588c84cd79"
+    },
+    {
+      "Path": "acceptance_review/interfaces/ACCEPTANCE_INTERFACE_FILES_SHA256.csv",
+      "SHA256": "019e51d449cee67d7da65b1122b7af2c07fec8dfd4f9eb2396413c376e6fb753"
+    }
+  ],
+  "NewDeterministicAcceptanceTests": 19,
+  "ScientificPopulationRerun": false,
+  "PhysicalConcentrationCertified": false,
+  "PackageBuildCommand": [
+    "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/.venv-r2/bin/python",
+    "-B",
+    "pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/build_scientific_release.py",
+    "--analysis-run",
+    "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z",
+    "--review",
+    "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_r9_acceptance_20261018T143225Z",
+    "--summary",
+    "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_r9_acceptance_20261018T143225Z/statistical_review/final_r9",
+    "--verdict",
+    "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_r9_acceptance_20261018T143225Z/SCIENTIFIC_ACCEPTANCE_VERDICT.json",
+    "--output",
+    "releases/PIPELINE2_R9_NUMERICAL_RELEASE_20261018"
+  ]
+}

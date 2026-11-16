@@ -1,0 +1,26 @@
+{
+  "AnimalID": "Control_ZT15_240325",
+  "PrimaryHistoricalWaves": 16,
+  "SourceIdentityMatches": 16,
+  "DocumentedOriginalBinomialBranchStrictPass": 0,
+  "HeldOutOriginalBranchPass": 0,
+  "VoltageChecks": 20,
+  "FixedG9VoltageChecksStrictPass": 20,
+  "PersistentOrigBinomToggleOccurrences": [],
+  "IndependentNum60MultipassBoxSpecificationFound": false,
+  "ArbitraryKernelSearchPerformed": false,
+  "AnyCoefficientGainOffsetFitted": false,
+  "PhysicalCalibrationAdmitted": false,
+  "PrimaryHistoricalAdmissionChanged": false,
+  "R10MeasurementCorrectionSupported": false,
+  "RecordTypes": {
+    "unknown": 33,
+    "history": 1,
+    "wave": 142,
+    "folder_start": 4,
+    "folder_end": 4,
+    "wave_error": 2,
+    "recreation": 1,
+    "procedure": 1
+  }
+}

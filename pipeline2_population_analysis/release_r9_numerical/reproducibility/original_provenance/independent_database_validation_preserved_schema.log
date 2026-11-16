@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/validate_population_r9.py", line 463, in <module>
+    main()
+  File "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/validate_population_r9.py", line 450, in main
+    result = validate(args.database, args.sources, args.policy, args.require_inference)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/validate_population_r9.py", line 429, in validate
+    result['SourceProvenance'] = provenance_checks(a, e, t, ledger)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/validate_population_r9.py", line 338, in provenance_checks
+    assert item.get(field) == original[field], f'Aggregate lineage mismatch {field}'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Aggregate lineage mismatch SourceDecision

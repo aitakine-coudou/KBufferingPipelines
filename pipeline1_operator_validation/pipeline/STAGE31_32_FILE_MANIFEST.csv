@@ -1,0 +1,33 @@
+path,size_bytes,sha256,purpose
+README_STAGE31_32.md,30763,22893f7c6073055c8d7934ad5621487cd95fe9919902786ddbe105f44f4541ab,Complete scientific and execution guide for Stage 3.1 and Stage 3.2.
+STAGE31_32_TEST_REPORT.md,3997,513452590bda1bf73a931b855cfa8dbb4470568f4e14500fcc63b28e7fe78a0d,"Compilation, unit-test, and real-table integration-test report."
+configs/stage31_32_publication.json,1617,d5920ae4569378d2bad0c7ac24344b5f54036fbb9613b3d117b79658f1537c55,Publication-scale configuration with user workstation paths.
+configs/stage31_32_quickcheck.json,1897,91c0e89307759b1ffb9cb2f887f8daaa93359b8160fad5ee611b9b07f25a3e58,Reduced isolated quick-check configuration.
+plot_stage31.py,614,2cac18487df3b22b70ae99e789234468181acbc24201e29f5b4856a050c16afa,Generate Stage-3.1 source-completion figures.
+plot_stage32.py,711,880cb24bcdccab398befe6eabc4ee41c2545e013a23606d94cf069dcab1cdc0d,Generate Stage-3.2 shared-operator figures.
+postprocess_stage32.py,745,e17a052e5d1b1b7aa682d37a3b92b8ec423693e12936550adad9f223b6d9b5b4,"Aggregate shared operators, hypothesis classes, generalization, and Pipeline-2 handoff."
+prepare_stage31.py,537,a3f92bc744ab7bc2940769fb7f5bec785077a423155517fabb18fda77b9beff4,Prepare the pre-perturbation CONTROL source-phenotype audit.
+requirements_stage31_32.txt,82,b7407c3df529c9fe806926fc046f6e897b45d589b215a7f27e56a1c706ffbca6,Python dependency requirements.
+run_stage31_32.py,3424,d06dee1d6f3f77abdd1392356463cca0b94413aea472649c34341535c46afe2f,Optional orchestrator after individual stages have been validated.
+run_stage31_crossfit.py,710,6feffa4c18910270c5d86348481fb502e4d47a5edab40dfa81c2bd8a6f5aa328,Resimulate current MFA-database configurations under the CONTROL protocol.
+run_stage31_enrichment.py,936,37de0626d1df0c212f5f98ff99a085dde774ee6e8f856c2afad081d7159f1515,Run mechanism-directed spatial/VH-like source synthesis.
+run_stage31_structural.py,864,46ec5b24a2fabb87b17967b6a251cb072d142f286c7662f992809a62209287c7,Run five-part structural robustness and equilibrium/NESS analysis on new candidates.
+run_stage32_operators.py,1047,0f6c112b75cc5b6f69cf4b1cce7b999ab0652d91aaf05e15eebbe99d464ebc95,Run shared regional operator screen/refinement across both source phenotypes.
+select_stage31_sources.py,677,cfae3d197e971ba2876210380f4372f3fe2b92b8ec539a56d1bb158f8667b004,Select parameter-diverse DH-like and VH-like CONTROL source libraries.
+stage31/__init__.py,95,198c957c7e17e01601725800d2d6dc86d8f35b18d6e4cda80c2c19f9afa263d5,Stage-3.1 package marker.
+stage31/config.py,6863,8f37310d93b857960341b4d66be0f423c81c8190e152fc2e116886129d86262e,Dataclass configuration and path handling.
+stage31/crossfit.py,7827,bcae954fed276f48a3b7e00488880b2d93222c7f0a2e0e5bbe53cce8613ba172,MFA-origin to CONTROL protocol/covariance cross-fit implementation.
+stage31/enrich.py,23019,b39017cff4f298c8240baa257cac2723cb92c3c4a5e8cc4da404c9c85bf9e22a,"Effective-coordinate source synthesis, Sobol points, and structural shortlist."
+stage31/io.py,3981,65cd7fc4e1b8e66433dbeecd213da143826e6d065a241affba4f4ac88e7f6e77,"Read-only upstream input loading, hashes, and output tree."
+stage31/model_variant.py,14981,39d76ced6b2ecc3729c5f5375205fa4550e53ec65ef38ebb65f023434eae0176,Core-compatible model fork with optional Kir rectification parameters.
+stage31/phenotype.py,14006,c5fa3043e799cf97ce297a58b731686e46a6d71f788eef87d91b434cc5df4798,"Baseline source identity, spatial readiness, regional specificity, and causal direction scores."
+stage31/plots.py,7787,6dbd792f210103a225736df9204f11fea07727e3077009f03b2aa3c152393140,Stage-3.1 plotting implementation.
+stage31/prepare.py,3727,c8cba3ef445c6e9dbe9a39a0188e1ac0cfd988578caf32ca87741a21137e4cd7,Audit all robust CONTROL configurations before perturbation.
+stage31/selection.py,9180,429cbd300ab6e1eeafaf7e276bd19b18bd7e74dbbe228d89f9b0d4c9838d43bd,Maximin effective-parameter source-library selection.
+stage31/structural.py,16760,c295a8fb79a676fee8440cf964c8b101ed67d6ef19737ddc64203d2a8047e1bf,Variant-aware structural robustness and sustained equilibrium/NESS checks.
+stage32/__init__.py,101,176150c38e185e9f857b3a5222fd78e69ea6cf5270f5b791b654e0b26ce4a909,Stage-3.2 package marker.
+stage32/operators.py,31944,617fafaa431091edea4a28b71422cdada52e9ad4c13b75f895c86a122ca1c90d,"Shared operator families, null/gki/rectification hypotheses, checkpointing, and simulation."
+stage32/plots.py,5165,07ec127b37a13866b3a115ce9340e166af5d1f7747954a45abcd5378c4780c8d,Stage-3.2 plotting implementation.
+stage32/postprocess.py,18823,a48acef08d58aeac970953fd93f757a0355e28d68b05a6e4933ca16116e54735,"Balanced DH/VH scoring, hypothesis-level summaries, held-out tests, and handoff."
+tests/test_stage31_32.py,13535,460617f1d6b421346218e9bb781dbcc685f69bb3e510dddc63f0a5609f6d3279,Stage-3.1/3.2 unit and regression tests.
+validate_stage31_32.py,12276,7059024a68b5d2aa4545f48a2e4ca0b64ad5c0a9f4146cc19a1d3576f05862be,Validate every Stage-3.1/3.2 output stage.

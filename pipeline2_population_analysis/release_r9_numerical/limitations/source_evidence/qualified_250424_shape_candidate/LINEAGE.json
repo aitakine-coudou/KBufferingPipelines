@@ -1,0 +1,14 @@
+{
+  "ParentFeatures": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/source_extensions_supported_final/derived_250424_shape_only_trial_features.csv",
+  "ParentSHA256": "4df664d16069ef56a840e63d31010155299f422c6d13d25ba5a278f4a61bb330",
+  "WaveformArchive": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/source_extensions_supported_final/250424_separate_derived_waveforms.npz",
+  "WaveformSHA256": "43b990b48d332d2d8024e0e4e57c57aaef65bedbf970266fdce3ead31cf8ac0f",
+  "Operation": "SCIENTIFIC_ADMISSION_METADATA_CLARIFICATION_ONLY_NO_FEATURE_OR_WAVEFORM_CHANGE",
+  "PrimaryHistoricalDomainAdmission": false,
+  "HistoricalTransformationReproduced": false,
+  "DerivedTransformationVerifiedMeaning": "NUMERICAL_EXPRESSION_APPLICATION_ONLY",
+  "PhysicalCalibrationCertified": false,
+  "SourceIdentityScope": "CURRENT_PXP_V_IDENTITY_ONLY;HISTORICAL_5HZ_CALIBRATION_INPUT_STATE_NOT_ESTABLISHED",
+  "SourceReferenceEvidence": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/additional_source_identity_evidence",
+  "Main03H5StillNA": true
+}

@@ -1,0 +1,63 @@
+{
+  "AcceptedTrialSlots": 176,
+  "MatchedLegacyDATRows": 170,
+  "FiniteLegacyLFPIntegrals": 168,
+  "ExistingDATPaths": 170,
+  "LFPStimVerification": {
+    "rms_above_baseline": 155,
+    "low_lfp_train_rms": 13,
+    "NO_MEASUREMENT": 8
+  },
+  "ZT3LFPRelatedWaveCandidates": 179,
+  "ZT3LFPKinds": {
+    "HISTORICAL_PER_PULSE_INTEGRAL": 118,
+    "HISTORICAL_LFP_WAVE": 61
+  },
+  "ZT3AnimalsWithLFPRelatedCandidates": 13,
+  "ZT3PopSpike10Hz30Calls": 62,
+  "PreservedProcedureTextsChecked": 13,
+  "PopSpikeDefinitionsFound": 0,
+  "AdditionalIPFFilesFound": [],
+  "WholeCellNumericalCandidatesOutsideExperimentalRuns": [],
+  "ThesisZipNumericalOrCodeEntries": [
+    "figures/intro/src/style.py",
+    "figures/intro/src/fig_solution_space.py",
+    "figures/intro/src/fig_k_excitability.py",
+    "figures/intro/src/fig_effective_buffering.py"
+  ],
+  "WholeCellTrajectoriesAvailable": false,
+  "LFPPhysicallyAbsent": false,
+  "DirectionalLFPInferenceAdmitted": false,
+  "Reasons": [
+    "Existing DAT LFP integral is an unblanked absolute-voltage stimulus sanity check.",
+    "Historical PSP and full integral recipes depend on an unavailable PopSpike implementation.",
+    "Per-pulse blanking/integration limits and the choice between PSP and full integral are not established.",
+    "No accepted matched five-second LFP-bin table or cleaned trace export was located."
+  ],
+  "Inputs": [
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/02_population_adjudicated/historical_trial_features.csv",
+      "SHA256": "6be9a2a20610dbc192186359cc48d53e9f298c1b38e2e66d61ba5460d191c0ca"
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_r2_20261014T212325Z/01_dat_raw/dat_trace_features.csv",
+      "SHA256": "8b77d3cde4125e52972c36fbd29a597f9e73c5273f1d548cd416dffce16c297e"
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_r2_20261014T212325Z/01_dat_channel_admitted/dat_channel_admission_audit.csv",
+      "SHA256": "dd34a7f9d7c55019b0ae1a9b172071507fcbc47cb974f6ba47c7d132657e55f7"
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_applied_calibration_r6_20261015T191034Z/01_inventory/wave_inventory.csv",
+      "SHA256": "5e4be6e654eab11e1c696b693618fbb9505ff498cc054dba2f2acb1baa7085d1"
+    },
+    {
+      "Path": "context/THESIS_OVERLEAF_UNDER_50MB.zip",
+      "SHA256": "cc4ee89fae31e6c2e1aa90e3f028c5d028d2d3312bb46683f63ad3b389788188"
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/local_trace.py",
+      "SHA256": "04c882116cd8498196977e592c65b3fb7b5e15cfbe005d4e7d40f50ff9c46941"
+    }
+  ]
+}

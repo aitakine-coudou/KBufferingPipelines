@@ -1,0 +1,11 @@
+{
+  "scan": {
+    "stage": "multicurrent_stimulation_scan",
+    "profile": "full",
+    "n_sources": 224,
+    "n_rows": 33600,
+    "n_failures": 0,
+    "design_signature": "a74a3a8dd60c8316d9d5f84981ec635c26eacf7bcb9be1d93b9c18aac589120c",
+    "checkpoint_namespace": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/stimulation_full_a74a3a8dd60c8316"
+  }
+}

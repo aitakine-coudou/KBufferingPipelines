@@ -1,0 +1,288 @@
+{
+  "version": "3.3-final-verified-2026-08-30",
+  "pipeline_root": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline",
+  "static_contract": {
+    "scrambled_sobol": true,
+    "base2_sobol": true,
+    "parent_lineage": true,
+    "classifier_abstention": true,
+    "source_manifold": true,
+    "operator_basin": true,
+    "locked_confirmation": true,
+    "sequential_barium": true
+  },
+  "commands": [
+    {
+      "label": "compile",
+      "cmd": [
+        "/opt/anaconda3/bin/python",
+        "-m",
+        "compileall",
+        "-q",
+        "stage33",
+        "configure_stage33_final.py",
+        "run_stage33_final_quickcheck.py",
+        "prepare_stage33.py",
+        "run_stage33_dh_enrichment.py",
+        "run_stage33_vh_low_current_audit.py",
+        "run_stage33_vh_enrichment.py",
+        "run_stage33_structural.py",
+        "select_stage33_origin_seeds.py",
+        "run_stage33_stimulation_profiles.py",
+        "run_stage33_profile_structural.py",
+        "freeze_stage33_sources.py",
+        "calibrate_stage33_classifier.py",
+        "build_stage33_source_manifold.py",
+        "build_stage33_prior.py",
+        "run_stage33_sobol_convergence.py",
+        "run_stage33_operators.py",
+        "run_stage33_operator_basins.py",
+        "run_stage33_confirmation.py",
+        "run_stage33_sequential_barium.py",
+        "plot_stage33.py",
+        "validate_stage33.py",
+        "verify_stage33_design.py"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "stage33-tests",
+      "cmd": [
+        "/opt/anaconda3/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_stage33.py"
+      ],
+      "returncode": 0,
+      "stdout": ".......................                                                  [100%]\n",
+      "stderr": ""
+    },
+    {
+      "label": "combined-extension-tests",
+      "cmd": [
+        "/opt/anaconda3/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_stage3.py",
+        "tests/test_stage31_32.py",
+        "tests/test_stage33.py"
+      ],
+      "returncode": 0,
+      "stdout": "..............................................                           [100%]\n",
+      "stderr": ""
+    }
+  ],
+  "upstream_unchanged": true,
+  "imported_modules": [
+    "stage33._final_version",
+    "stage33.classifier",
+    "stage33.config",
+    "stage33.confirmation",
+    "stage33.constants",
+    "stage33.discovery",
+    "stage33.enrichment",
+    "stage33.io",
+    "stage33.loaders",
+    "stage33.manifold",
+    "stage33.operators",
+    "stage33.phenotypes",
+    "stage33.plots",
+    "stage33.provenance",
+    "stage33.runtime",
+    "stage33.sequential",
+    "stage33.sobol_utils",
+    "stage33.sources",
+    "stage33.stimulation",
+    "stage33.structural",
+    "stage33.validate"
+  ],
+  "entry_point_help": [
+    {
+      "entry": "configure_stage33_final.py",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "entry": "run_stage33_final_quickcheck.py",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "entry": "prepare_stage33.py",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "entry": "run_stage33_dh_enrichment.py",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "entry": "run_stage33_vh_low_current_audit.py",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "entry": "run_stage33_vh_enrichment.py",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "entry": "run_stage33_structural.py",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "entry": "select_stage33_origin_seeds.py",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "entry": "run_stage33_stimulation_profiles.py",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "entry": "run_stage33_profile_structural.py",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "entry": "freeze_stage33_sources.py",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "entry": "calibrate_stage33_classifier.py",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "entry": "build_stage33_source_manifold.py",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "entry": "build_stage33_prior.py",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "entry": "run_stage33_sobol_convergence.py",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "entry": "run_stage33_operators.py",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "entry": "run_stage33_operator_basins.py",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "entry": "run_stage33_confirmation.py",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "entry": "run_stage33_sequential_barium.py",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "entry": "plot_stage33.py",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "entry": "validate_stage33.py",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "entry": "verify_stage33_design.py",
+      "returncode": 0,
+      "stderr": ""
+    }
+  ],
+  "smoke_results": [
+    {
+      "stage": "prepare",
+      "cmd": [
+        "/opt/anaconda3/bin/python",
+        "-u",
+        "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/prepare_stage33.py",
+        "--config",
+        "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/configs/stage33_local_quickcheck.json"
+      ],
+      "returncode": 0,
+      "stdout": "{\n  \"pipeline_version\": \"3.3.2-empty-safe\",\n  \"stage2_read_only\": true,\n  \"stage3_read_only\": true,\n  \"stage31_32_read_only\": true,\n  \"config_digest\": \"6f4f0ad05f992c681eb346713ff08fd11092d912536917f12e4dd1809281501d\",\n  \"implementation_signature\": \"3bba0948c50f1c02bb63deba215270006b32dd5677c42554bd5b2bb30bccaf89\",\n  \"n_hashed_files\": 28,\n  \"n_robust_CONTROL\": 1323,\n  \"n_existing_stage31_sources\": 266,\n  \"n_existing_DH\": 86,\n  \"n_existing_VH\": 180,\n  \"gate_aware_DH_challenge_currents\": [\n    150,\n    175\n  ],\n  \"gate_aware_VH_low_currents\": [\n    50,\n    75\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "dh-enrichment",
+      "cmd": [
+        "/opt/anaconda3/bin/python",
+        "-u",
+        "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/run_stage33_dh_enrichment.py",
+        "--config",
+        "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/configs/stage33_local_quickcheck.json",
+        "--profile",
+        "pilot"
+      ],
+      "returncode": 0,
+      "stdout": "{\n  \"pipeline_version\": \"3.3.2-empty-safe\",\n  \"stage\": \"DH_enrichment\",\n  \"profile\": \"pilot\",\n  \"n_predictions\": 72,\n  \"n_simulation_failures\": 0,\n  \"n_origin_accepted\": 65,\n  \"n_shortlist\": 9,\n  \"challenge_currents\": [\n    150,\n    175\n  ],\n  \"gate_end_max\": 0.25,\n  \"activation_max\": 0.25\n}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "vh-low-current-audit",
+      "cmd": [
+        "/opt/anaconda3/bin/python",
+        "-u",
+        "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/run_stage33_vh_low_current_audit.py",
+        "--config",
+        "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/configs/stage33_local_quickcheck.json"
+      ],
+      "returncode": 0,
+      "stdout": "{\n  \"stage\": \"VH_low_current_gate_audit\",\n  \"n_vh_sources\": 180,\n  \"n_low_current_gate_qualified\": 13,\n  \"required_core_sources\": 30,\n  \"shortage\": 17,\n  \"enrichment_recommended\": true\n}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "vh-enrichment",
+      "cmd": [
+        "/opt/anaconda3/bin/python",
+        "-u",
+        "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/run_stage33_vh_enrichment.py",
+        "--config",
+        "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/configs/stage33_local_quickcheck.json",
+        "--profile",
+        "pilot"
+      ],
+      "returncode": 0,
+      "stdout": "{\n  \"stage\": \"VH_low_current_enrichment\",\n  \"profile\": \"pilot\",\n  \"skipped\": false,\n  \"n_predictions\": 8,\n  \"n_eligible\": 0,\n  \"n_shortlist\": 0,\n  \"n_failures\": 0\n}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "structural",
+      "cmd": [
+        "/opt/anaconda3/bin/python",
+        "-u",
+        "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/run_stage33_structural.py",
+        "--config",
+        "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/configs/stage33_local_quickcheck.json",
+        "--profile",
+        "pilot"
+      ],
+      "returncode": 0,
+      "stdout": "{\n  \"DH\": {\n    \"stage\": \"DH_enrichment_structural\",\n    \"profile\": \"pilot\",\n    \"n_candidates\": 9,\n    \"n_robust\": 9,\n    \"n_errors\": 0,\n    \"skipped\": false\n  },\n  \"VH\": {\n    \"stage\": \"VH_enrichment_structural\",\n    \"profile\": \"pilot\",\n    \"n_candidates\": 0,\n    \"n_robust\": 0,\n    \"n_errors\": 0,\n    \"skipped\": true,\n    \"reason\": \"VH structural shortlist exists but contains no eligible candidates\"\n  }\n}\n",
+      "stderr": ""
+    }
+  ]
+}

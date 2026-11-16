@@ -1,0 +1,10 @@
+{
+  "stage": "classifier",
+  "profile": "not_applicable",
+  "status": "PASS",
+  "n_rows": 444,
+  "n_threshold_rows": 36,
+  "LDA_accuracy": 0.7387387387387387,
+  "QDA_accuracy": 0.7612612612612613
+}
+

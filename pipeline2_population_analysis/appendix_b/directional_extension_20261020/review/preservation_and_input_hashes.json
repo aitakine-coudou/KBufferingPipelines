@@ -1,0 +1,12 @@
+{
+  "releases/PIPELINE2_R9_NUMERICAL_RELEASE_20261018/statistics/protocol/animal_metrics.csv": "1bdd884592801bc8c7e7396a47c5f003865d8c069bf718db586c6b06d59f1de7",
+  "releases/PIPELINE2_R9_NUMERICAL_RELEASE_20261018/statistics/protocol/contrasts.csv": "7d2c9ffd41625de29fe2aa1468449c38ebcfeb39d90c423a4fe64cd6b8335f47",
+  "releases/PIPELINE2_R9_NUMERICAL_RELEASE_20261018/statistics/protocol/multiplicity_families.csv": "967b046d78893392f33a0e6c80f7620f4b14a57f40c15ab50bde855bf1a39ce5",
+  "releases/PIPELINE2_R9_NUMERICAL_RELEASE_20261018/data/per_trial_metric_eligibility.csv": "e9f3185e0e1c0a4e05d2ad865da77baae688d14d5d5869eb36947279540ced12",
+  "updated_handover/KABEER_RESOLVED_DATA_LEDGER_2026-10-13.csv": "a8609c7205b89eba3258d3e361af422132468fcc1b81f69046ca71ab1a907492",
+  "pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/config/Cohort_Final.csv": "dcdacf31b307a2b662f80568ec2aa4c43498eaba6632ff8f41f390d6838735da",
+  "appendix_b_delivery/tables/essential_sustained_results.csv": "b6f47c773209ffd9d5445f2c509736d1350179e269d7097c5110807b0e091c6d",
+  "appendix_b_delivery/tables/paired_regional_results.csv": "baf3c15a6d35f7a35609c14477deb8caae6095d26e238569d0827f24d55d6da2",
+  "appendix_b_delivery/figures/figure_b1.pdf": "2f30d507dc8b3e93fbd0aef0909b9160e5c7bfab2b5426c99794ed188de13878",
+  "appendix_b_delivery/figure_source/processed_curves.npz": "713e0c0572e8f716a5a33214d0b503e6305d196290c8bb6bdb1ed3e25b252b5a"
+}

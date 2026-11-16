@@ -1,0 +1,265 @@
+candidate_id,contrast,feature,status,reason
+03b3e19a6ae85ef1355e41db,CONTROL_to_MFA,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+03b3e19a6ae85ef1355e41db,CONTROL_to_MFA,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+03b3e19a6ae85ef1355e41db,CONTROL_to_MFA,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+03b3e19a6ae85ef1355e41db,CONTROL_to_MFA,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+057bee13eb0cc72baff48f66,CONTROL_to_BARIUM,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+057bee13eb0cc72baff48f66,CONTROL_to_BARIUM,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+057bee13eb0cc72baff48f66,CONTROL_to_BARIUM,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+057bee13eb0cc72baff48f66,CONTROL_to_BARIUM,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+1232b23b660c16a3f6c4910d,CONTROL_to_MFA,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+1232b23b660c16a3f6c4910d,CONTROL_to_MFA,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+1232b23b660c16a3f6c4910d,CONTROL_to_MFA,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+1232b23b660c16a3f6c4910d,CONTROL_to_MFA,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+142c01ea6926294c7d1c2fc7,CONTROL_to_MFA,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+142c01ea6926294c7d1c2fc7,CONTROL_to_MFA,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+142c01ea6926294c7d1c2fc7,CONTROL_to_MFA,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+142c01ea6926294c7d1c2fc7,CONTROL_to_MFA,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+16caa86974396004d4b36aab,CONTROL_to_BARIUM,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+16caa86974396004d4b36aab,CONTROL_to_BARIUM,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+16caa86974396004d4b36aab,CONTROL_to_BARIUM,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+16caa86974396004d4b36aab,CONTROL_to_BARIUM,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+1c6e1f44c9bd9ec50c19b513,CONTROL_to_MFA,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+1c6e1f44c9bd9ec50c19b513,CONTROL_to_MFA,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+1c6e1f44c9bd9ec50c19b513,CONTROL_to_MFA,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+1c6e1f44c9bd9ec50c19b513,CONTROL_to_MFA,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+290c6fc0147a6d0c98f08fd5,CONTROL_to_MFA,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+290c6fc0147a6d0c98f08fd5,CONTROL_to_MFA,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+290c6fc0147a6d0c98f08fd5,CONTROL_to_MFA,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+290c6fc0147a6d0c98f08fd5,CONTROL_to_MFA,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+2d6cee685c37cce61ace29d4,CONTROL_to_MFA,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+2d6cee685c37cce61ace29d4,CONTROL_to_MFA,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+2d6cee685c37cce61ace29d4,CONTROL_to_MFA,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+2d6cee685c37cce61ace29d4,CONTROL_to_MFA,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+30bd021513d8a3e457d3de7a,CONTROL_to_MFA,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+30bd021513d8a3e457d3de7a,CONTROL_to_MFA,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+30bd021513d8a3e457d3de7a,CONTROL_to_MFA,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+30bd021513d8a3e457d3de7a,CONTROL_to_MFA,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+33e3325489896c30bc7e679f,CONTROL_to_BARIUM,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+33e3325489896c30bc7e679f,CONTROL_to_BARIUM,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+33e3325489896c30bc7e679f,CONTROL_to_BARIUM,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+33e3325489896c30bc7e679f,CONTROL_to_BARIUM,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+38b18e23e5260c459c25919b,CONTROL_to_MFA,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+38b18e23e5260c459c25919b,CONTROL_to_MFA,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+38b18e23e5260c459c25919b,CONTROL_to_MFA,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+38b18e23e5260c459c25919b,CONTROL_to_MFA,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+39821e72ba4408639de45f38,CONTROL_to_MFA,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+39821e72ba4408639de45f38,CONTROL_to_MFA,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+39821e72ba4408639de45f38,CONTROL_to_MFA,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+39821e72ba4408639de45f38,CONTROL_to_MFA,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+39a9835e31e974f4900ed8e1,CONTROL_to_MFA,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+39a9835e31e974f4900ed8e1,CONTROL_to_MFA,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+39a9835e31e974f4900ed8e1,CONTROL_to_MFA,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+39a9835e31e974f4900ed8e1,CONTROL_to_MFA,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+3de5cd0a43fd54dc290f7017,CONTROL_to_MFA,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+3de5cd0a43fd54dc290f7017,CONTROL_to_MFA,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+3de5cd0a43fd54dc290f7017,CONTROL_to_MFA,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+3de5cd0a43fd54dc290f7017,CONTROL_to_MFA,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+411c1d3144a268231018af1f,CONTROL_to_MFA,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+411c1d3144a268231018af1f,CONTROL_to_MFA,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+411c1d3144a268231018af1f,CONTROL_to_MFA,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+411c1d3144a268231018af1f,CONTROL_to_MFA,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+41482d503f7c797c388a4801,CONTROL_to_MFA,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+41482d503f7c797c388a4801,CONTROL_to_MFA,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+41482d503f7c797c388a4801,CONTROL_to_MFA,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+41482d503f7c797c388a4801,CONTROL_to_MFA,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+44c0b4e7bb030f1741e0c32d,CONTROL_to_MFA,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+44c0b4e7bb030f1741e0c32d,CONTROL_to_MFA,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+44c0b4e7bb030f1741e0c32d,CONTROL_to_MFA,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+44c0b4e7bb030f1741e0c32d,CONTROL_to_MFA,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+4e871e7f3118440ed74271b9,CONTROL_to_MFA,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+4e871e7f3118440ed74271b9,CONTROL_to_MFA,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+4e871e7f3118440ed74271b9,CONTROL_to_MFA,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+4e871e7f3118440ed74271b9,CONTROL_to_MFA,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+508fb6a7f7001ddcb86f6ea8,CONTROL_to_MFA,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+508fb6a7f7001ddcb86f6ea8,CONTROL_to_MFA,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+508fb6a7f7001ddcb86f6ea8,CONTROL_to_MFA,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+508fb6a7f7001ddcb86f6ea8,CONTROL_to_MFA,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+562701b8e1971bd4ff39a325,CONTROL_to_BARIUM,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+562701b8e1971bd4ff39a325,CONTROL_to_BARIUM,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+562701b8e1971bd4ff39a325,CONTROL_to_BARIUM,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+562701b8e1971bd4ff39a325,CONTROL_to_BARIUM,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+58bc884ad0496410f62fa6f1,CONTROL_to_BARIUM,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+58bc884ad0496410f62fa6f1,CONTROL_to_BARIUM,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+58bc884ad0496410f62fa6f1,CONTROL_to_BARIUM,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+58bc884ad0496410f62fa6f1,CONTROL_to_BARIUM,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+5acf3cf98b186e71a9fa2c20,CONTROL_to_BARIUM,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+5acf3cf98b186e71a9fa2c20,CONTROL_to_BARIUM,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+5acf3cf98b186e71a9fa2c20,CONTROL_to_BARIUM,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+5acf3cf98b186e71a9fa2c20,CONTROL_to_BARIUM,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+665bc03b2147f6531c8e56cd,CONTROL_to_MFA,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+665bc03b2147f6531c8e56cd,CONTROL_to_MFA,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+665bc03b2147f6531c8e56cd,CONTROL_to_MFA,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+665bc03b2147f6531c8e56cd,CONTROL_to_MFA,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+6e3ea7941244c9202130b4db,CONTROL_to_MFA,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+6e3ea7941244c9202130b4db,CONTROL_to_MFA,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+6e3ea7941244c9202130b4db,CONTROL_to_MFA,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+6e3ea7941244c9202130b4db,CONTROL_to_MFA,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+732c7526c21de8a4243c3f75,CONTROL_to_MFA,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+732c7526c21de8a4243c3f75,CONTROL_to_MFA,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+732c7526c21de8a4243c3f75,CONTROL_to_MFA,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+732c7526c21de8a4243c3f75,CONTROL_to_MFA,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+73425d7756fdeae174810d9f,CONTROL_to_BARIUM,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+73425d7756fdeae174810d9f,CONTROL_to_BARIUM,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+73425d7756fdeae174810d9f,CONTROL_to_BARIUM,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+73425d7756fdeae174810d9f,CONTROL_to_BARIUM,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+75d7269a414fb42cbb4b878b,CONTROL_to_MFA,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+75d7269a414fb42cbb4b878b,CONTROL_to_MFA,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+75d7269a414fb42cbb4b878b,CONTROL_to_MFA,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+75d7269a414fb42cbb4b878b,CONTROL_to_MFA,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+7ca1841f4f1724fc3eaaf8b5,CONTROL_to_BARIUM,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+7ca1841f4f1724fc3eaaf8b5,CONTROL_to_BARIUM,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+7ca1841f4f1724fc3eaaf8b5,CONTROL_to_BARIUM,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+7ca1841f4f1724fc3eaaf8b5,CONTROL_to_BARIUM,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+85070ff65c9bfa9993aa9ded,CONTROL_to_MFA,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+85070ff65c9bfa9993aa9ded,CONTROL_to_MFA,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+85070ff65c9bfa9993aa9ded,CONTROL_to_MFA,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+85070ff65c9bfa9993aa9ded,CONTROL_to_MFA,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+89f56ca3b96c9cf0378f5dd3,CONTROL_to_BARIUM,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+89f56ca3b96c9cf0378f5dd3,CONTROL_to_BARIUM,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+89f56ca3b96c9cf0378f5dd3,CONTROL_to_BARIUM,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+89f56ca3b96c9cf0378f5dd3,CONTROL_to_BARIUM,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+8b0228051b9f61bd75705ad2,CONTROL_to_BARIUM,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+8b0228051b9f61bd75705ad2,CONTROL_to_BARIUM,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+8b0228051b9f61bd75705ad2,CONTROL_to_BARIUM,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+8b0228051b9f61bd75705ad2,CONTROL_to_BARIUM,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+8d32064df9871c785348b749,CONTROL_to_BARIUM,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+8d32064df9871c785348b749,CONTROL_to_BARIUM,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+8d32064df9871c785348b749,CONTROL_to_BARIUM,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+8d32064df9871c785348b749,CONTROL_to_BARIUM,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+9010e65b9f28f7662cb7ea2c,CONTROL_to_BARIUM,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+9010e65b9f28f7662cb7ea2c,CONTROL_to_BARIUM,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+9010e65b9f28f7662cb7ea2c,CONTROL_to_BARIUM,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+9010e65b9f28f7662cb7ea2c,CONTROL_to_BARIUM,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+94fb7dc396137f079c43e3cf,CONTROL_to_MFA,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+94fb7dc396137f079c43e3cf,CONTROL_to_MFA,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+94fb7dc396137f079c43e3cf,CONTROL_to_MFA,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+94fb7dc396137f079c43e3cf,CONTROL_to_MFA,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+98bbac4fedfb3d289ae1b5ac,CONTROL_to_MFA,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+98bbac4fedfb3d289ae1b5ac,CONTROL_to_MFA,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+98bbac4fedfb3d289ae1b5ac,CONTROL_to_MFA,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+98bbac4fedfb3d289ae1b5ac,CONTROL_to_MFA,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+9cb492190c4b2b285da17701,CONTROL_to_MFA,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+9cb492190c4b2b285da17701,CONTROL_to_MFA,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+9cb492190c4b2b285da17701,CONTROL_to_MFA,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+9cb492190c4b2b285da17701,CONTROL_to_MFA,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+9db6e84a9930adb8ba7cd54f,CONTROL_to_BARIUM,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+9db6e84a9930adb8ba7cd54f,CONTROL_to_BARIUM,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+9db6e84a9930adb8ba7cd54f,CONTROL_to_BARIUM,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+9db6e84a9930adb8ba7cd54f,CONTROL_to_BARIUM,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+a1a1243d8614926f39ce6563,CONTROL_to_BARIUM,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+a1a1243d8614926f39ce6563,CONTROL_to_BARIUM,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+a1a1243d8614926f39ce6563,CONTROL_to_BARIUM,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+a1a1243d8614926f39ce6563,CONTROL_to_BARIUM,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+a36a14c65d82a6ffa871a86e,CONTROL_to_BARIUM,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+a36a14c65d82a6ffa871a86e,CONTROL_to_BARIUM,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+a36a14c65d82a6ffa871a86e,CONTROL_to_BARIUM,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+a36a14c65d82a6ffa871a86e,CONTROL_to_BARIUM,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+aa277808c3258977d64a79f9,CONTROL_to_MFA,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+aa277808c3258977d64a79f9,CONTROL_to_MFA,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+aa277808c3258977d64a79f9,CONTROL_to_MFA,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+aa277808c3258977d64a79f9,CONTROL_to_MFA,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+ac9906755a465b31dee8d6f9,CONTROL_to_MFA,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+ac9906755a465b31dee8d6f9,CONTROL_to_MFA,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+ac9906755a465b31dee8d6f9,CONTROL_to_MFA,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+ac9906755a465b31dee8d6f9,CONTROL_to_MFA,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+b27991dbe31dca5c2f2f2b6a,CONTROL_to_MFA,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+b27991dbe31dca5c2f2f2b6a,CONTROL_to_MFA,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+b27991dbe31dca5c2f2f2b6a,CONTROL_to_MFA,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+b27991dbe31dca5c2f2f2b6a,CONTROL_to_MFA,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+b63d4e0091aed8014a2d550d,CONTROL_to_BARIUM,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+b63d4e0091aed8014a2d550d,CONTROL_to_BARIUM,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+b63d4e0091aed8014a2d550d,CONTROL_to_BARIUM,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+b63d4e0091aed8014a2d550d,CONTROL_to_BARIUM,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+b940afd6fdce278d64ec9527,CONTROL_to_MFA,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+b940afd6fdce278d64ec9527,CONTROL_to_MFA,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+b940afd6fdce278d64ec9527,CONTROL_to_MFA,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+b940afd6fdce278d64ec9527,CONTROL_to_MFA,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+bdb1bf636b4260e83365af8f,CONTROL_to_MFA,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+bdb1bf636b4260e83365af8f,CONTROL_to_MFA,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+bdb1bf636b4260e83365af8f,CONTROL_to_MFA,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+bdb1bf636b4260e83365af8f,CONTROL_to_MFA,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+be288d543af6602f61f28392,CONTROL_to_MFA,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+be288d543af6602f61f28392,CONTROL_to_MFA,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+be288d543af6602f61f28392,CONTROL_to_MFA,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+be288d543af6602f61f28392,CONTROL_to_MFA,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+be891a1887ab68a59c2d04c7,CONTROL_to_MFA,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+be891a1887ab68a59c2d04c7,CONTROL_to_MFA,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+be891a1887ab68a59c2d04c7,CONTROL_to_MFA,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+be891a1887ab68a59c2d04c7,CONTROL_to_MFA,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+bfad45d065aa8f8bf75acf79,CONTROL_to_BARIUM,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+bfad45d065aa8f8bf75acf79,CONTROL_to_BARIUM,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+bfad45d065aa8f8bf75acf79,CONTROL_to_BARIUM,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+bfad45d065aa8f8bf75acf79,CONTROL_to_BARIUM,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+c9663f8656498bee70fc209d,CONTROL_to_BARIUM,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+c9663f8656498bee70fc209d,CONTROL_to_BARIUM,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+c9663f8656498bee70fc209d,CONTROL_to_BARIUM,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+c9663f8656498bee70fc209d,CONTROL_to_BARIUM,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+cbc71674af97c134159fad4a,CONTROL_to_BARIUM,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+cbc71674af97c134159fad4a,CONTROL_to_BARIUM,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+cbc71674af97c134159fad4a,CONTROL_to_BARIUM,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+cbc71674af97c134159fad4a,CONTROL_to_BARIUM,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+d088ec4322ea31c7fa9bf727,CONTROL_to_MFA,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+d088ec4322ea31c7fa9bf727,CONTROL_to_MFA,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+d088ec4322ea31c7fa9bf727,CONTROL_to_MFA,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+d088ec4322ea31c7fa9bf727,CONTROL_to_MFA,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+d3e9fabfb892be17680d1159,CONTROL_to_MFA,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+d3e9fabfb892be17680d1159,CONTROL_to_MFA,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+d3e9fabfb892be17680d1159,CONTROL_to_MFA,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+d3e9fabfb892be17680d1159,CONTROL_to_MFA,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+d853c7d11ad122e8224def82,CONTROL_to_MFA,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+d853c7d11ad122e8224def82,CONTROL_to_MFA,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+d853c7d11ad122e8224def82,CONTROL_to_MFA,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+d853c7d11ad122e8224def82,CONTROL_to_MFA,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+d8c552452609a2f2a1721bb3,CONTROL_to_BARIUM,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+d8c552452609a2f2a1721bb3,CONTROL_to_BARIUM,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+d8c552452609a2f2a1721bb3,CONTROL_to_BARIUM,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+d8c552452609a2f2a1721bb3,CONTROL_to_BARIUM,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+db43deafaded214f5ee1b00c,CONTROL_to_MFA,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+db43deafaded214f5ee1b00c,CONTROL_to_MFA,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+db43deafaded214f5ee1b00c,CONTROL_to_MFA,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+db43deafaded214f5ee1b00c,CONTROL_to_MFA,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+e1f61f8c4d58b4d44699af38,CONTROL_to_MFA,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+e1f61f8c4d58b4d44699af38,CONTROL_to_MFA,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+e1f61f8c4d58b4d44699af38,CONTROL_to_MFA,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+e1f61f8c4d58b4d44699af38,CONTROL_to_MFA,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+e298aa2dee7a636d91903308,CONTROL_to_BARIUM,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+e298aa2dee7a636d91903308,CONTROL_to_BARIUM,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+e298aa2dee7a636d91903308,CONTROL_to_BARIUM,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+e298aa2dee7a636d91903308,CONTROL_to_BARIUM,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+e33f4d94801c182211a3bdaf,CONTROL_to_BARIUM,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+e33f4d94801c182211a3bdaf,CONTROL_to_BARIUM,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+e33f4d94801c182211a3bdaf,CONTROL_to_BARIUM,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+e33f4d94801c182211a3bdaf,CONTROL_to_BARIUM,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+eb9f76ee4996163c5873e4c2,CONTROL_to_BARIUM,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+eb9f76ee4996163c5873e4c2,CONTROL_to_BARIUM,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+eb9f76ee4996163c5873e4c2,CONTROL_to_BARIUM,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+eb9f76ee4996163c5873e4c2,CONTROL_to_BARIUM,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+ed3c1fc9f21a442f7ea296d3,CONTROL_to_MFA,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+ed3c1fc9f21a442f7ea296d3,CONTROL_to_MFA,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+ed3c1fc9f21a442f7ea296d3,CONTROL_to_MFA,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+ed3c1fc9f21a442f7ea296d3,CONTROL_to_MFA,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+f76b9cb14debb2ecef61093e,CONTROL_to_BARIUM,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+f76b9cb14debb2ecef61093e,CONTROL_to_BARIUM,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+f76b9cb14debb2ecef61093e,CONTROL_to_BARIUM,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+f76b9cb14debb2ecef61093e,CONTROL_to_BARIUM,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+fa199a7187aad39cc24d828e,CONTROL_to_MFA,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+fa199a7187aad39cc24d828e,CONTROL_to_MFA,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+fa199a7187aad39cc24d828e,CONTROL_to_MFA,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+fa199a7187aad39cc24d828e,CONTROL_to_MFA,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+fa34eb03fd6b1d43cd5aba0c,CONTROL_to_BARIUM,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+fa34eb03fd6b1d43cd5aba0c,CONTROL_to_BARIUM,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+fa34eb03fd6b1d43cd5aba0c,CONTROL_to_BARIUM,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+fa34eb03fd6b1d43cd5aba0c,CONTROL_to_BARIUM,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+fb37029042927af675b95d48,CONTROL_to_BARIUM,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+fb37029042927af675b95d48,CONTROL_to_BARIUM,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+fb37029042927af675b95d48,CONTROL_to_BARIUM,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+fb37029042927af675b95d48,CONTROL_to_BARIUM,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+fcafcb6e7ba0068e528c4a9d,CONTROL_to_MFA,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+fcafcb6e7ba0068e528c4a9d,CONTROL_to_MFA,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+fcafcb6e7ba0068e528c4a9d,CONTROL_to_MFA,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+fcafcb6e7ba0068e528c4a9d,CONTROL_to_MFA,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+fcc8db72d818b2dcebf8c21f,CONTROL_to_MFA,peak_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+fcc8db72d818b2dcebf8c21f,CONTROL_to_MFA,plateau_level_mV,NOT_EVALUABLE,Missing finite group in secondary model GEE
+fcc8db72d818b2dcebf8c21f,CONTROL_to_MFA,stim_end_depolarization_mV,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'
+fcc8db72d818b2dcebf8c21f,CONTROL_to_MFA,rise_tau_s,NOT_EVALUABLE,Model secondary GEE unavailable: 'PandasData' object has no attribute 'design_info'

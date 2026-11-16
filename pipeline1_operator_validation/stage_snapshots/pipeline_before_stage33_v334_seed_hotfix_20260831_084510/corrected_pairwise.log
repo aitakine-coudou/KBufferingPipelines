@@ -1,0 +1,33 @@
+
+=== STAGE: pairwise ===
+pairwise group 1/28: BARIUM 50 DH | configs=236 pairs=27730
+pairwise group 2/28: BARIUM 50 VH | configs=169 pairs=14196
+pairwise group 3/28: BARIUM 75 DH | configs=281 pairs=39340
+pairwise group 4/28: BARIUM 75 VH | configs=277 pairs=38226
+pairwise group 5/28: BARIUM 100 DH | configs=272 pairs=36856
+pairwise group 6/28: BARIUM 100 VH | configs=272 pairs=36856
+pairwise group 7/28: BARIUM 125 DH | configs=284 pairs=40186
+pairwise group 8/28: BARIUM 125 VH | configs=284 pairs=40186
+pairwise group 9/28: BARIUM 150 DH | configs=271 pairs=36585
+pairwise group 10/28: BARIUM 150 VH | configs=271 pairs=36585
+pairwise group 11/28: BARIUM 175 DH | configs=250 pairs=31125
+pairwise group 12/28: BARIUM 175 VH | configs=250 pairs=31125
+pairwise group 13/28: CONTROL 50 POOLED | configs=91 pairs=4095
+pairwise group 14/28: CONTROL 75 POOLED | configs=276 pairs=37950
+pairwise group 15/28: CONTROL 100 POOLED | configs=292 pairs=42486
+pairwise group 16/28: CONTROL 125 POOLED | configs=225 pairs=25200
+pairwise group 17/28: CONTROL 150 POOLED | configs=300 pairs=44850
+pairwise group 18/28: CONTROL 175 POOLED | configs=139 pairs=9591
+pairwise group 19/28: MFA 50 VH | configs=4 pairs=6
+pairwise group 20/28: MFA 75 DH | configs=1 pairs=0
+pairwise group 21/28: MFA 75 VH | configs=1 pairs=0
+pairwise group 22/28: MFA 100 DH | configs=2 pairs=1
+pairwise group 23/28: MFA 125 DH | configs=1 pairs=0
+pairwise group 24/28: MFA 125 VH | configs=1 pairs=0
+pairwise group 25/28: MFA 150 DH | configs=21 pairs=210
+pairwise group 26/28: MFA 150 VH | configs=81 pairs=3240
+pairwise group 27/28: MFA 175 DH | configs=15 pairs=105
+pairwise group 28/28: MFA 175 VH | configs=43 pairs=903
+Corrected pairwise analysis complete: 577633 pairs
+
+Corrected legacy reanalysis output: /Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage2/corrected_legacy_reanalysis

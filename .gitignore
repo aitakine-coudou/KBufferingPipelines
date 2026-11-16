@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.venv*/
+venv/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+
+# LaTeX build artefacts
+*.aux
+*.fls
+*.fmt
+*.fdb_latexmk
+*.synctex.gz
+tectonic-cache/
+
+# Source trees deliberately held outside the repository (see DATA.md)
+Kabeer_data/
+Kabeer_data_essential/
+pipeline2_population_analysis/analysis/runs/
+
+# Note on large files: the inclusion policy in DATA.md is size-based, not
+# extension-based — any file >= 50 MB, and bulk data (.csv .csv.gz .npz .npy
+# .pkl .parquet .h5 .jsonl .sqlite .db .atf .tif) >= 10 MB, is catalogued in
+# DATA.md instead of committed. Smaller files of those same types are committed
+# on purpose, so they are not ignored here. Check a new large file against
+# DATA.md before adding it.

@@ -1,0 +1,55 @@
+{
+  "Review": "Independent visual review of pages1-6,9,11-12 at105dpi",
+  "Status": "PASS_NO_BLOCKING_ISSUES",
+  "Files": [
+    {
+      "Path": "appendix_b_delivery/Appendix_B.pdf",
+      "SHA256": "1c7bf88ae4ee30a3f45249cfd3622a4268c35f002d82bc593f292f721e04dc3a"
+    },
+    {
+      "Path": "appendix_b_delivery/working/page_qa_directional/page-01.png",
+      "SHA256": "76de157ff4c12a7f726966fc62cd423fac6076625b5864a0ebe888e3ac00177c"
+    },
+    {
+      "Path": "appendix_b_delivery/working/page_qa_directional/page-02.png",
+      "SHA256": "cb67779fd5377fd887d1294357f64c5e5f9665d73f80d3161e5b4cec43873168"
+    },
+    {
+      "Path": "appendix_b_delivery/working/page_qa_directional/page-03.png",
+      "SHA256": "b0998e7b5bec32e7f05e763071587a0bf8dc82f3f51cde5c6732e601c49dd2f9"
+    },
+    {
+      "Path": "appendix_b_delivery/working/page_qa_directional/page-04.png",
+      "SHA256": "92b7e11c4f4aee64775274c9c0b4f1b0501bf725bee97c4b7e25744d0df77d54"
+    },
+    {
+      "Path": "appendix_b_delivery/working/page_qa_directional/page-05.png",
+      "SHA256": "19de32c758d7701410ea4a56b5ea7b87c57c8ca85be3869a729e26b6a9cec365"
+    },
+    {
+      "Path": "appendix_b_delivery/working/page_qa_directional/page-06.png",
+      "SHA256": "db9cee5520221beacdd1b0752c2e08d7bea94caa4848c8832868295935e4c582"
+    },
+    {
+      "Path": "appendix_b_delivery/working/page_qa_directional/page-09.png",
+      "SHA256": "7452358a90a3ab702c6b2c028eb0a9193ea3cfdc82eadf52b75c6e3ec6b96f53"
+    },
+    {
+      "Path": "appendix_b_delivery/working/page_qa_directional/page-11.png",
+      "SHA256": "015c48892a58567d3bab8e08801794e9c54f9802a6a1de8fc35257c4a49ac4af"
+    },
+    {
+      "Path": "appendix_b_delivery/working/page_qa_directional/page-12.png",
+      "SHA256": "193b0a91adb167bcca6aa2212ba6123bd1bb4a0275adda5ee8733bdc9e35c8bf"
+    }
+  ],
+  "Findings": [
+    "Footnotes1-3 readable and contained within margins; no collisions with body/page numbers.",
+    "FigureB.1 common vertical axes preserve visible trajectories; labels,legend,counts andcaption readable.",
+    "Direct t1/e and fitted tau explicitly distinguished before regional tables and in methods.",
+    "PartB methods identify strict during-train offsetfraction and final10smedian distinctly; LFP availability qualification is accurate.",
+    "All inspected displayed cross-references and citations resolved; no placeholder marks visible.",
+    "No clipping,overlap,missingmathglyphs or scientific transcription problem found on inspected pages."
+  ],
+  "MinorNonblockingObservation": "The final limits paragraph has two continuing lines at topofpage12 before References. It is readable and does not require another edit."
+}

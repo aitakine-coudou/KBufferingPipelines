@@ -1,0 +1,55 @@
+[
+  {
+    "Original": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/05_corrected_database/animal_protocol_metrics.csv",
+    "OriginalSHA256": "982730da2f41514a01311f320dc7af261c531ce76b6679376760a2025f5e5cac",
+    "Copy": "data/accepted_animal_metrics.csv",
+    "CopySHA256": "29dc69833f1618cab12d18d4133f284a761f662561623895b188789376b740de",
+    "Rows": 2024,
+    "Transformation": "LEXICAL_CSV_ROW_AND_COLUMN_SUBSET_ONLY"
+  },
+  {
+    "Original": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/05_corrected_database/per_trial_metric_eligibility.csv",
+    "OriginalSHA256": "e9f3185e0e1c0a4e05d2ad865da77baae688d14d5d5869eb36947279540ced12",
+    "Copy": "data/accepted_trial_metrics.csv",
+    "CopySHA256": "61ab34f3b691b5761b26134ad9255d81b87869964b6bb31305bc49f3c20be4ff",
+    "Rows": 704,
+    "Transformation": "LEXICAL_CSV_ROW_AND_COLUMN_SUBSET_ONLY"
+  },
+  {
+    "Original": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/05_corrected_database/protocol_inference/contrasts.csv",
+    "OriginalSHA256": "7d2c9ffd41625de29fe2aa1468449c38ebcfeb39d90c423a4fe64cd6b8335f47",
+    "Copy": "data/accepted_contrasts.csv",
+    "CopySHA256": "02199ad6c0a7a1aa1b2be65e039e2c5d4c7b49ef062a69676e78d13a100307ff",
+    "Rows": 460,
+    "Transformation": "LEXICAL_CSV_ROW_AND_COLUMN_SUBSET_ONLY"
+  },
+  {
+    "Original": "updated_handover/KABEER_RESOLVED_DATA_LEDGER_2026-10-13.csv",
+    "OriginalSHA256": "a8609c7205b89eba3258d3e361af422132468fcc1b81f69046ca71ab1a907492",
+    "Copy": "data/authoritative_cohort_metadata.csv",
+    "CopySHA256": "f402d3b048c373f167ec32009b571605f813d726ed22e64119dc3fea8e7d5ec6",
+    "Rows": 47,
+    "Transformation": "LEXICAL_CSV_ROW_AND_COLUMN_SUBSET_ONLY"
+  },
+  {
+    "Original": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/provenance/source_final_snapshot/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/__init__.py",
+    "OriginalSHA256": "2ca56992bf24071c88f695752d000fafa618d88d6e3507270298b5a2869bf2b0",
+    "Copy": "accepted_methods/kbuffer_full/__init__.py",
+    "CopySHA256": "2ca56992bf24071c88f695752d000fafa618d88d6e3507270298b5a2869bf2b0",
+    "Transformation": "BYTE_IDENTICAL_COPY"
+  },
+  {
+    "Original": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/provenance/source_final_snapshot/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/ingress.py",
+    "OriginalSHA256": "b6f91715300967a0b51637c44614df90abb68c33196dc7865b8448cd3cbb0db1",
+    "Copy": "accepted_methods/kbuffer_full/ingress.py",
+    "CopySHA256": "b6f91715300967a0b51637c44614df90abb68c33196dc7865b8448cd3cbb0db1",
+    "Transformation": "BYTE_IDENTICAL_COPY"
+  },
+  {
+    "Original": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/provenance/source_final_snapshot/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src/kbuffer_full/population_inference_r9.py",
+    "OriginalSHA256": "d4309e976f9e336f5f1986928e50003cd2466b5e32e14ca5ae1c2b62a186022e",
+    "Copy": "accepted_methods/kbuffer_full/population_inference_r9.py",
+    "CopySHA256": "d4309e976f9e336f5f1986928e50003cd2466b5e32e14ca5ae1c2b62a186022e",
+    "Transformation": "BYTE_IDENTICAL_COPY"
+  }
+]

@@ -1,0 +1,13 @@
+/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/build_population_source_extensions_r9.py:84: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  pd.concat(shape).to_csv(out/'derived_250424_shape_only_trial_features.csv',index=False);pd.concat(shape_e).to_csv(out/'derived_250424_shape_only_metric_eligibility.csv',index=False);pd.DataFrame(diagnostics).to_csv(out/'250424_fixed_affine_invariance_diagnostics.csv',index=False);np.savez_compressed(out/'250424_separate_derived_waveforms.npz',**arrays)
+{
+  "ReplacementVoltageTrials": 6,
+  "ExistingSourceWaveformValuesModified": false,
+  "MetadataOnlyCrosswalkTrials": 5,
+  "RecoveredVoltageFeaturesRecomputed": true,
+  "RestoredHistoricalPriorInputTrials": 1,
+  "New250424HistoricalDerivedTrials": 2,
+  "Main02Overwritten": false,
+  "NoPhysicalCalibrationAdmission": true,
+  "UnknownZeroNeverUsedForAmplitudeOrLoadModels": true
+}

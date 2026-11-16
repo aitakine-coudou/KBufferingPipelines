@@ -1,0 +1,13 @@
+\section{Source phenotype is maintained through asymmetric recruitment challenges}
+\subsection*{Aim and inferential role}
+A local source discovered at low load could recruit strongly at high load; a nominally spatial source might not recruit at low load. The Stage-3.3 gate-aware design explicitly challenges these possibilities rather than trusting a single origin-current label \cite{state}.
+\begin{analysisbox}{Data products and calculations}
+The retained-source manifest stores high-current DH challenge counts, low-current VH challenge counts, mechanism consistency, and final gate-policy status. The earlier design requires DH retention at 150/175 nA and VH recruitment at 50/75 nA. These are phenotype-specific tests, not a universal gate number imposed at every current.
+\end{analysisbox}
+\reportsingle{02_sources/gate_challenge_counts}{Phenotype-specific recruitment challenges}{All retained DH rows report two high-current retention passes; all retained VH rows report two low-current recruitment passes. A zero in the other phenotype's challenge column is not a failed requirement.}
+\subsection*{What the figure shows and what it means}
+The panel was not defined by its post-drug response. Source phenotype belongs to the unperturbed model implementation and is retained as provenance through pharmacological simulation. The gate tests make the local/spatial distinction operational across load. However, a label defined from model recruitment and current/flux coordinates remains a model-defined phenotype. It is not independent evidence that the configuration is a literal dorsal or ventral astrocyte.
+\begin{messagebox}{Result conclusion}
+The supplied gate-policy summaries support a challenging baseline phenotype test on the retained sources. They do not independently validate the regional biological labels or equate latent recruitment with measured cellular regional identity.
+\end{messagebox}
+

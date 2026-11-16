@@ -1,0 +1,23 @@
+{
+  "stage2_results": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage2",
+  "stage3_results": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage3_generalized_operator",
+  "stage31_32_results": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage31_32_source_completion",
+  "output_dir": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_quickcheck",
+  "n_workers": 1,
+  "random_seed": 330032,
+  "simulation_dt_ms": 50.0,
+  "stimulation_dt_ms": 100.0,
+  "dh_parent_sources_per_current": 1,
+  "dh_sobol_points_per_parent_family_pilot": 1,
+  "dh_structural_shortlist_per_current": 2,
+  "vh_parent_sources": 1,
+  "vh_sobol_points_per_parent_family_pilot": 1,
+  "classifier_bootstrap_reps": 50,
+  "manifold_max_edges_to_simulate": 2,
+  "operator_sobol_max_power": 6,
+  "operator_sobol_scrambles": 2,
+  "operator_convergence_sources_per_phenotype": 1,
+  "operator_basin_jitter_points": 4,
+  "confirmation_fim_null_perturbations": 2,
+  "sequential_barium_gki_n": 5
+}

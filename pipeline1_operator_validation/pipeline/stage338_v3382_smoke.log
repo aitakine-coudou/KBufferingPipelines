@@ -1,0 +1,11 @@
+  1/2 P1758eb5845bd675818397b: rows=24, errors=0
+  2/2 P6297d1100e2efe1fc9148c: rows=24, errors=0
+{
+  "status": "PASS",
+  "condition_checked": "CONTROL",
+  "simulation_rows": 48,
+  "seconds_per_simulation": 0.03665953387341384,
+  "one_worker_screen_hours_estimate": 12.520452802233276,
+  "prediction": "rough estimate; difficult parameter regions can be slower",
+  "reference": "canonical operator-resolution CONTROL baseline; same stage33 runtime/protocol/dt/feature extractor as heavy operator simulations"
+}

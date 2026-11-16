@@ -1,0 +1,18 @@
+ .../requirements.txt                               |   2 +
+ .../src/kbuffer_full/cli.py                        |  50 +++++--
+ .../src/kbuffer_full/ingress.py                    |  17 ++-
+ .../src/kbuffer_full/local_trace.py                |   8 +-
+ .../src/kbuffer_full/pipeline.py                   |  75 +++++++++--
+ .../src/kbuffer_full/plotting.py                   |  11 +-
+ .../src/kbuffer_full/statistics.py                 |  37 ++++--
+ .../run_clarified_full_dataset.sh                  |  81 +++++++----
+ .../scripts/analyze_robustness_non100hz.py         |  15 +--
+ .../scripts/audit_abf_sources.py                   |  38 ++----
+ .../scripts/calibrate_dat_from_history.py          | 148 +++++++++++++--------
+ .../scripts/extract_calibration_provenance.py      |  35 +++--
+ .../scripts/extract_dat_primary_protocols.py       |  18 ++-
+ .../scripts/final_preflight.py                     |  92 +++++++++----
+ .../scripts/reconcile_sources.py                   | 115 ++++++++++++++--
+ .../tests/test_clarified_v2.py                     |  11 +-
+ .../tests/test_cohort_ingress_r1.py                |  27 +++-
+ 17 files changed, 561 insertions(+), 219 deletions(-)

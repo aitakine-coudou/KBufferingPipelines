@@ -1,0 +1,14 @@
+{
+  "Animals": 45,
+  "AnimalRegionRows": 176,
+  "ScalarMetrics": 23,
+  "AnimalProtocolMetricRows": 16192,
+  "EstimableAnimalProtocolMetrics": 15183,
+  "OneTrialAnimalProtocolMetrics": 2531,
+  "TrialRows": 1404,
+  "ChallengeFits": 1056,
+  "EstimatedChallengeFits": 1022,
+  "ReferenceSupportedProtocolSlots": 327,
+  "VulnerabilityEstimable": 69,
+  "PhysicalAdmission": false
+}

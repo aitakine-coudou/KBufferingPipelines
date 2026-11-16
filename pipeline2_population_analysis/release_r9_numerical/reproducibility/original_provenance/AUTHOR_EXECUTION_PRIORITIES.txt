@@ -1,0 +1,79 @@
+# CRITICAL SCIENTIFIC OBJECTIVE AND EXECUTION PRIORITIES
+
+**Read this section first. It defines the primary objective of the entire task and takes precedence over any interpretation that would reduce Pipeline 2 to reproducing Kabeer's original thesis analysis.**
+
+## 1. The thesis is a methodological reference, NOT our analytical objective
+
+Kabeer's PhD thesis and original Excel workbooks are provided primarily to understand:
+
+- Experimental design, acquisition and stimulation protocols.
+- Potassium-sensitive electrode construction and calibration.
+- The relationship between DAT, ABF, RLT, PXP and Excel.
+- The historical signal-processing and calibration workflow.
+- The experimental conditions, region identities and data provenance.
+- Historical measurements against which reconstructed signals can be checked.
+
+**We do NOT want to merely reproduce the descriptive statistics, figures, elementary kinetic comparisons or original conclusions from the thesis.**
+
+Those analyses were the starting point. Pipeline 2 was developed to go substantially beyond them.
+
+Excel agreement and historical reconstruction are validation steps, not the scientific endpoint.
+
+## 2. Our actual scientific objective
+
+The principal objective is to perform the **complete advanced Pipeline 2 analysis on the entire 45-animal dataset**, extracting all scientifically supported K⁺ homeostatic metrics.
+
+We want to characterize and compare:
+
+1. K⁺ accumulation, clearance, recovery and kinetic balance.
+2. EF_AC and its regional, circadian and epilepsy-dependent organization.
+3. Robustness to different stimulation challenges, including signed and absolute EF–load scaling.
+4. Clearance–amplitude and accumulation–clearance scaling.
+5. Homeostatic resilience and vulnerability relative to appropriately matched healthy Control references.
+6. Within-animal regional differences, disease effects and their interactions across ZT3, ZT8 and ZT15.
+7. Biological variability, technical repeatability, effect sizes and statistical uncertainty.
+8. How the full set of measurable phenotypes changes in epilepsy, rather than evaluating isolated peak amplitudes or decay constants.
+
+The advanced definitions, models, statistical framework and biological hierarchy established in Pipeline 2 are authoritative for this analysis.
+
+Do not replace them with the simpler procedures used in the thesis.
+
+## 3. Every preceding step must serve accurate metric extraction
+
+The workflow priority is:
+
+**Correct experimental identification → correct source selection → correct historical calibration reconstruction → correct baseline/drift/noise treatment → verified trial-level kinetic features → metric-specific QC → animal-level aggregation → advanced Pipeline 2 metrics → matched healthy-reference comparisons → full statistical inference and interpretation.**
+
+Every preceding stage must be performed rigorously because errors propagate into our advanced metrics.
+
+However, do not repeatedly restart completed calibration investigations or postpone all valid analyses because a separate physical-calibration issue remains unresolved.
+
+Use the established evidence, preserve unresolved limitations explicitly, and continue all scientifically supported calculations.
+
+Recording-specific baseline-relative evoked responses are the primary convention, not a fixed subtraction of 3.5 from every peak. Preserve the correct nonlinear calibration order and distinguish historical transformation units from independently validated physical mM.
+
+## 4. Healthy references and advanced comparisons
+
+The healthy reference is the **Control population matched to the same ZT, hippocampal region and stimulation protocol** as each epileptic observation.
+
+For multi-protocol robustness and challenge metrics, compare animals against the corresponding Control ZT × Region challenge-response phenotype.
+
+Account for reference uncertainty, animal independence, DH/VH pairing and reference-model leakage. Resilience and vulnerability must be operationally defined and scientifically interpretable, not arbitrary scores.
+
+## 5. Final deliverable and completion criteria
+
+The principal deliverable must be a **complete animal-resolved database of Pipeline 2 metrics**, followed by the advanced group comparisons, interaction analyses, sensitivity analyses, figures and scientific report.
+
+For every animal, region and primary stimulation protocol, export all estimable metrics with their values, units, technical repeats, source provenance, quality-control status and uncertainty where available.
+
+For metrics that cannot be estimated, retain explicit missing values and reasons rather than removing valid animals or inventing results.
+
+Provide separately the animal-level challenge metrics and matched healthy-reference resilience/vulnerability estimates.
+
+**Success is NOT reproducing Kabeer's Excel tables or thesis figures. Success is computing, verifying and scientifically analyzing the full set of advanced Pipeline 2 metrics across the entire database.**
+
+The thesis, Excel comparisons and reconstruction audits are supporting evidence that ensures the measurements are correct.
+
+Do not spend the final execution cycle generating another historical replication report in place of the requested advanced analysis.
+
+Execute the complete Pipeline 2 workflow, deliver all supported numerical outputs, and distinguish completed, qualified and non-estimable components without overstating the results.

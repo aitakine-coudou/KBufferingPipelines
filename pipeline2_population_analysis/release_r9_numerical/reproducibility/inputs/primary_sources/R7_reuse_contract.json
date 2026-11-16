@@ -1,0 +1,16 @@
+[
+  {
+    "Domain": "historical",
+    "Rows": 200,
+    "File": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_historical_zt3_r7_20261015T225308Z/21_source_interfaces/historical_trial_features.csv",
+    "SHA256": "2561a3398ac8c6cff308d0fd75da7576fbbe844d8462e8c35ae45076d5bc37bf",
+    "ScientificFeaturesRecomputed": false
+  },
+  {
+    "Domain": "voltage",
+    "Rows": 200,
+    "File": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_historical_zt3_r7_20261015T225308Z/21_source_interfaces/voltage_trial_features.csv",
+    "SHA256": "5b512fefcd0a0a71703af5d7f76db462b20bee1f645a4825723dd83b425e60d9",
+    "ScientificFeaturesRecomputed": false
+  }
+]

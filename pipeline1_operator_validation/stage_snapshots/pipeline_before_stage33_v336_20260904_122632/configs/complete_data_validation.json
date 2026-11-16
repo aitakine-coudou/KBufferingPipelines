@@ -1,0 +1,15 @@
+{
+  "atf_root": "/mnt/data/kpump_complete/K+ Pumps Data",
+  "db_dir": "/mnt/data/astrocyte_degeneracy_v2/data_dbs",
+  "base_results": "/mnt/data/astrocyte_degeneracy_v2/base_results_v1",
+  "output_dir": "/mnt/data/astrocyte_degeneracy_v2/results_validation",
+  "profile": "validation",
+  "dt_ms": 20.0,
+  "bootstrap_reps": 3000,
+  "operator_sources_per_current": 1,
+  "stimulation_sources_per_db": 1,
+  "stimulation_epsilon_n": 3,
+  "stimulation_kbath_n": 3,
+  "stimulation_dt_ms": 50.0,
+  "stimulation_sources_per_current": 1
+}

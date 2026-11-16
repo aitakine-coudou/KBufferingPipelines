@@ -1,0 +1,14 @@
+{
+  "OriginalWorkbookSHA256": "2f1543dc10930a4213d4f7ecdbf5da238fb75c5d9f6d2b548c34a3a89f0abbef",
+  "OriginalWorkbookUnchanged": true,
+  "PSPSPMeasurementsChecked": 16,
+  "MatchesOriginalExcelAndRecordedHistory": 16,
+  "StoredArraysReproduceAllWithinRecordedDecimalPrecision": true,
+  "MeasurementsWithDifferentRecordedWindowsGivingSameExtremum": 16,
+  "MaxAbsoluteError": 2.999743223e-09,
+  "NewWindowOrGainFits": 0,
+  "NewFilters": 0,
+  "CurrentTrainIntegralAdmission": false,
+  "Scope": "Two ControlZT3 dates; before/after100Hz single-pulse conditioning amplitudes, not train integrals",
+  "ScriptSHA256": "50ef58d39ba9d922b144c50d3e5022bf97068717129ddd403e51933f1cf8a4ab"
+}

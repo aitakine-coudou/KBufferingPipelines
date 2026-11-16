@@ -1,0 +1,13 @@
+Issue,Evidence,Resolution,Blocking
+Control ZT3 250401,Drive folder exists; absent from Kabeer final Excel,EXCLUDE primary; retain audit only,False
+Control ZT3 240430/240502,Present in updated Drive and Kabeer Excel,INCLUDE; pre-barium standard protocols only,False
+Control ZT8 240213,Acquirer clarification,Use Redo_Experiment_13.pxp,False
+Control ZT8 240214,Acquirer clarification,Use Redo_Experiment_14.pxp; ignore 100-Hz K in primary analysis,False
+Pilo ZT8 240515,Notebook + acquirer clarification + DAT/ABF/PXP,"K4 before interruption, K1 after; exclude DH 10Hz30 repeat2; recover later DH protocols from DAT",False
+Pilo ZT8 250415,Explicitly present in Kabeer Excel,"INCLUDE; use full PXP, not small partial workspace",False
+Control ZT15 repeated 240326,Drive contains 240326 and 240411,Second Excel label corrected to 240411,False
+Pilo ZT15 repeated 250121,Drive contains 250121 and 250122,Second Excel label corrected to 250122,False
+Pilo ZT15 250402 PXP date,Folder/notebook/ABF + acquirer clarification,Treat filename 250401 as the 02-Apr-2025 / 250402 animal,False
+2.5-Hz protocol labels,Acquirer clarification + notebook protocols,Normalize all to 2.5Hz/40s,False
+100-Hz K protocol,Acquirer clarification,Exclude from primary K robustness; retain LFP conditioning/sensitivity,False
+Oscillation labels,Acquirer clarification,Treat as noise; smooth and quantify sensitivity; no blanket exclusion,False

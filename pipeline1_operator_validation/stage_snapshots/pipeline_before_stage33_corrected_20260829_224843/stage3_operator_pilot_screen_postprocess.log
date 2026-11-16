@@ -1,0 +1,7 @@
+{
+  "profile": "pilot",
+  "phase": "screen",
+  "n_shared_score_rows": 1224,
+  "n_refinement_seed_points": 66,
+  "n_families": 12
+}

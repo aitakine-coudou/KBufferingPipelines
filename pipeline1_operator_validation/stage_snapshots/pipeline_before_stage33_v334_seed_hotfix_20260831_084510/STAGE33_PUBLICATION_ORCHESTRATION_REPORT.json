@@ -1,0 +1,195 @@
+{
+  "version": "3.3.3-publication-orchestrated",
+  "status": "FAIL",
+  "failed_stage": "origin-seeds",
+  "results": [
+    {
+      "cmd": [
+        "/opt/anaconda3/bin/python",
+        "-u",
+        "prepare_stage33.py",
+        "--config",
+        "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/configs/stage33_local_publication.json"
+      ],
+      "returncode": 0,
+      "seconds": 4.029949903488159,
+      "log": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/stage33_publication_logs/prepare.log",
+      "stage": "prepare"
+    },
+    {
+      "cmd": [
+        "/opt/anaconda3/bin/python",
+        "validate_stage33.py",
+        "--config",
+        "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/configs/stage33_local_publication.json",
+        "--stage",
+        "prepare",
+        "--profile",
+        "full"
+      ],
+      "returncode": 0,
+      "seconds": 0.8736422061920166,
+      "log": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/stage33_publication_logs/prepare_validate.log",
+      "stage": "prepare-validate"
+    },
+    {
+      "cmd": [
+        "/opt/anaconda3/bin/python",
+        "-u",
+        "run_stage33_dh_enrichment.py",
+        "--config",
+        "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/configs/stage33_local_publication.json",
+        "--profile",
+        "pilot",
+        "--limit-parents",
+        "2"
+      ],
+      "returncode": 0,
+      "seconds": 63.78839874267578,
+      "log": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/stage33_publication_logs/dh-pilot.log",
+      "stage": "dh-pilot"
+    },
+    {
+      "cmd": [
+        "/opt/anaconda3/bin/python",
+        "validate_stage33.py",
+        "--config",
+        "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/configs/stage33_local_publication.json",
+        "--stage",
+        "enrichment",
+        "--profile",
+        "pilot"
+      ],
+      "returncode": 0,
+      "seconds": 0.7974269390106201,
+      "log": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/stage33_publication_logs/dh-pilot_validate.log",
+      "stage": "dh-pilot-validate"
+    },
+    {
+      "cmd": [
+        "/opt/anaconda3/bin/python",
+        "-u",
+        "run_stage33_dh_enrichment.py",
+        "--config",
+        "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/configs/stage33_local_publication.json",
+        "--profile",
+        "full",
+        "--resume"
+      ],
+      "returncode": 0,
+      "seconds": 8217.330415964127,
+      "log": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/stage33_publication_logs/dh-full.log",
+      "stage": "dh-full"
+    },
+    {
+      "cmd": [
+        "/opt/anaconda3/bin/python",
+        "validate_stage33.py",
+        "--config",
+        "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/configs/stage33_local_publication.json",
+        "--stage",
+        "enrichment",
+        "--profile",
+        "full"
+      ],
+      "returncode": 0,
+      "seconds": 2.204324960708618,
+      "log": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/stage33_publication_logs/dh-full_validate.log",
+      "stage": "dh-full-validate"
+    },
+    {
+      "cmd": [
+        "/opt/anaconda3/bin/python",
+        "-u",
+        "run_stage33_vh_low_current_audit.py",
+        "--config",
+        "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/configs/stage33_local_publication.json"
+      ],
+      "returncode": 0,
+      "seconds": 26.170544147491455,
+      "log": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/stage33_publication_logs/vh-audit.log",
+      "stage": "vh-audit"
+    },
+    {
+      "cmd": [
+        "/opt/anaconda3/bin/python",
+        "validate_stage33.py",
+        "--config",
+        "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/configs/stage33_local_publication.json",
+        "--stage",
+        "vh-audit",
+        "--profile",
+        "full"
+      ],
+      "returncode": 0,
+      "seconds": 0.7560319900512695,
+      "log": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/stage33_publication_logs/vh-audit_validate.log",
+      "stage": "vh-audit-validate"
+    },
+    {
+      "cmd": [
+        "/opt/anaconda3/bin/python",
+        "-u",
+        "run_stage33_vh_enrichment.py",
+        "--config",
+        "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/configs/stage33_local_publication.json",
+        "--profile",
+        "full",
+        "--resume"
+      ],
+      "returncode": 0,
+      "seconds": 654.5989298820496,
+      "log": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/stage33_publication_logs/vh-full.log",
+      "stage": "vh-full"
+    },
+    {
+      "cmd": [
+        "/opt/anaconda3/bin/python",
+        "-u",
+        "run_stage33_structural.py",
+        "--config",
+        "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/configs/stage33_local_publication.json",
+        "--profile",
+        "full",
+        "--phenotype",
+        "both"
+      ],
+      "returncode": 0,
+      "seconds": 613.7314550876617,
+      "log": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/stage33_publication_logs/structural.log",
+      "stage": "structural"
+    },
+    {
+      "cmd": [
+        "/opt/anaconda3/bin/python",
+        "validate_stage33.py",
+        "--config",
+        "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/configs/stage33_local_publication.json",
+        "--stage",
+        "structural",
+        "--profile",
+        "full"
+      ],
+      "returncode": 0,
+      "seconds": 0.9947381019592285,
+      "log": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/stage33_publication_logs/structural_validate.log",
+      "stage": "structural-validate"
+    },
+    {
+      "cmd": [
+        "/opt/anaconda3/bin/python",
+        "-u",
+        "select_stage33_origin_seeds.py",
+        "--config",
+        "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/configs/stage33_local_publication.json",
+        "--profile",
+        "full"
+      ],
+      "returncode": 1,
+      "seconds": 1.0976510047912598,
+      "log": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/stage33_publication_logs/origin-seeds.log",
+      "stage": "origin-seeds"
+    }
+  ],
+  "upstream_unchanged": true
+}

@@ -1,0 +1,11 @@
+{
+  "n_dbs": 18,
+  "top_n_per_db": 10,
+  "n_screened": 180,
+  "n_accepted_q05q95": 81,
+  "n_accepted_minmax": 86,
+  "accepted_scores_source": "q05q95",
+  "min_pass_fraction": 0.75,
+  "sim_dt_ms": 100.0,
+  "threshold_csv": "/mnt/data/reviewer2_threshold_pipeline/outputs/experimental_thresholds/experimental_thresholds_condition_current.csv"
+}

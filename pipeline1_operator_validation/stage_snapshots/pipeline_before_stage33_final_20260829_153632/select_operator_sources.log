@@ -1,0 +1,63 @@
+{
+  "input_manifest": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage2/structural/structurally_robust_resolved_manifest_enriched.csv",
+  "n_robust_control_candidates": 1323,
+  "n_currents": 6,
+  "sources_per_current": 5,
+  "n_selected_sources": 30,
+  "selection_reasons": [
+    "best_objective",
+    "most_local_robust_mechanism",
+    "most_spatial_robust_mechanism",
+    "most_balanced_robust_mechanism",
+    "maximin_mechanism_diversity"
+  ],
+  "mechanism_vector_columns": [
+    "stim_log10_Q_Kir",
+    "stim_log10_Q_gap_electrical",
+    "stim_current_log10_kir_over_gap",
+    "stim_mean_Va_minus_EK",
+    "stim_voltage_coupling_fraction",
+    "stim_kir_current_fraction"
+  ],
+  "equilibrium_stability_used_as_filter": false
+}
+
+Selected sources:
+ current_na  selection_rank_within_current               selection_reason                      configuration_id                       base_mode  local_spatial_axis_score  mechanism_center_distance  maximin_distance_at_selection                   equilibrium_type
+         50                              1                 best_objective   CONTROL_50nA_CONTROL_50nA_trial2067 MIXED_LOCAL_FLUX_GAP_ELECTRICAL                 -0.390388                   2.134129                            NaN           stable_nonzero_flux_NESS
+         50                              2    most_local_robust_mechanism   CONTROL_50nA_CONTROL_50nA_trial2409                  STRICTLY_LOCAL                  1.382974                   4.025258                            NaN           stable_nonzero_flux_NESS
+         50                              3  most_spatial_robust_mechanism   CONTROL_50nA_CONTROL_50nA_trial2106 MIXED_LOCAL_FLUX_GAP_ELECTRICAL                 -0.776365                   2.734031                            NaN           stable_nonzero_flux_NESS
+         50                              4 most_balanced_robust_mechanism   CONTROL_50nA_CONTROL_50nA_trial2369                BALANCED_OR_WEAK                 -0.010114                   0.091532                            NaN           stable_nonzero_flux_NESS
+         50                              5    maximin_mechanism_diversity   CONTROL_50nA_CONTROL_50nA_trial2224                BALANCED_OR_WEAK                 -0.172752                  32.996147                      32.001308           stable_nonzero_flux_NESS
+         75                              1                 best_objective   CONTROL_75nA_CONTROL_75nA_trial2425 MIXED_LOCAL_FLUX_GAP_ELECTRICAL                  0.585212                   1.659122                            NaN stable_zero_throughput_equilibrium
+         75                              2    most_local_robust_mechanism   CONTROL_75nA_CONTROL_75nA_trial1073                  STRICTLY_LOCAL                117.795468                 553.991817                            NaN stable_zero_throughput_equilibrium
+         75                              3  most_spatial_robust_mechanism   CONTROL_75nA_CONTROL_75nA_trial1225 MIXED_LOCAL_FLUX_GAP_ELECTRICAL                 -1.407335                   4.534518                            NaN stable_zero_throughput_equilibrium
+         75                              4 most_balanced_robust_mechanism   CONTROL_75nA_CONTROL_75nA_trial2118                BALANCED_OR_WEAK                  0.427127                   2.471106                            NaN stable_zero_throughput_equilibrium
+         75                              5    maximin_mechanism_diversity   CONTROL_75nA_CONTROL_75nA_trial2466                  STRICTLY_LOCAL                 75.014886                 361.694412                     192.558835 stable_zero_throughput_equilibrium
+        100                              1                 best_objective CONTROL_100nA_CONTROL_100nA_trial1943                  STRICTLY_LOCAL                  0.380615                   1.184056                            NaN stable_zero_throughput_equilibrium
+        100                              2    most_local_robust_mechanism CONTROL_100nA_CONTROL_100nA_trial1096                  STRICTLY_LOCAL                  1.400699                   4.662624                            NaN           stable_nonzero_flux_NESS
+        100                              3  most_spatial_robust_mechanism CONTROL_100nA_CONTROL_100nA_trial1172 MIXED_LOCAL_FLUX_GAP_ELECTRICAL                 -5.056484                  21.424894                            NaN           stable_nonzero_flux_NESS
+        100                              4 most_balanced_robust_mechanism  CONTROL_100nA_CONTROL_100nA_trial702                BALANCED_OR_WEAK                 -0.607968                   2.285765                            NaN stable_zero_throughput_equilibrium
+        100                              5    maximin_mechanism_diversity CONTROL_100nA_CONTROL_100nA_trial1822                  STRICTLY_LOCAL                 -0.319161                   2.434598                       2.524039             unstable_or_unresolved
+        125                              1                 best_objective CONTROL_125nA_CONTROL_125nA_trial1929                  STRICTLY_LOCAL                  0.757006                   2.494692                            NaN           stable_nonzero_flux_NESS
+        125                              2    most_local_robust_mechanism CONTROL_125nA_CONTROL_125nA_trial1244                  STRICTLY_LOCAL                  0.913199                   2.645750                            NaN           stable_nonzero_flux_NESS
+        125                              3  most_spatial_robust_mechanism CONTROL_125nA_CONTROL_125nA_trial2090                  STRICTLY_LOCAL                 -0.590302                   2.004312                            NaN           stable_nonzero_flux_NESS
+        125                              4 most_balanced_robust_mechanism CONTROL_125nA_CONTROL_125nA_trial2439                BALANCED_OR_WEAK                 -0.007578                   0.285864                            NaN           stable_nonzero_flux_NESS
+        125                              5    maximin_mechanism_diversity CONTROL_125nA_CONTROL_125nA_trial2108                  STRICTLY_LOCAL                  0.719376                   4.355225                       4.280323           stable_nonzero_flux_NESS
+        150                              1                 best_objective  CONTROL_150nA_CONTROL_150nA_trial894                BALANCED_OR_WEAK                  0.485989                   2.939927                            NaN           stable_nonzero_flux_NESS
+        150                              2    most_local_robust_mechanism CONTROL_150nA_CONTROL_150nA_trial2333                  STRICTLY_LOCAL                 21.889812                  90.569663                            NaN             unstable_or_unresolved
+        150                              3  most_spatial_robust_mechanism CONTROL_150nA_CONTROL_150nA_trial1156 MIXED_LOCAL_FLUX_GAP_ELECTRICAL                 -1.107581                   4.227263                            NaN stable_zero_throughput_equilibrium
+        150                              4 most_balanced_robust_mechanism CONTROL_150nA_CONTROL_150nA_trial1989                BALANCED_OR_WEAK                  0.000468                   0.167322                            NaN           stable_nonzero_flux_NESS
+        150                              5    maximin_mechanism_diversity CONTROL_150nA_CONTROL_150nA_trial2272                  STRICTLY_LOCAL                 11.025372                  49.554271                      42.148193             unstable_or_unresolved
+        175                              1                 best_objective CONTROL_175nA_CONTROL_175nA_trial1537                BALANCED_OR_WEAK                 -0.123828                   0.898583                            NaN           stable_nonzero_flux_NESS
+        175                              2    most_local_robust_mechanism  CONTROL_175nA_CONTROL_175nA_trial167                  STRICTLY_LOCAL                  5.085653                  16.219346                            NaN             unstable_or_unresolved
+        175                              3  most_spatial_robust_mechanism  CONTROL_175nA_CONTROL_175nA_trial221 MIXED_LOCAL_FLUX_GAP_ELECTRICAL                 -1.087761                   3.750692                            NaN           stable_nonzero_flux_NESS
+        175                              4 most_balanced_robust_mechanism  CONTROL_175nA_CONTROL_175nA_trial248                BALANCED_OR_WEAK                 -0.120783                   0.650518                            NaN           stable_nonzero_flux_NESS
+        175                              5    maximin_mechanism_diversity  CONTROL_175nA_CONTROL_175nA_trial231                BALANCED_OR_WEAK                 -0.318547                  11.752791                      10.764083           stable_nonzero_flux_NESS
+
+Saved:
+/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage2/tables/operator_source_manifest.csv
+/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage2/tables/operator_source_mechanism_scaling.csv
+/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage2/tables/operator_source_pairwise_distances.csv
+/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage2/tables/operator_source_selection_summary.csv
+/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage2/tables/operator_source_selection_summary.json

@@ -1,0 +1,21 @@
+{
+  "version": "3.3.9-diagnostic-barium-acceptance-first",
+  "payload": {
+    "DESIGN_STAGE339_DIAGNOSTIC_BARIUM.md": "dedd00909764efdaba93a89bc9e39ab2fc1bbd5ce601c682d6d85c0e6e0f6e33",
+    "README_STAGE339_DIAGNOSTIC_BARIUM.md": "da83ac3bf79f6c33628f855cdce5b015f3387702697f1f474041bfc7cafcd4d7",
+    "STAGE339_VERSION.txt": "6ac065c5d6cc8ae97e4dea82232342dbb7204eb3f1cd960a0a05edf14a465295",
+    "TEST_REPORT_STAGE339_DIAGNOSTIC_BARIUM.md": "13862e94c5a9271b4134568d27d6151f9ff32afbe30b723f0f111241774b07a2",
+    "configure_stage339_diagnostic_barium.py": "f9b94fda0b397385d683fd226f46fffe5fd1aebcad7a1bdf362f5c6eedf92b69",
+    "run_stage339_diagnostic_barium.py": "21106de3385f0b8d331c5a7fe3831ca56c2df2fee80e78ab409fc6bdee8065be",
+    "stage339/__init__.py": "9c632018c1d9a43a53a1f7235df544d28b2d844d7cfd44273a1b0097829a11a1",
+    "stage339/common.py": "1ee7462066e3462d9eb5d549e8238dca4007d309afd0cc1cc979c82e574dfd18",
+    "stage339/engine.py": "8c95613695a0a5c9ce252fc9a5102171258c3ba053e85e8ac488da1b79008572",
+    "stage339/finish.py": "818de27fe5ba04e5a02cc72f722a7609ea8ad98a6423a6e1991f0929458240f6",
+    "stage339/freeze.py": "b8ffb1456f0efe7be23c305ce8c8300d10edac9d8a1c932194d7b78af54018b5",
+    "stage339/results.py": "657c587d880d35f8a41218358573475c600fa29cb694d3a2de690a1d767e6b6d",
+    "stage339/validate.py": "8cddbbfc0776421bb3ebd2df67fc628dbf065d006eea67278fd7ded4fd6bf599",
+    "tests/test_stage339_diagnostic_barium.py": "5acf7148034ab653212b5144e629ace3ae7e019bc49397b556561291d8ee2ff5",
+    "validate_stage339_diagnostic_barium.py": "f5a24ff50631fcbc6788656471dc8612726f8d5a49194324bf539ab5910d6e96"
+  },
+  "earlier_packages_unchanged": true
+}

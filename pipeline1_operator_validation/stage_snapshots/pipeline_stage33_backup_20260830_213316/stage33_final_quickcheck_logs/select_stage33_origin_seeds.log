@@ -1,0 +1,11 @@
+
+Traceback (most recent call last):
+  File "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/select_stage33_origin_seeds.py", line 9, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/select_stage33_origin_seeds.py", line 8, in main
+    ap=argparse.ArgumentParser();ap.add_argument('--config',required=True);ap.add_argument('--profile',choices=['pilot','full'],default='full');ap.add_argument('--allow-shortage',action='store_true');a=ap.parse_args();cfg=Stage33Config.load(a.config);print(json.dumps(select_origin_current_seed_library(cfg,a.profile,a.allow_shortage),indent=2,default=str))
+                                                                                                                                                                                                                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/stage33/sources.py", line 287, in select_origin_current_seed_library
+    raise RuntimeError("DH origin-current seed target not reached. See seed coverage table.")
+RuntimeError: DH origin-current seed target not reached. See seed coverage table.

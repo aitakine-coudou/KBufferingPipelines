@@ -1,0 +1,26 @@
+{
+  "stage2_results": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage2",
+  "stage3_results": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage3_generalized_operator",
+  "stage31_32_results": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage31_32_source_completion",
+  "output_dir": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation",
+  "n_workers": 1,
+  "random_seed": 330031,
+  "simulation_dt_ms": 25.0,
+  "stimulation_dt_ms": 50.0,
+  "dh_gate_end_max_high_current": 0.25,
+  "dh_activation_max_high_current": 0.25,
+  "dh_gate_midpoint_shift_bounds_mM": [
+    0.0,
+    120.0
+  ],
+  "dh_gate_slope_factor_bounds": [
+    0.1,
+    1.0
+  ],
+  "vh_gate_end_min_low_current": 0.75,
+  "vh_activation_min_low_current": 0.5,
+  "enable_vh_low_current_enrichment_if_shortage": true,
+  "classifier_bootstrap_reps": 1000,
+  "operator_sobol_max_power": 9,
+  "operator_sobol_scrambles": 4
+}

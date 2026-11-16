@@ -1,0 +1,8 @@
+Stage,Priority,Source,Use,Failover
+Raw physiology,1,DAT,Primary source when protocol series is identifiable and trace passes QC,ABF
+Raw physiology,2,ABF,Continuous/raw cross-check and fallback when DAT is missing/unreadable; event must be identified by tag/LFP,PXP_RAW
+Raw physiology,3,PXP_RAW,Fallback when original acquisition trace is unavailable; audit against DAT/ABF when both exist,MISSING
+Calibration,1,PXP_HISTORY_OR_STORED_K,Recover actual historical equation/zeroing; stored K wave validates the transform,RLT
+Calibration,2,RLT,Recover model family and coefficients where exact result parameters are stored,CALIBRATION_ABF
+Calibration,3,CALIBRATION_ABF,Reconstruct calibration from tagged stable plateaus using the documented model; label reconstructed,RAW_VOLTAGE_ONLY
+No calibration,4,RAW_VOLTAGE_ONLY,Retain calibration-independent timing/EF; omit absolute mM and mM/s claims,NONE

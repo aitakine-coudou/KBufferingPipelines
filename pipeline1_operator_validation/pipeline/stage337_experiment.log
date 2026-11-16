@@ -1,0 +1,25 @@
+  Experimental signature peak_depolarization_mV
+  Experimental signature plateau_level_mV
+  Experimental signature stim_end_depolarization_mV
+  Experimental signature rise_tau_s
+{
+  "stage": "experiment",
+  "status": "PASS",
+  "n_cells": 37,
+  "n_observations": 222,
+  "bootstrap_reps": 2000,
+  "sweep_units": "1 through 6; mV/sweep, not mV/nA",
+  "conditions_independent": true,
+  "multivariate_status": {
+    "CONTROL_to_MFA": "AVAILABLE",
+    "CONTROL_to_BARIUM": "AVAILABLE",
+    "MFA_to_BARIUM": "AVAILABLE"
+  },
+  "validation": {
+    "stage": "experiment",
+    "status": "PASS",
+    "n_targets": 36,
+    "n_primary_bootstrap_draws": 2000
+  },
+  "elapsed_seconds": 26.009078542003408
+}

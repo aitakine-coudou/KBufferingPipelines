@@ -1,0 +1,13 @@
+{
+  "Python": "3.12.13",
+  "Platform": "macOS-14.5-arm64-arm-64bit",
+  "PipelineVersion": "2026.08.21",
+  "DataRoot": "/Users/tng/Documents/First_PhD_Project/Kabeer/Kabeer_data",
+  "DataRootExists": true,
+  "ControlDirExists": true,
+  "EpilepticDirExists": true,
+  "FreeDiskGB": 15.19,
+  "numpy": "2.5.2",
+  "pandas": "3.0.5",
+  "scipy": "1.18.1"
+}

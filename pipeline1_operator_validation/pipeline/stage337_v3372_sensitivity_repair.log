@@ -1,0 +1,10 @@
+{
+  "sidecar_version": "3.3.7-v337.2-trace-qc-and-secondary-sensitivity-repair",
+  "status": "PASS",
+  "n_candidates": 66,
+  "n_detail_rows": 660,
+  "n_multivariate_rows": 66,
+  "primary_ranking_changed": false,
+  "old_sensitivity_outputs_overwritten": false,
+  "note": "This repairs statsmodels-0.15 design-metadata access only. Missing plateau data remain honestly NOT_EVALUABLE."
+}

@@ -1,0 +1,10 @@
+{
+  "Pipeline": "K_BUFFERING_FULL_DATASET_CLARIFIED_V2",
+  "Version": "2026-09-02-source-reconciled-v2",
+  "RawPhysiologyPriority": ["DAT", "ABF", "PXP_RAW"],
+  "CalibrationPriority": ["PXP_HISTORY_EXACT", "PXP_STORED_K_VALIDATION", "RLT", "CALIBRATION_ABF"],
+  "PrimaryKProtocols": ["2.5Hz_40s", "5Hz_20s", "10Hz_10s", "10Hz_30s"],
+  "PrimaryRobustnessMinimumProtocols": 3,
+  "OneUsableTrialAllowed": true,
+  "Use100HzInPrimaryK": false
+}

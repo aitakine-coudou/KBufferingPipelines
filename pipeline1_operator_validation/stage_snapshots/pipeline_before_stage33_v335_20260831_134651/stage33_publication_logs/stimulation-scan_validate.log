@@ -1,0 +1,8 @@
+{
+  "stage": "stimulation",
+  "profile": "full",
+  "status": "PASS",
+  "n_rows": 33600,
+  "n_sources": 224,
+  "n_failures": 0
+}

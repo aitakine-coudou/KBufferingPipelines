@@ -1,0 +1,25 @@
+file,short_title,proposed_location,purpose
+Fig1_model_reduced_system_and_protocol.tif,Model level of description and K-pump protocol,Main Fig 1,Model schematic and latent state variables; addresses R2 model formulation and R1 figure clarity.
+Fig2_experimental_feature_envelopes.tif,Experimental feature extraction and variability,Main Fig 2,"Experimental dataset, plateau slope, rise/decay/undershoot features; addresses R1 major 1-3 and R2 experimental uncertainty."
+experimental_plateau_slope_distribution.png,Original plateau-slope feature distribution,Supplementary Fig S1,Uses the original plateau_slope_mV_per_s feature to inspect Reviewer 1 slope concern.
+slope_overshoot_diagnostics_control.png,Control slope and overshoot diagnostics,Supplementary Fig S2,Quantifies model/experimental slope and early overshoot discrepancy.
+Fig3_fit_performance_residuals.tif,Fit performance and residual diagnostics,Main Fig 3,"Trace-level and feature-level goodness-of-fit metrics, pass fractions, residual/artifact signatures."
+pass_fraction_q05q95_by_experiment_current.png,Pass fraction heatmap,Supplementary Fig S3,Feature-threshold pass fractions by experiment and current.
+Fig4_model_acceptance_and_thresholding.tif,Old ensemble threshold filtering,Main Fig 4,Old Optuna ensembles filtered by new experimental threshold envelopes.
+phenotype_counts_heatmap_Mtot_thresholded.png,Accepted phenotype counts,Supplementary Fig S4,M_tot classifier counts after thresholding.
+parameter_ranges_before_after_thresholding.png,Parameter range contraction,Supplementary Fig S5,Parameter ranges before/after threshold filtering.
+Fig5_original_effective_parameter_space.tif,Original and effective parameter-space structure,Main Fig 5,Source-space PCA/cluster stability for raw and effective parameters; replaces UMAP-only interpretation.
+cluster_validation_silhouette_summary.png,Cluster validation silhouette,Supplementary Fig S6,Silhouette by source space and cluster number.
+cluster_validation_loaded_original_effective.png,Loaded all-condition parameter clustering,Supplementary Fig S7,All-condition source-space clustering including conditions that fail final threshold.
+Fig6_mechanistic_score_space.tif,Mechanistic-score space and buffering modes,Main Fig 6,"Flux/current/gate/Ko mechanistic score modes, local/spatial separation."
+mechanistic_score_space_mode_plane.png,Mechanistic mode plane,Supplementary Fig S8,D_F vs D_I mode plane using accepted configurations.
+Fig7_Ko_compensation_classes.tif,Ko compensation classes and mechanism linkage,Main Fig 7,Fast/slow/delayed/not-compensated Ko recovery classes by input and mechanism.
+Ko_class_vs_mechanistic_phenotype.png,Ko class vs mechanistic phenotype,Supplementary Fig S9,Cross-tabulation of Ko classes and model phenotypes.
+Fig8_dynamical_atlas_and_gate_ablations.tif,Dynamical atlas and frozen-gate ablations,Main Fig 8,"Jacobians, eigenmodes, gate closed/dynamic/open comparisons, recruitment maps."
+local_stability_final_state_thresholded.png,Local final-state stability,Supplementary Fig S10,Max real eigenvalues at final states.
+frozen_gate_recruited_then_closed.png,Frozen-gate comparison,Supplementary Fig S11,Dynamic sigmoid vs closed/open spatial redistribution.
+sigmoid_transition_chi_end.png,Sigmoid transition surface,Supplementary Fig S12,Gate-end state across recruitment threshold/steepness.
+local_spatial_gki_pkgap_Ko_peak.png,Local-spatial compensation map,Supplementary Fig S13,gKir x Pgap map of Ko peak.
+Fig9_virtual_perturbation_validation.tif,Virtual perturbation and falsifiability,Main Fig 9,Virtual MFA and MFA+Ba perturbation predictions and falsification logic.
+virtual_pharmacology_pass_fraction.png,Virtual pharmacology pass fraction,Supplementary Fig S14,Threshold-pass fractions after virtual pharmacology.
+representative_state_space_Ko_Va_gate.png,Representative state-space trajectory,Supplementary Fig S15,"3D Ko, Va, gate state-space path."

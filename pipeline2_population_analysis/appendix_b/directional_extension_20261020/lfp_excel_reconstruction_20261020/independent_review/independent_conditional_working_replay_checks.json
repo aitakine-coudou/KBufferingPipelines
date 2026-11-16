@@ -1,0 +1,41 @@
+{
+  "TwoFinalDoseStatesChecked": 2,
+  "NoRawSignalsRead": true,
+  "NoNewBoundsOrGainFitted": true,
+  "StrictFailuresPreserved": 2,
+  "Rows": [
+    {
+      "DateCode": "231002",
+      "FinalDoseCall": "VH_10Hz30_60A_lfp",
+      "ActiveBounds": 12,
+      "SampleN": 450,
+      "IndependentEquivalentFilterAndBridgeReplayAgreesWithExport": true,
+      "StrictFullReplayPassed": false,
+      "MaxFullError_V": 2.3114774917119265e-09,
+      "MaxPSPError_V": 1.1546920536091988e-09,
+      "StoredFullAreaMinusLastIntegral_Vs": 1.7827233084384032e-13,
+      "StoredPSPAreaMinusLastIntegral_Vs": -2.5931967466782556e-14,
+      "GenericIntegralWaveExactlyMatchesDoseArray": true,
+      "WorkingWaveRecordedUnits": "V;timeaxis_s;dt0.0001",
+      "IdentifiedGeneralPSDetector": false,
+      "StandardTrialAdmission": false
+    },
+    {
+      "DateCode": "231003",
+      "FinalDoseCall": "DH_10Hz30_320A_lfp",
+      "ActiveBounds": 14,
+      "SampleN": 450,
+      "IndependentEquivalentFilterAndBridgeReplayAgreesWithExport": true,
+      "StrictFullReplayPassed": false,
+      "MaxFullError_V": 1.3333015166347483e-08,
+      "MaxPSPError_V": 6.6675664028723264e-09,
+      "StoredFullAreaMinusLastIntegral_Vs": -1.2192344878115494e-13,
+      "StoredPSPAreaMinusLastIntegral_Vs": -7.96376268898699e-15,
+      "GenericIntegralWaveExactlyMatchesDoseArray": true,
+      "WorkingWaveRecordedUnits": "V;timeaxis_s;dt0.0001",
+      "IdentifiedGeneralPSDetector": false,
+      "StandardTrialAdmission": false
+    }
+  ],
+  "NumericalValidationPassed": true
+}

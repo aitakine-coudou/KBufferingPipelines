@@ -1,0 +1,11 @@
+Condition,ZT,DateCode,Region,ProtocolID,StimOnset_s,Reason
+Control,3,230925,DH,2.5Hz_40s,10,Known short-window recording
+Control,3,230925,DH,5Hz_20s,10,Known short-window recording
+Control,3,230925,DH,10Hz_10s,10,Known short-window recording
+Control,3,230925,DH,10Hz_30s,10,Known short-window recording
+Control,3,230925,DH,100Hz_1s,5,Known 100-Hz onset override
+Control,3,230925,VH,2.5Hz_40s,10,Known short-window recording
+Control,3,230925,VH,5Hz_20s,10,Known short-window recording
+Control,3,230925,VH,10Hz_10s,10,Known short-window recording
+Control,3,230925,VH,10Hz_30s,10,Known short-window recording
+Control,3,230925,VH,100Hz_1s,10,Known short-window recording

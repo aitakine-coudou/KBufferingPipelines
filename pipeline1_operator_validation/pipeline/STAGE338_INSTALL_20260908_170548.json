@@ -1,0 +1,24 @@
+{
+  "version": "3.3.8-frozen-budget-peak",
+  "installed_at": "2026-09-08T15:05:48.125506+00:00",
+  "existing_packages_unchanged": true,
+  "new_files": [
+    "configure_stage338_final_search.py",
+    "run_stage338_final_search.py",
+    "stage338/__init__.py",
+    "stage338/core.py",
+    "stage338/engine.py",
+    "stage338/finish.py",
+    "tests/test_stage338_final_search.py"
+  ],
+  "payload": {
+    "configure_stage338_final_search.py": "3aa496d900f6ccc6ab2265fce47d40d96f55af5dedca9a2d07c7a2eb884b166a",
+    "run_stage338_final_search.py": "3dfc0bd6903ddd90dbc09b37d6964e27be9d70067e6dd019db2b575554789481",
+    "stage338/__init__.py": "7d10e2f75f167a7fc4d2cb85e300bf4155c12ea53e8635b2e3ef5283e1c4c3bc",
+    "stage338/core.py": "d5c57519c77c4fd5a14aaf4f49b65127283bbe93b33d9aae56a51a182c64565d",
+    "stage338/engine.py": "afe18986787c5a8312dbcac61ccfbc78db600cdbea7a7848d8f47d60cc2f6a4a",
+    "stage338/finish.py": "33f9838fbf8a368fb2ef3b246c13d1c2436454b53c5428c039548d4605a131d7",
+    "tests/test_stage338_final_search.py": "460c9222f9716c4d8420401d68659e0c784feec6dd08703957bec52422119ceb"
+  },
+  "old_result_trees_modified": false
+}

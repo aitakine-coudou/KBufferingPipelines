@@ -1,0 +1,18 @@
+{
+  "Status": "FAIL_ACTUAL_ADMISSION",
+  "ActualAdmittedMetricRowsChecked": 27835,
+  "ActualQCGateViolations": 8,
+  "JointSelectedTrialModelInstances": 7588,
+  "ActualJointSourceProofViolations": 0,
+  "HistoricalJointInstancesWithUnknownOptionalChannelFlag": 3759,
+  "SyntheticHelperOverstatesProofFromPresence": true,
+  "SyntheticOracleScope": "Artificial Eligible=true rows contradict their source; exposes unsafe helper input boundary, not a false admission in final R9",
+  "OriginalRecordingsReprocessed": false,
+  "PhysicalCertification": false,
+  "SourceProofLimit": "Actual boolean gates were crosschecked with named recorded source evidence; this is not new physical validation or whole-recording extraction"
+}
+Traceback (most recent call last):
+  File "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_r9_acceptance_20261018T143225Z/interfaces/review_r9_qc_evidence.py", line 64, in <module>
+    (OUT/'R9_QC_AND_SOURCE_PROOF_ACCEPTANCE.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2));assert not violations and not badjoint
+                                                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

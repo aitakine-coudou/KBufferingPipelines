@@ -1,0 +1,19 @@
+Priority,Condition,ZT,DateCode,Scope,Issue,FinalDecision,PipelineRule,HumanClarificationRemaining,AutomatedGateRequired
+A,Control,3,250401,Cohort,Drive folder absent from final Excel,EXCLUDE_PRIMARY_RETAIN_AUDIT,Cohort_Final Include=False,False,False
+A,Control,3,240430,Cohort,Added after earlier scan,INCLUDE_PRE_BARIUM,Fresh scan plus ledger count,False,True
+A,Control,3,240502,Cohort,Added after earlier scan,INCLUDE_PRE_BARIUM,Fresh scan plus ledger count,False,True
+A,Control,8,240213,PXP selection,Multiple PXP files,USE Redo_Experiment_13.pxp,PXPOverride,False,False
+A,Control,8,240214,PXP selection,Multiple PXP files,USE Redo_Experiment_14.pxp,PXPOverride,False,False
+A,Epileptic,8,240515,Calibration/source,K4 to K1 switch and incomplete main PXP,K4 before interruption; K1 after; DAT fallback; exclude DH 10Hz30 r2,Calibration_Segments plus DAT fallback,False,True
+A,Epileptic,8,250415,Cohort/PXP,No notebook and two PXP files,INCLUDE; use full 250415_ZT8_Pilo_Experiment.pxp; LOO sensitivity,Manifest override plus QC metadata,False,True
+A,Epileptic,8,250505,Noise,K oscillations,INCLUDE after denoising stability,SMOOTH_AND_VALIDATE_NOT_AUTOEXCLUDE,False,True
+A,Epileptic,8,250506,Noise/anatomy,K oscillations; no 50Hz filter; VH electrode in SO,INCLUDE after smoothing gate; record layer; run sensitivity,QC_Rules and metadata,False,True
+B,Epileptic,15,250402,Date alias,PXP says 250401,USE AS 250402,DateAlias,False,False
+B,Control,15,240411,Excel date typo,Second 240326 label,USE Drive folder 240411,Drive authoritative,False,False
+B,Epileptic,15,250122,Excel date typo,Second 250121 label,USE Drive folder 250122,Drive authoritative,False,False
+B,ALL,ALL,ALL,Protocol label,2.5Hz20/2.5Hz40 variants,NORMALIZE TO 2.5Hz_40s,Protocol_Rules,False,False
+B,ALL,ALL,ALL,Protocol role,100Hz train is conditioning,EXCLUDE PRIMARY K; KEEP LFP/SENSITIVITY,Protocol_Rules,False,False
+B,ALL,ALL,ALL,Technical repeat,Only one valid trial in some protocols,ACCEPT ANIMAL-PROTOCOL; NOT REPEATABILITY ELIGIBLE,OneTrialAllowed,False,False
+B,Epileptic,15,250424,Calibration completeness,VH stored calibrated 5Hz/2.5Hz absent,USE DAT/PXP RAW + SAME-DATE VH CALIBRATION,Calibration fallback,False,True
+B,Epileptic,3,240516,Missing region,DH not acquired,VH MARGINAL ONLY,KnownMissingRegions,False,False
+B,Epileptic,8,250128,Missing region,VH not acquired,DH MARGINAL ONLY,KnownMissingRegions,False,False

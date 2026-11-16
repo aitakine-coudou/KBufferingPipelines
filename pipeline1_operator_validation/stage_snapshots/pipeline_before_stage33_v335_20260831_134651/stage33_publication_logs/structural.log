@@ -1,0 +1,18 @@
+{
+  "DH": {
+    "stage": "DH_enrichment_structural",
+    "profile": "full",
+    "n_candidates": 480,
+    "n_robust": 480,
+    "n_errors": 0,
+    "skipped": false
+  },
+  "VH": {
+    "stage": "VH_enrichment_structural",
+    "profile": "full",
+    "n_candidates": 80,
+    "n_robust": 80,
+    "n_errors": 0,
+    "skipped": false
+  }
+}

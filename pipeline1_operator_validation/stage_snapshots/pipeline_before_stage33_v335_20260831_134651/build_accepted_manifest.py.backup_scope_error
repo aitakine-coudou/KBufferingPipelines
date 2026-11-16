@@ -1,0 +1,522 @@
+#!/usr/bin/env python3
+"""Build the unique downstream accepted manifest from complete-data rescoring."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+
+TABLE_DIR = Path(
+    "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/"
+    "Results_figures/final_pipeline/test_pipline/results/"
+    "complete_data_top300_stage2/tables"
+)
+
+INPUT_PATH = (
+    TABLE_DIR
+    / "evaluation_ensemble_complete_data_rescore.csv"
+)
+
+STAGE1_RAW_PATH = Path(
+    "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/"
+    "Results_figures/final_pipeline/test_pipline/results/"
+    "base_results_top300_stage1_raw/tables/"
+    "screen_worker_raw_results.csv"
+)
+
+OUTPUT_PATH = (
+    TABLE_DIR
+    / "accepted_unique_top300_manifest.csv"
+)
+
+SUMMARY_PATH = (
+    TABLE_DIR
+    / "accepted_unique_top300_manifest_summary.csv"
+)
+
+
+def as_bool(series: pd.Series) -> pd.Series:
+    """Normalize CSV boolean values safely."""
+
+    return (
+        series.astype(str)
+        .str.strip()
+        .str.lower()
+        .isin(["true", "1", "1.0", "yes"])
+    )
+
+
+def main() -> None:
+    if not INPUT_PATH.exists():
+        raise FileNotFoundError(
+            f"Complete-data rescore table not found:\n{INPUT_PATH}"
+        )
+
+    df = pd.read_csv(INPUT_PATH)
+
+    required = {
+        "db_file",
+        "trial_number",
+        "configuration_id",
+        "experiment",
+        "current_na",
+        "pooled_accepted",
+        "DH_accepted",
+        "VH_accepted",
+        "complete_data_acceptance_class",
+    }
+
+    missing = required - set(df.columns)
+
+    if missing:
+        raise RuntimeError(
+            "Rescore table is missing required columns: "
+            f"{sorted(missing)}"
+        )
+
+    if len(df) != 5400:
+        raise RuntimeError(
+            f"Expected 5400 rescored rows; found {len(df)}."
+        )
+
+    if df["configuration_id"].nunique() != 5400:
+        raise RuntimeError(
+            "Expected 5400 unique configuration IDs; found "
+            f"{df['configuration_id'].nunique()}."
+        )
+
+    if df.duplicated(
+        ["db_file", "trial_number"]
+    ).any():
+        raise RuntimeError(
+            "Duplicate db_file/trial_number rows were found."
+        )
+
+    # Normalize experiment labels and acceptance fields.
+    df["experiment"] = (
+        df["experiment"]
+        .astype(str)
+        .str.strip()
+        .str.upper()
+    )
+
+    for column in [
+        "pooled_accepted",
+        "DH_accepted",
+        "VH_accepted",
+    ]:
+        df[column] = as_bool(df[column])
+
+    unexpected = (
+        set(df["experiment"])
+        - {"CONTROL", "MFA", "BARIUM"}
+    )
+
+    if unexpected:
+        raise RuntimeError(
+            f"Unexpected experiment labels: {sorted(unexpected)}"
+        )
+
+    # Locate the physical-sanity field retained from Stage 1.
+    physical_candidates = [
+        "physical_sanity_pass",
+        "feature__physical_sanity_pass",
+    ]
+
+    physical_column = next(
+        (
+            column
+            for column in physical_candidates
+            if column in df.columns
+        ),
+        None,
+    )
+
+    if physical_column is None:
+        related = [
+            column
+            for column in df.columns
+            if "physical" in column.lower()
+            or "sanity" in column.lower()
+        ]
+
+    # Obtain physical-sanity status. The complete-data rescore table
+# may not preserve this Stage 1 model-derived field, so merge it
+# from the raw screening output when necessary.
+physical_candidates = [
+    "physical_sanity_pass",
+    "feature__physical_sanity_pass",
+]
+
+physical_column = next(
+    (
+        column
+        for column in physical_candidates
+        if column in df.columns
+    ),
+    None,
+)
+
+if physical_column is not None:
+    df["physical_sanity_for_downstream"] = as_bool(
+        df[physical_column]
+    )
+
+else:
+    if not STAGE1_RAW_PATH.exists():
+        raise FileNotFoundError(
+            "Stage 1 raw-screen table was not found:\n"
+            f"{STAGE1_RAW_PATH}"
+        )
+
+    raw = pd.read_csv(STAGE1_RAW_PATH)
+
+    required_raw = {
+        "db_file",
+        "trial_number",
+        "physical_sanity_pass",
+    }
+
+    missing_raw = required_raw - set(raw.columns)
+
+    if missing_raw:
+        raise RuntimeError(
+            "Stage 1 raw screen is missing required columns: "
+            f"{sorted(missing_raw)}"
+        )
+
+    if raw.duplicated(
+        ["db_file", "trial_number"]
+    ).any():
+        raise RuntimeError(
+            "Stage 1 raw screen contains duplicate "
+            "db_file/trial_number rows."
+        )
+
+    raw_physical = raw[
+        [
+            "db_file",
+            "trial_number",
+            "physical_sanity_pass",
+        ]
+    ].copy()
+
+    raw_physical[
+        "physical_sanity_for_downstream"
+    ] = as_bool(
+        raw_physical["physical_sanity_pass"]
+    )
+
+    raw_physical = raw_physical.drop(
+        columns=["physical_sanity_pass"]
+    )
+
+    rows_before_merge = len(df)
+
+    df = df.merge(
+        raw_physical,
+        on=["db_file", "trial_number"],
+        how="left",
+        validate="one_to_one",
+    )
+
+    if len(df) != rows_before_merge:
+        raise RuntimeError(
+            "Physical-sanity merge changed the number of "
+            f"rows from {rows_before_merge} to {len(df)}."
+        )
+
+    if df[
+        "physical_sanity_for_downstream"
+    ].isna().any():
+        missing_matches = df.loc[
+            df[
+                "physical_sanity_for_downstream"
+            ].isna(),
+            [
+                "db_file",
+                "trial_number",
+                "configuration_id",
+            ],
+        ]
+
+        raise RuntimeError(
+            "Some rescored configurations could not be matched "
+            "to Stage 1 physical-sanity records:\n"
+            + missing_matches.head(20).to_string(index=False)
+        )
+
+    print(
+        "Merged physical-sanity status from Stage 1 raw screen.",
+        flush=True,
+    ) 
+
+    is_control = df["experiment"].eq("CONTROL")
+    is_perturbation = df["experiment"].isin(
+        ["MFA", "BARIUM"]
+    )
+
+    # Acceptance policy:
+    # CONTROL uses pooled covariance.
+    # MFA and BARIUM use acceptance in at least one region.
+    df["covariance_accepted_for_downstream"] = False
+
+    df.loc[
+        is_control,
+        "covariance_accepted_for_downstream",
+    ] = df.loc[
+        is_control,
+        "pooled_accepted",
+    ]
+
+    df.loc[
+        is_perturbation,
+        "covariance_accepted_for_downstream",
+    ] = (
+        df.loc[is_perturbation, "DH_accepted"]
+        | df.loc[is_perturbation, "VH_accepted"]
+    )
+
+    def accepted_regions(row: pd.Series) -> str:
+        experiment = row["experiment"]
+
+        if experiment == "CONTROL":
+            return "POOLED" if row["pooled_accepted"] else ""
+
+        regions = []
+
+        if row["DH_accepted"]:
+            regions.append("DH")
+
+        if row["VH_accepted"]:
+            regions.append("VH")
+
+        return ",".join(regions)
+
+    def accepted_scopes(row: pd.Series) -> str:
+        experiment = row["experiment"]
+
+        if experiment == "CONTROL":
+            return (
+                "CONTROL_POOLED"
+                if row["pooled_accepted"]
+                else ""
+            )
+
+        scopes = []
+
+        if row["DH_accepted"]:
+            scopes.append(f"{experiment}_DH")
+
+        if row["VH_accepted"]:
+            scopes.append(f"{experiment}_VH")
+
+        return ",".join(scopes)
+
+    df["accepted_regions"] = df.apply(
+        accepted_regions,
+        axis=1,
+    )
+
+    df["accepted_scopes"] = df.apply(
+        accepted_scopes,
+        axis=1,
+    )
+
+    # Preserve a relevant minimum Mahalanobis distance when the
+    # rescore output contains scope-specific distance columns.
+    distance_columns = [
+        column
+        for column in df.columns
+        if (
+            "mahal" in column.lower()
+            and "distance" in column.lower()
+        )
+    ]
+
+    if not distance_columns:
+        distance_columns = [
+            column
+            for column in df.columns
+            if "mahal" in column.lower()
+        ]
+
+    pooled_distance_columns = [
+        column
+        for column in distance_columns
+        if "pooled" in column.lower()
+    ]
+
+    dh_distance_columns = [
+        column
+        for column in distance_columns
+        if "dh" in column.lower()
+    ]
+
+    vh_distance_columns = [
+        column
+        for column in distance_columns
+        if "vh" in column.lower()
+    ]
+
+    def minimum_relevant_distance(
+        row: pd.Series,
+    ) -> float:
+        columns: list[str] = []
+
+        if row["experiment"] == "CONTROL":
+            columns.extend(pooled_distance_columns)
+        else:
+            if row["DH_accepted"]:
+                columns.extend(dh_distance_columns)
+
+            if row["VH_accepted"]:
+                columns.extend(vh_distance_columns)
+
+        columns = list(dict.fromkeys(columns))
+
+        if not columns:
+            return np.nan
+
+        values = pd.to_numeric(
+            row[columns],
+            errors="coerce",
+        )
+
+        values = values.replace(
+            [np.inf, -np.inf],
+            np.nan,
+        ).dropna()
+
+        if values.empty:
+            return np.nan
+
+        return float(values.min())
+
+    df["minimum_mahalanobis_distance"] = df.apply(
+        minimum_relevant_distance,
+        axis=1,
+    )
+
+    # Apply both covariance acceptance and physical sanity.
+    accepted = df.loc[
+        df["covariance_accepted_for_downstream"]
+        & df["physical_sanity_for_downstream"]
+    ].copy()
+
+    accepted = accepted.sort_values(
+        [
+            "experiment",
+            "current_na",
+            "db_file",
+            "trial_number",
+        ]
+    ).reset_index(drop=True)
+
+    if accepted.empty:
+        raise RuntimeError(
+            "No configurations remained after acceptance and "
+            "physical-sanity filtering."
+        )
+
+    if accepted["configuration_id"].duplicated().any():
+        duplicates = accepted.loc[
+            accepted["configuration_id"].duplicated(
+                keep=False
+            ),
+            [
+                "configuration_id",
+                "db_file",
+                "trial_number",
+            ],
+        ]
+
+        raise RuntimeError(
+            "Accepted manifest contains duplicate configurations:\n"
+            + duplicates.head(20).to_string(index=False)
+        )
+
+    if accepted["accepted_regions"].eq("").any():
+        raise RuntimeError(
+            "An accepted configuration has no accepted region/scope."
+        )
+
+    accepted.to_csv(
+        OUTPUT_PATH,
+        index=False,
+    )
+
+    summary = (
+        accepted.groupby(
+            ["experiment", "current_na"],
+            as_index=False,
+        )
+        .agg(
+            n_unique_accepted=(
+                "configuration_id",
+                "nunique",
+            ),
+            n_pooled_accepted=(
+                "pooled_accepted",
+                "sum",
+            ),
+            n_DH_accepted=(
+                "DH_accepted",
+                "sum",
+            ),
+            n_VH_accepted=(
+                "VH_accepted",
+                "sum",
+            ),
+        )
+    )
+
+    summary.to_csv(
+        SUMMARY_PATH,
+        index=False,
+    )
+
+    print("Input rows:", len(df))
+    print(
+        "Covariance accepted before physical sanity:",
+        int(
+            df[
+                "covariance_accepted_for_downstream"
+            ].sum()
+        ),
+    )
+    print(
+        "Physical-sanity failures among covariance accepted:",
+        int(
+            (
+                df[
+                    "covariance_accepted_for_downstream"
+                ]
+                & ~df[
+                    "physical_sanity_for_downstream"
+                ]
+            ).sum()
+        ),
+    )
+    print(
+        "Final unique downstream configurations:",
+        len(accepted),
+    )
+
+    print("\nAccepted configurations by experiment/current:")
+    print(summary.to_string(index=False))
+
+    print("\nDetected distance columns:")
+    print(distance_columns)
+
+    print("\nSaved:")
+    print(OUTPUT_PATH)
+    print(SUMMARY_PATH)
+
+
+if __name__ == "__main__":
+    main()
+

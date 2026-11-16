@@ -1,0 +1,1123 @@
+diff --git a/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/audit_240325_smooth60_acceptance.py b/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/audit_240325_smooth60_acceptance.py
+new file mode 100644
+index 0000000..f796666
+--- /dev/null
++++ b/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/audit_240325_smooth60_acceptance.py
+@@ -0,0 +1,90 @@
++#!/usr/bin/env python3
++"""Bounded read-only Smooth60 source review; no kernel search or admission edits."""
++from pathlib import Path
++import argparse,hashlib,json,re,struct,sys
++import numpy as np,pandas as pd
++from scipy import signal,stats
++ROOT=Path(__file__).resolve().parents[3];BASE=ROOT/'extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE'
++sys.path.insert(0,str(BASE/'src'))
++from kbuffer_full.applied_calibration import Journal
++from kbuffer_full.igor_pxp_reader import iter_pxp
++from kbuffer_full.local_trace import PatchMasterFile
++from kbuffer_full.protocols import parse_standard_wave_name
++from verify_231003_acquisition_mapping import export_filter
++from extract_population_r9 import sha,source_identity
++
++PRIMARY={'2.5Hz_40s','5Hz_20s','10Hz_10s','10Hz_30s'}
++
++
++def documented_original_binomial(values,passes):
++ """Explicit original binomial branch, not the unknown num>=50 default."""
++ if not isinstance(passes,int) or passes<1:raise ValueError('Positive integer pass count required')
++ kernel=stats.binom.pmf(np.arange(2*passes+1),2*passes,.5)
++ return signal.convolve(np.pad(np.asarray(values,float),(passes,passes),mode='reflect'),kernel,mode='valid')
++
++
++def comparison(predicted,stored):
++ if predicted is None or predicted.shape!=stored.shape:return dict(StrictPassed=False,MaxAbsoluteError=np.nan,RMSE=np.nan,Samples=len(stored),ToleranceRtol=3e-6,ToleranceAtol=3e-6)
++ err=np.asarray(predicted,float)-stored
++ return dict(StrictPassed=bool(np.allclose(predicted,stored,rtol=3e-6,atol=3e-6)),MaxAbsoluteError=float(np.max(abs(err))),RMSE=float(np.sqrt(np.mean(err*err))),Samples=len(stored),ToleranceRtol=3e-6,ToleranceAtol=3e-6)
++
++
++def main():
++ ap=argparse.ArgumentParser();ap.add_argument('--output',type=Path,required=True);args=ap.parse_args();out=args.output;out.mkdir(exist_ok=False)
++ folder=ROOT/'Kabeer_data/Control Experiment/ZT15/240325';path=folder/'240325_Experiment.pxp';waves={};metadata={};histories=[];parse_errors=[];text_records=[];recordtypes={}
++ for rec in iter_pxp(path,include_unknown=True):
++  typ=rec['type'];recordtypes[typ]=recordtypes.get(typ,0)+1
++  if typ=='wave':
++   w=rec['wave'];key=parse_standard_wave_name(w.name);a=np.asarray(w.data)
++   if a.ndim==1 and a.size and np.issubdtype(a.dtype,np.number) and (key is not None or w.name.startswith('K_') or 'impulse' in w.name.lower()):
++    waves[w.full_path]=a;metadata[w.full_path]=dict(Units=w.data_units,SamplingHz=1/w.axis_delta[0],AxisUnits=w.axis_units[0],Note=w.notes.decode(errors='replace'),Formula=w.formula.decode(errors='replace'))
++  elif typ=='history':histories.append(rec['data'].decode('utf8',errors='replace'))
++  elif typ in {'recreation','procedure'}:text_records.append(rec['data'].decode('utf8',errors='replace'))
++  elif typ=='wave_error':parse_errors.append(rec)
++ history='\n'.join(histories);(out/'original_history.txt').write_text(history);(out/'original_procedure_recreation.txt').write_text('\n'.join(text_records));(out/'parse_errors.json').write_text(json.dumps(parse_errors,indent=2,default=str))
++ journal=Journal(history);journal.anchor(waves);journal.solve();arrays={};rows=[];lineages=[]
++ targets=[]
++ for full,a in waves.items():
++  key=parse_standard_wave_name(full.split(':')[-1])
++  if key is None or key.domain!='ExactHistoricalK' or key.protocol_id not in PRIMARY:continue
++  targets.append(full)
++  result=journal.reconstruct(full);cals=result['CalibrationEvents'];cal=cals[-1] if cals else None;pred=result['Values'];ops=[dict(NodeID=i,Line=journal.nodes[i].line,Kind=journal.nodes[i].kind,Command=journal.nodes[i].command,Metadata=journal.nodes[i].meta) for i in result.get('AncestorNodes',[]) if journal.nodes[i].kind!='READ']
++  rows.append(dict(AnimalID='Control_ZT15_240325',Region=key.region,ProtocolID=key.protocol_id,Repeat=key.repeat,OutputWave=full,SourceIdentityMatchesOutput=bool(cal and source_identity(cal['InputNames'],key.region,key.protocol_id,key.repeat)),CalibrationExpression=cal['Expression'] if cal else '',InputNames=';'.join(cal['InputNames']) if cal else '',SmoothingHistory=';'.join('L'+str(x['Line'])+':'+x['Command'] for x in ops if x['Kind']=='SMOOTH'),Mode='DOCUMENTED_ORIGINAL_BINOMIAL60_BRANCH_THEN_ALL_RECORDED_BOX_OPERATIONS',ActualDefaultSmooth60KernelEstablished=False,HeldOutWave=full!='root:K_DH_10Hz10_1',PhysicalCalibrationAdmitted=False,**comparison(pred,a)))
++  lineages.append(dict(OutputWave=full,CalibrationEvents=cals,Operations=ops,Origins=result.get('Origins',[]),Errors=result.get('Errors',[])))
++  arrays[full+'__stored']=a
++  if pred is not None:arrays[full+'__documented_original_branch']=pred
++ # Independent acquisition check: only recorded import tuples, fixed R6 G9,
++ # unity input gain and recorded voltage operations. No fitted offset or gain.
++ datj=Journal(history);datj.observations={k.removeprefix('root:'):v for k,v in waves.items()};inputs=[];imports=[]
++ for region,filename in [('DH','slice1_DHC.dat'),('VH','slice2_VHC.dat')]:
++  datpath=folder/filename;inputs.append(dict(Path=str(datpath),SHA256=sha(datpath),Role='EXACT_RECORDED_DAT_VOLTAGE_IMPORT'))
++  with PatchMasterFile(datpath) as dat:
++   for i,node in enumerate(datj.nodes):
++    name=node.meta.get('ImportName','');m=re.search(r'_(\d+)_(\d+)_(\d+)_(\d+)$',name)
++    if node.kind!='READ' or not name.startswith(region) or not m or int(m[4])!=2:continue
++    gi,count,sw,ch=map(int,m.groups());ss=[s for s in dat[gi-1] if int(s.hd['SeSeriesCount'])==count]
++    if len(ss)!=1:raise ValueError('Import tuple notunique')
++    tr=ss[0][sw-1][ch-1]
++    if tr.value_unit()!='V' or not np.isclose(tr.hd['TrXInterval'],.01):raise ValueError('Recorded voltage input units/timebase conflict')
++    datj.seed(i,export_filter(tr.values()).astype(np.float32),'DAT_FIXED_R6_G9_UNITY_GAIN_NO_FIT:'+str(datpath)+':'+name)
++    imports.append(dict(NodeID=i,ImportName=name,Path=str(datpath),Group=gi,SeriesCount=count,AcquisitionLabel=str(ss[0].hd['SeLabel']),Sweep=sw,TraceOrdinal=ch,ADC=tr.hd['TrAdcChannel'],Units='V',SamplingHz=100,FixedGain=1.,OffsetFitted=False,Filter='ACCEPTED_R6_FIXED_G9'))
++ datj.solve();voltage=[]
++ for full,a in waves.items():
++  key=parse_standard_wave_name(full.split(':')[-1])
++  if key is None or key.domain!='VoltagePXP':continue
++  name=full.removeprefix('root:');candidates=[s for s in datj.symbols if s.split(':')[-1]==name.split(':')[-1]];name=name if name in datj.symbols else candidates[0] if len(candidates)==1 else None
++  pred=datj.nodes[datj.symbols[name]].value if name else None
++  voltage.append(dict(Wave=full,ProtocolID=key.protocol_id,Region=key.region,Repeat=key.repeat,Role='ALL_PARAMETERS_FIXED;MULTIPLE_PROTOCOLS_AND_REPEATS_HELD_OUT',**comparison(pred,a)))
++ # Bounded raw record inspection for the actual persistent runtime toggle.
++ # Presence/absence is reported; absence does not prove its historical value.
++ payload=path.read_bytes();toggle_offsets=[m.start() for m in re.finditer(b'v_doorigbinomsmooth',payload.lower())];del payload
++ inventory=[]
++ for name,a in waves.items():inventory.append(dict(Wave=name,Samples=len(a),SHA256=hashlib.sha256(np.ascontiguousarray(a).tobytes()).hexdigest(),**metadata[name]))
++ inputs.append(dict(Path=str(path),SHA256=sha(path),Role='AUTHORITATIVE_PXP'))
++ for note in folder.glob('Notebook*.docx'):inputs.append(dict(Path=str(note),SHA256=sha(note),Role='SOURCE_NOTEBOOK_NOT_CALIBRATION_TARGET'))
++ pd.DataFrame(rows).to_csv(out/'per_wave_replay.csv',index=False);pd.DataFrame(voltage).to_csv(out/'held_out_voltage_checks.csv',index=False);pd.DataFrame(imports).to_csv(out/'recorded_acquisition_imports.csv',index=False);pd.DataFrame(inputs).to_csv(out/'input_sha256.csv',index=False);pd.DataFrame(inventory).to_csv(out/'preserved_sensor_wave_inventory.csv',index=False);(out/'lineage.json').write_text(json.dumps(lineages,indent=2,default=str));np.savez_compressed(out/'stored_and_documented_branch_candidates.npz',**arrays)
++ assert len(rows)==16
++ summary=dict(AnimalID='Control_ZT15_240325',PrimaryHistoricalWaves=16,SourceIdentityMatches=sum(x['SourceIdentityMatchesOutput'] for x in rows),DocumentedOriginalBinomialBranchStrictPass=sum(x['StrictPassed'] for x in rows),HeldOutOriginalBranchPass=sum(x['StrictPassed'] for x in rows if x['HeldOutWave']),VoltageChecks=len(voltage),FixedG9VoltageChecksStrictPass=sum(x['StrictPassed'] for x in voltage),PersistentOrigBinomToggleOccurrences=toggle_offsets,IndependentNum60MultipassBoxSpecificationFound=False,ArbitraryKernelSearchPerformed=False,AnyCoefficientGainOffsetFitted=False,PhysicalCalibrationAdmitted=False,PrimaryHistoricalAdmissionChanged=False,R10MeasurementCorrectionSupported=False,RecordTypes=recordtypes)
++ (out/'STATUS.json').write_text(json.dumps(summary,indent=2));print(json.dumps(summary,indent=2));print(pd.DataFrame(rows)[['OutputWave','StrictPassed','MaxAbsoluteError','RMSE']].to_string(index=False))
++
++if __name__=='__main__':main()
+diff --git a/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/audit_250424_acceptance.py b/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/audit_250424_acceptance.py
+new file mode 100644
+index 0000000..87ab5b8
+--- /dev/null
++++ b/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/audit_250424_acceptance.py
+@@ -0,0 +1,98 @@
++#!/usr/bin/env python3
++"""Bounded release review of the missing 250424 VH historical inputs.
++
++Reads one original PXP and established R9 evidence; never fits a calibration,
++changes a feature, or promotes the conditional waveform candidate.
++"""
++from pathlib import Path
++import argparse,hashlib,json,re,sys
++import numpy as np
++import pandas as pd
++ROOT=Path(__file__).resolve().parents[3]
++sys.path[:0]=[str(ROOT/'extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src'),str(Path(__file__).parent)]
++from extract_population_r9 import read_source,array_sha
++from kbuffer_full.protocols import parse_standard_wave_name
++from kbuffer_full.applied_calibration import Journal
++
++
++def sha(path):
++    h=hashlib.sha256()
++    with Path(path).open('rb') as f:
++        for b in iter(lambda:f.read(8*1024*1024),b''):h.update(b)
++    return h.hexdigest()
++
++
++def main():
++    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--r9',type=Path,required=True)
++    ap.add_argument('--output',type=Path,required=True);args=ap.parse_args()
++    args.output.mkdir(parents=True,exist_ok=False)
++    pxp=ROOT/'Kabeer_data/Epileptic Experiment/ZT15/250424/250424_ZT15_Pilo_Experiment.pxp'
++    old=args.r9/'05_corrected_database'
++    t=pd.read_csv(old/'trial_features.csv',dtype={'DateCode':str},low_memory=False)
++    selected=t[t.AnimalID.eq('Epileptic_ZT15_250424')&t.Region.eq('VH')]
++    assert selected.PXPFileSHA256.dropna().eq(sha(pxp)).all()
++    waves,meta,objects,history,errors,duplicates=read_source(pxp)
++    j=Journal(history);rows=[]
++    for r in selected[selected.Domain.eq('VoltagePXP')&selected.ProtocolID.isin(['5Hz_20s','2.5Hz_40s'])].to_dict('records'):
++        name=r['PXPWave'];a=waves[name].astype(float)
++        assert array_sha(a)==r['SourceWaveSHA256']
++        key=parse_standard_wave_name(name.split(':')[-1]);assert key and key.repeat==r['Repeat'] and key.protocol_id==r['ProtocolID']
++        leaf=name.removeprefix('root:')
++        operations=[dict(Line=n.line,Kind=n.kind,Command=n.command) for n in j.nodes if n.name==leaf]
++        outputs=[n for n in j.nodes if n.kind=='EXPR' and n.meta.get('SensorCalibration') and
++                 any(x.split(':')[-1]==leaf for x in n.meta.get('InputNames',[]))]
++        stored=[]
++        for w in waves:
++            k=parse_standard_wave_name(w.split(':')[-1])
++            if k and k.domain=='ExactHistoricalK' and k.region=='VH' and k.protocol_id==key.protocol_id and k.repeat==key.repeat:stored.append(w)
++        assert not outputs and not stored
++        rows.append({k:r[k] for k in ['AnimalID','Region','ProtocolID','Repeat','PXPWave']}|
++            dict(VoltageArraySHA256=array_sha(a),PXPVoltageUnits=meta[name]['Units'],PXPTimeUnits=meta[name]['AxisUnits'],
++                 SamplingHz=meta[name]['SamplingHz'],StoredHistoricalOutputs=len(stored),RecordedSensorAssignments=len(outputs),
++                 OperationsJSON=json.dumps(operations),PrimaryHistoricalAdmission=False,
++                 Reason='NO_RECORDED_LOW_FREQUENCY_SENSOR_ASSIGNMENT_OR_ESTABLISHED_CALIBRATION_INPUT_REFERENCE'))
++    assert len(rows)==4
++    pd.DataFrame(rows).to_csv(args.output/'low_frequency_source_history.csv',index=False)
++    evidence=args.r9/'qualified_250424_shape_candidate'
++    candidate=pd.read_csv(evidence/'candidate_metric_qc_and_invariance.csv')
++    assert len(candidate)==28 and candidate.Eligible.eq(False).all() and candidate.PrimaryAdmission.eq(False).all()
++    assert candidate.Domain.eq('QualifiedHistoricalCandidate').all()
++    diag=pd.read_csv(evidence/'fixed_affine_invariance_diagnostics.csv')
++    recomputed=np.isfinite(diag.CurrentZeroValue)&np.isfinite(diag.FixedPlus0p01VDiagnosticValue)&np.isclose(
++        diag.CurrentZeroValue,diag.FixedPlus0p01VDiagnosticValue,rtol=1e-5,atol=1e-7)
++    assert (recomputed==diag.InvariantWithinR7Tolerance).all()
++    diag.to_csv(args.output/'preserved_conditional_invariance_evidence.csv',index=False)
++    # The archived label MATCHED_FIXED_UNIT_GAIN describes the diagnostic setup,
++    # not an allclose acceptance result. Keep actual numerical evidence visible.
++    gain=pd.read_csv(args.r9/'additional_source_identity_evidence/250424_fixed_unit_gain_checks.csv')
++    native=pd.read_csv(args.r9/'additional_source_identity_evidence/250424_native_fixed_10Hz_export_checks.csv')
++    gain['AcceptanceInterpretation']='FIXED_GAIN_DIAGNOSTIC_ONLY_NO_WAVEFORM_TRANSFER_CERTIFICATION'
++    gain.to_csv(args.output/'fixed_gain_diagnostic_interpretation.csv',index=False)
++    native.to_csv(args.output/'preserved_native_filter_diagnostic.csv',index=False)
++    h=t[t.Domain.eq('HistoricalAppliedK')&t.AnimalID.eq('Epileptic_ZT15_250424')&t.Region.eq('VH')]
++    assert h.ProtocolID.isin(['10Hz_10s','10Hz_30s']).all() and len(h)==4
++    for n in ['PhysicalAdmission','PhysicalCalibrationValidated','CalibrationValid']:
++        assert selected[n].eq(False).all()
++    status=dict(Status='NO_VERIFIED_PRIMARY_CORRECTION',MissingHistoricalProtocolTrials=4,
++        Existing10HzHistoricalTrialsRetained=4,ExistingVoltageTrialsRetained=8,
++        ConditionalCandidatePromoted=False,RawFilesChanged=False,R9Overwritten=False,
++        PhysicalConcentrationCertified=False,
++        RemainingQuestion='For VH K2, provide the actual pre-calibration zero/reference and processing state for the5Hz20/2.5Hz40 voltage, or preserved calibrated output/XY export that establishes it. Same-session equation alone does not establish those missing input states.',
++        Evidence={'PXP':str(pxp),'PXP_SHA256':sha(pxp),'R9ConditionalLineageSHA256':sha(evidence/'LINEAGE.json'),
++          'HistoryLineCount':len(history.splitlines()),'ParseWarningCount':len(errors),'DuplicateFullPaths':len(duplicates)},
++        NativeFixedFilterResidualRMSEMax=float(native.ResidualRMSE.max()),
++        DiagnosticRawDerivativeCorrelationRange=[float(gain.Correlation.min()),float(gain.Correlation.max())])
++    (args.output/'STATUS.json').write_text(json.dumps(status,indent=2));print(json.dumps(status,indent=2))
++    (args.output/'REVIEW.md').write_text('''# 250424 VH low-frequency release review
++
++No independently verified primary correction is supported. The original PXP was reread and its byte hash and all four selected low-frequency voltage hashes agree with R9. The actual history contains their imports/renames and several2.5-Hz background subtractions, but no5-Hz/2.5-Hz VH sensor-calibration assignment or stored calibrated output. Existing four10-Hz outputs and all eight valid voltage identities remain available.
++
++The K2 expression documented at the10-Hz assignments does not identify the missing low-frequency input reference. The5-Hz candidate is preserved outside primary ingress. Actual fixed-offset invariance comparisons were independently rechecked; conditional passes cannot establish its absent historical input state, and strict failures remain failures. No concentration, gain or filter was fitted to Excel or tissue peaks.
++
++The archived `MATCHED_FIXED_UNIT_GAIN` label describes a diagnostic method, not waveform-transfer validation. Its actual correlations/errors and the separate native-filter residuals do not satisfy the established full-waveform reconstruction contract. The release reports them as diagnostics, without promoting their label into a verification flag.
++
++All four missing historical primary trial states remain explicit NA. No downstream numerical result is changed. A preserved correctly referenced K output or an explicit acquisition processing/reference record for these low-frequency inputs is the specific evidence needed; a universal RLT decoder or another full pipeline run is unnecessary.
++''')
++
++
++if __name__=='__main__':main()
+diff --git a/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/build_scientific_release.py b/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/build_scientific_release.py
+new file mode 100644
+index 0000000..bf5a1d6
+--- /dev/null
++++ b/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/build_scientific_release.py
+@@ -0,0 +1,224 @@
++#!/usr/bin/env python3
++"""Freeze an explicit, qualified numerical delivery without Git or raw edits.
++
++Copies only reviewed numerical interfaces, accepted figures and reproducibility
++material. Byte hashes are checked against the source during copying. This
++packager does not perform or certify a physical calibration.
++"""
++from pathlib import Path
++import argparse,csv,hashlib,importlib.metadata,json,shutil,sys
++
++
++def sha(path):
++    h=hashlib.sha256()
++    with Path(path).open('rb') as f:
++        for b in iter(lambda:f.read(8*1024*1024),b''):h.update(b)
++    return h.hexdigest()
++
++
++def copy_file(source,target):
++    target.parent.mkdir(parents=True,exist_ok=True)
++    if target.exists():raise FileExistsError(target)
++    shutil.copyfile(source,target)
++    if sha(source)!=sha(target):raise ValueError('Copy hash mismatch: '+str(source))
++
++
++def copy_tree(source,target,suffixes=None):
++    for p in sorted(source.rglob('*')):
++        if p.is_file() and '__pycache__' not in p.parts and (suffixes is None or p.suffix in suffixes):
++            copy_file(p,target/p.relative_to(source))
++
++
++VERIFY=r'''#!/usr/bin/env python3
++from pathlib import Path
++import csv,hashlib,json,math
++ROOT=Path(__file__).resolve().parents[1]
++def sha(path):
++ h=hashlib.sha256()
++ with path.open('rb') as f:
++  for b in iter(lambda:f.read(8*1024*1024),b''):h.update(b)
++ return h.hexdigest()
++manifest=json.loads((ROOT/'MANIFEST_SHA256.json').read_text())
++assert all((ROOT/p).is_file() and sha(ROOT/p)==h for p,h in manifest.items()),'Release byte mismatch'
++status=json.loads((ROOT/'RELEASE_STATUS.json').read_text())
++def rows(path):
++ with (ROOT/path).open(newline='') as f:return list(csv.DictReader(f))
++def flag(v):
++ if v.strip().lower() in ['true','1']:return True
++ if v.strip().lower() in ['false','0']:return False
++ raise AssertionError('Required Boolean invalid: '+v)
++a=rows('data/animal_protocol_metrics.csv');v=rows('data/animal_region_phenotype_vectors.csv')
++assert len(a)==status['MetricRecords'] and len({r['AnimalID'] for r in a})==45
++assert len(v)==176 and len({r['AnimalID'] for r in v})==45
++assert len({tuple(r[k] for k in ['Domain','Condition','ZT','AnimalID','Region']) for r in v})==176
++assert all(len({(r['AnimalID'],r['Region']) for r in v if r['Domain']==d})==88 for d in ['VoltagePXP','HistoricalAppliedK'])
++assert len({r['Metric'] for r in a})==23
++assert sum(flag(r['Eligible']) for r in a)==status['EligibleMetricRecords']
++keys=['Domain','Condition','ZT','AnimalID','Region','ProtocolID','Metric']
++assert len({tuple(r[k] for k in keys) for r in a})==len(a)
++for r in a:
++ assert r['AnimalID'] not in ['Control_ZT3_250401','Epileptic_ZT8_240515']
++ assert not flag(r['PhysicalAdmission'])
++ assert r['Units'] in ({'V','V/s','V*s','s','dimensionless'} if r['Domain']=='VoltagePXP' else {'hKU','hKU/s','hKU*s','s','dimensionless'})
++ if flag(r['Eligible']):assert math.isfinite(float(r['Value'])) and int(r['NTrials'])>=1
++ else:assert r['MissingReason'].strip()
++lookup={tuple(r[k] for k in ['Domain','Condition','ZT','AnimalID','Region']):r for r in v}
++for r in a:
++ q=lookup[tuple(r[k] for k in ['Domain','Condition','ZT','AnimalID','Region'])]
++ col=r['ProtocolID']+'__'+r['Metric'];x=r['Value'];y=q[col]
++ if x.strip():assert y.strip() and math.isclose(float(x),float(y),rel_tol=1e-11,abs_tol=1e-12)
++ else:assert not y.strip()
++for path in ['statistics/protocol/contrasts.csv','statistics/challenge/contrasts.csv']:
++ for r in rows(path):
++  if r['PValue'].strip():assert 0<float(r['PValue'])<=1
++  if r['AdjustedP'].strip():assert float(r['PValue'])-1e-12<=float(r['AdjustedP'])<=1
++contract=json.loads((ROOT/'data/DOWNSTREAM_CONTRACT.json').read_text())
++assert (ROOT/'data'/contract['PrimaryDatabase']).is_file()
++assert (ROOT/'data'/contract['PhenotypeVectors']).is_file()
++for r in rows('figures/RELEASE_FIGURE_INDEX.csv'):
++ assert (ROOT/r['Path']).is_file() and sha(ROOT/r['Path'])==r['SHA256']
++print(json.dumps({'PackageSHA256Checks':'PASS','CohortAndDatabase':'PASS','PhenotypeVectorConsistency':'PASS','PhysicalConcentrationCertification':False,'FilesVerified':len(manifest),'MetricRecords':len(a),'EligibleMetricRecords':status['EligibleMetricRecords']},indent=2))
++'''
++
++REPRODUCE=r'''#!/usr/bin/env python3
++"""Optional numerical reproduction from frozen admitted features; no raw I/O."""
++from pathlib import Path
++import argparse,json,os,subprocess,sys
++ROOT=Path(__file__).resolve().parents[1]
++p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
++out=a.output.resolve()
++if out.exists() or out.is_relative_to(ROOT):raise ValueError('Choose a fresh output outside the frozen release')
++out.mkdir(parents=True)
++workspace=ROOT/'reproducibility/workspace';scripts=workspace/'pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts'
++env=os.environ.copy();env.update(PYTHONPATH=str(workspace/'extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src'),PYTHONDONTWRITEBYTECODE='1',MPLCONFIGDIR=str(out/'mpl'),MPLBACKEND='Agg')
++status=json.loads((ROOT/'RELEASE_STATUS.json').read_text());run_id=status['AnalysisRunID']
++def call(script,*args):
++ command=[sys.executable,'-B',str(scripts/script),*map(str,args)]
++ with (out/'commands.jsonl').open('a') as f:f.write(json.dumps(command)+'\n')
++ subprocess.run(command,env=env,check=True)
++call('analyze_population_r9.py','--input',ROOT/'reproducibility/inputs/primary_sources','--output',out/'database','--bootstrap',20000,'--seed',20261017,'--run-id',run_id)
++call('analyze_population_reference_r9.py','--protocol-input',out/'database/joint_peak_T1e_long.csv','--challenge-input',out/'database/challenge_metric_long.csv','--output',out/'reference','--bootstrap',20000,'--seed',20261017,'--run-id',run_id)
++call('analyze_population_manifold_r9.py','--animal-protocol-input',out/'database/animal_protocol_metrics.csv','--reference-residuals',out/'reference/protocol_resilience_residuals.csv','--output',out/'nested_manifold','--run-id',run_id)
++print('Numerical reproduction completed; compare values, eligibility, n and uncertainty with the released interfaces. This did not decode recordings or certify physical mM.')
++'''
++
++
++def main():
++    ap=argparse.ArgumentParser(description=__doc__)
++    ap.add_argument('--analysis-run',type=Path,required=True);ap.add_argument('--review',type=Path,required=True)
++    ap.add_argument('--summary',type=Path,required=True);ap.add_argument('--verdict',type=Path,required=True)
++    ap.add_argument('--output',type=Path,required=True);args=ap.parse_args()
++    verdict=json.loads(args.verdict.read_text())
++    if not verdict.get('NumericalReleaseReady'):raise ValueError('Scientific acceptance does not authorize a ready release')
++    if verdict.get('PhysicalConcentrationCertified'):raise ValueError('This package has no independent physical certification contract')
++    r=args.analysis_run;out=args.output;out.mkdir(parents=True,exist_ok=False)
++    db=r/verdict.get('FinalDatabaseDirectory','05_corrected_database')
++    delivery=r/'10_delivery';reference=r/'07_matched_reference/final'
++    pairs={db/'animal_protocol_metrics.csv':'data/animal_protocol_metrics.csv',
++      delivery/'animal_region_phenotype_vectors_with_references.csv':'data/animal_region_phenotype_vectors.csv',
++      delivery/'metric_dictionary.csv':'data/metric_dictionary.csv',
++      delivery/'trial_source_qc_database.csv':'data/trial_source_qc_database.csv',
++      db/'per_trial_metric_eligibility.csv':'data/per_trial_metric_eligibility.csv',
++      db/'trial_features.csv':'reproducibility/inputs/final_trial_features.csv',
++      delivery/'actual_metric_sample_sizes.csv':'sample_sizes/biological_animal_counts.csv',
++      db/'protocol_inference/technical_repeatability.csv':'sample_sizes/technical_repeatability.csv',
++      db/'protocol_inference/technical_repeat_pairs.csv':'sample_sizes/technical_repeat_pairs.csv',
++      db/'animal_challenge_fits.csv':'challenge/animal_challenge_fits.csv',
++      db/'joint_challenge_protocols.csv':'challenge/joint_challenge_protocols.csv',
++      db/'challenge_technical_uncertainty.csv':'challenge/technical_uncertainty.csv',
++      delivery/'DOWNSTREAM_CONTRACT.json':'reproducibility/original_provenance/ORIGINAL_DOWNSTREAM_CONTRACT.json',
++      delivery/'group_distributions_with_prediction_admission.csv':'reference/group_distributions_with_prediction_admission.csv',
++      delivery/'healthy_control_reference_distributions.csv':'reference/healthy_control_reference_distributions.csv',
++      r/'SOURCE_DECISIONS.md':'limitations/SOURCE_DECISIONS.md',
++    }
++    for source,target in pairs.items():copy_file(source,out/target)
++    contract=json.loads((delivery/'DOWNSTREAM_CONTRACT.json').read_text())
++    contract.update(Schema='Pipeline2-R9-FrozenRelease-1',PrimaryDatabase='animal_protocol_metrics.csv',
++      PhenotypeVectors='animal_region_phenotype_vectors.csv',
++      OriginalSchema='Pipeline2-R9-1',
++      OriginalContract='../reproducibility/original_provenance/ORIGINAL_DOWNSTREAM_CONTRACT.json',
++      PerTrialMetricEligibility='per_trial_metric_eligibility.csv',
++      SourceEvidenceCompanion='../acceptance_review/interfaces/SOURCE_EVIDENCE_CONTEXT_CROSSWALK.csv',
++      SourceAdmissionProof='Use exact current source lineage and metric eligibility; legacy context or presence-derived verification fields alone do not establish admission')
++    (out/'data/DOWNSTREAM_CONTRACT.json').write_text(json.dumps(contract,indent=2))
++    for source,target in [(db/'protocol_inference','statistics/protocol'),(db/'challenge_inference','statistics/challenge'),
++       (reference,'reference/matched'),(r/'07_matched_reference/nested_manifold_final','reference/nested_manifold'),
++       (r/'06_sensitivities/final','sensitivities')]:
++        copy_tree(source,out/target,{'.csv','.json','.npz','.md'})
++    for component in ['main','reference_v2','sensitivity_v2']:
++        copy_tree(r/'09_figures'/component,out/'figures'/component,{'.png','.pdf','.csv','.json'})
++    for name in ['FINAL_FIGURE_INDEX.csv','FINAL_FIGURE_QA.json','README.txt']:
++        copy_file(r/'09_figures'/name,out/'figures'/name)
++    with (r/'09_figures/FINAL_FIGURE_INDEX.csv').open(newline='') as f:
++        figure_rows=list(csv.DictReader(f))
++    local_figures=[]
++    for row in figure_rows:
++        item=dict(row);item['OriginalPath']=row['Path']
++        item['Path']='figures/'+row['Component']+'/'+Path(row['Path']).name
++        if sha(out/item['Path'])!=row['SHA256']:raise ValueError('Figure crosswalk hash mismatch')
++        local_figures.append(item)
++    with (out/'figures/RELEASE_FIGURE_INDEX.csv').open('w',newline='') as f:
++        writer=csv.DictWriter(f,fieldnames=list(local_figures[0]));writer.writeheader();writer.writerows(local_figures)
++    copy_tree(args.summary,out/'results',{'.csv','.json','.md'})
++    copy_tree(args.review,out/'acceptance_review',{'.csv','.json','.jsonl','.md','.txt','.log','.py','.patch','.stat'})
++    snapshot=r/'provenance/source_final_snapshot'
++    copy_tree(snapshot,out/'reproducibility/workspace',{'.py','.csv','.json','.md','.txt','.toml'})
++    root=Path(__file__).resolve().parents[3]
++    r6=root/'extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_applied_calibration_r6_20261015T191034Z/14_delivery/per_wave_applied_calibration.csv'
++    copy_file(r6,out/'reproducibility/workspace'/r6.relative_to(root))
++    sourceinputs=r/verdict.get('PrimarySourceDirectory','03_supported_extension')
++    for path in sourceinputs.iterdir():
++        if path.is_file() and path.suffix in {'.csv','.json','.md'}:copy_file(path,out/'reproducibility/inputs/primary_sources'/path.name)
++    for name in ['joint_peak_T1e_long.csv','challenge_metric_long.csv']:
++        copy_file(db/name,out/'reproducibility/inputs'/name)
++    copy_tree(r/'provenance',out/'reproducibility/original_provenance',
++      {'.py','.csv','.json','.jsonl','.md','.txt','.log','.patch','.stat','.toml'})
++    copy_tree(r/'08_independent_validation',out/'reproducibility/original_validation',
++      {'.csv','.json','.md','.txt','.log'})
++    for name in ['additional_source_identity_evidence','250211_prior_input_recovery_evidence',
++      'strict_replay_endpoint_impact','qualified_250424_shape_candidate','source_recovery_evidence']:
++        copy_tree(r/name,out/'limitations/source_evidence'/name,{'.csv','.json','.md','.txt','.log'})
++    for name in ['AGENTS.md','updated_handover/PIPELINE2_AUTHORITY_2026-10-13.md',
++      'updated_handover/KABEER_RESOLVED_DATA_LEDGER_2026-10-13.csv',
++      'updated_handover/KABEER_RESOLVED_DATA_LEDGER_2026-10-13.md',
++      'updated_handover/KABEER_HISTORICAL_CALIBRATION_REFERENCES_2026-10-13.csv',
++      'handover/PIPELINE2_FULL_ADVANCED_R9_REPORT.md',
++      'handover/PIPELINE2_HISTORICAL_ZT3_R7_REPORT.md',
++      'handover/PIPELINE2_231003_PHYSICAL_REFERENCE_R7_REPORT.md',
++      'handover/PIPELINE2_ZT3_EXCEL_VS_PXP_R8_AUDIT.md']:
++        copy_file(root/name,out/'reproducibility/governing_records'/name)
++    copy_file(r/'DELIVERY_SHA256.json',out/'reproducibility/ORIGINAL_ANALYSIS_MANIFEST_SHA256.json')
++    versions={d.metadata['Name']:d.version for d in importlib.metadata.distributions() if d.metadata.get('Name')}
++    (out/'reproducibility/runtime_versions.json').write_text(json.dumps(versions,indent=2,sort_keys=True))
++    (out/'reproducibility/requirements_runtime.lock.txt').write_text('\n'.join(f'{k}=={v}' for k,v in sorted(versions.items()) if k.lower().replace('_','-')!='kbuffer-full')+'\n')
++    (out/'reproducibility/verify_release.py').write_text(VERIFY)
++    (out/'reproducibility/reproduce_numerical.py').write_text(REPRODUCE)
++    (out/'RELEASE_STATUS.json').write_text(json.dumps(verdict,indent=2))
++    (out/'README.md').write_text('''# Pipeline 2 numerical scientific release
++
++Start with `results/SCIENTIFIC_ACCEPTANCE.md` and `RELEASE_STATUS.json`. The release preserves the supported advanced animal-level phenotypes, explicit missingness and source/calibration qualifications. V and historical hKU are separate domains; physical mM and absolute resting K are not certified.
++
++The authoritative animal-protocol database is `data/animal_protocol_metrics.csv`; the complete vectors are `data/animal_region_phenotype_vectors.csv`. `sample_sizes`, `statistics`, `challenge`, `reference`, `sensitivities` and `figures` contain the corresponding reviewed results. Six ZT×Region strata show both conditions, hence twelve group cells per domain. Technical trials never increase biological n.
++
++Run `python3 reproducibility/verify_release.py` to verify every packaged byte and the database/vector contracts without scientific dependencies or access to recordings. See `reproducibility/REPRODUCE.md` for the separate numerical-analysis commands. Original raw recordings remain external and read-only, identified by recorded hashes; raw re-extraction is not required to reproduce the released inference from its accepted features.
++
++This is a checksum-frozen scientific delivery, not a Git commit or a claim that every legacy runner is safe. The accepted entry points and remaining limitations are explicit in the acceptance report. No staging, commit, merge or push was performed.
++''')
++    (out/'reproducibility/REPRODUCE.md').write_text('''# Reproducing the qualified numerical analysis
++
++1. Verify the package with `python3 reproducibility/verify_release.py`.
++2. Use the recorded Python/scientific-library versions in `runtime_versions.json` and the lock file. The local `kbuffer_full` source is supplied under `workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src`; do not replace it with a similarly named package. No environment installation or full analysis rerun is performed by package verification.
++3. To explicitly request a fresh numerical reproduction, run `python reproducibility/reproduce_numerical.py --output /absolute/path/to/a/new/output`. The path must not exist and must be outside the frozen package. This optional script runs the supplied scalar/challenge, matched-reference and nested-distance entry points from admitted features with20,000 bootstrap draws, seed20261017 and the recorded run identity. It is supplied as a reproducibility instruction; packaging and package verification do not execute it.
++4. The source-input snapshots and original R6 lineage table are included under the supplied workspace layout. Exact original commands, input hashes, source/config versions and test evidence accompany the acceptance review. Technical aggregation, common-trial intersections, biological pairing and missingness must remain unchanged.
++5. Compare numerical values, eligibility, actual animal sets, source hashes, multiplicity families and valid-refit fractions with the packaged tables. Floating-point/CSV representation metadata and external absolute source paths may differ after relocation; do not replace required quantitative checks with an unconditional success flag.
++
++The accepted numerical features are the starting point for this reproduction. Replaying acquisition-to-PXP history requires the external original recordings and the archived source-specific helpers; their hashes and original locations remain recorded. Those raw files, historical source snapshots and R4–R9 runs are not overwritten or silently converted. Physical calibration certification remains a separate unresolved question.
++
++The legacy non-nested manifold and generic old runner are not the release entry points. Their known limitations are preserved, not suppressed.
++''')
++    manifest={str(p.relative_to(out)):sha(p) for p in sorted(out.rglob('*')) if p.is_file()}
++    (out/'MANIFEST_SHA256.json').write_text(json.dumps(manifest,indent=2))
++    print(json.dumps({'Package':str(out),'Files':len(manifest),'ManifestSHA256':sha(out/'MANIFEST_SHA256.json'),'NumericalStatus':verdict['NumericalAnalysisStatus'],'PhysicalConcentrationCertified':False},indent=2))
++
++
++if __name__=='__main__':main()
+diff --git a/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/review_statistical_release.py b/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/review_statistical_release.py
+new file mode 100644
+index 0000000..d7cae1d
+--- /dev/null
++++ b/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/review_statistical_release.py
+@@ -0,0 +1,267 @@
++#!/usr/bin/env python3
++"""Project and independently check existing Pipeline 2 results for release.
++
++No recordings, waveform extraction, randomization distributions, bootstrap
++analyses or learned references are rerun. Numerical checks use saved animal
++measurements, saved cell definitions and independent elementary calculations.
++"""
++from pathlib import Path
++import argparse
++import hashlib
++import json
++import math
++import re
++
++import numpy as np
++import pandas as pd
++from statsmodels.stats.multitest import multipletests
++
++EF='EF_AccumulationOverClearance'
++BASE=Path(__file__).resolve().parents[3]/'extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE'
++SERIES=['Domain','ProtocolID','Metric','Units']
++CONTEXT=['ZT','ZT_A','ZT_B','Condition','Region','ContrastType','Contrast']
++KEY=SERIES+CONTEXT
++PRIMARY_TYPES=['CONDITION','PAIRED_REGION','CONDITION_REGION']
++INTERACTIONS=['CONDITION_ZT','REGION_ZT','CONDITION_REGION_ZT']
++
++
++def flag(value):
++    if isinstance(value,(bool,np.bool_)):return bool(value)
++    if isinstance(value,(int,float,np.integer,np.floating)) and value in (0,1):return bool(value)
++    if isinstance(value,str) and value.strip().lower() in ('true','false','1','0'):
++        return value.strip().lower() in ('true','1')
++    raise ValueError('Required eligibility Boolean is missing/malformed')
++
++
++def read(path,inputs):
++    path=Path(path)
++    inputs.append(dict(Path=str(path.resolve()),SHA256=hashlib.sha256(path.read_bytes()).hexdigest()))
++    return pd.read_csv(path,dtype={'AnimalID':str,'DateCode':str},low_memory=False)
++
++
++def adjusted_independent(pvalues,method):
++    original=np.asarray(pvalues,float)
++    p=np.where(np.isfinite(original),original,1.)
++    values=multipletests(p,method='holm' if method=='HOLM' else 'fdr_bh')[1]
++    values[~np.isfinite(original)]=np.nan
++    return values
++
++
++def inference_classification(row):
++    if not np.isfinite(row['Estimate']):return 'NON_ESTIMABLE'
++    ns=list(json.loads(row['CellN_JSON']).values())
++    if not ns or min(ns)<2:return 'DESCRIPTIVE_POINT_ONLY_LOW_N'
++    return 'ACCEPTED_WITH_QUALIFICATIONS'
++
++
++def classify_contrasts(frame,component):
++    d=frame.copy()
++    d['AnalysisComponent']=component
++    d['EvidenceTier']=np.where(d.MultiplicityFamily.eq('PRIMARY_10HZ30_EF_15_WITHIN_ZT_CONTRASTS'),
++                               'PRIMARY','SECONDARY')
++    d['AcceptanceClass']=[inference_classification(r) for r in d.to_dict('records')]
++    d['EffectUnits']=np.where(d.InferenceScale.eq('LOG_EF'),'log EF ratio',d.Units)
++    d['DisplayEffect']=np.where(d.InferenceScale.eq('LOG_EF'),d.Ratio,d.Estimate)
++    d['DisplayCI95Low']=np.where(d.InferenceScale.eq('LOG_EF'),d.RatioCI95Low,d.CI95Low)
++    d['DisplayCI95High']=np.where(d.InferenceScale.eq('LOG_EF'),d.RatioCI95High,d.CI95High)
++    d['DisplayUnits']=np.where(d.InferenceScale.eq('LOG_EF'),'EF ratio / ratio of ratios',d.Units)
++    d['CIInterpretation']='POINTWISE_ANIMAL_BOOTSTRAP_POPULATION_EFFECT_NOT_SIMULTANEOUS_OR_PREDICTION_INTERVAL'
++    d['PValueQualification']=np.where(d.PMethod.str.contains('APPROXIMATE',na=False),
++        'APPROXIMATE_CENTERED_ANIMAL_CELL_BOOTSTRAP_INTERACTION_NULL',
++        'EXACT_OR_MC_ANIMAL_RANDOMIZATION_REQUIRES_LABEL_EXCHANGEABILITY_OR_PAIRED_DIFFERENCE_SYMMETRY')
++    d['CalibrationQualification']=np.where(d.Domain.eq('HistoricalAppliedK'),
++        'HISTORICAL_NUMERICAL_TRANSFORM; physical mM and cross-session burden comparability not independently certified',
++        'VOLTAGE_ELECTRODE_RESPONSE; amplitude across heterogeneous sensors is diagnostic, not calibrated tissue concentration')
++    d['EquivalenceConclusionSupported']=False
++    d['CausalAstrocyteMechanismSupported']=False
++    return d
++
++
++def check_saved_inference(animals,protocol,challenge_long,challenge):
++    """Check effects/n/families from saved cells; no randomization rerun."""
++    checks=[]
++    for component,observations,contrasts in [('PROTOCOL',animals,protocol),('CHALLENGE',challenge_long,challenge)]:
++        valid=observations[observations.Eligible].copy()
++        lookup={(r.Domain,r.ProtocolID,r.Metric,r.AnimalID,r.Region):float(r.Value)
++                for r in valid.itertuples()}
++        max_effect=max_cell=max_std=max_cliff=0.;exact_rows=0
++        for row in contrasts.to_dict('records'):
++            cells=json.loads(row['CellValues_JSON']);ids=json.loads(row['AnimalsByCell_JSON'])
++            counts=json.loads(row['CellN_JSON']);coefs=json.loads(row['CellCoefficients_JSON'])
++            assert set(cells)==set(ids)==set(counts)==set(coefs)
++            assert row['NAnimalsContributing']==len({a for group in ids.values() for a in group})
++            paired='paired' in row['AnalysisUnit'].lower()
++            for name,values in cells.items():
++                assert len(values)==len(ids[name])==counts[name]
++                for value,animal in zip(values,ids[name]):
++                    prefix=(row['Domain'],row['ProtocolID'],row['Metric'],animal)
++                    transform=lambda x:math.log(x) if row['Metric']==EF else x
++                    expected=(transform(lookup[(*prefix,'VH')])-transform(lookup[(*prefix,'DH')])
++                              if paired else transform(lookup[(*prefix,row['Region'])]))
++                    max_cell=max(max_cell,abs(expected-value))
++                    assert np.isclose(value,expected,rtol=2e-11,atol=2e-11)
++            arrays=[np.asarray(cells[name],float) for name in cells]
++            if all(len(x) for x in arrays):
++                effect=sum(coefs[name]*np.mean(cells[name]) for name in cells)
++                max_effect=max(max_effect,abs(effect-row['Estimate']))
++                assert np.isclose(effect,row['Estimate'],rtol=2e-11,atol=2e-11)
++                if row['Metric']==EF:
++                    assert np.isclose(row['Ratio'],np.exp(effect),rtol=2e-12)
++                    if np.isfinite(row['CI95Low']):
++                        assert np.isclose(row['RatioCI95Low'],np.exp(row['CI95Low']),rtol=2e-12)
++                        assert np.isclose(row['RatioCI95High'],np.exp(row['CI95High']),rtol=2e-12)
++            if np.isfinite(row['PValue']):
++                assert 0<=row['PValue']<=1
++            if str(row['PermutationMode']).startswith('EXACT'):
++                n=int(row['PermutationDraws']);assert n>0 and row['PValue']>=1/n-1e-14
++                assert abs(row['PValue']*n-round(row['PValue']*n))<1e-7
++                if len(arrays)==1:assert n==2**len(arrays[0])
++                else:assert n==math.comb(len(arrays[0])+len(arrays[1]),len(arrays[0]))
++                exact_rows+=1
++            if np.isfinite(row['CI95Low']):
++                assert row['CI95Low']<=row['CI95High']
++                assert all(len(x)>=2 for x in arrays)
++            if len(arrays)==2 and all(len(x)>=2 for x in arrays):
++                a,b=arrays;df=len(a)+len(b)-2
++                sd=np.sqrt(((len(a)-1)*a.var(ddof=1)+(len(b)-1)*b.var(ddof=1))/df)
++                if sd>0 and np.isfinite(row['StandardizedEffect']):
++                    expected=(1-3/(4*df-1))*row['Estimate']/sd
++                    max_std=max(max_std,abs(expected-row['StandardizedEffect']))
++                    assert np.isclose(expected,row['StandardizedEffect'],rtol=2e-11,atol=2e-11)
++                cliff=sum(1 if a0>b0 else -1 if a0<b0 else 0 for a0 in a for b0 in b)/(len(a)*len(b))
++                max_cliff=max(max_cliff,abs(cliff-row['CliffsDelta']))
++                assert np.isclose(cliff,row['CliffsDelta'],atol=1e-14)
++        family_checks=[]
++        for (domain,family),g in contrasts.groupby(['Domain','MultiplicityFamily']):
++            method=g.AdjustmentMethod.iloc[0];expected=adjusted_independent(g.PValue,method)
++            assert np.allclose(g.AdjustedP,expected,rtol=2e-11,atol=2e-11,equal_nan=True)
++            assert g.FamilySizeDeclared.eq(len(g)).all()
++            if family=='PRIMARY_10HZ30_EF_15_WITHIN_ZT_CONTRASTS':assert len(g)==15 and method=='HOLM'
++            family_checks.append(dict(Domain=domain,Family=family,N=len(g),Method=method))
++        checks.append(dict(Component=component,NContrasts=len(contrasts),NExactTests=exact_rows,
++            MaxSavedCellDiscrepancy=max_cell,MaxPointEffectDiscrepancy=max_effect,
++            MaxHedgesGDiscrepancy=max_std,MaxCliffsDeltaDiscrepancy=max_cliff,Families=family_checks,Pass=True))
++    return checks
++
++
++def stability_tables(main,sensitivity,loo):
++    """Effect ranges and sign stability, never a significance-only decision."""
++    s=sensitivity.merge(main[KEY+['Estimate','AdjustedP']],on=KEY,how='left',
++                        validate='many_to_one',suffixes=('_Sensitivity','_Main'))
++    s['EffectChange']=s.Estimate_Sensitivity-s.Estimate_Main
++    s['SignReversal']=(s.Estimate_Sensitivity*s.Estimate_Main).lt(0)&s.Estimate_Sensitivity.notna()&s.Estimate_Main.notna()
++    summaries=[]
++    for key,g in s.groupby(KEY,dropna=False,sort=False):
++        values=g.Estimate_Sensitivity.dropna();base=g.Estimate_Main.iloc[0]
++        summaries.append(dict(zip(KEY,key))|dict(MainEffect=base,NSensitivityCases=len(g),
++            NComparableCases=int(g.EffectChange.notna().sum()),
++            SensitivityMin=float(values.min()) if len(values) else np.nan,
++            SensitivityMax=float(values.max()) if len(values) else np.nan,
++            MaxAbsEffectChange=float(g.EffectChange.abs().max()),
++            NSignReversals=int(g.SignReversal.sum()),
++            MaxChangeCase=g.loc[g.EffectChange.abs().idxmax(),'Sensitivity'] if g.EffectChange.notna().any() else '',
++            StabilityMeaning='EFFECT_RANGE_AND_DIRECTION; not equivalence or merely unchanged significance'))
++    sens_summary=pd.DataFrame(summaries)
++    lo=[]
++    for key,g in loo.groupby(KEY,dropna=False,sort=False):
++        values=g.OmissionEstimate.dropna();base=g.FullEstimate.iloc[0]
++        lo.append(dict(zip(KEY,key))|dict(MainEffect=base,NOmissions=len(g),NEstimableOmissions=len(values),
++            OmissionEffectMin=float(values.min()) if len(values) else np.nan,
++            OmissionEffectMax=float(values.max()) if len(values) else np.nan,
++            MaxAbsOmissionChange=float(g.Change.abs().max()),
++            NDirectionReversals=int((values*base<0).sum()),
++            MostInfluentialAnimal=g.loc[g.Change.abs().idxmax(),'OmittedAnimal'] if g.Change.notna().any() else '',
++            Inference='POINT_ESTIMATE_INFLUENCE_ONLY_NO_NEW_TESTS'))
++    return s,sens_summary,pd.DataFrame(lo)
++
++
++def group_tables(groups):
++    d=groups.copy()
++    d['EvidenceTier']='DESCRIPTIVE_ANIMAL_DISTRIBUTION'
++    d['AcceptanceClass']=np.where(d.NAnimals.eq(0),'NON_ESTIMABLE',
++        np.where(d.NAnimals.lt(2),'DESCRIPTIVE_POINT_ONLY_LOW_N','ACCEPTED_WITH_QUALIFICATIONS'))
++    # A table heading with six strata means six ZT×region pairs, each retaining
++    # both independent conditions, not six combined biological groups.
++    values=['NAnimals','NExpectedAnimalRows','Center','CenterCI95Low','CenterCI95High',
++            'Median','IQR','SD','InferenceScaleSD','NTechnicalTrials']
++    parts=[]
++    for condition,g in d.groupby('Condition'):
++        parts.append(g[SERIES+['ZT','Region']+values].rename(columns={c:condition+'_'+c for c in values}))
++    six=parts[0].merge(parts[1],on=SERIES+['ZT','Region'],how='outer',validate='one_to_one')
++    return d,six
++
++
++def reference_acceptance(frame):
++    d=frame.copy();d['ValidRefitFraction']=d.BootstrapValidDraws/d.BootstrapRequestedDraws.replace(0,np.nan)
++    d['AcceptanceClass']=np.where(d.Difference.isna(),'NON_ESTIMABLE',
++        np.where(d.CI95Low.isna(),'DESCRIPTIVE_POINT_ONLY_LOW_N',
++        np.where(d.ValidRefitFraction.lt(.8),'CONDITIONAL_INTERVAL_LOW_REFIT_FRACTION',
++                 'ACCEPTED_WITH_QUALIFICATIONS_CONDITIONAL_REFERENCE_INTERVAL')))
++    d['EvidenceTier']='CONDITIONAL_MATCHED_REFERENCE_COMPARISON'
++    d['IntervalInterpretation']='PERCENTILES_CONDITIONAL_ON_ESTIMABLE_JOINT_TARGET_REFERENCE_REFITS_NOT_GUARANTEED_UNCONDITIONAL_95_PERCENT'
++    d['Multiplicity']='NO_REFERENCE_P_VALUES_OR_DISCOVERIES_ASSIGNED'
++    assert d.PValue.isna().all()
++    return d
++
++
++def run(args):
++    args.output.mkdir(parents=True,exist_ok=False);inputs=[]
++    get=lambda folder,name:read(folder/name,inputs)
++    animals=get(args.database,'animal_protocol_metrics.csv');animals['Eligible']=animals.Eligible.map(flag)
++    assert len(animals)==16192 and animals.AnimalID.nunique()==45
++    assert len(animals[['AnimalID','Region']].drop_duplicates())==88 and animals.Metric.nunique()==23
++    assert not animals.PhysicalAdmission.map(flag).any()
++    group=get(args.database/'protocol_inference','group_summaries.csv')
++    raw_protocol=get(args.database/'protocol_inference','contrasts.csv')
++    raw_challenge=get(args.database/'challenge_inference','contrasts.csv')
++    challenge_long=get(args.database,'challenge_metric_long.csv');challenge_long['Eligible']=challenge_long.Eligible.map(flag)
++    audit=check_saved_inference(animals,raw_protocol,challenge_long,raw_challenge)
++    protocol=classify_contrasts(raw_protocol,'PROTOCOL_METRIC');challenge=classify_contrasts(raw_challenge,'CHALLENGE_PHENOTYPE')
++    all_effects=pd.concat([protocol,challenge],ignore_index=True)
++    primary=protocol[protocol.EvidenceTier.eq('PRIMARY')]
++    distributions,six=group_tables(group)
++    distributions.to_csv(args.output/'ALL_METRIC_GROUP_DISTRIBUTIONS.csv',index=False)
++    six.to_csv(args.output/'SIX_ZT_REGION_STRATA_BOTH_CONDITIONS_ALL_METRICS.csv',index=False)
++    distributions[distributions.Metric.eq(EF)&distributions.ProtocolID.eq('10Hz_30s')].to_csv(args.output/'PRIMARY_EF_12_GROUPS_PER_DOMAIN.csv',index=False)
++    primary.to_csv(args.output/'PRIMARY_15_CONTRASTS_PER_DOMAIN.csv',index=False)
++    protocol.to_csv(args.output/'ALL_SCALAR_METRIC_CONTRASTS_CLASSIFIED.csv',index=False)
++    challenge.to_csv(args.output/'ALL_CHALLENGE_CONTRASTS_CLASSIFIED.csv',index=False)
++    all_effects[all_effects.ContrastType.isin(INTERACTIONS)].to_csv(args.output/'CROSS_ZT_INTERACTIONS_SEPARATE.csv',index=False)
++    challenge_groups=get(args.database/'challenge_inference','group_summaries.csv')
++    group_tables(challenge_groups)[1].to_csv(args.output/'SIX_ZT_REGION_STRATA_CHALLENGE_CENTERS.csv',index=False)
++    scalar_loo=get(args.database/'protocol_inference','leave_one_animal_out.csv')
++    challenge_loo=get(args.database/'challenge_inference','leave_one_animal_out.csv')
++    sensitivity=get(args.sensitivity,'sensitivity_contrasts.csv')
++    full_sens,sens_summary,loo_summary=stability_tables(all_effects,sensitivity,pd.concat([scalar_loo,challenge_loo],ignore_index=True))
++    full_sens.to_csv(args.output/'PRESPECIFIED_SENSITIVITY_EFFECT_CHANGES.csv',index=False)
++    sens_summary.to_csv(args.output/'SENSITIVITY_STABILITY_ALL_CONTRASTS.csv',index=False)
++    loo_summary.to_csv(args.output/'LEAVE_ONE_ANIMAL_OUT_EFFECT_STABILITY.csv',index=False)
++    reference=reference_acceptance(get(args.reference,'matched_reference_group_contrasts.csv'))
++    reference.to_csv(args.output/'REFERENCE_CONTRAST_ACCEPTANCE.csv',index=False)
++    technical=get(args.database/'protocol_inference','technical_repeatability.csv')
++    technical.to_csv(args.output/'TECHNICAL_REPEATABILITY_STRATIFIED.csv',index=False)
++    variability=get(args.database/'protocol_inference','variability_contrasts.csv')
++    variability['AcceptanceClass']='DESCRIPTIVE_DISPERSION_QUALIFIED'
++    variability['NullQualification']='RAW_LABEL_TEST_REQUIRES_FULL_DISTRIBUTION_EXCHANGEABILITY_NOT_ISOLATED_EQUAL_VARIANCE'
++    variability.to_csv(args.output/'VARIABILITY_CONTRASTS_QUALIFIED.csv',index=False)
++    summary=dict(Database=str(args.database.resolve()),NumericalStatus='ACCEPTED_WITH_QUALIFICATIONS_PENDING_OTHER_SOURCE_REFERENCE_RELEASE_CHECKS',
++        PhysicalConcentrationCertification='NOT_CERTIFIED; historical agreement and numerical consistency do not establish physical mM',
++        IndependentChecks=audit,NAnimals=45,NAnimalRegions=88,NMetricRows=len(animals),NEligible=int(animals.Eligible.sum()),
++        ScalarContrasts=len(protocol),ChallengeContrasts=len(challenge),
++        PrimaryAdjustedPBelow005=int(primary.AdjustedP.le(.05).sum()),
++        SecondaryScalarAdjustedPBelow005=int(protocol[protocol.EvidenceTier.eq('SECONDARY')].AdjustedP.le(.05).sum()),
++        ChallengeAdjustedPBelow005=int(challenge.AdjustedP.le(.05).sum()),
++        ReferenceAcceptance=reference.AcceptanceClass.value_counts().to_dict(),
++        StatisticalAnalysisRerun=False,SourceFilesModified=False,Inputs=inputs)
++    (args.output/'STATISTICAL_ACCEPTANCE.json').write_text(json.dumps(summary,indent=2,allow_nan=False))
++    pd.DataFrame(inputs).to_csv(args.output/'INPUT_SHA256.csv',index=False)
++    print(json.dumps({k:v for k,v in summary.items() if k not in ['Inputs','IndependentChecks']},indent=2))
++
++
++if __name__=='__main__':
++    parser=argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--database',type=Path,required=True)
++    parser.add_argument('--reference',type=Path,required=True)
++    parser.add_argument('--sensitivity',type=Path,required=True)
++    parser.add_argument('--output',type=Path,required=True)
++    run(parser.parse_args())
+diff --git a/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_240325_smooth60_acceptance.py b/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_240325_smooth60_acceptance.py
+new file mode 100644
+index 0000000..55090c2
+--- /dev/null
++++ b/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_240325_smooth60_acceptance.py
+@@ -0,0 +1,27 @@
++"""Data-independent documented-branch and unchanged-assertion contracts."""
++from pathlib import Path
++import sys
++import numpy as np
++import pytest
++ROOT=Path(__file__).resolve().parents[3]
++sys.path[:0]=[str(ROOT/'pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts'),str(ROOT/'extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src')]
++from audit_240325_smooth60_acceptance import documented_original_binomial,comparison
++
++def test_original_binomial_one_pass_has_documented_three_point_kernel():
++ a=np.zeros(17);a[8]=1.;b=documented_original_binomial(a,1)
++ np.testing.assert_allclose(b[7:10],[.25,.5,.25],atol=1e-15);assert abs(b.sum()-1)<1e-15
++
++def test_repeated_documented_original_branch_is_not_box_parameter_fitting():
++ a=np.zeros(401);a[200]=1.;b=documented_original_binomial(a,60)
++ assert abs(b.sum()-1)<1e-14
++ assert abs(np.dot((np.arange(401)-200.)**2,b)-30.)<1e-12
++
++def test_unchanged_replay_assertion_rejects_visible_discrepancy():
++ assert comparison(np.ones(10),np.ones(10))['StrictPassed']
++ assert not comparison(np.ones(10)+1e-4,np.ones(10))['StrictPassed']
++ assert comparison(None,np.ones(10))['StrictPassed'] is False
++ assert comparison(np.ones(10),np.ones(10))['ToleranceRtol']==3e-6
++ assert comparison(np.ones(10),np.ones(10))['ToleranceAtol']==3e-6
++
++def test_no_missing_or_arbitrary_pass_setting():
++ with pytest.raises(ValueError):documented_original_binomial([1.,2.,3.],0)
+diff --git a/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_scientific_release_acceptance.py b/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_scientific_release_acceptance.py
+new file mode 100644
+index 0000000..d04f792
+--- /dev/null
++++ b/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_scientific_release_acceptance.py
+@@ -0,0 +1,116 @@
++"""Negative controls for the frozen-release verifier, using synthetic metadata."""
++import csv
++import hashlib
++import importlib.util
++import json
++from pathlib import Path
++import subprocess
++import sys
++import tempfile
++import unittest
++
++
++SCRIPT = Path(__file__).resolve().parents[1] / 'scripts/build_scientific_release.py'
++spec = importlib.util.spec_from_file_location('release_builder', SCRIPT)
++builder = importlib.util.module_from_spec(spec)
++spec.loader.exec_module(builder)
++
++
++def write_csv(path, rows):
++    path.parent.mkdir(parents=True, exist_ok=True)
++    with path.open('w', newline='') as f:
++        w = csv.DictWriter(f, fieldnames=list(rows[0]))
++        w.writeheader()
++        w.writerows(rows)
++
++
++class ReleaseVerifierTests(unittest.TestCase):
++    def setUp(self):
++        self.tmp = tempfile.TemporaryDirectory()
++        self.addCleanup(self.tmp.cleanup)
++        self.root = Path(self.tmp.name)
++        metrics, vectors = [], []
++        for domain in ['VoltagePXP', 'HistoricalAppliedK']:
++            for i in range(45):
++                regions = ['DH', 'VH'] if i < 43 else (['VH'] if i == 43 else ['DH'])
++                for region in regions:
++                    identity = dict(Domain=domain, Condition='Control' if i < 23 else 'Epileptic',
++                                    ZT=str([3, 8, 15][i % 3]), AnimalID=f'Synthetic_{i}', Region=region)
++                    vector = dict(identity)
++                    for protocol in ['2.5Hz_40s', '5Hz_20s', '10Hz_10s', '10Hz_30s']:
++                        for m in range(23):
++                            metric = f'M{m}'
++                            metrics.append(identity | dict(ProtocolID=protocol, Metric=metric, Units='dimensionless',
++                                Value='1', NTrials='1', Eligible='True', PhysicalAdmission='False', MissingReason=''))
++                            vector[protocol + '__' + metric] = '1'
++                    vectors.append(vector)
++        self.metrics, self.vectors = metrics, vectors
++        self.sync_tables()
++        for component in ['protocol', 'challenge']:
++            write_csv(self.root / f'statistics/{component}/contrasts.csv', [dict(PValue='0.01', AdjustedP='0.04')])
++        (self.root / 'RELEASE_STATUS.json').write_text(json.dumps(dict(MetricRecords=16192, EligibleMetricRecords=16192)))
++        (self.root / 'data/DOWNSTREAM_CONTRACT.json').write_text(json.dumps(dict(
++            PrimaryDatabase='animal_protocol_metrics.csv', PhenotypeVectors='animal_region_phenotype_vectors.csv')))
++        (self.root / 'figures').mkdir()
++        (self.root / 'figures/synthetic.bin').write_bytes(b'Not a scientific figure; byte-integrity fixture only.')
++        write_csv(self.root / 'figures/RELEASE_FIGURE_INDEX.csv', [dict(Path='figures/synthetic.bin',
++            SHA256=builder.sha(self.root / 'figures/synthetic.bin'))])
++        (self.root / 'reproducibility').mkdir()
++        (self.root / 'reproducibility/verify_release.py').write_text(builder.VERIFY)
++        self.freeze()
++
++    def sync_tables(self):
++        write_csv(self.root / 'data/animal_protocol_metrics.csv', self.metrics)
++        write_csv(self.root / 'data/animal_region_phenotype_vectors.csv', self.vectors)
++
++    def freeze(self):
++        manifest = {str(p.relative_to(self.root)): builder.sha(p) for p in self.root.rglob('*')
++                    if p.is_file() and p.name != 'MANIFEST_SHA256.json'}
++        (self.root / 'MANIFEST_SHA256.json').write_text(json.dumps(manifest))
++
++    def verify(self):
++        return subprocess.run([sys.executable, '-B', str(self.root / 'reproducibility/verify_release.py')],
++                              capture_output=True, text=True)
++
++    def test_consistent_complete_synthetic_grid_passes(self):
++        result = self.verify()
++        self.assertEqual(result.returncode, 0, result.stderr)
++        self.assertEqual(json.loads(result.stdout)['MetricRecords'], 16192)
++
++    def test_changed_byte_is_rejected(self):
++        (self.root / 'figures/synthetic.bin').write_bytes(b'changed')
++        result = self.verify()
++        self.assertNotEqual(result.returncode, 0)
++        self.assertIn('Release byte mismatch', result.stderr)
++
++    def test_vector_disagreement_is_rejected_even_with_new_hash(self):
++        self.vectors[0]['2.5Hz_40s__M0'] = '2'
++        self.sync_tables()
++        self.freeze()
++        self.assertNotEqual(self.verify().returncode, 0)
++
++    def test_physical_admission_is_rejected_even_with_new_hash(self):
++        self.metrics[0]['PhysicalAdmission'] = 'True'
++        self.sync_tables()
++        self.freeze()
++        self.assertNotEqual(self.verify().returncode, 0)
++
++    def test_missing_required_boolean_is_rejected(self):
++        self.metrics[0]['Eligible'] = ''
++        self.sync_tables()
++        self.freeze()
++        result = self.verify()
++        self.assertNotEqual(result.returncode, 0)
++        self.assertIn('Required Boolean invalid', result.stderr)
++
++    def test_original_nonportable_contract_path_is_rejected(self):
++        path = self.root / 'data/DOWNSTREAM_CONTRACT.json'
++        contract = json.loads(path.read_text())
++        contract['PrimaryDatabase'] = '../05_corrected_database/animal_protocol_metrics.csv'
++        path.write_text(json.dumps(contract))
++        self.freeze()
++        self.assertNotEqual(self.verify().returncode, 0)
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git a/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_statistical_release_review.py b/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_statistical_release_review.py
+new file mode 100644
+index 0000000..c81427f
+--- /dev/null
++++ b/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_statistical_release_review.py
+@@ -0,0 +1,98 @@
++"""Independent small analytical oracles; never read experimental recordings."""
++from pathlib import Path
++import importlib.util
++from itertools import combinations,product
++import math
++
++import numpy as np
++import pandas as pd
++import pytest
++
++SCRIPT=Path(__file__).resolve().parents[1]/'scripts/review_statistical_release.py'
++SPEC=importlib.util.spec_from_file_location('review_statistical_release',SCRIPT)
++release=importlib.util.module_from_spec(SPEC);SPEC.loader.exec_module(release)
++from kbuffer_full.population_inference_r9 import (
++    _adjust,_ci,_contrast,_repeat_anova,bootstrap_linear_cells,label_permutation,signflip)
++
++
++def test_holm_bh_known_exact_adjustments_and_declared_missing_hypotheses():
++    p=np.array([.01,.04,.03])
++    np.testing.assert_allclose(_adjust(p,'HOLM'),[.03,.06,.06],atol=1e-15)
++    np.testing.assert_allclose(_adjust(p,'BH_FDR'),[.03,.04,.04],atol=1e-15)
++    np.testing.assert_allclose(release.adjusted_independent([.01,.04,np.nan],'HOLM'),[.03,.08,np.nan],equal_nan=True)
++    np.testing.assert_allclose(release.adjusted_independent([.01,.04,np.nan],'BH_FDR'),[.03,.06,np.nan],equal_nan=True)
++
++
++def test_independent_six_allocation_and_four_sign_nulls():
++    a=np.array([0.,1.]);b=np.array([2.,3.])
++    assert label_permutation(a,b)['PValue']==pytest.approx(1/3)
++    assert label_permutation(a,b)['PermutationDraws']==6
++    assert signflip([1.,3.])['PValue']==pytest.approx(.5)
++    assert signflip([1.,3.])['PermutationDraws']==4
++
++
++def test_permutation_exact_oracle_uses_direct_means_not_production_subset_sums():
++    a=np.array([1.,4.,8.]);b=np.array([3.,9.])
++    pooled=np.r_[a,b];obs=abs(a.mean()-b.mean());distribution=[]
++    for group in combinations(range(5),3):
++        complement=[i for i in range(5) if i not in group]
++        distribution.append(abs(pooled[list(group)].mean()-pooled[complement].mean()))
++    expected=sum(value>=obs-1e-12 for value in distribution)/10
++    assert label_permutation(a,b)['PValue']==expected
++    for scale in [2.**-50,1.,2.**30]:
++        assert signflip(np.array([1.,-2.,5.])*scale)['PValue']==signflip([1.,-2.,5.])['PValue']
++
++
++def test_bootstrap_explicit_draws_give_exact_percentile_interval():
++    indices=np.array([[0,0],[0,1],[1,0],[1,1]])
++    values=bootstrap_linear_cells([np.array([1.,3.])],[1.],draws=4,indices=indices)
++    np.testing.assert_allclose(values,[1.,2.,2.,3.],atol=0)
++    np.testing.assert_allclose(_ci(values),[1.075,2.925],atol=1e-14)
++
++
++def test_two_cell_effect_standardization_and_cliff_have_independent_values():
++    identity=dict(Domain='HistoricalAppliedK',ProtocolID='10Hz_30s',Metric='PeakAmplitude',Units='hKU')
++    row=_contrast(identity,'CONDITION',[np.array([2.,4.,6.]),np.array([1.,2.,3.])],[1,-1],
++        ['E','C'],[['e1','e2','e3'],['c1','c2','c3']],bootstrap=23,seed=17,permutations=10,exact_limit=100000)
++    assert row['Estimate']==2.
++    assert row['StandardizedEffect']==pytest.approx(.8*2/math.sqrt(2.5))
++    assert row['CliffsDelta']==pytest.approx(2/3)
++
++
++def test_geometric_effect_and_interval_are_transformed_once():
++    identity=dict(Domain='HistoricalAppliedK',ProtocolID='10Hz_30s',Metric='EF_AccumulationOverClearance',Units='dimensionless')
++    row=_contrast(identity,'CONDITION',[np.log([2.,8.]),np.log([1.,4.])],[1,-1],
++        ['E','C'],[['e1','e2'],['c1','c2']],bootstrap=53,seed=17,permutations=10,exact_limit=100000)
++    assert row['Estimate']==pytest.approx(math.log(2))
++    assert row['Ratio']==pytest.approx(2.)
++    assert row['RatioCI95Low']==pytest.approx(math.exp(row['CI95Low']))
++    assert row['RatioCI95High']==pytest.approx(math.exp(row['CI95High']))
++
++
++def test_balanced_icc_matches_manual_one_way_anova():
++    # Three independent animals with repeats [1,2], [3,4], [5,6].
++    within,between,n0,icc=_repeat_anova([2,2,2],[1.5,3.5,5.5],[.5,.5,.5])
++    assert within==.5 and between==8. and n0==2.
++    assert icc==pytest.approx(15/17)
++
++
++def test_reference_low_refit_intervals_are_not_unconditionally_accepted():
++    f=pd.DataFrame(dict(Difference=[.2,.3,np.nan,.1],CI95Low=[.1,np.nan,np.nan,-.1],
++                       BootstrapValidDraws=[2460,0,0,19000],BootstrapRequestedDraws=[20000]*4,PValue=[np.nan]*4))
++    out=release.reference_acceptance(f)
++    assert out.AcceptanceClass.tolist()==['CONDITIONAL_INTERVAL_LOW_REFIT_FRACTION',
++        'DESCRIPTIVE_POINT_ONLY_LOW_N','NON_ESTIMABLE','ACCEPTED_WITH_QUALIFICATIONS_CONDITIONAL_REFERENCE_INTERVAL']
++    assert out.ValidRefitFraction.iloc[0]==pytest.approx(.123)
++
++
++def test_stability_detects_effect_reversal_even_if_all_tests_nonsignificant():
++    keys=dict(Domain='HistoricalAppliedK',ProtocolID='10Hz_30s',Metric='EF_AccumulationOverClearance',Units='dimensionless',
++              ZT=3,ZT_A=np.nan,ZT_B=np.nan,Condition='Epileptic-Control',Region='VH',ContrastType='CONDITION',Contrast='test')
++    main=pd.DataFrame([keys|dict(Estimate=.1,AdjustedP=1.)])
++    sensitivity=pd.DataFrame([keys|dict(Estimate=-.2,AdjustedP=1.,Sensitivity='source')])
++    loo=pd.DataFrame([keys|dict(FullEstimate=.1,OmissionEstimate=-.1,Change=-.2,OmittedAnimal='a')])
++    raw,sens,influence=release.stability_tables(main,sensitivity,loo)
++    assert bool(raw.SignReversal.iloc[0]) and sens.NSignReversals.iloc[0]==1
++    assert sens.MaxAbsEffectChange.iloc[0]==pytest.approx(.3)
++    assert influence.NDirectionReversals.iloc[0]==1
++    assert influence.MaxAbsOmissionChange.iloc[0]==pytest.approx(.2)
+diff --git a/handover/PIPELINE2_R9_SCIENTIFIC_ACCEPTANCE_RELEASE.md b/handover/PIPELINE2_R9_SCIENTIFIC_ACCEPTANCE_RELEASE.md
+new file mode 100644
+index 0000000..313099a
+--- /dev/null
++++ b/handover/PIPELINE2_R9_SCIENTIFIC_ACCEPTANCE_RELEASE.md
+@@ -0,0 +1,155 @@
++# Pipeline 2 — R9 scientific acceptance and frozen numerical release
++
++2026-10-18. **Numerical-analysis verdict: ACCEPTED WITH EXPLICIT QUALIFICATIONS. Physical concentration certification: NOT ESTABLISHED.** Freeze the supported final R9 result; no independently justified measurement correction was found, so no R10 is created. This is scientific acceptance of the qualified numerical delivery, not a physical 45-animal calibration GO or a Git commit.
++
++The final authority is `03_supported_extension/`, `05_corrected_database/`, `07_matched_reference/final/`, `07_matched_reference/nested_manifold_final/` and `10_delivery/` in run `pipeline2_full_advanced_r9_20261017T183242Z`. Earlier `04_advanced_database/`, reference `main/` and other diagnostic versions remain historical evidence. R4–R9 were not overwritten. This review rechecked saved results, ran bounded source checks and deterministic contracts, and created delivery tables. It did not repeat population extraction, bootstrap/permutation inference or thesis statistics.
++
++[Frozen delivery](/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/releases/PIPELINE2_R9_NUMERICAL_RELEASE_20261018/README.md) · [structured verdict](/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_r9_acceptance_20261018T143225Z/SCIENTIFIC_ACCEPTANCE_VERDICT.json) · [statistical review](/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_r9_acceptance_20261018T143225Z/statistical_review/final_r9/STATISTICAL_REVIEW.md).
++
++## Structured decision
++
++| Component | Decision | Meaning |
++| --- | --- | --- |
++| Supported scalar database, technical aggregation, paired regional and animal-level group contrasts | ACCEPTED | Exact final values, sample sizes, identities and declared adjustments are internally consistent. |
++| Historical-domain amplitudes/rates and cross-session load comparisons | ACCEPTED WITH QUALIFICATIONS | Historical hKU coordinate; physical mM, cross-sensor chemical equivalence and resting K are not certified. Voltage amplitudes also depend on acquisition scale. |
++| Challenge slopes and absolute EF-load sensitivity | ACCEPTED WITH QUALIFICATIONS | Actual eligible trials and observed peak loads; only 3–4 protocol points, conditional fit uncertainty and animal influence remain material. |
++| Matched resilience/vulnerability | ACCEPTED WITH QUALIFICATIONS OR NON-ESTIMABLE PER ROW | Exact matching and healthy support required; intervals conditional on successful refits, sparse cells explicitly withheld. |
++| Nested healthy multivariate distance | EXPLORATORY ONLY | 32 estimable distances; no group hypothesis test or biological CI. Legacy non-nested manifold remains unsafe. |
++| Unsupported source/metric states, including 240325 historical and 250424 VH low-frequency historical | DEFERRED | Keep the animal and supported measurements; do not fill missing values from candidates or old runs. |
++| Physical mM, physical ΔK, mM/s and absolute resting K | NOT CERTIFIED | Historical reproduction and Excel agreement do not establish chemical/reference validity. |
++
++**No blocking numerical defect was found in this frozen delivery.** Five stale `SOURCE_UNRESOLVED` text labels and one original-PXP context flag require the explicit source companion described below. They are not numerical corrections. Outside this frozen input, presence-derived verification flags and the legacy non-nested manifold must not be treated as general scientific certification. No claim that every historical runner/preflight is release safe is made.
++
++## Database, hierarchy and processing checks
++
++The final cohort has **45 included animals and 88 animal-regions per domain**, comprising 43 potential within-animal DH/VH pairs and two single-region animals (240516 VH; 250128 DH). Control ZT3/8/15 n=7/8/6; Epileptic n=6/8/10. The completely excluded animals remain Control ZT3 250401 and Epileptic ZT8 240515; legitimate Epileptic ZT15 250402 is retained. Sham 240430/240502 are Control, pre-barium only. Four primary non-100-Hz protocols are retained.
++
++There are **23 scalar metrics ×352 animal-region-protocol opportunities ×2 domains =16,192 records**: 15,183 eligible and 1,009 explicitly missing. Eligibility is metric specific: HistoricalAppliedK has 7,495 eligible records and VoltagePXP 7,688. Both domains represent all 45 animals; 44 have at least one eligible historical metric, versus all 45 in voltage. There are 704 voltage and 700 historical trial feature rows. The missing four historical source rows are the two low-frequency 250424 VH protocols ×two repeats. Failed source states remain visible in the audit.
++
++The biological unit is AnimalID, never a trial/file. One valid technical trial is sufficient; 2,531 eligible metric opportunities use one trial and do not acquire invented repeat variance. EF uses the geometric technical mean; other scalars use the arithmetic mean. Joint predictor/response quantities share the same eligible trial IDs. DH/VH inference uses only complete identified animal pairs. Date-folder animal identity and independent cross-ZT cohort membership remain explicit acquisition assumptions.
++
++The final feature producers use each recording's baseline, robust drift handling and existing endpoint filters/QC. Nonlinear historical calibration is applied in its recorded input coordinate before baseline-relative feature extraction; fixed subtraction of 3.5 is not substituted for measured response baseline. Stored historical smoothing is not applied twice. No calibration equation, threshold, feature definition or inferential estimator was changed here. The accepted domain `HistoricalAppliedK` is the historical-transformation analysis coordinate, labelled **hKU**; it is not physical mM. V, V/s, hKU, hKU/s and exposure units remain distinct. Direct t1/e and fitted tau remain distinct. EF rate/time identity was independently checked in the preserved R9 evidence for 1,295 eligible trials.
++
++Independent final interface checks compared **27,632 scalar/challenge/reference vector cells**, 2,208 sample-size cells and all 1,009 missing records, with no implicit filling. All 133 delivered-table manifest entries agree; all 20 figure pairs (40 assets) and their input hashes agree. Preferred prediction intervals admit 786/2,208 cells; 1,422 remain withheld. Original unqualified normal-model PI columns are diagnostic. Representative primary, challenge, reference-uncertainty and nested-distance figures were also visually inspected; labels, sample sizes and qualification captions are legible and consistent.
++
++## Scientific findings and interpretation
++
++The main reproducible result is an advanced animal-level phenotype database spanning accumulation/clearance balance, recovery, exposure, challenge scaling and matched healthy-reference traits. Disease/Control **10Hz30 EF point ratios are below one in all six ZT×Region strata in both numerical domains**. No primary contrast passes the declared 15-test Holm family in either domain (minimum adjusted P: historical 0.2273; voltage 0.2154). No secondary scalar or challenge contrast passes its declared BH family. These outcomes do not establish equivalence or absence of biological effects; pointwise CIs and multiplicity-adjusted tests answer different questions.
++
++EF is rise-to-clearance balance, not a health score. A signed EF–observed-load slope is different from its absolute magnitude (EF-load sensitivity). VH signed Epileptic−Control slopes at ZT3/8 remain positive in both domains across the prespecified source/filter/trial sensitivities and leave-one-animal-out point checks. VH clearance–amplitude and clearance–rise contrasts remain negative in those same strata/checks. These are consistent descriptive directions, not corrected discoveries or causal astrocyte mechanisms. Absolute EF-load sensitivity has a different condition direction at ZT3 versus ZT8; signed-slope direction cannot support an altered-absolute-robustness claim.
++
++Peak and exposure describe the actual numerical response coordinate. Rise/decay landmarks describe kinetics; tau additionally depends on a successful exponential fit. Undershoot presence, magnitude and exposure are separate endpoints, with nondetection and window/QC missingness retained. Clearance–amplitude/rise fits and t1/e–amplitude fits are associations across actual within-animal challenges. Load means observed baseline-relative peak, not frequency or an assumed 2.5-Hz denominator. Challenge fits have limited residual degrees of freedom; protocol influence and technical-trial uncertainty do not replace animal replication.
++
++Resilience is matched predicted minus observed log(t1/e) at the actual load; positive means faster-than-reference recovery at that load. Vulnerability is minus the resilience-versus-logload slope, requiring at least three supported protocols. Their reference is Control matched to domain, ZT, region and protocol, or ZT×region for multi-protocol challenge traits. Reference-relative quantities do not identify a unique cellular mechanism.
++
++## Main results — actual biological n and pointwise uncertainty
++
++H = historical hKU domain; V = voltage domain. EF itself is dimensionless. Centers below are geometric animal means for primary 10Hz30; brackets are pointwise 95% animal-bootstrap CIs, not prediction intervals or simultaneous intervals. Six ZT×Region strata each contain both conditions: **12 group cells per domain**, not six Condition×ZT×Region cells.
++
++| Domain | ZT | Region | Control n; EF [95% CI] | Epileptic n; EF [95% CI] |
++| --- | --- | --- | --- | --- |
++| H | 3 | DH | 7; 3.55 [2.26, 5.65] | 5; 3.21 [2.26, 5.13] |
++| H | 3 | VH | 7; 8.42 [5.78, 13.4] | 6; 3.27 [2.32, 4.95] |
++| H | 8 | DH | 8; 2.71 [1.93, 3.95] | 8; 2.57 [2.05, 3.25] |
++| H | 8 | VH | 8; 2.73 [1.67, 4.46] | 7; 1.73 [1.27, 2.33] |
++| H | 15 | DH | 5; 6.89 [5.7, 8.29] | 10; 3.5 [2.54, 5.07] |
++| H | 15 | VH | 5; 3.79 [2.32, 6.9] | 10; 2.19 [1.5, 3.11] |
++| V | 3 | DH | 7; 4.14 [3.05, 5.64] | 5; 3.56 [2.67, 5.57] |
++| V | 3 | VH | 7; 8.76 [5.48, 14.9] | 6; 3.7 [2.62, 5.54] |
++| V | 8 | DH | 8; 2.95 [2.11, 4.25] | 8; 2.6 [2.07, 3.33] |
++| V | 8 | VH | 8; 3 [2.17, 4.06] | 7; 1.88 [1.35, 2.48] |
++| V | 15 | DH | 6; 7.61 [5.89, 9.87] | 10; 3.62 [2.67, 5.17] |
++| V | 15 | VH | 6; 4.2 [2.76, 7.2] | 9; 2.22 [1.53, 3.18] |
++
++The complete 23-metric group distributions and compact paired-condition tables are supplied in `results/SIX_ZT_REGION_STRATA_BOTH_CONDITIONS_ALL_METRICS.csv` and `results/ALL_METRIC_GROUP_DISTRIBUTIONS.csv`. Missingness and n are endpoint specific. The following is the full primary 15-contrast family per domain. Regional ratios use within-animal logEF differences; interactions are ratios of those regional ratios, with their actual paired sets. Cell counts are stated explicitly to avoid treating one condition's pair count as both conditions' n.
++
++| Domain | ZT | Contrast | Biological n by cell | EF ratio / ratio of ratios [95% CI] | Holm P |
++| --- | --- | --- | --- | --- | --- |
++| H | 3 | Epileptic-Control within DH | Epileptic@ZT3: 5; Control@ZT3: 7 | 0.902 [0.494, 1.71] | 1 |
++| H | 3 | Epileptic-Control within VH | Epileptic@ZT3: 6; Control@ZT3: 7 | 0.389 [0.22, 0.684] | 0.227 |
++| H | 3 | VH-DH within Control | Control@ZT3: 7 | 2.37 [1.28, 4.57] | 0.812 |
++| H | 3 | VH-DH within Epileptic | Epileptic@ZT3: 5 | 1.1 [0.538, 2.42] | 1 |
++| H | 3 | Condition x Region difference-in-differences | Epileptic@ZT3: 5; Control@ZT3: 7 | 0.466 [0.173, 1.23] | 1 |
++| H | 8 | Epileptic-Control within DH | Epileptic@ZT8: 8; Control@ZT8: 8 | 0.95 [0.614, 1.44] | 1 |
++| H | 8 | Epileptic-Control within VH | Epileptic@ZT8: 7; Control@ZT8: 8 | 0.634 [0.359, 1.14] | 1 |
++| H | 8 | VH-DH within Control | Control@ZT8: 8 | 1.01 [0.642, 1.68] | 1 |
++| H | 8 | VH-DH within Epileptic | Epileptic@ZT8: 7 | 0.665 [0.407, 1.06] | 1 |
++| H | 8 | Condition x Region difference-in-differences | Epileptic@ZT8: 7; Control@ZT8: 8 | 0.658 [0.326, 1.28] | 1 |
++| H | 15 | Epileptic-Control within DH | Epileptic@ZT15: 10; Control@ZT15: 5 | 0.508 [0.348, 0.772] | 0.471 |
++| H | 15 | Epileptic-Control within VH | Epileptic@ZT15: 10; Control@ZT15: 5 | 0.578 [0.277, 1.07] | 1 |
++| H | 15 | VH-DH within Control | Control@ZT15: 5 | 0.55 [0.341, 1.04] | 1 |
++| H | 15 | VH-DH within Epileptic | Epileptic@ZT15: 10 | 0.626 [0.357, 1] | 1 |
++| H | 15 | Condition x Region difference-in-differences | Epileptic@ZT15: 10; Control@ZT15: 5 | 1.14 [0.508, 2.29] | 1 |
++| V | 3 | Epileptic-Control within DH | Epileptic@ZT3: 5; Control@ZT3: 7 | 0.859 [0.543, 1.45] | 1 |
++| V | 3 | Epileptic-Control within VH | Epileptic@ZT3: 6; Control@ZT3: 7 | 0.423 [0.221, 0.784] | 0.514 |
++| V | 3 | VH-DH within Control | Control@ZT3: 7 | 2.12 [1.28, 3.99] | 0.609 |
++| V | 3 | VH-DH within Epileptic | Epileptic@ZT3: 5 | 1.08 [0.597, 2.16] | 1 |
++| V | 3 | Condition x Region difference-in-differences | Epileptic@ZT3: 5; Control@ZT3: 7 | 0.509 [0.217, 1.17] | 1 |
++| V | 8 | Epileptic-Control within DH | Epileptic@ZT8: 8; Control@ZT8: 8 | 0.881 [0.575, 1.34] | 1 |
++| V | 8 | Epileptic-Control within VH | Epileptic@ZT8: 7; Control@ZT8: 8 | 0.625 [0.405, 0.965] | 0.911 |
++| V | 8 | VH-DH within Control | Control@ZT8: 8 | 1.02 [0.642, 1.71] | 1 |
++| V | 8 | VH-DH within Epileptic | Epileptic@ZT8: 7 | 0.711 [0.427, 1.14] | 1 |
++| V | 8 | Condition x Region difference-in-differences | Epileptic@ZT8: 7; Control@ZT8: 8 | 0.699 [0.342, 1.36] | 1 |
++| V | 15 | Epileptic-Control within DH | Epileptic@ZT15: 10; Control@ZT15: 6 | 0.475 [0.316, 0.734] | 0.215 |
++| V | 15 | Epileptic-Control within VH | Epileptic@ZT15: 9; Control@ZT15: 6 | 0.529 [0.28, 0.928] | 0.911 |
++| V | 15 | VH-DH within Control | Control@ZT15: 6 | 0.553 [0.321, 1.04] | 1 |
++| V | 15 | VH-DH within Epileptic | Epileptic@ZT15: 9 | 0.573 [0.318, 0.917] | 0.911 |
++| V | 15 | Condition x Region difference-in-differences | Epileptic@ZT15: 9; Control@ZT15: 6 | 1.04 [0.444, 2.19] | 1 |
++
++`ALL_SCALAR_METRIC_CONTRASTS_CLASSIFIED.csv` and `ALL_CHALLENGE_CONTRASTS_CLASSIFIED.csv` give all estimates, raw/adjusted P, interval conventions, actual animal IDs/n, effect sizes and evidence classifications. Cross-ZT interactions are exported separately; they are secondary independent-cohort comparisons rather than repeated-ZT animal effects.
++
++## Statistical and sensitivity acceptance
++
++The review independently checked all **7,728 scalar and 672 challenge contrasts**, including saved cell values/animal IDs/n, contrasts, Hedges g, Cliff's delta, EF CI exponentiation and statsmodels Holm/BH calculations. Maximum saved-cell discrepancy was 2.84e-14; maximum Hedges-g discrepancy was 1.32e-13. Nine new analytical fixtures check exact-label and paired-sign procedures, declared-family missing-P handling, percentile bootstrap intervals, effect sizes and ICC. These fixtures verify the contract without rerunning population inference.
++
++R9's recorded procedures remain 20,000 animal bootstrap draws, stable SHA-derived seeds from 20261017, exact label/sign enumeration up to 100,000 allocations and otherwise 100,000 Monte Carlo draws with plus-one correction. Label exchangeability, paired-difference symmetry, small-n bootstrap limitations and interaction-bootstrap assumptions remain qualifications. Four-cell interaction P values use the centered stratified animal bootstrap, not an invalid raw-label test under arbitrary main effects. CIs are pointwise; the declared multiplicity families are per domain, not one universal experiment-wide correction. The corrected real-valued exact-test arithmetic is preserved; the earlier diagnostic zero-P result is not used.
++
++Across six prespecified source/filter/trial-selection sensitivities, **none of the 15 primary EF directions reverses in either domain**. Leave-one-animal-out influence is less stable: 5/15 historical and 4/15 voltage primary contrasts have at least one direction reversal. Historical ZT3 DH disease effects range −0.3204 to +0.0458 on the log scale after single-animal omission; historical ZT8 DH ranges −0.1499 to +0.0871. The voltage ZT15 condition×region interaction ranges −0.1310 to +0.3115. Therefore the primary effects cannot collectively be called directionally robust merely because significance is unchanged. Detailed effect ranges and influential animals, including all challenge traits, are in the sensitivity and leave-one-animal-out tables. LOAO tables describe point-estimate influence; no new omission-specific tests or significance selection were performed.
++
++The six case-specific inferential sensitivity runs cover EF and challenge contrasts. Changes in the other scalar measurements are retained in the original metric-sensitivity comparison, and LOAO point influence covers all scalar/challenge contrasts. No case-specific group CI was newly calculated for every other scalar endpoint; stability claims stay within the executed scope.
++
++Variability, biological SD, technical repeatability, ICC and group-center uncertainty remain distinct. Negative ICC and raw negative method-of-moments biological-variance estimates remain available. Variance-label tests assume distribution exchangeability and are qualified, not unrestricted variance-only null tests. Normal-model new-animal PIs are not empirical coverage guarantees; downstream consumers must use the preferred admitted columns.
++
++## Healthy-reference support and uncertainty
++
++| Domain | Supported resilience /352 | Outside healthy load support | Target missing | Vulnerability /88 | Nested distance /88 |
++| --- | --- | --- | --- | --- | --- |
++| Historical hKU | 170 | 167 | 15 | 38 | 19 |
++| Voltage | 157 | 193 | 2 | 31 | 13 |
++
++Control targets are left out of their healthy training fit. Epileptic targets use size-matched healthy leave-one-out ensembles; every required training range must support the target load. Shared healthy-animal bootstrap weights preserve dependence across protocols/regions. The nested three-feature distance excludes the outer animal from inner recovery fits and covariance construction, requires enough independent complete vectors and full empirical rank, and is exploratory. No extrapolated residual or unsupported fold is promoted into a primary result.
++
++This acceptance task checked 2,727 actual recovery folds, 327 reference models, 647 nested outer folds and all six Control bootstrap schedules for matching and self-exclusion. An independent numerical implementation rechecked all 327 supported residuals, all 69 vulnerability estimates, 12 explicit bootstrap-clone predictions and 382 nested covariance folds, without importing production reference/manifold functions. Maximum distance discrepancy was 4.48e-13. Baseline and nonlinear-order review used the exact executed source snapshot and row metadata; it did not independently re-extract every recording's baseline. That bounded verification scope remains explicit.
++
++Of 60 reference group contrasts, **17 have qualified conditional intervals, six have low-valid-refit conditional intervals, 21 are low-n point estimates without population CIs, and 16 are non-estimable**. The six weak interval cases have <80% successful refits; the lowest valid count is 2,460/20,000. This diagnostic flag is not a newly relaxed admission rule. All reference percentile intervals are conditional on estimable refits; ordinary unconditional 95% population coverage is not asserted, and no reference P-value discovery is claimed. The reference quality table and bootstrap draw counts must accompany any use of these effects.
++
++## Outstanding source states and bounded checks
++
++**240325, Control ZT15.** Original PXP plus matching DH/VH DATs establish all 16 source identities. Fixed acquisition-to-PXP checks reproduce 20/20 voltage waves (maximum error 2.38418579e-7 V). History records Smooth60 followed by named even-width box operations. The explicitly specified original-binomial branch fails all 16 final historical waves at unchanged rtol=atol=3e-6; 15 errors range 0.000138–0.001579 hKU, with DH2.5 repeat1 at 0.044586 hKU. Available records do not specify the exact runtime-dependent Smooth60 default kernel. No arbitrary kernel search, gain fit or borrowed Smooth100 operation was used. All 16 historical outputs remain ineligible; supported voltage data and the animal remain included. Four software contracts pass without converting those measurement failures into passes.
++
++**250424 VH, Epileptic ZT15.** The original PXP hash and four selected low-frequency voltage hashes agree with R9. The history lacks corresponding VH5/2.5 sensor assignments and stored calibrated outputs; the actual zero/filter input state is not established. Existing four 10-Hz historical trials and all eight voltage trials remain available. All 28 conditional-candidate metric rows remain outside primary ingress. The archived `MATCHED_FIXED_UNIT_GAIN` diagnostic label is not transfer validation: its raw derivative correlations are 0.0187–0.0686 and the native-filter maximum residual RMSE is 0.000373 V. The candidate's offset-invariance checks were independently rechecked; conditional passes do not establish the missing input state, and strict failures remain failures. No historical load point was invented.
++
++**Other exceptions.** R7's genuine 230925 repeat recovery, separately versioned corrected mixed-input output and repeat1-only sensitivities remain propagated. The original erroneous expressions/outputs remain preserved. The 250127 3.3-prefactor and double-division restrictions remain metric specific; no normalization was silently imposed. R8 Excel disagreements are contextual version/feature questions, not calibration targets. Accepted folder/source/DAT crosswalks (including 240220, 240404, four DH5 import-name corrections, 250415 acquisition3 and 250211's recovered prior voltage) remain traceable. Current rejected states comprise one voltage and 22 historical source states; strict failure criteria were not weakened to increase n.
++
++Five current admitted voltage rows retain stale earlier `SOURCE_UNRESOLVED` decision text (250122 VH10 repeat2 and four 250226 low-frequency rows). Their actual final import tuple/channel/unit/timebase evidence is preserved in `acceptance_review/interfaces/SOURCE_EVIDENCE_CONTEXT_CROSSWALK.csv`, alongside original text. A sixth row, recovered 250211 VH10 repeat1, correctly has false **original final-PXP context** identity while its current DAT source is independently supported. This companion is required to interpret those metadata fields; no field was silently rewritten and no presence flag substitutes for current source evidence.
++
++Actual source/QC checks covered 27,835 admitted trial-metric selections and 7,588 joint trial-model selections, with no demonstrated false admission. A deliberately contradictory synthetic input confirms that the joint helper's presence-derived flags are unsafe if upstream eligibility is forged. This is a future input-contract defect: reusing that helper with new/contradictory input requires a bounded repair and regression test. It does not invalidate the independently verified immutable R9 selections. The conservative 250127 eight voltage invariance passes and tau failure were independently rechecked from preserved numerical comparisons rather than assumed from a flag.
++
++## Exact remaining acquisition questions
++
++1. For 240325: provide historical Igor version/build, original `V_doOrigBinomSmooth` setting and a same-runtime data-independent Smooth60 impulse input/output (or an explicitly identified pre/post numerical pair). If DH2.5 repeat1 still differs, its actual saved input state/unrecorded-edit record is separately needed.
++2. For 250424 VH5/2.5: provide the actual zero/reference and processing state before calibration, or preserved correctly identified K output/XY export establishing it.
++3. For independent 231003 K1 physical certification: provide the final eight-row XY/solution assignment with total versus added K, tag-before/after convention and common preprocessing/reference. Resolve specifically the 300.5–307.5 s and 359–366 s label conflicts.
++4. For that physical transfer: provide the recorded K_raw/K_ref/Kext electrical/reference rule and physical meaning of experimental V=0 after background subtraction, including whether resting concentration was imposed or independently measured.
++
++These questions do not block the accepted qualified V/hKU database. A universal RLT decoder, tissue-peak matching or fitted per-trial gain is not required or authorized. Historical 250127 intent and R8 workbook-export questions remain archived limitations; they are not prerequisites for reproducing the accepted conservative analysis.
++
++## Frozen delivery and reproducibility
++
++The release contains animal-protocol metrics, complete phenotype vectors, metric definitions, biological/technical sample sizes, classified primary/secondary/interaction contrasts, challenge fits, healthy references, sensitivities, accepted figures, limitations and exact source/config/test evidence. The portable `Pipeline2-R9-FrozenRelease-1` contract adds package-relative paths and a source-context companion; the original R9 schema/contract and figure indexes are preserved byte for byte. The release figure crosswalk supplies package-local asset paths with unchanged figure hashes.
++
++`reproducibility/verify_release.py` verifies every packaged byte and database/vector contracts without recordings or scientific dependencies. Six deterministic negative-control tests prove that it rejects changed bytes, vector disagreement, physical-admission promotion, missing required Booleans and stale nonportable database paths while accepting a complete synthetic metadata grid. Numerical reproduction commands are supplied separately from accepted features; they were not executed in this acceptance task. The package includes original commands, versioned source/config snapshots, environment versions, input/raw-source hashes and the original test logs, including the unsuppressed legacy manifold failure. Frozen admitted-feature reproduction and external raw/history re-extraction are explicitly separate operations.
++
++The current Git branch is `codex/pipeline2-finalization-r2`, HEAD `f6cb982c1e89e240dbfece595fd2b0e745a4eb2c`; this committed HEAD alone does not describe the uncommitted R9 source. Exact R9 code/config versions are identified by the preserved source snapshots and hashes. This task adds only acceptance/audit/packaging helpers, their tests and this report. Existing scientific sources remain byte unchanged from task start. Prior uncommitted changes remain untouched. No staging, commit, merge or push was performed; no branch or repository was created. Full status/stat/check and task-scoped new-file diffs are archived with this review.
++
++The R4–R9 delivery manifests are rechecked before the release freeze. The separate release's `MANIFEST_SHA256.json` identifies the frozen copy; package verification and the final preservation evidence accompany the delivery. No result is relabelled physical mM to make the release pass.

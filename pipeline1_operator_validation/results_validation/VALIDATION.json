@@ -1,0 +1,39 @@
+{
+  "pipeline_version": "2.1.0-complete-data-region-aware-operators",
+  "software_tests": "9 passed",
+  "python_compileall": "passed",
+  "n_cells": 35,
+  "n_experimental_traces": 210,
+  "feature_vector_dimension": 7,
+  "primary_mahalanobis_threshold": 3.7506186755440982,
+  "threshold_method": "LedoitWolf covariance with sqrt chi-square 95% cutoff",
+  "grid_validation": {
+    "MFA_operator_grid_full.csv": {
+      "rows": 360,
+      "simulation_success": 360,
+      "simulation_failure": 0,
+      "physical_Ko_positive": true
+    },
+    "MFA_Ba_operator_grid_full.csv": {
+      "rows": 1200,
+      "simulation_success": 1200,
+      "simulation_failure": 0,
+      "physical_Ko_positive": true
+    },
+    "stimulation_vector_grid_full.csv": {
+      "rows": 324,
+      "simulation_success": 324,
+      "simulation_failure": 0,
+      "physical_Ko_positive": true
+    }
+  },
+  "no_duplicate_csv_columns": true,
+  "cell_level_Ko_target_available": false,
+  "raw_inputs_shipped": false,
+  "notes": [
+    "All non-old ATF files treated as independent cells.",
+    "CONTROL pooled primary covariance with regional sensitivity models.",
+    "MFA and BARIUM use DH/VH-specific covariance.",
+    "Grid best-point results are separated from shared and leave-one-out results."
+  ]
+}

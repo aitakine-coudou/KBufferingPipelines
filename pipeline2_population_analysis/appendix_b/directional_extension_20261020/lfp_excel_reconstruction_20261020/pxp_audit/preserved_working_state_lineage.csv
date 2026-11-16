@@ -1,0 +1,7 @@
+Stage,231002,231003,Units,Evidence
+Input LFP,VH_10Hz30_60A_lfp,DH_10Hz30_320A_lfp,StoredV; xaxis s,"Last-call dose variants, not standard biological trials"
+testfile,raw[300015:] + DC constant,raw[300025:] + DC constant,V,Matched tail pointwise up to float32 roundoff; offset origin not established
+copy,"450 samples beginning300015+299*1000, plus DC constant","450 samples beginning300025+299*1000, plus DC constant","V, dt0.0001s",Last-pulse segment correspondence; establishes preserved working state
+intermidiate / PSPwave,"Conditional binomial10, recorded/inferred active PS bounds, linear bridge/reflection, rectification",Same conditional operations,"V, dt0.0001s","Strict replay FAIL localized first bridge; active counts conditional, general PS detector not recovered"
+integral wave,Exact300-value duplicate of finaldose fullintegral,Exact300-value duplicate of finaldose fullintegral,Arrayheaderblank; nominalV*s inferredfromV/time integration,Finalstored450-pointarea matches finalscalar within1.79e-13/1.22e-13 V*s
+Standard full-integral outputs,DH/VH standardrepeats1/2 separate300-value arrays,DH/VH standardrepeats1/2 separate300-value arrays,Arrayheaderblank; nominalV*s supportedbyworkingstateandthesis,"All8standardfullsums matchdetailedExcel roundedvalues; PSP-only0/8. Independentcrossprotocolcheck32/32numerical,8durationlabelsqualified."

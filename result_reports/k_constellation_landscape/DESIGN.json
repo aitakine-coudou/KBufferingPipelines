@@ -1,0 +1,46 @@
+{
+  "purpose": "Projected parameter/load-response atlas, not parameter perturbation or tissue fitting",
+  "n_sources": 20,
+  "selected_subset": [
+    "D1",
+    "D2",
+    "D3",
+    "V1"
+  ],
+  "parameters": "all intrinsic primitive fields unchanged; CONTROL parameters, not drug-transformed",
+  "axes": [
+    "gate_midpoint_mM",
+    "log10_gKir",
+    "log10_alpha1_over_alpha2"
+  ],
+  "ratio_definition": "(gt*SIGMA/(wa*F))/(gs*SIGMA/(wa*F))=gt/gs; compute from active runtime primitives, not cached derived fields",
+  "bath_grid_mM": [
+    5,
+    10,
+    15,
+    20,
+    25
+  ],
+  "exchange_grid_per_s": [
+    0.003,
+    0.03,
+    0.1,
+    1.0
+  ],
+  "memory_times_s": [
+    "infinite (original cumulative)",
+    7200
+  ],
+  "prep_s": 20,
+  "stimulation_s": 30,
+  "post_stimulus_s": 150,
+  "horizon_after_onset_s": 180,
+  "sustained_grid": "same baths, eps .003 and 1 per s, source remains elevated for all 180 s",
+  "default_plot": "pulse, epsilon=.1/s, cumulative; generic7200 and other sources shown separately",
+  "input_product": "eps_per_s*bath_target_mM, in mM/s; not the net state-dependent source eps*(B-Ko)",
+  "record_dt_ms": 100,
+  "solver": "same supplied LSODA wrapper and safety events",
+  "comparison_status": "twenty CONTROL-qualified models, of which four have joint pharmacological support; no new acceptance claims",
+  "new_handoff": "five experimental protocols differ in duration/frequency/pulse count; these source sweeps are not five tissue-protocol replicas",
+  "metric_status": "same previous extractor plus explicit post-stimulus, censoring and log-fit QC columns; original experimental extractor not supplied"
+}

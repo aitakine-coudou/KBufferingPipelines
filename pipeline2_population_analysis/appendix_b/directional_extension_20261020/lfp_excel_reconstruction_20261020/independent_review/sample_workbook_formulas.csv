@@ -1,0 +1,41 @@
+Part,Cell,Type,CachedValueOrText,Formula,FormulaAttributes
+xl/worksheets/sheet2.xml,F2,,15.219992024458328,(E2-B2)/E2*100,{}
+xl/worksheets/sheet2.xml,F3,,4.9541194845763386,(E3-B3)/E3*100,"{""t"": ""shared"", ""ref"": ""F3:F19"", ""si"": ""0""}"
+xl/worksheets/sheet2.xml,F4,,26.675076415506293,,"{""t"": ""shared"", ""si"": ""0""}"
+xl/worksheets/sheet2.xml,F5,,18.163540579747036,,"{""t"": ""shared"", ""si"": ""0""}"
+xl/worksheets/sheet2.xml,F6,,19.068442998067738,,"{""t"": ""shared"", ""si"": ""0""}"
+xl/worksheets/sheet2.xml,F7,,2.5046644428111007,,"{""t"": ""shared"", ""si"": ""0""}"
+xl/worksheets/sheet2.xml,F8,,-16.255631965852505,,"{""t"": ""shared"", ""si"": ""0""}"
+xl/worksheets/sheet2.xml,F9,,-14.027842536468397,,"{""t"": ""shared"", ""si"": ""0""}"
+xl/worksheets/sheet2.xml,F12,,-71.92187942258704,,"{""t"": ""shared"", ""si"": ""0""}"
+xl/worksheets/sheet2.xml,F13,,-84.098823838622778,,"{""t"": ""shared"", ""si"": ""0""}"
+xl/worksheets/sheet2.xml,F14,,-17.147066702384144,,"{""t"": ""shared"", ""si"": ""0""}"
+xl/worksheets/sheet2.xml,F15,,-15.424669227486124,,"{""t"": ""shared"", ""si"": ""0""}"
+xl/worksheets/sheet2.xml,F16,,11.886218661919585,,"{""t"": ""shared"", ""si"": ""0""}"
+xl/worksheets/sheet2.xml,F17,,-21.110047846889955,,"{""t"": ""shared"", ""si"": ""0""}"
+xl/worksheets/sheet2.xml,F18,,14.418925919530306,,"{""t"": ""shared"", ""si"": ""0""}"
+xl/worksheets/sheet2.xml,F19,,30.451442940965151,,"{""t"": ""shared"", ""si"": ""0""}"
+xl/worksheets/sheet3.xml,C2,,1,B2/0.00082002,"{""t"": ""shared"", ""ref"": ""C2:C3"", ""si"": ""0""}"
+xl/worksheets/sheet3.xml,F2,,1,E2/0.196941,{}
+xl/worksheets/sheet3.xml,J2,,0.99974704890387867,I2/0.001186,{}
+xl/worksheets/sheet3.xml,M2,,1,L2/0.0724277,{}
+xl/worksheets/sheet3.xml,C3,,1.6717884929635862,,"{""t"": ""shared"", ""si"": ""0""}"
+xl/worksheets/sheet3.xml,F3,,2.6120208590390015,E3/0.196941,"{""t"": ""shared"", ""ref"": ""F3:F4"", ""si"": ""1""}"
+xl/worksheets/sheet3.xml,J3,,1.4172849915682968,I3/0.001186,{}
+xl/worksheets/sheet3.xml,M3,,1.4148316182896874,L3/0.0724277,"{""t"": ""shared"", ""ref"": ""M3:M4"", ""si"": ""2""}"
+xl/worksheets/sheet3.xml,C4,,2.0961683861369234,B4/0.00082002,{}
+xl/worksheets/sheet3.xml,F4,,1,,"{""t"": ""shared"", ""si"": ""1""}"
+xl/worksheets/sheet3.xml,J4,,1.5042158516020236,I4/0.001186,{}
+xl/worksheets/sheet3.xml,M4,,1.6916870202974827,,"{""t"": ""shared"", ""si"": ""2""}"
+xl/worksheets/sheet3.xml,C8,,1,B8/0.0025567,{}
+xl/worksheets/sheet3.xml,F8,,1,E8/0.070902,{}
+xl/worksheets/sheet3.xml,J8,,0.99994707594601751,I8/0.003779,{}
+xl/worksheets/sheet3.xml,M8,,0.99999136948941902,L8/0.057934,{}
+xl/worksheets/sheet3.xml,C9,,1.9610435326788438,B9/0.0025567,{}
+xl/worksheets/sheet3.xml,F9,,2.3912865645538912,E9/0.070902,{}
+xl/worksheets/sheet3.xml,J9,,1.2471553320984388,I9/0.003779,{}
+xl/worksheets/sheet3.xml,M9,,1.2875772430696999,L9/0.057934,{}
+xl/worksheets/sheet3.xml,C10,,2.1665036961708455,B10/0.0025567,{}
+xl/worksheets/sheet3.xml,F10,,2.0354855998420351,E10/0.070902,{}
+xl/worksheets/sheet3.xml,J10,,1.5559407250595398,I10/0.003779,{}
+xl/worksheets/sheet3.xml,M10,,1.7030586529499085,L10/0.057934,{}

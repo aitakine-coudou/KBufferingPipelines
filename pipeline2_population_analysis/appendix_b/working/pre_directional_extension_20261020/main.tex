@@ -1,0 +1,47 @@
+% Standalone build: pdflatex main; bibtex main; pdflatex main; pdflatex main.
+% The standalone wrapper uses biblatex's BibTeX backend for portability.
+% The thesis retains its existing Biber backend; see README.md.
+% The importable body is appendix_b.tex; do not import this wrapper into the thesis.
+\documentclass[12pt,twoside]{report}
+\usepackage[a4paper,top=30mm,bottom=30mm,left=30mm,right=30mm,
+  bindingoffset=6mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{iftex}
+\ifXeTeX
+  % Tectonic cannot generate concmath's bitmap mathematics fonts.
+  % Preserve Concrete text and use standard vector Computer Modern mathematics.
+  \renewcommand{\rmdefault}{ccr}
+\else
+  \usepackage{concmath}% The thesis/pdfLaTeX font setup.
+\fi
+\usepackage{amsmath,amssymb,graphicx,booktabs,array,tabularx}
+\usepackage{caption}
+\usepackage{csquotes}
+\usepackage[backend=bibtex,citestyle=authoryear,bibstyle=authoryear,
+  sorting=nyt,natbib=true,doi=true,url=false,isbn=false,eprint=false,
+  giveninits=true,uniquename=init,maxcitenames=1,minbibnames=6,maxbibnames=6]{biblatex}
+\addbibresource{appendix_b_references.bib}
+\addbibresource{appendix_b_additions.bib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small Tissue potassium dynamics}
+\fancyfoot[LE,RO]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\linespread{1}
+\setlength{\emergencystretch}{1em}
+% Standalone external references use verified thesis numbering as prose.
+% The imported body instead uses the actual thesis labels.
+\newcommand{\AppendixBRef}[2]{#2}
+\newcommand{\AppendixBPath}[1]{#1}
+\ifdefined\pdfobjcompresslevel\pdfobjcompresslevel=0\fi
+\begin{document}
+\selectlanguage{english}
+\appendix
+\setcounter{chapter}{1}% The next chapter is Appendix B, not Appendix A.
+\input{appendix_b}
+\printbibliography[heading=subbibliography,title={References}]
+\end{document}

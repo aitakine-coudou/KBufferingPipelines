@@ -1,0 +1,143 @@
+{
+  "FinalReferenceDirectory": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/07_matched_reference/final",
+  "IndependentNumericalValidation": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/08_independent_validation/FINAL_VALIDATION_COMPLETE.json",
+  "ResilienceByDomain": [
+    {
+      "Key": [
+        "HistoricalAppliedK",
+        "ESTIMATED_WITHIN_MATCHED_CONTROL_LOAD_SUPPORT"
+      ],
+      "N": 170
+    },
+    {
+      "Key": [
+        "HistoricalAppliedK",
+        "NOT_ESTIMABLE_REFERENCE_LOAD_OUTSIDE_TRAINING_SUPPORT"
+      ],
+      "N": 167
+    },
+    {
+      "Key": [
+        "HistoricalAppliedK",
+        "NOT_ESTIMABLE_TARGET_METRIC_MISSING"
+      ],
+      "N": 15
+    },
+    {
+      "Key": [
+        "VoltagePXP",
+        "ESTIMATED_WITHIN_MATCHED_CONTROL_LOAD_SUPPORT"
+      ],
+      "N": 157
+    },
+    {
+      "Key": [
+        "VoltagePXP",
+        "NOT_ESTIMABLE_REFERENCE_LOAD_OUTSIDE_TRAINING_SUPPORT"
+      ],
+      "N": 193
+    },
+    {
+      "Key": [
+        "VoltagePXP",
+        "NOT_ESTIMABLE_TARGET_METRIC_MISSING"
+      ],
+      "N": 2
+    }
+  ],
+  "VulnerabilityByDomain": [
+    {
+      "Key": [
+        "HistoricalAppliedK",
+        "ESTIMATED"
+      ],
+      "N": 38
+    },
+    {
+      "Key": [
+        "HistoricalAppliedK",
+        "NOT_ESTIMABLE_FEWER_THAN_3_PROTOCOLS"
+      ],
+      "N": 50
+    },
+    {
+      "Key": [
+        "VoltagePXP",
+        "ESTIMATED"
+      ],
+      "N": 31
+    },
+    {
+      "Key": [
+        "VoltagePXP",
+        "NOT_ESTIMABLE_FEWER_THAN_3_PROTOCOLS"
+      ],
+      "N": 57
+    }
+  ],
+  "ManifoldByDomain": [
+    {
+      "Key": [
+        "HistoricalAppliedK",
+        "ESTIMATED_EXPLORATORY_NESTED_REFERENCE_DISTANCE"
+      ],
+      "N": 19
+    },
+    {
+      "Key": [
+        "HistoricalAppliedK",
+        "NOT_ESTIMABLE_FEWER_THAN_4_COMPLETE_TRAINING_VECTORS"
+      ],
+      "N": 3
+    },
+    {
+      "Key": [
+        "HistoricalAppliedK",
+        "NOT_ESTIMABLE_NESTED_REFERENCE_LOAD_OUTSIDE_SUPPORT"
+      ],
+      "N": 61
+    },
+    {
+      "Key": [
+        "HistoricalAppliedK",
+        "NOT_ESTIMABLE_TARGET_FEATURE_MISSING"
+      ],
+      "N": 5
+    },
+    {
+      "Key": [
+        "VoltagePXP",
+        "ESTIMATED_EXPLORATORY_NESTED_REFERENCE_DISTANCE"
+      ],
+      "N": 13
+    },
+    {
+      "Key": [
+        "VoltagePXP",
+        "NOT_ESTIMABLE_FEWER_THAN_4_COMPLETE_TRAINING_VECTORS"
+      ],
+      "N": 8
+    },
+    {
+      "Key": [
+        "VoltagePXP",
+        "NOT_ESTIMABLE_NESTED_REFERENCE_LOAD_OUTSIDE_SUPPORT"
+      ],
+      "N": 59
+    },
+    {
+      "Key": [
+        "VoltagePXP",
+        "NOT_ESTIMABLE_TARGET_FEATURE_MISSING"
+      ],
+      "N": 8
+    }
+  ],
+  "GroupInferenceStates": {
+    "ESTIMATED_POINTWISE_ANIMAL_AND_REFERENCE_BOOTSTRAP": 23,
+    "POINT_ESTIMATE_ONLY_N_LT_2_POPULATION_UNCERTAINTY_NOT_IDENTIFIABLE": 21,
+    "NOT_ESTIMABLE_EMPTY_CONTRAST_CELL": 16
+  },
+  "NoPhysicalCertification": true,
+  "NoReferencePValues": true
+}

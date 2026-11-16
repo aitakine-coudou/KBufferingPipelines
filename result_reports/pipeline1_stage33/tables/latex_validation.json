@@ -1,0 +1,8 @@
+{
+  "compiled": true,
+  "engine": "XeLaTeX",
+  "passes": 3,
+  "missing_character_warnings": 0,
+  "overfull_box_warnings": 0,
+  "underfull_paragraph_warnings_are_layout_only": true
+}

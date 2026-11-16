@@ -1,0 +1,21 @@
+{
+  "label": "hypotheses",
+  "outputs": [
+    {
+      "path": "hypothesis_summary.csv",
+      "sha256": "3a48cc1e048405dd75bf6405cafc8bdcdd5d29934649ae27db63f32214f55341"
+    },
+    {
+      "path": "candidate_registry.csv.gz",
+      "sha256": "b11cd2636abb5df0c2c63824f116914e826358f991d79feb8e330f707c35c4a4"
+    },
+    {
+      "path": "review_summary.csv",
+      "sha256": "ff699e7974dbceea184caa4b8119e9ccf94aa8c8d90cf327c4afa5ef22ebf068"
+    },
+    {
+      "path": "signature_compatible_alternatives.csv",
+      "sha256": "cc3e6313b1490d1604f576b90283b544d0b0d4e42c49ee580836b3053e5ff464"
+    }
+  ]
+}

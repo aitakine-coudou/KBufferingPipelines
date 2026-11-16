@@ -1,0 +1,8 @@
+{
+  "stage": "profiles",
+  "profile": "full",
+  "status": "PASS",
+  "n_sources": 224,
+  "n_core": 55,
+  "n_gate_policy_pass": 139
+}

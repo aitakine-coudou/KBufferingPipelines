@@ -1,0 +1,55 @@
+FVB mouse 29g
+The aim of the experiment is to measure the K release during different profiles of the network activity evoked by train stimulation in dorsal and ventral slice (ZT15 Pilo Experiment).
+K sensor K3 made on 20/01/2025  
+Stimulation is unusual (recording electrode is on the stratum Radiatum)
+Slice1 Ventral
+stim +130µA,
+001 single 
+002 100Hz 1s train conditioning
+003 single secondary spike appeared 
+004 1st 100Hz 1s train the sensor was interrupted and repeated
+005 single
+006 1st 10Hz, 10s 
+007 single
+008 1st 10Hz, 30s
+009 single
+010 2nd 100Hz 1s train, 
+011 single
+012 2nd 10Hz, 10s stimulation, 
+013 single
+014 2nd 10Hz, 30s stimulation, 
+015 single
+016 1st 5Hz 20s
+017 single
+018 1st 2.5Hz 40s
+019 single
+020 2nd 5Hz 20s, few spontaneous during the train
+021 single
+022 2nd 2.5Hz 40s
+023 single
+
+Slice 2 Dorsal
+stim 150µA
+001 single 
+002 100Hz 1s train conditioning
+003 single
+004 1st 100Hz 1s train; 
+005 single, secondary spike appeared
+006 1st 10Hz, 10s
+007 single 
+008 1st 10Hz, 30s
+009 single
+010 2nd 100Hz 1s train, 
+011 single, secondary spike
+012 2nd 10Hz, 10s stimulation 
+013 single
+014 2nd 10Hz, 30s stimulation 
+015 single
+016 1st 5Hz 20s, 
+017 single
+018 1st 2.5Hz 40s
+019 single
+020 2nd 5Hz 20s
+021 single
+022 2nd 2.5Hz 40s
+023 single

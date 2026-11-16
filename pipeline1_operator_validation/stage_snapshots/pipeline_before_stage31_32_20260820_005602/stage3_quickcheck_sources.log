@@ -1,0 +1,27 @@
+{
+  "n_sources": 300,
+  "n_unique_sources": 300,
+  "n_stable_forward_sources": 261,
+  "sources_per_current": {
+    "50": 50,
+    "75": 50,
+    "100": 50,
+    "125": 50,
+    "150": 50,
+    "175": 50
+  },
+  "sources_per_neighbourhood": 10,
+  "neighbourhoods_per_current": 5,
+  "selection_reason_counts": {
+    "parameter_far_Ko_similar": 94,
+    "parameter_far_Ko_divergent": 92,
+    "borrowed_nearest_to_sparse_neighbourhood": 57,
+    "anchor": 30,
+    "mechanism_medoid": 27
+  },
+  "figures": [
+    "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage3_quickcheck/figures/source_selection_stage3/hierarchical_source_mechanism_space.png",
+    "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage3_quickcheck/figures/source_selection_stage3/parameter_distance_to_anchor.png",
+    "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage3_quickcheck/figures/source_selection_stage3/Ko_distance_to_anchor.png"
+  ]
+}

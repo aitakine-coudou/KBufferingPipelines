@@ -1,0 +1,118 @@
+# CODEX — R9 Final Scientific Review and Release
+
+R9 has completed the supported advanced Pipeline 2 analysis across all 45 animals.
+
+**Do not repeat R9 or return to reproducing the original thesis analysis.** The thesis remains methodological and acquisition context. Our scientific objective is the advanced Pipeline 2 phenotype analysis, which R9 has now executed.
+
+I want you to perform the final scientific acceptance review and prepare a frozen, reproducible delivery.
+
+## 1. Verify the final numerical database
+
+Audit the authoritative R9 outputs, not the earlier diagnostic versions.
+
+Verify:
+
+- Exactly 45 included animals and 88 animal-region observations.
+- Correct Control/Epileptic, ZT, DH/VH and protocol identities.
+- All 23 metrics and 16,192 expected metric/slot/domain records.
+- 15,183 eligible metric records and explicit reasons for missing values.
+- Correct recording-specific baselines and nonlinear-calibration processing order.
+- Correct source identity, technical-repeat aggregation and animal-level independence.
+- Correct physical-unit labels, especially the distinction between V, hKU and validated mM.
+- Correct healthy-reference matching and absence of target/reference leakage.
+- Correct multiplicity correction, permutation procedures, effect sizes and uncertainty calculations.
+
+Check that the delivered animal-protocol and phenotype-vector CSVs are mutually consistent with the figures and statistical reports.
+
+Do not replace source evidence with unconditional verification flags.
+
+## 2. Review the outstanding measurement limitations
+
+Give particular attention to:
+
+**Control ZT15 240325:** Determine whether the 16 historical outputs excluded because of unresolved Smooth60 processing can be recovered using actual recording and Igor history evidence. Perform a bounded investigation; do not invent smoothing operations to make them match.
+
+**Epileptic ZT15 250424 VH:** Reassess only the currently missing low-frequency historical K measurements using established source/calibration evidence. Do not promote the conditional candidate without satisfying its required eligibility rules.
+
+**Other historical source exceptions:** Confirm that the R7 repairs, 250127 exclusions, R8 discrepancies and accepted ZT8/ZT15 source crosswalks have propagated correctly into R9.
+
+If a measurement remains unsupported, retain the valid measurements and explicit missingness. Do not exclude the entire animal merely because one metric or domain is unavailable.
+
+Only recompute downstream quantities actually affected by any independently verified correction. Otherwise preserve R9 unchanged.
+
+## 3. Review the interpretation of all advanced metrics
+
+Ensure the scientific report clearly distinguishes:
+
+- EF accumulation/clearance balance.
+- Signed EF–load slope versus absolute robustness.
+- Clearance–amplitude and clearance–rise relationships.
+- Exposure, recovery and undershoot.
+- Control-relative resilience.
+- Load-dependent vulnerability.
+- Variability and repeatability.
+- Exploratory multivariate healthy-reference distance.
+
+The healthy reference must remain Control matched to ZT, region and protocol, or ZT × region for multi-protocol challenge traits.
+
+Quantify where resilience/vulnerability is estimable and where lack of healthy load support prevents inference.
+
+Review reference-bootstrap estimability. Flag intervals based on too few successful refits as conditional or unreliable rather than treating them as ordinary 95% population intervals.
+
+Do not interpret a non-significant test as proof of equivalence, or a directional signed-slope difference as evidence of altered absolute robustness.
+
+Do not claim causality or a specific astrocyte mechanism from observational tissue-response metrics alone.
+
+## 4. Verify the final statistical conclusions
+
+Produce a concise final results table for each of the six Condition × ZT × Region strata and the primary regional/condition/interaction contrasts.
+
+Clearly identify:
+
+- Effect estimates and confidence intervals.
+- Biological sample sizes.
+- Multiplicity-adjusted p-values.
+- Which results are descriptive, primary, secondary or exploratory.
+- Which conclusions remain stable in source, filtering, trial-selection and leave-one-animal-out sensitivities.
+- Which cannot be supported because of low n, missingness or calibration uncertainty.
+
+Do not change statistical rules or analytical selections to obtain significance.
+
+## 5. Prepare the final scientific handover
+
+Create a definitive release package containing:
+
+1. The authoritative animal-protocol metric database.
+2. The phenotype-vector database with challenge and healthy-reference metrics.
+3. The metric dictionary and calculation definitions.
+4. Biological and technical sample-size tables.
+5. Main contrast and interaction tables.
+6. Challenge/robustness/resilience/vulnerability results.
+7. Accepted figures with exact sample sizes and uncertainty labels.
+8. A source/calibration/missingness limitations appendix.
+9. Reproducibility instructions, input hashes, code/configuration versions and test evidence.
+10. A concise scientific interpretation of the main discoveries, trends and limitations.
+
+Distinguish two final statuses:
+
+**Numerical-analysis release:** whether the entire supported Pipeline 2 analysis is internally consistent, reproducible and ready for scientific interpretation.
+
+**Physical concentration certification:** whether numerical historical K units have independent evidence supporting physical mM interpretation. This must remain separate and may remain unresolved.
+
+The absence of universal physical concentration certification must not invalidate a correctly qualified voltage-domain or historical-transformation result.
+
+## 6. Final decision
+
+Return a structured scientific acceptance verdict:
+
+- ACCEPTED numerical analyses.
+- ACCEPTED WITH QUALIFICATIONS.
+- DEFERRED or NON-ESTIMABLE components.
+- Specific defects requiring correction before scientific use.
+- Remaining questions that genuinely require Kabeer's input.
+
+If the final audit passes, freeze R9 as the current scientific baseline, or create a clearly versioned R10 only if real corrective changes are necessary.
+
+Do not overwrite R4–R9. Do not stage, commit, merge or push without authorization.
+
+**Success means a trustworthy, fully documented advanced K⁺ phenotype database and interpretation, not another reconstruction audit or reproduction of Kabeer's original thesis statistics.**

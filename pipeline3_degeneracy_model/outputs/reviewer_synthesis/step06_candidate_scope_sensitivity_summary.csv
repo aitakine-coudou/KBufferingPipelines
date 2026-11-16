@@ -1,0 +1,5 @@
+candidate_policy,candidates_per_cell,analysis_role,headline_use,selection_basis,n_candidates,n_cells,n_robustness_rows,n_predictive_supported_rows,n_prediction_limited_rows,predictive_supported_fraction,mean_biological_description_score,mean_perturbation_robust_fraction
+best_per_cell,1,canonical conservative default,True,one highest-quality accepted candidate per represented cell,29,29,10,10,0,1.0,0.8830986737930768,0.9991666666666668
+top_k_per_cell,3,expanded-scope sensitivity,True,top accepted candidates per cell by heldout/fit quality,78,29,12,12,0,1.0,0.8797987713750155,0.9983878968253967
+mechanism_diverse_per_cell,3,recommended expanded-scope sensitivity,True,"one accepted candidate per Step 05 mechanism cluster per cell, up to k",57,29,12,12,0,1.0,0.8743697572322979,0.989814814814815
+mechanism_score_diverse_per_cell,3,diagnostic negative-control sensitivity,False,quality-seeded maximin selection over log effective coordinates plus Step 05 continuous mechanism scores,78,29,11,11,0,1.0,0.8767583130117326,0.9932498057498056

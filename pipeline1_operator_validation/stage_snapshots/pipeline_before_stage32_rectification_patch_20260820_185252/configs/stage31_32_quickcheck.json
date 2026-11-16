@@ -1,0 +1,42 @@
+{
+  "stage1_results": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/base_results_top300_stage1_raw",
+  "stage2_results": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage2",
+  "stage3_results": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage3_generalized_operator",
+  "output_dir": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage31_32_quickcheck",
+
+  "random_seed": 20260819,
+  "simulation_dt_ms": 50.0,
+  "safe_integrator": false,
+  "simulation_timeout_s": 8.0,
+
+  "crossfit_source_conditions": ["MFA"],
+  "crossfit_top_n_per_db": 2,
+  "crossfit_profile_limit_per_db": 2,
+
+  "enrichment_parent_sources_per_current": 2,
+  "enrichment_sobol_points_pilot": 2,
+  "enrichment_sobol_points_full": 4,
+  "enrichment_structural_shortlist_per_current": 2,
+  "enrichment_include_gki_reduction_test": true,
+  "enrichment_include_rectification_test": true,
+
+  "structural_lambda_s_timescales_s": [300.0],
+  "structural_residual_r0_values": [0.0],
+  "structural_v0_q_values_mM": [0.0, 1.0],
+  "structural_alternative_recruitment": ["original_signed", "positive_part"],
+  "structural_sustained_bath_duration_s": 30.0,
+  "structural_sustained_dt_ms": 100.0,
+
+  "source_library_per_current_per_region": 2,
+  "source_library_prefer_stable": false,
+  "source_library_allow_vh_proximal": true,
+
+  "operator_dt_ms": 100.0,
+  "operator_timeout_s": 8.0,
+  "operator_safe_integrator": false,
+  "operator_sobol_points_pilot": 2,
+  "operator_sobol_points_full": 4,
+  "operator_local_refine_points": 2,
+  "operator_pilot_current_na": 100,
+  "operator_pilot_sources_per_region": 1
+}

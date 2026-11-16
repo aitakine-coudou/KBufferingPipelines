@@ -1,0 +1,26 @@
+Accepted configurations: 3231
+Total scope jobs selected: 10
+Pending scope jobs: 10
+structural: 1/10 | scope=DH | last=4.80s | mean=4.80s/job | ETA=0.01h
+structural: 2/10 | scope=VH | last=4.93s | mean=4.86s/job | ETA=0.01h
+structural: 3/10 | scope=DH | last=7.11s | mean=5.61s/job | ETA=0.01h
+structural: 4/10 | scope=VH | last=8.86s | mean=6.42s/job | ETA=0.01h
+structural: 5/10 | scope=DH | last=11.09s | mean=7.36s/job | ETA=0.01h
+structural: 6/10 | scope=VH | last=9.95s | mean=7.79s/job | ETA=0.01h
+structural: 7/10 | scope=DH | last=8.95s | mean=7.96s/job | ETA=0.01h
+structural: 8/10 | scope=VH | last=9.09s | mean=8.10s/job | ETA=0.00h
+structural: 9/10 | scope=DH | last=8.57s | mean=8.15s/job | ETA=0.00h
+structural: 10/10 | scope=DH | last=10.37s | mean=8.37s/job | ETA=0.00h
+/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/run_structural_top300.py:785: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  .fillna(False)
+{
+  "n_accepted_configurations": 3231,
+  "n_scope_jobs_in_output": 10,
+  "n_unique_configurations_in_output": 6,
+  "n_scope_errors": 0,
+  "n_structurally_robust_all_scopes": 6
+}
+
+Saved:
+/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage2/structural/structural_robustness_and_NESS_by_scope.csv
+/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage2/structural/structural_robustness_and_NESS_unique.csv

@@ -1,0 +1,131 @@
+% Importable appendix body: no preamble, document environment or counter reset.
+% Copy this delivery directory intact to the thesis root; see README.md.
+\providecommand{\AppendixBRef}[2]{#1}
+\providecommand{\AppendixBPath}[1]{appendix_b_delivery/#1}
+\providecommand{\AppendixBKunit}{\ensuremath{u_{\mathrm K}}}
+\selectlanguage{english}
+\chapter[Tissue potassium dynamics]{Tissue potassium dynamics: statistical descriptors of effective buffering and recovery}
+\chaptermark{Tissue potassium dynamics}
+\label{app:tissue-potassium}
+
+\section{Purpose and experimental design}
+\label{appB:design}
+
+\AppendixBRef{Section~\ref{sec:functional-buffering} and Figure~\ref{fig:effective-buffering}}{Section~1.2.4 and Figure~1.6 of the thesis}
+describe effective buffering through the potassium response expressed during a challenge and its subsequent recovery. This appendix gives that proposal an experimental basis: animal-level descriptors of extracellular responses in dorsal (DH) and ventral (VH) hippocampus, with uncertainty and clearly defined comparisons. They complement the potassium predictions already computed in \AppendixBRef{Chapter~\ref{chapter2}}{Chapter~2}; they do not constitute completed quantitative validation of those predictions.
+
+The recordings were obtained by Kabeer Abubakar in Control mice and mice treated with pilocarpine, using hippocampal slices and potassium-sensitive electrodes \parencite{abubakar2026thesis,kiani2026}. The present analysis includes 45 animals: Control counts at Zeitgeber time (ZT) 3, 8 and 15 are 7, 8 and 6; pilocarpine counts are 6, 8 and 10. ZT denotes timing relative to the light--dark cycle, not a measured sleep--wake state. There are 43 potentially paired DH--VH animals and two animals with one measured region. Pre-barium sham recordings enter the Control group. Condition and ZT cohorts are treated as independent; technical repeats are nested within animal, region and protocol. Consequently, 45 is not the sample size of every endpoint.
+
+Three temporal patterns deliver 100 pulses each: 2.5\,Hz for 40\,s, 5\,Hz for 20\,s and 10\,Hz for 10\,s. Frequency and duration covary. The 10-Hz, 30-s train is a separate sustained, 300-pulse challenge; its within-animal comparison with the 10-s train tests train extension. The recorded 100-Hz protocol is excluded from the primary potassium analysis. Neither equal pulse count nor a shared protocol establishes equal charge, neuronal recruitment or potassium release across animals. In particular, matched neuronal drive across groups has not been demonstrated here. This limits attribution of tissue differences to astrocytic mechanisms.
+
+\section{Response reconstruction and measurements}
+\label{appB:measurements}
+
+The recorded nonlinear electrode conversion and the order of its operations are respected. For recording $i$, write the reconstructed signal as $k_i(t)$ and its recording-specific baseline estimate as $\widehat b_i(t)$. The baseline-relative response and its ideal peak are
+\begin{equation}
+ s_i(t)=k_i(t)-\widehat b_i(t),\qquad
+ A_i^{\max}=\max_{t\in W_i}s_i(t).
+ \label{eq:appB-response}
+\end{equation}
+The numerical peak estimate $A_i$ uses a 0.30-s local median around the detected maximum, searched from stimulation onset to 15\,s after train offset; the maximum itself is used only if that median is nonpositive. The reported descriptors use this established estimate, not a newly substituted single-sample maximum.
+
+Baseline zeroing removes the prestimulus offset. A time-dependent linear correction is applied when prestimulus drift exceeds the existing noise criterion; noise smoothing is a separate operation. Previously applied smoothing is not repeated. Subtracting a universal 3.5 from every transformed peak would replace these recording-specific operations and is not the baseline convention used here.
+
+The recorded conversion has been reconstructed, but its absolute reference and transfer to experimental zero are not independently established. Amplitudes are therefore expressed in a reconstructed potassium-response unit, $u_{\mathrm K}$, rather than asserted as independently validated mM or resting tissue potassium. This unit is neither dimensionless nor peak-normalized. Time remains in seconds; rates and exposure have units $u_{\mathrm K}\,\mathrm{s}^{-1}$ and $u_{\mathrm K}\,\mathrm{s}$, respectively.
+
+Let $T_{\uparrow}$ and $T_{\downarrow}$ be the rising 25--75\% and falling 75--25\% intervals relative to the same estimated peak. The central quantities are
+\begin{equation}
+\begin{aligned}
+ R&=\frac{0.5A}{T_{\uparrow}},&
+ C&=\frac{0.5A}{T_{\downarrow}},&
+ \mathrm{EF}&=\frac{R}{C}=\frac{T_{\downarrow}}{T_{\uparrow}},\\
+ \phi&=\log\mathrm{EF},&
+ B&=\frac{R-C}{R+C}.&&
+\end{aligned}
+\label{eq:appB-balance}
+\end{equation}
+This agrees with \AppendixBRef{Eq.~\eqref{ch2k:EF}}{Eq.~(2.25) of the thesis}. $R$ measures net accumulation, not isolated capture; $C$ measures net disappearance, not an isolated astrocytic uptake rate. Positive $B$ denotes accumulation dominance. EF is a balance, not a health score: a uniform slowing of both phases can preserve EF while increasing absolute recovery time. Peak, rise and recovery must therefore accompany it.
+
+The 23 scalar descriptors cover complementary response questions. Direct $t_{1/e}$ and half-peak recovery measure observed post-peak crossings on the accepted decreasing envelope. Fitted decay $\tau$ describes a monoexponential approximation with its own fit-reliability requirements; it cannot supply a missing crossing. Positive exposure integrates the positive response from onset to train offset plus 120\,s, and exposure divided by peak gives a duration-like burden. Thus, the 30-s and 10-s trains have total integration windows of 150 and 130\,s: their exposure contrast is not isolated clearance or release per pulse. Negative exposure, its ratio to positive exposure, return delay and undershoot presence, magnitude and peak-normalized magnitude describe the later response. Supplementary 10--90\% rates and peak/$\tau$ clearance retain their distinct definitions; a complete alternative 10--90\% EF analysis was not performed.
+
+Reliability is metric-specific. One valid repeat is sufficient for an animal estimate, but not for estimating its technical dispersion. An unavailable landmark need not invalidate an otherwise usable peak; a failed exponential fit need not invalidate direct recovery. The decreasing envelope can lack a required crossing even if a noisy or rebounding trace briefly passes the threshold. Undershoot nondetection is recorded separately from an observed zero magnitude. Missing values are not filled, and repeat-specific peak and recovery measurements are not combined to invent a jointly valid challenge point.
+
+\section{Inference and challenge phenotypes}
+\label{appB:statistics}
+
+Technical repeats estimate one animal's response. Scalar endpoints are averaged arithmetically across eligible repeats, except EF, whose animal estimate is geometric; inference for EF uses its logarithm. These animal estimates support population comparisons. DH--VH contrasts use only identified within-animal pairs, whereas Control--pilocarpine and cross-ZT contrasts use independent cohorts. For example, for a descriptor $y$,
+\begin{equation}
+ d_i=y_{i,\mathrm{VH}}-y_{i,\mathrm{DH}},\qquad
+ \Delta_{\mathrm{condition}\times\mathrm{region}}
+   =\overline d_{\mathrm{pilocarpine}}-\overline d_{\mathrm{Control}}.
+ \label{eq:appB-interaction}
+\end{equation}
+Region, condition, ZT and their interactions are explicit contrasts; the reported analysis is not a fitted mixed-effects model.
+
+Intervals use 20,000 animal-level bootstrap resamples, preserving the relevant pairing and strata. Independent two-group tests permute animal labels; paired comparisons use sign flips under a symmetry null. Allocations are enumerated when their number is at most 100,000, otherwise Monte Carlo sampling is used. Multi-cell interactions use an approximate centered, stratified animal bootstrap. These procedures require exchangeability or symmetry as applicable, and remain uncertain in small cells. Technical trials are never resampled as independent biological replicates.
+
+The primary 15-contrast EF family uses Holm correction. Declared secondary families use Benjamini--Hochberg adjustment: 3,849 remaining scalar comparisons, 336 challenge-feature comparisons, 336 equal-pulse comparisons, 1,242 train-extension comparisons and 432 matched comparisons of challenge scope. Families are separate; they are not one experiment-wide correction. Reported 95\% intervals are pointwise, not simultaneous multiplicity-adjusted intervals or prediction intervals for new animals. Between-animal dispersion and within-animal technical variability are reported separately; neither a mean interval nor an intraclass correlation substitutes for both.
+
+An expressed phenotype under one stimulus differs from its dependence on a specified set of challenges. For the EF--amplitude relationship within an animal and region,
+\begin{equation}
+ \log\mathrm{EF}_{p}=\alpha+\beta x_p+\varepsilon_p,
+ \qquad x_p=\log A_p-\overline{\log A}.
+ \label{eq:appB-challenge}
+\end{equation}
+Amplitudes are numerically expressed in $u_{\mathrm K}$. The predictor is the observed response amplitude, not stimulation frequency or a directly measured neuronal load. Signed $\beta$ describes direction; $|\beta|$ describes sensitivity of the balance. A small absolute slope does not imply small exposure, rapid recovery or unused capacity. Equal-pulse fits require all three specified 100-pulse protocols with common eligible predictor--response repeats within each protocol. Three-point fits have only one residual degree of freedom. Mixed-protocol associations may include the sustained train and answer a different question. Complementary fits relate clearance to amplitude or accumulation and direct recovery to amplitude. The paired 10-Hz extension instead compares two responses of the same animal and region, without assuming paired technical trials across protocols.
+
+Recovery relative to Control tissue is a further, distinct measurement. A Control relationship predicts $\log t_{1/e}$ at the observed amplitude within the same ZT, region and stimulation protocol. With the convention of \AppendixBRef{Eq.~\eqref{ch2k:resilience}}{Eq.~(2.27) of the thesis},
+\begin{equation}
+ e_i=\widehat{\log t_{1/e}}_{\mathrm{Control}}(A_i)-\log t_{1/e,i},
+ \qquad v=-\operatorname{slope}(e,\log A).
+ \label{eq:appB-reference}
+\end{equation}
+Positive $e$ means faster recovery than the reference; positive $v$ means that this relative advantage deteriorates as amplitude increases. Equal-pulse vulnerability requires supported residuals for all three 100-pulse protocols. Control targets are omitted from their own references, and unsupported amplitude extrapolation is excluded. Experimental references are fitted to tissue Control animals, not simulated Control models. Uncertainty propagates reference refitting as well as animal sampling; intervals condition on measured target features and successful reference refits. No reference-score significance test is added. A same-protocol group comparison can remain estimable when an individual amplitude-conditioned score is unavailable.
+
+\section{Essential exploratory results}
+\label{appB:results}
+
+Figure~\ref{fig:appB-waveforms} shows the actual processed sustained responses. Each faint line is one animal after averaging its eligible technical repeats; each thick line is an equally weighted animal mean. These curves illustrate peak, rise, exposure and recovery jointly. EF and $\tau$ are measured per trial and then aggregated, never estimated from the group-average curve.
+
+\begin{figure}[tbp]
+ \centering
+ \includegraphics[width=\linewidth]{\AppendixBPath{figures/figure_b1.pdf}}
+ \caption[Processed tissue potassium responses]{Reconstructed potassium responses to 10\,Hz for 30\,s. Rows: Control and pilocarpine; columns: ZT3, ZT8 and ZT15. Blue DH and orange VH curves are aligned to stimulation onset; shading marks the 0--30-s train. Thin lines are animal technical-repeat means, thick lines the arithmetic mean across animals, and $n$ is the actual biological count for each regional curve. The recording-specific baseline and drift corrections are retained. Vertical scales differ between panels; there are no confidence ribbons. $u_{\mathrm K}$ is the reconstructed response unit defined in Section~\ref{appB:measurements}, not certified physical mM.}
+ \label{fig:appB-waveforms}
+\end{figure}
+
+Table~\ref{tab:appB-sustained} gives the six-stratum EF and direct-recovery comparisons with their actual endpoint-specific sample sizes. All EF point ratios are below one, but none passes the declared Holm threshold. This does not establish equivalence or improved buffering in pilocarpine tissue. Direct-recovery differences are also negative, with no adjusted evidence in the secondary family.
+
+\begin{samepage}
+The observables remain distinct: for example, at ZT3 VH, mean peaks are 4.306 versus 3.251\,$u_{\mathrm K}$ (Control/pilocarpine $n=7/6$), whereas positive exposures are 119.72 versus 81.30\,$u_{\mathrm K}\,\mathrm{s}$ ($n=7/5$). These descriptive means have different eligibility and are not independent discoveries.
+\par\end{samepage}
+
+\input{\AppendixBPath{tables/sustained_results.tex}}
+
+\begin{samepage}
+Challenge scope changes the estimand. In the same ZT3 VH animals (Control/pilocarpine $n=7/6$), mean absolute EF--amplitude slopes are 0.423/0.643 for the mixed protocol set and 0.963/0.457 for the three equal-pulse patterns. The descriptive condition ordering changes, despite retaining the same animals. It is a change in challenge sensitivity over a defined set of observations, not a reversal of intrinsic buffering capacity. Neither the equal-pulse family nor the matched mixed-versus-equal family passes its declared correction. Two train-extension interactions crossed the declared adjusted threshold only at the finite 20,000-resample bootstrap-tail boundary; they remain provisional and are not used here as evidence of discovery.
+\par\end{samepage}
+
+Amplitude-conditioned recovery is available for 170 of 352 possible animal--region--protocol observations. Equal-pulse vulnerability is available for 33 of 88 animal--regions, and the paired recovery-residual extension for 41 of 88. For equal-pulse vulnerability at ZT3 VH, the pilocarpine-minus-Control difference is $-0.170$ (conditional 95\% interval $[-0.489,0.089]$; Control/pilocarpine $n=4/2$). The reference was estimable in 83.9\% of the bootstrap resamples. These operational estimates describe supported subsets, not all animals at every challenge; their intervals are conditional on successful reference refits. A finite score can remain available without an identifiable population interval. The reference results illustrate a constrained recovery comparison, rather than provide the main proof of the framework or justify filling missing predictions.
+
+\section{Connection to Chapter 2 and Appendix A}
+\label{appB:model-connection}
+
+\AppendixBRef{Chapter~\ref{chapter2}, especially its closing discussion (Section~\ref{ch2:closing-discussion})}{Chapter~2, especially its closing discussion},
+shows that membrane-compatible astrocytic configurations can produce different potassium predictions. It already computes EF, absolute recovery, challenge dependence and reference-relative recovery for models. Its model-Control references remain separate from the experimental-Control references above. Similar membrane responses need not imply similar potassium responses; similar EF need not imply similar amplitudes, absolute recovery or challenge sensitivity.
+
+The present descriptors provide observable questions for a subsequent quantitative comparison, rather than an already validated observation model. A proposed interface is
+\begin{equation}
+ \widehat{\boldsymbol y}
+ =\mathcal F\!\left[\mathcal M\{K_{\mathrm{model}}(t)\}\right],
+ \label{eq:appB-observation}
+\end{equation}
+where $\mathcal M$ maps the modeled compartment and stimulus to a measurement and $\mathcal F$ extracts response descriptors. Baselines, conversion, temporal processing and observation windows must be specified; they are not already identical between model and tissue. Joint vectors of peak, rise, recovery, balance and exposure should be compared under defined challenges, with each selected model's parameters held fixed. Protocol transfer or held-out conditions can test whether apparent agreement generalizes. Configurations with similar expressed responses may then be tested for divergence under challenge, with the differences related to realized model currents and fluxes. Similar tissue EF values or different parameter values alone do not establish mechanistic degeneracy.
+
+\AppendixBRef{Appendix~\ref{app:ngu} and Figure~\ref{fig:appA-arc}}{Appendix~A and Figure~A.1}
+add potassium-dependent neuronal feedback to that program. Future coupled-model tests can examine both potassium recovery and the neuronal activity it permits. Recovery relative to matched Control tissue is not the same endpoint as return to neuronal rest in that exploratory unit. Quantitative experimental comparisons and transfer to the coupled model remain future tests; the model descriptor calculations themselves are completed components of Chapter~2.
+
+\section{Limits and contribution}
+\label{appB:limits}
+
+The response scale is not independently physically certified; reliability and sample size vary by endpoint, and three-point challenges and sparse references limit inference. Results depend on stimulus design and observed response amplitude. Net extracellular dynamics combine neuronal drive with uptake, release, redistribution and other exchange processes; they do not uniquely decompose astrocytic mechanisms. Within those limits, this appendix provides an exploratory experimental description and concrete model-testing targets: a common set of measured descriptors that separates expressed buffering, challenge sensitivity and reference-relative recovery without reducing them to one universal efficiency score.

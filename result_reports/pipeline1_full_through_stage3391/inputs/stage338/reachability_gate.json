@@ -1,0 +1,25 @@
+{
+  "any_tested_joint_peak_compatible": false,
+  "cohort": "all20_fixed_sources",
+  "no_new_bound_or_acceptance_relaxation": true,
+  "point_count": 40,
+  "reason": "A necessary empirical reachability check, not proof of feasibility or impossibility.",
+  "regions": {
+    "DH": {
+      "maximum": 0.0012734032176125996,
+      "minimum": -0.08736308335643382,
+      "overlap": false,
+      "target_high": 1.8547736414965998,
+      "target_low": 0.5817862755782327
+    },
+    "VH": {
+      "maximum": 0.031901459029119186,
+      "minimum": -0.08659550057810109,
+      "overlap": true,
+      "target_high": 0.6043014173061216,
+      "target_low": -0.4428496085714288
+    }
+  },
+  "source_count": 20,
+  "status": "STOP_REVIEW_REQUIRED"
+}

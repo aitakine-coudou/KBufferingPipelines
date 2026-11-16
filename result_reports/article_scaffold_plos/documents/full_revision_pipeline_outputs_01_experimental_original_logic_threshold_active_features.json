@@ -1,0 +1,12 @@
+{
+  "active_threshold_features": [
+    "peak_depolarization_mV",
+    "rise_slope_mV_per_s",
+    "rise_tau_s",
+    "plateau_slope_mV_per_s",
+    "decay_slope_mV_per_s",
+    "decay_tau_s",
+    "undershoot_magnitude_mV",
+    "return_slope_mV_per_s"
+  ]
+}

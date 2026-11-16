@@ -1,0 +1,58 @@
+                                 sid  r display_id  n_qualifying_scenarios                                         intrinsic_parameter_hash
+            S33_11d6cd87c1fc82f5683d DH         D1                      12 471144c0f25f69dd5b6540d7f44d9a25442739ae2f4aac6e2cf69c15af643797
+            S33_736608721f52c3da8b68 DH         D2                       9 685f44cf5d7b2a92f111d4f091de08db2b003109b4bbad13e8f3069ff83dd627
+            S33_794da7aac28246ed1104 DH         D3                       3 fd02a911431c3ad30dfe11c26224f1d4b1520f8ad39147cb1e70ac6de60c334c
+CONTROL_175nA_CONTROL_175nA_trial234 VH         V1                      12 6b3e6658fd8eeb0f053bee6535878251ba1c26b65dc3b2934616ec65c7f6567e
+1 52 D1 high_load_same_epsilon 25.0 0.001 inf K= 22.572445 peak 22.891142 chi 1.0 event none s 0.11
+2 52 D1 high_load_same_epsilon 25.0 0.001 300 K= 22.572445 peak 22.891145 chi 1.0 event none s 0.11
+3 52 D1 high_load_same_epsilon 25.0 0.001 7200 K= 22.572445 peak 22.891142 chi 1.0 event none s 0.11
+4 52 D1 weaker_exchange_long_memory 5.0 3e-06 7200 K= 5.022652 peak 6.081242 chi 0.0 event none s 0.12
+5 52 D1 weaker_exchange_long_memory 10.0 3e-06 7200 K= 9.926047 peak 9.926047 chi 0.0 event none s 0.11
+6 52 D1 weaker_exchange_long_memory 15.0 3e-06 7200 K= 6.266287 peak 12.515548 chi 1.0 event none s 0.13
+7 52 D1 weaker_exchange_long_memory 20.0 3e-06 7200 K= 6.340136 peak 12.57539 chi 1.0 event none s 0.14
+8 52 D1 weaker_exchange_long_memory 25.0 3e-06 7200 K= 6.414541 peak 12.630489 chi 1.0 event none s 0.13
+9 52 D1 weak_exchange_lambda_control 25.0 3e-06 inf K= 6.414541 peak 12.630363 chi 1.0 event none s 0.13
+10 52 D1 weak_exchange_lambda_control 25.0 3e-06 300 K= 12.332409 peak 12.633158 chi 0.0035 event none s 0.54
+11 52 D1 weak_exchange_lambda_control 25.0 3e-06 1800 K= 7.474754 peak 12.630861 chi 0.0 event none s 0.32
+12 52 D1 intermediate_exchange 25.0 1e-05 300 K= 11.549992 peak 12.954611 chi 0.99437 event none s 1.04
+13 52 D1 intermediate_exchange 25.0 1e-05 7200 K= 7.059206 peak 12.954057 chi 1.0 event none s 0.12
+14 52 D2 high_load_same_epsilon 25.0 0.001 inf K= 24.134352 peak 24.134352 chi 1.0 event Ka_upper400 s 0.11
+15 52 D2 high_load_same_epsilon 25.0 0.001 300 K= 24.134352 peak 24.134352 chi 1.0 event Ka_upper400 s 0.11
+16 52 D2 high_load_same_epsilon 25.0 0.001 7200 K= 24.134352 peak 24.134352 chi 1.0 event Ka_upper400 s 0.11
+17 52 D2 weaker_exchange_long_memory 5.0 3e-06 7200 K= 5.023959 peak 6.165826 chi 0.0 event none s 0.11
+18 52 D2 weaker_exchange_long_memory 10.0 3e-06 7200 K= 6.318705 peak 7.34779 chi 1.0 event none s 0.12
+19 52 D2 weaker_exchange_long_memory 15.0 3e-06 7200 K= 6.444451 peak 7.39494 chi 1.0 event none s 0.12
+20 52 D2 weaker_exchange_long_memory 20.0 3e-06 7200 K= 6.572677 peak 7.434242 chi 1.0 event none s 0.12
+21 52 D2 weaker_exchange_long_memory 25.0 3e-06 7200 K= 6.703487 peak 7.471929 chi 1.0 event none s 0.12
+22 52 D2 weak_exchange_lambda_control 25.0 3e-06 inf K= 6.703487 peak 7.47192 chi 1.0 event none s 0.12
+23 52 D2 weak_exchange_lambda_control 25.0 3e-06 300 K= 6.887928 peak 7.472132 chi 0.68143 event none s 0.13
+24 52 D2 weak_exchange_lambda_control 25.0 3e-06 1800 K= 6.703487 peak 7.471957 chi 1.0 event none s 0.12
+25 52 D2 intermediate_exchange 25.0 1e-05 300 K= 7.859513 peak 7.859513 chi 1.0 event none s 0.12
+26 52 D2 intermediate_exchange 25.0 1e-05 7200 K= 7.859513 peak 7.859513 chi 1.0 event none s 0.12
+27 52 D3 high_load_same_epsilon 25.0 0.001 inf K= 23.520558 peak 24.006987 chi 1.0 event none s 0.19
+28 52 D3 high_load_same_epsilon 25.0 0.001 300 K= 23.520558 peak 24.006992 chi 1.0 event none s 0.19
+29 52 D3 high_load_same_epsilon 25.0 0.001 7200 K= 23.520558 peak 24.006987 chi 1.0 event none s 0.19
+30 52 D3 weaker_exchange_long_memory 5.0 3e-06 7200 K= 4.998752 peak 4.998752 chi 0.0 event none s 0.1
+31 52 D3 weaker_exchange_long_memory 10.0 3e-06 7200 K= 4.639011 peak 9.108067 chi 1.0 event none s 0.12
+32 52 D3 weaker_exchange_long_memory 15.0 3e-06 7200 K= 4.756124 peak 9.350159 chi 1.0 event none s 0.13
+33 52 D3 weaker_exchange_long_memory 20.0 3e-06 7200 K= 4.866578 peak 9.501384 chi 1.0 event none s 0.12
+34 52 D3 weaker_exchange_long_memory 25.0 3e-06 7200 K= 4.972485 peak 9.643618 chi 1.0 event none s 0.12
+35 52 D3 weak_exchange_lambda_control 25.0 3e-06 inf K= 4.972485 peak 9.643491 chi 1.0 event none s 0.12
+36 52 D3 weak_exchange_lambda_control 25.0 3e-06 300 K= 8.584746 peak 9.64623 chi 0.06421 event none s 0.29
+37 52 D3 weak_exchange_lambda_control 25.0 3e-06 1800 K= 4.972485 peak 9.643992 chi 1.0 event none s 0.13
+38 52 D3 intermediate_exchange 25.0 1e-05 300 K= 6.686641 peak 10.533969 chi 0.28999 event none s 0.18
+39 52 D3 intermediate_exchange 25.0 1e-05 7200 K= 5.861106 peak 10.531387 chi 1.0 event none s 0.13
+40 52 V1 high_load_same_epsilon 25.0 0.001 inf K= 23.175963 peak 23.175963 chi 1.0 event none s 0.12
+41 52 V1 high_load_same_epsilon 25.0 0.001 300 K= 23.175963 peak 23.175963 chi 1.0 event none s 0.13
+42 52 V1 high_load_same_epsilon 25.0 0.001 7200 K= 23.175963 peak 23.175963 chi 1.0 event none s 0.15
+43 52 V1 weaker_exchange_long_memory 5.0 3e-06 7200 K= 3.338047 peak 4.8 chi 1.0 event none s 0.13
+44 52 V1 weaker_exchange_long_memory 10.0 3e-06 7200 K= 3.394089 peak 4.8 chi 1.0 event none s 0.12
+45 52 V1 weaker_exchange_long_memory 15.0 3e-06 7200 K= 3.448715 peak 4.8 chi 1.0 event none s 0.12
+46 52 V1 weaker_exchange_long_memory 20.0 3e-06 7200 K= 3.503915 peak 4.8 chi 1.0 event none s 0.12
+47 52 V1 weaker_exchange_long_memory 25.0 3e-06 7200 K= 3.559889 peak 4.8 chi 1.0 event none s 0.12
+48 52 V1 weak_exchange_lambda_control 25.0 3e-06 inf K= 3.559889 peak 4.8 chi 1.0 event none s 0.11
+49 52 V1 weak_exchange_lambda_control 25.0 3e-06 300 K= 3.559889 peak 4.8 chi 1.0 event none s 0.18
+50 52 V1 weak_exchange_lambda_control 25.0 3e-06 1800 K= 3.559889 peak 4.8 chi 1.0 event none s 0.12
+51 52 V1 intermediate_exchange 25.0 1e-05 300 K= 4.151596 peak 4.8 chi 1.0 event none s 0.12
+52 52 V1 intermediate_exchange 25.0 1e-05 7200 K= 4.151596 peak 4.8 chi 1.0 event none s 0.11
+DONE 52

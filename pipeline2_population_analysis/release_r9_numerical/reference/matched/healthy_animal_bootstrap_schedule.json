@@ -1,0 +1,86 @@
+[
+  {
+    "ArrayKey": "counts_0",
+    "Domain": "HistoricalAppliedK",
+    "ZT": 3,
+    "AnimalIDs": [
+      "Control_ZT3_230925",
+      "Control_ZT3_230926",
+      "Control_ZT3_231002",
+      "Control_ZT3_231003",
+      "Control_ZT3_231010",
+      "Control_ZT3_240430",
+      "Control_ZT3_240502"
+    ]
+  },
+  {
+    "ArrayKey": "counts_1",
+    "Domain": "HistoricalAppliedK",
+    "ZT": 8,
+    "AnimalIDs": [
+      "Control_ZT8_240205",
+      "Control_ZT8_240206",
+      "Control_ZT8_240213",
+      "Control_ZT8_240214",
+      "Control_ZT8_240220",
+      "Control_ZT8_240228",
+      "Control_ZT8_240312",
+      "Control_ZT8_250204"
+    ]
+  },
+  {
+    "ArrayKey": "counts_2",
+    "Domain": "HistoricalAppliedK",
+    "ZT": 15,
+    "AnimalIDs": [
+      "Control_ZT15_240222",
+      "Control_ZT15_240226",
+      "Control_ZT15_240227",
+      "Control_ZT15_240325",
+      "Control_ZT15_240326",
+      "Control_ZT15_240411"
+    ]
+  },
+  {
+    "ArrayKey": "counts_3",
+    "Domain": "VoltagePXP",
+    "ZT": 3,
+    "AnimalIDs": [
+      "Control_ZT3_230925",
+      "Control_ZT3_230926",
+      "Control_ZT3_231002",
+      "Control_ZT3_231003",
+      "Control_ZT3_231010",
+      "Control_ZT3_240430",
+      "Control_ZT3_240502"
+    ]
+  },
+  {
+    "ArrayKey": "counts_4",
+    "Domain": "VoltagePXP",
+    "ZT": 8,
+    "AnimalIDs": [
+      "Control_ZT8_240205",
+      "Control_ZT8_240206",
+      "Control_ZT8_240213",
+      "Control_ZT8_240214",
+      "Control_ZT8_240220",
+      "Control_ZT8_240228",
+      "Control_ZT8_240312",
+      "Control_ZT8_250204"
+    ]
+  },
+  {
+    "ArrayKey": "counts_5",
+    "Domain": "VoltagePXP",
+    "ZT": 15,
+    "AnimalIDs": [
+      "Control_ZT15_240222",
+      "Control_ZT15_240226",
+      "Control_ZT15_240227",
+      "Control_ZT15_240325",
+      "Control_ZT15_240326",
+      "Control_ZT15_240411"
+    ]
+  }
+]

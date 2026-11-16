@@ -1,0 +1,23 @@
+Identifiability sources in manifest: 288
+Sources selected for this invocation: 2
+Pending configurations: 2
+identifiability: 1/2 | BARIUM_100nA_BARIUM_100nA_trial0 | status=success | runtime=2.59s
+identifiability: 2/2 | BARIUM_100nA_BARIUM_100nA_trial11629 | status=success | runtime=2.67s
+{
+  "n_source_configurations": 288,
+  "n_completed_checkpoints": 2,
+  "n_status_rows": 2,
+  "n_successful_configurations": 2,
+  "n_scope_specific_FIMs_full11": 4,
+  "n_observable_sensitivity_rows": 238,
+  "n_mechanistic_sensitivity_rows": 680,
+  "figures": [
+    "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage3_generalized_operator/figures/identifiability_stage3/observable_sensitivity_intrinsic_raw7.png",
+    "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage3_generalized_operator/figures/identifiability_stage3/observable_sensitivity_intrinsic_effective6.png",
+    "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage3_generalized_operator/figures/identifiability_stage3/mechanistic_sensitivity_intrinsic_effective6.png",
+    "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage3_generalized_operator/figures/identifiability_stage3/FIM_rank_basis_comparison.png",
+    "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage3_generalized_operator/figures/identifiability_stage3/FIM_sloppiness_basis_comparison.png",
+    "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage3_generalized_operator/figures/identifiability_stage3/FIM_consensus_subset_frequency.png",
+    "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage3_generalized_operator/figures/identifiability_stage3/mechanistic_Gram_eigenspectra.png"
+  ]
+}

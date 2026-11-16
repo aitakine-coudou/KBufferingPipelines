@@ -1,0 +1,15 @@
+flowchart TD
+  EXP[Experimental observation layer: seven features and uncertainty] --> BASE[Stages 1-2: rescore candidates; physical and structural checks]
+  BASE --> S3[Stage 3: identifiability, parameter-distinct mechanisms and source stress test]
+  S3 --> S31[Stage 3.1: complete missing CONTROL-compatible phenotype space]
+  S31 --> S32[Stage 3.2: one shared operator; partial current-dependent MFA map]
+  S32 --> S33[Stage 3.3 to 3.3.5: gate-aware whole-cell qualification; freeze 12 DH plus 8 VH]
+  S33 --> S336[Stage 3.3.6: shared action versus regional sensitivity; H0-H3]
+  S336 --> S337[Stage 3.3.7: acceptance plus six-current coverage plus peak transformation]
+  S337 --> R{Stage 3.3.8: sampled reachability supports more search?}
+  R -->|No| STOP[Stop and diagnose; qualified sources remain valid]
+  R -->|Yes| SEARCH[Conditional screen, refinement, exact rays and basin audit]
+  SEARCH --> LOCK[Lock MFA; test incremental Kir suppression; score total CONTROL-to-MFA+Ba]
+  STOP --> HAND[Evidence-labelled source and operator handoff]
+  LOCK --> HAND
+  HAND --> P2[Pipeline 2: external population-level validation of latent potassium predictions]

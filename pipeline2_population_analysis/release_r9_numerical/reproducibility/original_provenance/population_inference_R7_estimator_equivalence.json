@@ -1,0 +1,51 @@
+{
+  "Comparison": "INDEPENDENT_POINT_ESTIMATOR_AND_EXACT_RANDOMIZATION_EQUIVALENCE_ONLY_NO_R7_BOOTSTRAP_OR_STATS_FILES_REGENERATED",
+  "Checks": [
+    {
+      "Contrast": "Epileptic-Control within DH",
+      "OldEffect": -0.102671230514528,
+      "R9EstimatorEffect": -0.10267123051452809,
+      "AbsoluteEffectDifference": 8.326672684688674e-17,
+      "OldExactP": 0.7878787878787878,
+      "R9ExactP": 0.7878787878787878,
+      "AbsolutePDifference": 0.0
+    },
+    {
+      "Contrast": "Epileptic-Control within VH",
+      "OldEffect": -0.9451094061355464,
+      "R9EstimatorEffect": -0.9451094061355463,
+      "AbsoluteEffectDifference": 1.1102230246251565e-16,
+      "OldExactP": 0.0151515151515151,
+      "R9ExactP": 0.015151515151515152,
+      "AbsolutePDifference": 5.204170427930421e-17
+    },
+    {
+      "Contrast": "VH-DH within Control",
+      "OldEffect": 0.8621243417408916,
+      "R9EstimatorEffect": 0.8621243417408916,
+      "AbsoluteEffectDifference": 0.0,
+      "OldExactP": 0.0625,
+      "R9ExactP": 0.0625,
+      "AbsolutePDifference": 0.0
+    },
+    {
+      "Contrast": "VH-DH within Epileptic",
+      "OldEffect": 0.0987233305631688,
+      "R9EstimatorEffect": 0.09872333056316884,
+      "AbsoluteEffectDifference": 4.163336342344337e-17,
+      "OldExactP": 0.8125,
+      "R9ExactP": 0.8125,
+      "AbsolutePDifference": 0.0
+    },
+    {
+      "Contrast": "Condition x Region difference-in-differences",
+      "OldEffect": -0.7634010111777227,
+      "R9EstimatorEffect": -0.7634010111777227,
+      "AbsoluteEffectDifference": 0.0,
+      "OldExactP": 0.1856060606060606,
+      "R9ExactP": 0.1856060606060606,
+      "AbsolutePDifference": 0.0
+    }
+  ],
+  "Pass": true
+}

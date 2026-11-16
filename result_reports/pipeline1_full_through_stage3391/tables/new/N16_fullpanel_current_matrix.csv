@@ -1,0 +1,12 @@
+source_label,50,75,100,125,150,175
+DH | S33_11d6cd87c1fc82f5683d,True,True,True,True,True,True
+DH | S33_1bc6eeae03120bca5261,False,False,True,True,True,True
+DH | S33_1ec3c56c10ac45100c76,False,False,True,True,True,True
+DH | S33_36907ee7ba22366978ab,False,False,True,True,True,True
+DH | S33_401d14f01db53a2a8569,False,True,True,True,True,True
+DH | S33_55fcc057b3f5f0cd3503,False,True,True,True,True,True
+DH | S33_736608721f52c3da8b68,True,True,True,True,True,True
+DH | S33_794da7aac28246ed1104,True,True,True,True,True,True
+DH | S33_b7544632b6c4cb55824d,False,False,False,True,True,True
+VH | CONTROL_175nA_CONTROL_175nA_trial179,False,False,False,False,False,False
+VH | CONTROL_175nA_CONTROL_175nA_trial234,True,True,True,True,True,True

@@ -1,0 +1,11 @@
+\small\begin{longtable}{>{\RaggedRight\arraybackslash}p{.29\textwidth}>{\RaggedRight\arraybackslash}p{.63\textwidth}}
+\toprule Analysis & Required input\\\midrule\endhead
+3.3 enrichment and excluded-source attrition & \path{stage33_*enrichment*;} \path{stage33_source_multicurrent_qualification_full.csv;} source-freeze coverage tables\\[6pt]
+Model CONTROL / MFA / MFA+Ba time series & \path{trace_overlay_v3372/<candidate>/model_trajectories.csv.gz} plus \path{replay_feature_check.csv}\\[6pt]
+Enrichment attrition & \path{stage33_DH_enrichment_predictions_full.csv.gz}\\[6pt]
+Multicurrent pre-freeze qualification & \path{stage33_source_multicurrent_qualification_full.csv}\\[6pt]
+Source-manifold edges & \path{stage33_source_manifold_edges.csv}\\[6pt]
+Proposal-prior focused bounds & \path{stage33_operator_focused_bounds.csv}\\[6pt]
+Locked sequential MFA $\rightarrow$ MFA+Ba calculation & \path{locked_MFA.json;} sequential score tables; source-current results; replay receipts\\[6pt]
+Stage3.3.8 reachability / heavy screen / basin results & Complete Stage338 result tree, including reachability gate, screen leaders, basin and sequential outputs\\[6pt]
+\bottomrule\end{longtable}\normalsize

@@ -1,0 +1,28 @@
+{
+  "OriginalRun": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_report_repair_20261018T215959Z",
+  "OriginalDeliverySHA256": "c9a7565601904e529acfc37f39094daae91848d32bf421b7fdb27ad5e61ec50a",
+  "UsedOriginalFilesSHA256": {
+    "waveform_figures/WAVEFORM_ANIMAL_CURVES.npz": "1fa42a1319ee05d54540ca44ed7cc4c86b34fa35831ea23ac671d896e7ce33b4",
+    "waveform_figures/WAVEFORM_GROUP_CENTERS.csv": "5edec0ddcc8c6c5b3f4e00c670710fd9d318aae2d183b4eb749ce2d9cb28754f",
+    "waveform_figures/WAVEFORM_PANEL_ACTUAL_N.csv": "9e883f4f7819e8a3e2b7c405e75044630103473fcabf6ea33e0aebffca5ba6ee"
+  },
+  "AllUsedOriginalFilesMatchAcceptedDeliveryManifest": true,
+  "PackagedInputsSHA256": {
+    "processed_curves.npz": "713e0c0572e8f716a5a33214d0b503e6305d196290c8bb6bdb1ed3e25b252b5a",
+    "group_centers.csv": "d6ad0b10cccafd35adc78c4a02385d6a7a96063217e1668f02d3ee24f396964a",
+    "panel_actual_n.csv": "a95059cee6625ee92d52aaae8e09ffc3860ec017abb05b2ce56c835def9e5f59"
+  },
+  "OriginalDomain": "HistoricalAppliedK",
+  "OriginalUnits": "hKU",
+  "DisplayUnits": "u_K",
+  "DisplayUnitsNumericalMapping": "identity; no rescaling",
+  "Protocol": "10Hz_30s",
+  "AnimalRegionCurves": 86,
+  "AcceptedGroupMeanCurves": 12,
+  "CurveGrid": "existing accepted onset-aligned -10 through150s,0.1s display grid",
+  "PanelSpecificVerticalScales": true,
+  "AdditionalSmoothing": false,
+  "SourceModification": false,
+  "PhysicalMMCertification": false,
+  "Notes": "Only the H subset is copied. Original CSV numeric strings are retained. Accepted mean coordinates are read and plotted, not recalculated."
+}

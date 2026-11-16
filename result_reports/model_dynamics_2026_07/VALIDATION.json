@@ -1,0 +1,47 @@
+{
+  "generated_utc": "2026-07-27T17:51:49.228397+00:00",
+  "report_pdf": "report/astrocyte_dynamical_report.pdf",
+  "pdf_pages": 38,
+  "pdf_page_size": "595.276 x 841.89 pts (A4)",
+  "pdf_file_size_bytes": 2973399,
+  "pdf_sha256": "8311b99fe4c45f9a5d234bd8ba0d4602b043d843a0ed537ce1edcf6b37b82d98",
+  "latex_source": "report/astrocyte_dynamical_report.tex",
+  "render_verification": {
+    "renderer": "pdftoppm via render_pdf.py",
+    "pages_rendered": 38,
+    "visual_inspection": "All rendered pages inspected; no clipping, overlap, black squares, or broken glyphs observed."
+  },
+  "compilation": {
+    "engine": "pdfLaTeX",
+    "status": "success",
+    "layout_warnings": "No overfull or underfull box warnings in the final compilation used to produce the PDF."
+  },
+  "numerical_validation": {
+    "n_selected": 6,
+    "coord_error_max": 4.558168754442704e-06,
+    "V_rmse_tau7200_max": 5.571360259440623e-05,
+    "Ko_rmse_tau7200_max": 2.0961979952568305e-06,
+    "neutral_Vpeak_range": 0.16189750526561397,
+    "neutral_Js_range": 0.013081100653565544,
+    "parameter_pair_V_rmse_min": 0.2609231044097634,
+    "parameter_pair_V_rmse_max": 0.932020623056412,
+    "parameter_pair_Ko_rmse_max": 0.1303266172550908,
+    "ness_rows": 187,
+    "ness_max_residual": 2.3823049204558654e-07,
+    "jax_fd_max_relative_error": 4.880005977011987e-07,
+    "poincare_spectral_radius": 0.7899494375825502,
+    "poincare_fixed_residual": 8.534514588827858e-06,
+    "max_jax_fd_relative_error": 4.880005977011987e-07,
+    "family_B_scan_max_transverse": 0.8803532516220995,
+    "family_B_scan_min_transverse": -0.00046395097699962576,
+    "n_root_count_transitions": 6,
+    "ghk_identity": "Verified numerically to machine precision over the tested voltage range.",
+    "candidate_bifurcations": "Root-count transitions and complex-pair crossings are numerical candidates, not formal normal-form classifications."
+  },
+  "data_provenance": {
+    "uploaded_manuscript": "Degenaracy in the astrocytic buffering_pus_cb(2).pdf",
+    "uploaded_analysis_package": "astrocyte_dynamical_analysis_package(1).zip",
+    "raw_recordings_available_in_uploaded_zip": false,
+    "backward_compatibility_target": "Legacy simulations generated from selected optimized configurations."
+  }
+}

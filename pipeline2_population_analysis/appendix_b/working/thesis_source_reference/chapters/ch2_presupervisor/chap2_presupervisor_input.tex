@@ -1,0 +1,29 @@
+% Thesis-compatible Chapter 2 BODY from the presupervisor source archive.
+% This file is NOT standalone. In main.tex, replace ONLY
+%   \input{chapters/chap2}
+% with
+%   \input{chapters/ch2_presupervisor/chap2_presupervisor_input}
+% AFTER all required article and K_analysis figure assets and BibLaTeX entries exist.
+% Scientific prose and values are retained from the source archive.
+\begingroup
+\label{chapter2}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\noindent\textit{Interplay of local and distal mechanisms in astrocytic potassium buffering}
+\medskip
+\providecommand{\KAssetRoot}{chapters/ch2_presupervisor/K_analysis/}
+\providecommand{\KSection}{\subsection}
+\providecommand{\KSubsection}{\subsubsection}
+% Macros corresponding to the definitions in the source chapter2_master.tex.
+\providecommand{\Kfig}[4]{\begin{figure}[p]\centering\includegraphics[width=\linewidth,height=.76\textheight,keepaspectratio]{\KAssetRoot#1}\caption{\textbf{#2} #3}\label{#4}\end{figure}\clearpage}
+\providecommand{\Ktwo}[5]{\begin{figure}[p]\centering\includegraphics[width=.98\linewidth,height=.32\textheight,keepaspectratio]{\KAssetRoot#1}\par\vspace{2mm}\includegraphics[width=.98\linewidth,height=.32\textheight,keepaspectratio]{\KAssetRoot#2}\caption{\textbf{#3} #4}\label{#5}\end{figure}\clearpage}
+\providecommand{\Kfour}[7]{\begin{figure}[p]\centering\includegraphics[width=.49\linewidth,height=.32\textheight,keepaspectratio]{\KAssetRoot#1}\hfill\includegraphics[width=.49\linewidth,height=.32\textheight,keepaspectratio]{\KAssetRoot#2}\par\vspace{2mm}\includegraphics[width=.49\linewidth,height=.32\textheight,keepaspectratio]{\KAssetRoot#3}\hfill\includegraphics[width=.49\linewidth,height=.32\textheight,keepaspectratio]{\KAssetRoot#4}\caption{\textbf{#5} #6}\label{#7}\end{figure}\clearpage}
+\input{chapters/ch2_presupervisor/chapter2_preface.tex}
+\input{chapters/ch2_presupervisor/article_core.tex}
+\clearpage
+\input{chapters/ch2_presupervisor/extra_complete.tex}
+\input{chapters/ch2_presupervisor/chapter2_discussion_conclusion.tex}
+% chapter2_references.tex (manual thebibliography) is retained for source evidence,
+% but intentionally NOT input: the thesis uses biblatex + Biber globally.
+% The missing 31 BibLaTeX entries must be supplied before activating this version.
+\input{chapters/ch2_presupervisor/chapter2_appendix.tex}
+\endgroup

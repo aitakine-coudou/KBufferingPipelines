@@ -1,0 +1,20 @@
+{
+  "pipeline_version": "1.1.0",
+  "config_digest": "86d952e6bfe41d892501493ed85e354ab06f02402ee54e4c5034430f4be533b9",
+  "runtime_seconds": 230.97793054580688,
+  "n_control_ATF_files": 9,
+  "n_control_cells": 6,
+  "n_DB_trials_screened": 180,
+  "n_covariance_accepted": 38,
+  "n_evaluation_ensemble": 101,
+  "evaluation_by_tier": {
+    "legacy_provisional_top_objective_reaudit": 63,
+    "covariance_accepted": 38
+  },
+  "n_pairwise_comparisons": 260,
+  "n_no_refit_predictions": 90,
+  "n_cross_current_predictions": 210,
+  "scientific_constraint": "No cell-level experimental Ko variability/function is available; Ko categories are model-internal predictions. MFA/BARIUM uncertainty is technical single-trace bootstrap only.",
+  "python": "3.13.5 (main, May  5 2026, 21:05:52) [GCC 14.2.0]",
+  "platform": "Linux-6.12.13-x86_64-with-glibc2.41"
+}

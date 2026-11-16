@@ -1,0 +1,16 @@
+/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/handover/PIPELINE2_FULL_ADVANCED_R9_REPORT.md
+REPORT_WORDS 3142
+PRIMARY_SENSITIVITY
+                   Sensitivity             Domain  MaxAbsoluteLogEffectChange  MinimumAdjustedP
+      230925_DH10_repeat1_only HistoricalAppliedK                    0.000000          0.227273
+      230925_DH10_repeat1_only         VoltagePXP                    0.000000          0.215410
+     230925_DH2p5_repeat1_only HistoricalAppliedK                    0.000000          0.227273
+     230925_DH2p5_repeat1_only         VoltagePXP                    0.000000          0.215410
+    matched_domain_same_trials HistoricalAppliedK                    0.091430          0.227273
+    matched_domain_same_trials         VoltagePXP                    0.016274          0.359640
+     noisy_voltage_binomial100 HistoricalAppliedK                    0.000000          0.227273
+     noisy_voltage_binomial100         VoltagePXP                    0.000463          0.215410
+omit_250415_no_notebook_animal HistoricalAppliedK                    0.054756          0.227273
+omit_250415_no_notebook_animal         VoltagePXP                    0.044868          0.215410
+omit_250506_VH_recording_layer HistoricalAppliedK                    0.052420          0.227273
+omit_250506_VH_recording_layer         VoltagePXP                    0.040843          0.215410

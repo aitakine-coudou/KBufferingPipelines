@@ -1,0 +1,26 @@
+{"AnimalID": "Control_ZT3_230925", "NProcessedTrials": 16}
+{"AnimalID": "Epileptic_ZT8_250505", "NProcessedTrials": 16}
+{"AnimalID": "Epileptic_ZT8_250506", "NProcessedTrials": 16}
+{
+  "SelectedTrials": 48,
+  "Animals": [
+    "Control_ZT3_230925",
+    "Epileptic_ZT8_250505",
+    "Epileptic_ZT8_250506"
+  ],
+  "VoltageOnly": true,
+  "OriginalHistoricalSmoothReapplied": false,
+  "ResampledOrDownsampled": false,
+  "OldOutputsChanged": false,
+  "PhysicalAdmission": false,
+  "NPrimaryMetricRecords": 672,
+  "NOriginalEligible": 536,
+  "NAlternativeEligible": 536,
+  "NPrimaryFailedAlternativePassNotRescued": 8,
+  "SmoothingEvidenceCounts": {
+    "STABLE": 41,
+    "INVALID_METRIC": 7
+  },
+  "BinomialImplementation": "EXISTING_100_TAP_BINOMIAL_N99_REFLECT_FFT_CONVOLUTION",
+  "Purpose": "PRESPECIFIED_NOISE_PROCESSING_SENSITIVITY_NOT_PRIMARY_SOURCE_REPLACEMENT"
+}

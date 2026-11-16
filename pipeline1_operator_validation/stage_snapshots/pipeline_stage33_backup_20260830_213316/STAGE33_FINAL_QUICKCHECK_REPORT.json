@@ -1,0 +1,25 @@
+{
+  "version": "3.3-final-verified-2026-08-30",
+  "status": "FAIL",
+  "failed_stage": "origin-seeds",
+  "results": [
+    {
+      "script": "select_stage33_origin_seeds.py",
+      "phase": null,
+      "args": [
+        "/opt/anaconda3/bin/python",
+        "-u",
+        "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/select_stage33_origin_seeds.py",
+        "--config",
+        "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/configs/stage33_local_quickcheck.json",
+        "--profile",
+        "pilot"
+      ],
+      "returncode": 1,
+      "seconds": 0.7045800685882568,
+      "log": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/stage33_final_quickcheck_logs/select_stage33_origin_seeds.log",
+      "stage": "origin-seeds"
+    }
+  ],
+  "upstream_unchanged": true
+}

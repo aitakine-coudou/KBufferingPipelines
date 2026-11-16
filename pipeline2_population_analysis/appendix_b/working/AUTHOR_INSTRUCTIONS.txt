@@ -1,0 +1,559 @@
+# FINAL WRITING AND TYPESETTING TASK — THESIS APPENDIX B
+
+## Objective
+
+Produce the finished Appendix B for my PhD thesis:
+
+“A Neuroglial Unit Capturing Astrocytic K+ Buffering and Its Modulation of Neuronal Excitability.”
+
+The appendix should present the statistical framework developed to analyze Kabeer Abubakar’s hippocampal potassium recordings, explain the resulting response metrics, demonstrate the essential experimental results, and explain how these observables connect to the models in Chapter 2 and Appendix A.
+
+Deliver:
+1. An importable LaTeX appendix.
+2. A self-contained LaTeX ZIP bundle.
+3. A PDF actually compiled from the delivered LaTeX.
+4. Brief integration instructions.
+
+This is a compact scientific writing and typesetting task.
+It is NOT another data audit, calibration investigation, full statistical run,
+or reproduction of Kabeer’s thesis analysis.
+
+Do not use the earlier ChatGPT-produced Appendix B files as authoritative.
+They were not a verified LaTeX/PDF delivery. Write from the thesis and accepted
+analysis sources below.
+
+## 1. Inputs and reading priorities
+
+Locate and read:
+
+- My current thesis PDF: THESIS_OVERLEAF_UNDER_50MB.pdf.
+- My Overleaf source project: THESIS_OVERLEAF_with_AppendixA.zip
+  or the latest equivalent source directory.
+- The latest K-focused report: PIPELINE2_HISTORICAL_K_REPORT.pdf.
+- The accepted R9 numerical release:
+  releases/PIPELINE2_R9_NUMERICAL_RELEASE_20261018/
+- The R9a protocol-family results and latest processed-waveform report-repair
+  directory, as identified by their manifests and reports.
+- Kabeer’s full thesis, the relevant Kiani–Abubakar paper, and the thesis
+  bibliography already available in context.
+
+Read my Chapter 1, Chapter 2 and Appendix A sufficiently to understand their
+argument. Ignore the underdeveloped Chapters 4 and 5.
+
+Particularly important passages in the supplied thesis PDF are:
+
+- Section 1.2.4, “From Mechanisms to Function: Capture, Clearance and
+  Effective Buffering,” and Figure 1.6.
+  In the supplied PDF these are around PDF pages 44–47.
+- Chapter 2 discussion, especially the distinction between expressed
+  buffering, recruitable reserve, balance invariance and recovery.
+- Chapter 2 extended potassium analysis, including Eq. (2.25), defining EF,
+  and Eq. (2.27), defining reference-relative recovery and vulnerability.
+  In the supplied PDF these appear around PDF pages 182 and 189.
+- Appendix A, around PDF pages 335–348, especially its scope, Figure A.1,
+  and the proposed connection with tissue descriptors in Appendix B.
+
+Verify section/equation labels against the actual source rather than relying
+blindly on these page pointers.
+
+Use the current thesis PDF for the intended scientific framing and the source
+project for document mechanics. If the source and PDF differ materially,
+record the discrepancy in the author note; do not silently combine incompatible
+scientific versions.
+
+The full experimental thesis is not the examiner’s report.
+
+## 2. Scientific role of Appendix B
+
+The appendix must fit the following structure of the thesis:
+
+Chapter 1 proposes a functional description of effective buffering.
+Chapter 2 investigates astrocytic mechanisms and computes potassium-response
+descriptors for experimentally constrained model configurations.
+Appendix A introduces an exploratory neuron–glia unit.
+Appendix B supplies the experimental tissue-level descriptors and statistical
+comparisons that can constrain subsequent model–tissue tests.
+
+The appendix must explain this connection without claiming that quantitative
+tissue-level validation has already been completed.
+
+Important distinctions:
+
+- Similar astrocytic membrane responses need not imply identical potassium
+  responses.
+- Similar EF values need not imply identical amplitudes, recovery times or
+  sensitivity to challenge.
+- The phenotype expressed under one stimulus differs from its dependence
+  on a defined set of challenges.
+- Experimental recovery relative to matched healthy controls is not the
+  same measurement as return to neuronal rest in Appendix A.
+- Model-reference scores and experimental-Control-reference scores must
+  remain separate.
+
+Do not describe all applications of EF to the model as future work:
+Chapter 2 already contains such calculations. Identify precisely which
+quantitative experimental comparisons and coupled-model tests remain future work.
+
+The purpose is to establish a usable empirical basis for the thesis framework,
+not to claim that the dataset uniquely identifies local uptake, distal
+redistribution, neuronal release, or a molecular buffering strategy.
+
+## 3. Length, style and reader
+
+Write a compact scientific appendix in English, consistent with the surrounding
+English thesis chapters.
+
+Target approximately 6–8 readable pages, including the essential figure and
+tables. Modestly exceeding this is preferable to unreadable typography.
+
+Use clear, pedagogical scientific prose:
+define a quantity, explain what question it answers, then state its limitation.
+
+Do not use software-report language in the reader-facing text.
+Avoid expressions such as:
+“historical domain,” “source admission,” “frozen release,” “R9/R9a,”
+“producer,” “ingress,” “cache,” “pipeline status,” “GO/NO_GO,”
+or counts of passing software tests.
+
+Those belong in a separate author/provenance note if needed.
+
+Do not organize the appendix around debugging episodes or individual filename
+problems. Explain their scientific consequences briefly as measurement
+limitations and actual sample sizes.
+
+Use “reconstructed potassium response,” “recording-specific baseline,”
+“animal-level estimate,” “measurement reliability,” and similarly natural terms.
+
+The appendix should not read like instructions to Codex or a project handover.
+
+## 4. Evidence and writing sequence
+
+Before polishing the prose:
+
+1. Identify the claims needed for the appendix.
+2. Bind numerical claims to the accepted tables and figures.
+3. Bind conceptual statements to my thesis and relevant experimental sources.
+4. Implement the LaTeX structure and then edit for clarity.
+
+Keep a short author-only claim/source map outside the appendix.
+
+Do not invent:
+- Results, sample sizes, units or processing parameters.
+- References, DOI/PMID identifiers or bibliography entries.
+- Completed analyses not present in the accepted outputs.
+- A new statistical model merely to make the methods sound more sophisticated.
+
+Describe the statistical procedures actually used.
+
+Use existing bibliography entries and full-text sources.
+An abstract, search snippet, or bibliography title alone does not verify a
+specific mechanistic claim. Do not claim human full-text verification on the
+basis of automated retrieval.
+
+If an essential source-dependent detail is missing, mark that specific item
+[TO VERIFY] and finish the supported remainder. Do not replace the gap with a
+plausible claim.
+
+Do not modify Chapters 1–2 or Appendix A to reconcile an inconsistency.
+List any material inconsistency separately for the author.
+
+## 5. Required appendix content
+
+Suggested title:
+
+“Tissue potassium dynamics: statistical descriptors of effective buffering
+and recovery”
+
+Adapt the wording if needed to fit the thesis.
+
+### B.1 Purpose and experimental design
+
+Explain how the tissue measurements operationalize the descriptors introduced
+in Section 1.2.4 and provide observables for the model predictions.
+
+Briefly describe:
+- DH and VH hippocampal recordings.
+- Control and pilocarpine conditions.
+- ZT3, ZT8 and ZT15.
+- 45 included animals: Control 7/8/6 and pilocarpine 6/8/10 across the ZTs.
+- 43 potential paired-region animals and two single-region animals.
+- Sham recordings included as Control, pre-barium.
+- Independent animal cohorts across condition and ZT.
+- Technical repeats nested within animal, region and protocol.
+
+Do not use 45 as a universal sample size for every endpoint.
+ZT is Zeitgeber time, not a directly measured sleep–wake state.
+
+State the stimulation distinction clearly:
+
+Equal-pulse temporal-pattern series:
+2.5 Hz for 40 s, 5 Hz for 20 s, 10 Hz for 10 s — 100 pulses each.
+
+Sustained phenotype:
+10 Hz for 30 s — 300 pulses.
+
+Paired train-extension comparison:
+10 Hz for 30 s versus 10 Hz for 10 s within the same animal and region.
+
+100 Hz is excluded from primary K analysis.
+
+Equal pulse count is not proof of equal neuronal recruitment, K release or
+electrical charge. Frequency and duration covary in the equal-pulse series.
+
+Do not claim that neuronal drive has been matched across all groups unless an
+actual completed analysis establishes this. Explain why that distinction
+matters to the thesis’s proposed mechanistic interpretation.
+
+### B.2 Response reconstruction and metric definitions
+
+Explain the recording-specific baseline convention in ordinary scientific terms.
+
+For the accepted reconstructed response k_i(t):
+
+s_i(t) = k_i(t) - b_hat_i(t)
+A_i = max s_i(t) within the defined response window.
+
+State that the recorded nonlinear conversion and processing order are respected,
+and that baseline subtraction is not replaced by subtracting 3.5 from every peak.
+
+Distinguish baseline zeroing, time-dependent drift correction and noise smoothing
+without providing a software manual.
+
+Explain the concentration-scale qualification once, concisely:
+
+The recorded electrode conversion has been reconstructed, but its absolute
+reference and transfer to experimental zero are not independently established.
+The transformed amplitudes therefore remain on a reconstructed potassium-response
+scale rather than being asserted as independently validated mM or resting tissue K.
+
+Reader-facing notation may use u_K for this reconstructed response unit,
+provided:
+- It is explicitly defined.
+- Its numerical values are unchanged.
+- The author-only source map states that u_K corresponds exactly to hKU in
+  the accepted tables.
+- Figure/table labels are consistent.
+- No value is silently promoted to physical mM.
+
+Do not call u_K dimensionless or peak-normalized.
+Keep seconds and dimensionless ratios correctly distinguished.
+
+Define the central measurements:
+
+R = 0.5 A / T_rise(25–75)
+C = 0.5 A / T_decay(75–25)
+EF = R/C = T_decay/T_rise
+log EF
+B = (R-C)/(R+C), with the accepted sign convention.
+
+Explain that R is net accumulation, not isolated capture;
+C is net disappearance, not an isolated astrocyte uptake rate;
+and EF is a balance, not a health score.
+
+Explain why absolute times and amplitude must accompany EF.
+
+Include direct t_1/e, fitted tau, exposure, exposure/peak and undershoot,
+grouping the remaining 23 scalar descriptors rather than reproducing a
+long machine-variable list.
+
+Retain the existing exposure window and state its implication for different
+train durations.
+
+Describe metric-specific reliability, one-valid-repeat admissibility and the
+distinction between an absent threshold crossing and a failed exponential fit.
+
+Do not claim a complete 10–90% EF sensitivity analysis was performed.
+The accepted supplementary 10–90% rates can be mentioned, but the main EF
+remains the existing 25–75% definition.
+
+### B.3 Statistical framework and challenge phenotypes
+
+Explain the actual nested design:
+trials estimate an animal’s response; animals support population inference.
+
+Describe:
+- Technical aggregation, including geometric EF aggregation.
+- Paired DH–VH comparisons.
+- Independent Control/pilocarpine and cross-ZT comparisons.
+- Condition, region, ZT and interaction contrasts.
+- Animal-level bootstrap intervals with 20,000 resamples.
+- The actual permutation/sign and interaction procedures.
+- Primary Holm and declared secondary/addendum BH families.
+- Pointwise versus simultaneous intervals.
+- Biological dispersion versus technical variability.
+- Reference-refitting uncertainty.
+
+Do not describe the analysis as a fitted mixed-effects model unless such a model
+was actually used for the reported result.
+
+Include a simple equation for within-animal regional differences and their
+condition contrast if useful for explaining the interaction.
+
+For challenge sensitivity:
+
+log EF_p = alpha + beta x_p + error_p
+x_p = log A_p - mean(log A).
+
+Explain signed beta versus |beta|.
+The predictor is observed response amplitude, not stimulation frequency.
+
+Equal-pulse fits require the three specific 100-pulse protocols.
+Mixed-protocol fits and paired 10-Hz train extension answer different questions.
+
+Mention complementary clearance–amplitude, clearance–accumulation and
+recovery–amplitude relationships. Explain the sparse three-point design.
+
+For the matched Control recovery reference:
+
+e_i = predicted Control log(t_1/e) at the observed amplitude
+      - observed log(t_1/e)
+
+v = -slope(e, log A).
+
+Match the actual Eq. (2.27) convention in the thesis.
+
+Reference groups are Control at the same ZT, region and stimulation protocol.
+Control targets are omitted from their own references.
+Experimental references are not fitted from simulated Control models.
+Unsupported amplitude extrapolation is not admitted.
+
+Explain that a same-protocol group comparison can remain available even when
+an amplitude-conditioned individual score is unavailable.
+
+### B.4 Essential exploratory results
+
+Use the accepted numerical tables.
+Present a compact selection that demonstrates the framework, not just EF and
+not an exhaustive dump of every test.
+
+Include:
+- The actual six-panel processed potassium-response figure.
+- A six-stratum sustained-response summary with endpoint-specific animal n.
+- A representative challenge-sensitivity result that explains why perturbation
+  scope matters.
+- Reference-score availability and the limitations of the supported results.
+
+The primary EF ratios are below one in all six strata, but none passes its
+declared Holm threshold. Do not interpret this as equivalence or as improved
+buffering in epilepsy.
+
+No equal100 or matched mixed-versus-equal comparison passes its declared
+correction. The two provisional train-extension flags lie at the finite
+bootstrap-tail boundary; either report them explicitly as provisional or omit
+them from the compact main interpretation with an appropriate limitation.
+Do not describe all analyses indiscriminately as having identical statistical status.
+
+A useful design-sensitive example, subject to checking against the tables:
+the matched ZT3 VH absolute EF–amplitude slopes have different descriptive
+condition orderings for mixed versus equal-pulse challenges.
+Explain the change in estimand rather than declaring a reversal of intrinsic
+buffering capacity.
+
+Report supported recovery and vulnerability results as operational,
+reference-relative descriptors. Do not fill missing scores or make sparse
+reference estimates the main proof of the framework.
+
+Keep the concentration-transformed K results central.
+Voltage comparisons belong in a short sensitivity statement or supplementary
+material, not as the main figures.
+
+### B.5 Connection to Chapter 2 and Appendix A
+
+Make the connection explicit and specific to the thesis:
+
+- Chapter 2’s membrane-compatible model configurations can produce different
+  potassium predictions.
+- The tissue descriptors give a common set of observable response questions.
+- Mechanistically distinct configurations should be compared through joint
+  phenotype vectors and defined perturbations, not EF alone.
+- Appendix A adds potassium-dependent neuronal feedback; future comparisons
+  can examine both potassium recovery and the neuronal outcomes it permits.
+
+If useful, define a proposed model-to-measurement relationship:
+
+predicted descriptors =
+feature extraction[measurement mapping(model potassium response)].
+
+State that this is the specification of a future quantitative comparison,
+not an already validated observation model.
+
+Distinguish tasks already performed in Chapter 2 from future work:
+do not suggest that EF and reference-relative recovery have never been
+computed for models.
+
+Describe a small set of concrete future tests:
+- Hold each selected model’s parameters fixed across defined challenges.
+- Compare joint peak/rise/recovery/exposure profiles.
+- Test protocol transfer or held-out conditions.
+- Examine whether configurations with similar expressed responses diverge
+  in challenge sensitivity or neuronal outcomes.
+- Relate those divergences to realized model currents and fluxes.
+
+Do not infer mechanistic degeneracy from similar tissue EF values or different
+parameters alone.
+
+### B.6 Limits and conclusion
+
+Keep this short.
+
+State that the appendix provides an exploratory experimental description and
+model-testing targets, not completed quantitative tissue validation or a unique
+decomposition of astrocytic mechanisms.
+
+Mention the material limitations:
+physical response-scale uncertainty, endpoint-specific missingness,
+sparse challenge/reference data, and dependence on stimulus design.
+
+Explain that net extracellular dynamics include neuronal drive and other
+removal/exchange processes.
+
+Conclude with the contribution:
+a common set of measured descriptors for distinguishing expressed buffering,
+challenge sensitivity and reference-relative recovery within the thesis framework.
+
+Do not let limitations obscure the completed methodological contribution.
+Do not imply that ongoing work has already been completed.
+
+## 6. Figures and tables: compact but essential
+
+Include the accepted processed six-panel waveform figure as Figure B.1.
+
+Layout:
+- Rows: Control / Pilocarpine.
+- Columns: ZT3 / ZT8 / ZT15.
+- Within each panel: DH / VH.
+- Protocol: 10 Hz for 30 s.
+
+Use the actual figure asset or its accepted processed arrays from the latest
+report-repair directory. Page 2 of PIPELINE2_HISTORICAL_K_REPORT.pdf shows
+the intended accepted result.
+
+Do not use the earlier incomplete cache-only or source-state illustrations.
+
+Prefer a vector asset. If the only available asset is embedded in the PDF,
+extract/crop that figure without inventing or tracing replacement waveforms.
+
+Remove software-report headers through proper figure extraction, not by hiding
+scientifically necessary axis/legend information.
+
+Retain:
+- Animal-first technical aggregation.
+- Actual n for every curve.
+- Stimulation interval and onset alignment.
+- The baseline convention.
+- Disclosure of different vertical scales if retained.
+- The absence of confidence ribbons if the source figure has none.
+
+Do not calculate EF or tau from the group-average curve.
+
+Aim for no more than three compact tables:
+1. Experimental design and/or descriptor definitions, as needed.
+2. Essential six-stratum results with n, effects, intervals and statistical status.
+3. Experimental observables and the model questions they constrain, if it adds
+   clarity beyond prose.
+
+A small challenge figure may be included only if needed and legible within
+the compact page budget.
+
+Do not omit the actual-data tableau just to claim a five-page document.
+Do not reproduce all figures from the analysis report.
+
+## 7. Literature and cross-references
+
+Use my existing thesis bibliography and citation style.
+
+Use the experimental thesis and relevant paper for acquisition/context.
+Use verified relevant methodological sources where appropriate, but do not
+conduct a new broad literature review.
+
+Do not label newly defined combinations of metrics as standard published
+indices. Distinguish an established measurement from the operational EF,
+robustness and reference framework developed in this thesis.
+
+Use real thesis labels for references to Section 1.2.4, Figure 1.6,
+Chapter 2 equations/discussion and Appendix A.
+
+If source labels differ from the PDF numbering, use the actual source labels.
+Do not create undefined references.
+
+The standalone PDF must also be readable without unresolved “??” references.
+Implement documented standalone wording for external thesis references if needed.
+
+Use only the minimum additional BibTeX entries required, with verified metadata.
+Do not duplicate or globally rewrite the existing bibliography.
+
+## 8. LaTeX package and genuine PDF compilation
+
+Work in a new directory, for example:
+
+appendix_b_delivery/
+
+Do not overwrite my original thesis or the accepted analysis outputs.
+
+Use the thesis document class, fonts, citation system and conventions where
+available. Check whether appendix numbering is controlled by chapters,
+sections or a custom class; do not assume \chapter is appropriate.
+
+Create:
+- appendix_b.tex — importable appendix body, without its own document environment.
+- main.tex — standalone wrapper using compatible formatting.
+- figures/ — only the assets needed for Appendix B.
+- tables/ — optional separate LaTeX tables.
+- appendix_b_additions.bib — only if additional verified entries are needed.
+- README.md — exact standalone build and thesis-integration instructions.
+- integration.patch or an exact insertion snippet after Appendix A.
+- source_map.md — author-only mapping of numerical claims, figures, notation
+  and references to their sources.
+- build.log — evidence of the actual compilation.
+- Appendix_B.pdf — the compiled output.
+- Appendix_B_LaTeX_bundle.zip — the real archive of the required sources/assets.
+
+The bundle must use relative paths and contain everything needed for its stated
+standalone build. Do not depend on /mnt/data or absolute workstation paths.
+
+Do not distribute font files. Use the thesis’s available/standard font setup.
+
+IMPORTANT:
+The delivered PDF MUST be compiled from the delivered LaTeX.
+Do not substitute a separately typeset Google Docs, Word or ReportLab PDF.
+Do not call a single .tex file a ZIP bundle.
+Do not deliver a PDF whose text or figures differ from the source bundle.
+
+Run the appropriate LaTeX engine and bibliography tool until citations,
+cross-references and floats are resolved.
+
+If external thesis references need auxiliary files, handle that explicitly
+without creating new scientific content or modifying unrelated chapters.
+
+## 9. Bounded final checks and completion
+
+Check:
+- Claims and numbers against the source tables.
+- Correct formulas and resilience/vulnerability signs.
+- Actual metric-specific biological n.
+- No unsupported physical-mM labels.
+- Correct figure identities and legends.
+- No fabricated or unresolved citations.
+- No “??” references.
+- No text overflow, clipped figures, illegible tables or unintended blank pages.
+
+Render and inspect every page of the compiled appendix.
+
+Verify that a clean extraction of the ZIP reproduces the standalone PDF.
+Record the build command and any remaining nonblocking warnings.
+
+This is a bounded document-quality check, not a new audit of the entire
+scientific dataset.
+
+Preserve the original thesis and all accepted numerical results.
+Do not stage, commit, merge or push without separate authorization.
+
+If compilation genuinely fails, state the exact failure and provide the source;
+do not claim a compiled delivery or substitute another document format.
+Otherwise, complete the writing, compilation and packaging without stopping
+for another general planning discussion.
+
+FINAL RESPONSE:
+Link the actual compiled Appendix_B.pdf and Appendix_B_LaTeX_bundle.zip,
+state the final page count, and give the exact line needed to insert Appendix B
+after Appendix A. Briefly list only unresolved scientific source items, if any.

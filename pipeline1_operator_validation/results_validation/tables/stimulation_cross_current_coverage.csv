@@ -1,0 +1,7 @@
+configuration_id,condition,region,n_target_currents_accepted,fraction_currents_accepted,all_six_currents_accepted,median_best_normalized_distance
+CONTROL_100nA_CONTROL_100nA_trial1096,CONTROL,pooled,6,1.0,True,0.39997684695004054
+CONTROL_125nA_CONTROL_125nA_trial2191,CONTROL,pooled,6,1.0,True,0.5027549547733913
+CONTROL_150nA_CONTROL_150nA_trial1973,CONTROL,pooled,6,1.0,True,0.26271180278902095
+CONTROL_175nA_CONTROL_175nA_trial1669,CONTROL,pooled,6,1.0,True,0.43093016514371024
+CONTROL_50nA_CONTROL_50nA_trial2413,CONTROL,pooled,6,1.0,True,0.5590622422925735
+CONTROL_75nA_CONTROL_75nA_trial533,CONTROL,pooled,6,1.0,True,0.3998654022648549

@@ -1,0 +1,35 @@
+{
+  "stage1_results": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/base_results_top300_stage1_raw",
+  "stage2_results": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage2",
+  "stage3_results": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage3_generalized_operator",
+  "output_dir": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage31_32_source_completion",
+
+  "random_seed": 20260819,
+  "simulation_dt_ms": 25.0,
+  "safe_integrator": false,
+  "simulation_timeout_s": 8.0,
+
+  "crossfit_source_conditions": ["MFA"],
+  "crossfit_top_n_per_db": 300,
+  "crossfit_profile_limit_per_db": null,
+
+  "enrichment_parent_sources_per_current": 12,
+  "enrichment_sobol_points_pilot": 8,
+  "enrichment_sobol_points_full": 96,
+  "enrichment_structural_shortlist_per_current": 80,
+  "enrichment_include_gki_reduction_test": true,
+  "enrichment_include_rectification_test": true,
+
+  "source_library_per_current_per_region": 30,
+  "source_library_prefer_stable": true,
+  "source_library_allow_vh_proximal": true,
+
+  "operator_dt_ms": 50.0,
+  "operator_timeout_s": 8.0,
+  "operator_safe_integrator": false,
+  "operator_sobol_points_pilot": 16,
+  "operator_sobol_points_full": 192,
+  "operator_local_refine_points": 32,
+  "operator_pilot_current_na": 100,
+  "operator_pilot_sources_per_region": 5
+}

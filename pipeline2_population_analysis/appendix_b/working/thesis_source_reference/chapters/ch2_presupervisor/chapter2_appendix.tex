@@ -1,0 +1,175 @@
+% Appendix to Chapter 2: supplementary tables and figures of the article (2.S1)
+% and supporting figures of the extended potassium analysis (2.S2).
+% Input after the chapter references in chapter2_master.tex.
+\clearpage
+\phantomsection
+\section*{Appendix to Chapter 2: supplementary tables and figures}\label{ch2:appendix}
+\addcontentsline{toc}{section}{Appendix to Chapter 2: supplementary tables and figures}
+\setcounter{subsection}{0}
+\renewcommand{\thesubsection}{\thechapter.S\arabic{subsection}}
+
+This appendix collects the supplementary material cited in the chapter. Section~\ref{ch2:app-article} contains the supplementary tables and figures of the article: the inventory of recorded cells (Table~\ref{tabS:inventory}), the complete experimental feature summaries (Table~\ref{tabS:features} and Fig.~\ref{figS:features}), the delivery-level compatibility counts of the initial parameter search (Table~\ref{tabS:acceptance}), the intrinsic parameters of the four jointly supported models (Table~\ref{tabS:fourmodels}) and two further comparisons of their potassium predictions (Figs.~\ref{figS:exposure} and \ref{figS:scaling}). Section~\ref{ch2:app-extension} contains the supporting figures of the extended potassium analysis (Figs.~\ref{ch2k:supp1}--\ref{ch2k:supp97}), which are cited from Section~\ref{ch2:extra}.
+
+\subsection{Supplementary tables and figures of the article}\label{ch2:app-article}
+\setcounter{table}{0}\renewcommand{\thetable}{S\arabic{table}}
+\setcounter{figure}{0}\renewcommand{\thefigure}{S\arabic{figure}}
+
+\begin{table}[H]\centering\footnotesize
+\caption{Recorded astrocytes. Each cell was recorded in one condition and received six deliveries (50--175\,nA in 25-nA steps), giving 222 responses. Identifiers are the recording names; the numbering of the CONTROL recordings and of the drug-condition recordings follows different conventions and does not identify animals or slices. The age of the CONTROL DH group is given at group level because the assignment of the two older animals to individual recordings is not documented. Barium was applied together with MFA.}\label{tabS:inventory}
+\begin{tabular}{lllcl}\toprule
+Condition & Region & Recording & Deliveries & Age group\\\midrule
+CONTROL & DH & \texttt{1\_DH\_1} & 6 & five $\approx$3-month, two older (group)\\
+ & DH & \texttt{1\_DH\_2} & 6 & five $\approx$3-month, two older (group)\\
+ & DH & \texttt{2\_DH\_1} & 6 & five $\approx$3-month, two older (group)\\
+ & DH & \texttt{3\_DH\_1} & 6 & five $\approx$3-month, two older (group)\\
+ & DH & \texttt{3\_DH\_2} & 6 & five $\approx$3-month, two older (group)\\
+ & DH & \texttt{4\_DH\_1} & 6 & five $\approx$3-month, two older (group)\\
+ & DH & \texttt{4\_DH\_2} & 6 & five $\approx$3-month, two older (group)\\
+ & VH & \texttt{1\_VH\_1} & 6 & older than one year\\
+ & VH & \texttt{1\_VH\_2} & 6 & older than one year\\
+ & VH & \texttt{2\_VH\_1} & 6 & older than one year\\
+ & VH & \texttt{3\_VH\_1} & 6 & older than one year\\
+\addlinespace[2pt]
+MFA & DH & \texttt{DH\_1\_MFA} & 6 & older than one year\\
+ & DH & \texttt{DH\_2\_MFA} & 6 & older than one year\\
+ & DH & \texttt{DH\_3\_MFA} & 6 & older than one year\\
+ & DH & \texttt{DH\_4\_MFA} & 6 & older than one year\\
+ & DH & \texttt{DH\_5\_MFA} & 6 & older than one year\\
+ & DH & \texttt{DH\_6\_MFA} & 6 & older than one year\\
+ & VH & \texttt{VH\_1\_MFA} & 6 & older than one year\\
+ & VH & \texttt{VH\_2\_MFA} & 6 & older than one year\\
+ & VH & \texttt{VH\_3\_MFA} & 6 & older than one year\\
+ & VH & \texttt{VH\_4\_MFA} & 6 & older than one year\\
+ & VH & \texttt{VH\_5\_MFA} & 6 & older than one year\\
+ & VH & \texttt{VH\_6\_MFA} & 6 & older than one year\\
+ & VH & \texttt{VH\_7\_MFA} & 6 & older than one year\\
+\addlinespace[2pt]
+MFA + barium & DH & \texttt{DH\_1\_MFA\_Ba} & 6 & older than one year\\
+ & DH & \texttt{DH\_2\_MFA\_Ba} & 6 & older than one year\\
+ & DH & \texttt{DH\_3\_MFA\_Ba} & 6 & older than one year\\
+ & DH & \texttt{DH\_4\_MFA\_Ba} & 6 & older than one year\\
+ & DH & \texttt{DH\_5\_MFA\_Ba} & 6 & older than one year\\
+ & DH & \texttt{DH\_6\_MFA\_Ba} & 6 & older than one year\\
+ & VH & \texttt{VH\_1\_MFA\_Ba} & 6 & older than one year\\
+ & VH & \texttt{VH\_2\_MFA\_Ba} & 6 & older than one year\\
+ & VH & \texttt{VH\_3\_MFA\_Ba} & 6 & older than one year\\
+ & VH & \texttt{VH\_4\_MFA\_Ba} & 6 & older than one year\\
+ & VH & \texttt{VH\_5\_MFA\_Ba} & 6 & older than one year\\
+ & VH & \texttt{VH\_6\_MFA\_Ba} & 6 & older than one year\\
+ & VH & \texttt{VH\_7\_MFA\_Ba} & 6 & older than one year\\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{table}[p]\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Membrane-response features of the 37 recorded astrocytes. Mean $\pm$ between-cell standard deviation for each condition, region and delivery level; $n$ is the number of cells. The two time constants are 63.2\% crossing times, not fitted exponential constants; the three slopes are given in $10^{-3}$\,mV/ms (equivalently mV/s). Regional terms retained after adjustment are listed in Table~2 of the Results.}\label{tabS:features}
+\begin{tabular}{@{}llrr*{7}{r}@{}}\toprule
+Condition & Region & nA & $n$ & \shortstack[r]{Peak\\(mV)} & \shortstack[r]{Rise\\slope} & \shortstack[r]{Rise $\tau$\\(ms)} & \shortstack[r]{Plateau\\slope} & \shortstack[r]{Recovery\\slope} & \shortstack[r]{Recovery $\tau$\\(ms)} & \shortstack[r]{Undershoot\\(mV)}\\\midrule
+CONTROL & DH & 50 & 7 & 7.4 $\pm$ 0.8 & 7.2 $\pm$ 3.1 & 396 $\pm$ 201 & $-$0.02 $\pm$ 0.03 & 9.1 $\pm$ 4.1 & 339 $\pm$ 184 & 1.01 $\pm$ 0.68\\
+ &  & 75 & 7 & 11.0 $\pm$ 1.3 & 12.1 $\pm$ 5.0 & 352 $\pm$ 188 & $-$0.02 $\pm$ 0.02 & 12.8 $\pm$ 5.7 & 357 $\pm$ 209 & 1.26 $\pm$ 0.96\\
+ &  & 100 & 7 & 14.2 $\pm$ 1.9 & 16.7 $\pm$ 7.3 & 331 $\pm$ 180 & 0.01 $\pm$ 0.03 & 16.2 $\pm$ 8.6 & 370 $\pm$ 242 & 1.36 $\pm$ 1.04\\
+ &  & 125 & 7 & 17.1 $\pm$ 2.0 & 21.4 $\pm$ 9.1 & 305 $\pm$ 164 & $-$0.03 $\pm$ 0.03 & 18.7 $\pm$ 8.9 & 388 $\pm$ 227 & 2.18 $\pm$ 0.98\\
+ &  & 150 & 7 & 20.1 $\pm$ 2.4 & 26.2 $\pm$ 10.9 & 284 $\pm$ 149 & $-$0.01 $\pm$ 0.05 & 21.1 $\pm$ 10.8 & 397 $\pm$ 247 & 2.15 $\pm$ 0.95\\
+ &  & 175 & 7 & 22.8 $\pm$ 2.8 & 30.8 $\pm$ 12.1 & 266 $\pm$ 133 & 0.00 $\pm$ 0.05 & 21.5 $\pm$ 10.6 & 426 $\pm$ 276 & 2.16 $\pm$ 1.11\\
+\addlinespace[2pt]
+ & VH & 50 & 4 & 6.6 $\pm$ 0.9 & 4.5 $\pm$ 0.6 & 478 $\pm$ 62 & 0.05 $\pm$ 0.18 & 5.7 $\pm$ 0.6 & 324 $\pm$ 105 & 0.40 $\pm$ 0.47\\
+ &  & 75 & 4 & 10.0 $\pm$ 1.4 & 7.4 $\pm$ 0.7 & 432 $\pm$ 16 & $-$0.03 $\pm$ 0.02 & 8.5 $\pm$ 1.9 & 364 $\pm$ 60 & 1.15 $\pm$ 0.24\\
+ &  & 100 & 4 & 13.2 $\pm$ 1.3 & 11.1 $\pm$ 1.1 & 388 $\pm$ 40 & $-$0.05 $\pm$ 0.06 & 11.8 $\pm$ 1.9 & 371 $\pm$ 44 & 1.13 $\pm$ 0.47\\
+ &  & 125 & 4 & 16.4 $\pm$ 1.6 & 14.4 $\pm$ 1.4 & 363 $\pm$ 19 & $-$0.04 $\pm$ 0.03 & 12.6 $\pm$ 1.4 & 397 $\pm$ 46 & 1.33 $\pm$ 0.76\\
+ &  & 150 & 4 & 18.9 $\pm$ 1.1 & 18.9 $\pm$ 2.5 & 327 $\pm$ 34 & $-$0.03 $\pm$ 0.03 & 15.5 $\pm$ 2.6 & 386 $\pm$ 64 & 2.16 $\pm$ 0.36\\
+ &  & 175 & 4 & 21.7 $\pm$ 1.5 & 22.7 $\pm$ 3.7 & 311 $\pm$ 28 & $-$0.04 $\pm$ 0.03 & 15.5 $\pm$ 2.5 & 397 $\pm$ 48 & 1.99 $\pm$ 0.46\\
+\addlinespace[2pt]
+MFA & DH & 50 & 6 & 9.0 $\pm$ 1.7 & 3.6 $\pm$ 1.7 & 877 $\pm$ 434 & 0.00 $\pm$ 0.04 & 4.3 $\pm$ 1.9 & 788 $\pm$ 434 & 0.70 $\pm$ 0.81\\
+ &  & 75 & 6 & 14.0 $\pm$ 2.5 & 6.0 $\pm$ 2.7 & 796 $\pm$ 401 & 0.01 $\pm$ 0.06 & 6.6 $\pm$ 3.2 & 828 $\pm$ 515 & 0.93 $\pm$ 0.98\\
+ &  & 100 & 6 & 18.5 $\pm$ 3.6 & 8.8 $\pm$ 3.8 & 698 $\pm$ 327 & 0.02 $\pm$ 0.06 & 8.4 $\pm$ 4.2 & 855 $\pm$ 557 & 0.56 $\pm$ 0.76\\
+ &  & 125 & 6 & 22.4 $\pm$ 4.2 & 11.3 $\pm$ 4.6 & 630 $\pm$ 276 & 0.02 $\pm$ 0.06 & 9.0 $\pm$ 4.2 & 910 $\pm$ 563 & 1.10 $\pm$ 1.29\\
+ &  & 150 & 6 & 27.0 $\pm$ 5.2 & 13.8 $\pm$ 6.2 & 598 $\pm$ 244 & 0.02 $\pm$ 0.06 & 10.0 $\pm$ 4.6 & 951 $\pm$ 590 & 1.10 $\pm$ 1.18\\
+ &  & 175 & 6 & 30.0 $\pm$ 4.8 & 17.7 $\pm$ 6.8 & 519 $\pm$ 221 & 0.03 $\pm$ 0.07 & 10.6 $\pm$ 4.9 & 993 $\pm$ 588 & 1.31 $\pm$ 1.52\\
+\addlinespace[2pt]
+ & VH & 50 & 7 & 6.5 $\pm$ 1.3 & 2.7 $\pm$ 0.8 & 834 $\pm$ 220 & 0.03 $\pm$ 0.12 & 3.4 $\pm$ 1.1 & 711 $\pm$ 189 & 0.60 $\pm$ 0.46\\
+ &  & 75 & 7 & 10.1 $\pm$ 2.5 & 4.4 $\pm$ 1.4 & 784 $\pm$ 202 & $-$0.01 $\pm$ 0.03 & 5.3 $\pm$ 1.7 & 686 $\pm$ 188 & 0.60 $\pm$ 0.48\\
+ &  & 100 & 7 & 13.4 $\pm$ 3.5 & 6.5 $\pm$ 1.8 & 705 $\pm$ 170 & $-$0.01 $\pm$ 0.05 & 7.0 $\pm$ 2.5 & 702 $\pm$ 203 & 0.97 $\pm$ 0.62\\
+ &  & 125 & 7 & 16.3 $\pm$ 3.8 & 8.5 $\pm$ 2.5 & 652 $\pm$ 153 & 0.00 $\pm$ 0.06 & 8.3 $\pm$ 3.1 & 713 $\pm$ 205 & 0.97 $\pm$ 0.71\\
+ &  & 150 & 7 & 19.1 $\pm$ 4.5 & 10.8 $\pm$ 3.3 & 598 $\pm$ 146 & 0.00 $\pm$ 0.06 & 9.5 $\pm$ 3.5 & 726 $\pm$ 222 & 1.22 $\pm$ 0.84\\
+ &  & 175 & 7 & 21.9 $\pm$ 5.0 & 13.3 $\pm$ 4.3 & 560 $\pm$ 144 & 0.00 $\pm$ 0.05 & 10.4 $\pm$ 4.0 & 739 $\pm$ 239 & 1.15 $\pm$ 0.75\\
+\addlinespace[2pt]
+MFA + barium & DH & 50 & 6 & 6.4 $\pm$ 2.7 & 1.0 $\pm$ 0.5 & 1801 $\pm$ 414 & 0.04 $\pm$ 0.03 & 1.7 $\pm$ 0.5 & 955 $\pm$ 408 & 0.09 $\pm$ 0.23\\
+ &  & 75 & 6 & 10.0 $\pm$ 3.7 & 1.6 $\pm$ 0.8 & 1824 $\pm$ 435 & 0.05 $\pm$ 0.04 & 2.9 $\pm$ 1.1 & 949 $\pm$ 488 & 0.09 $\pm$ 0.13\\
+ &  & 100 & 6 & 13.5 $\pm$ 4.9 & 2.4 $\pm$ 1.2 & 1691 $\pm$ 476 & 0.04 $\pm$ 0.03 & 4.3 $\pm$ 1.8 & 898 $\pm$ 492 & 0.24 $\pm$ 0.45\\
+ &  & 125 & 6 & 17.2 $\pm$ 5.6 & 3.0 $\pm$ 1.6 & 1667 $\pm$ 561 & 0.08 $\pm$ 0.05 & 5.7 $\pm$ 2.6 & 879 $\pm$ 526 & 0.29 $\pm$ 0.51\\
+ &  & 150 & 6 & 20.6 $\pm$ 6.4 & 4.0 $\pm$ 2.1 & 1542 $\pm$ 505 & 0.06 $\pm$ 0.05 & 7.1 $\pm$ 3.5 & 872 $\pm$ 540 & 0.39 $\pm$ 0.62\\
+ &  & 175 & 6 & 23.9 $\pm$ 6.9 & 4.9 $\pm$ 2.7 & 1488 $\pm$ 534 & 0.08 $\pm$ 0.06 & 8.2 $\pm$ 4.3 & 882 $\pm$ 561 & 0.52 $\pm$ 0.82\\
+\addlinespace[2pt]
+ & VH & 50 & 7 & 3.1 $\pm$ 0.9 & 0.4 $\pm$ 0.2 & 2007 $\pm$ 202 & 0.01 $\pm$ 0.01 & 0.8 $\pm$ 0.4 & 999 $\pm$ 246 & 0.06 $\pm$ 0.09\\
+ &  & 75 & 7 & 4.9 $\pm$ 1.4 & 0.6 $\pm$ 0.4 & 2132 $\pm$ 437 & 0.02 $\pm$ 0.02 & 1.5 $\pm$ 0.6 & 901 $\pm$ 278 & 0.07 $\pm$ 0.08\\
+ &  & 100 & 7 & 7.0 $\pm$ 2.0 & 0.8 $\pm$ 0.5 & 2454 $\pm$ 595 & 0.06 $\pm$ 0.01 & 2.4 $\pm$ 0.9 & 829 $\pm$ 253 & 0.05 $\pm$ 0.08\\
+ &  & 125 & 7 & 9.1 $\pm$ 2.5 & 1.1 $\pm$ 0.7 & 2576 $\pm$ 793 & 0.07 $\pm$ 0.03 & 3.3 $\pm$ 1.4 & 805 $\pm$ 278 & 0.09 $\pm$ 0.11\\
+ &  & 150 & 7 & 11.4 $\pm$ 3.1 & 1.4 $\pm$ 0.9 & 2653 $\pm$ 833 & 0.09 $\pm$ 0.04 & 4.4 $\pm$ 1.9 & 786 $\pm$ 309 & 0.05 $\pm$ 0.11\\
+ &  & 175 & 7 & 13.8 $\pm$ 3.6 & 1.8 $\pm$ 1.3 & 2619 $\pm$ 961 & 0.10 $\pm$ 0.04 & 5.8 $\pm$ 2.9 & 732 $\pm$ 306 & 0.02 $\pm$ 0.07\\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{figure}[p]\centering
+\includegraphics[page=1,width=\linewidth,height=.74\textheight,keepaspectratio]{chapters/ch2_presupervisor/article/figures/FigureS2.pdf}
+\caption{Complete membrane-response feature profiles of the 37 recorded astrocytes. A--D (this page), peak depolarization, rise slope, rise time constant and plateau slope; E--G (next page), recovery slope, recovery time constant and undershoot, each against the drive current of the iontronic pump for CONTROL, MFA and MFA plus barium in DH and VH. Points are means across cells and bars between-cell standard deviations; the six responses of a cell keep their identity. Times are in ms and slopes in mV/ms (axis titles printed as ``tau s'' and ``mV per s'' refer to these converted units). The drive current sets the delivery rate; it is not current injected into the recorded cell. Table~\ref{tabS:features} gives the corresponding values.}\label{figS:features}
+\end{figure}
+\begin{figure}[p]\ContinuedFloat\centering
+\includegraphics[page=2,width=\linewidth,height=.80\textheight,keepaspectratio]{chapters/ch2_presupervisor/article/figures/FigureS2.pdf}
+\caption[]{(continued) E--G, recovery slope, recovery time constant and undershoot.}
+\end{figure}
+\clearpage
+
+\begin{table}[H]\centering\small
+\caption{Delivery-level compatibility of the initial parameter search. For each condition and delivery level, the number of candidate implementations, out of the 300 best parameter sets retained from the corresponding search, whose simulated membrane features fell within the fixed acceptance boundary of the recordings and whose simulations were physically valid. CONTROL candidates were compared with the pooled CONTROL cells and drug-condition candidates with each regional distribution separately, so a drug-condition candidate can count in both regional columns. Structural tests were applied afterwards (Table~3 of the Results).}\label{tabS:acceptance}
+\begin{tabular}{rrrrrr}
+\toprule
+Current (nA) & CONTROL pooled & MFA DH & MFA VH & MFA+Ba DH & MFA+Ba VH \\
+\midrule
+50 & 101/300 & 0/300 & 4/300 & 239/300 & 171/300 \\
+75 & 276/300 & 1/300 & 1/300 & 286/300 & 282/300 \\
+100 & 292/300 & 2/300 & 0/300 & 298/300 & 298/300 \\
+125 & 226/300 & 1/300 & 1/300 & 300/300 & 300/300 \\
+150 & 300/300 & 22/300 & 83/300 & 300/300 & 300/300 \\
+175 & 145/300 & 16/300 & 49/300 & 300/300 & 300/300 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Intrinsic parameters of the four jointly supported models. Values are those of the fixed intrinsic parameter sets used throughout the chapter, rounded to four significant figures; ``model'' denotes model units. All four models share the intracellular volume $\omega_a=2000$ (model units) and use the sigmoid recruitment function. The external loading of each model was calibrated separately at each delivery level under CONTROL (Materials and methods). The coefficients are effective quantities of the reduced model and are not measured whole-cell conductances.}\label{tabS:fourmodels}
+\begin{tabular}{llrrrr}\toprule
+Parameter & Unit & D1 & D2 & D3 & V1\\\midrule
+Kir conductance $g_{\mathrm{Kir}}$ & model & 842.9 & 268.0 & 422.1 & 196.8\\
+Membrane K$^+$ permeability $P_K$ & model & $1.710\times10^{-5}$ & $8.153\times10^{-6}$ & $8.902\times10^{-6}$ & $1.156\times10^{-4}$\\
+Coupling strength $d$ & -- & 0.009409 & 0.009409 & 0.02295 & 0.01074\\
+Junctional permeability $P_{K,\mathrm{gap}}=dP_K$ & model & $1.609\times10^{-7}$ & $7.671\times10^{-8}$ & $2.043\times10^{-7}$ & $1.242\times10^{-6}$\\
+Local conversion $g_t$ & model & 5.751 & 5.854 & 33.14 & 6.559\\
+Distal conversion $g_s$ & model & 0.9167 & 0.9006 & 5.633 & 16.54\\
+Ratio $\alpha_t/\alpha_s=g_t/g_s$ & -- & 6.274 & 6.500 & 5.883 & 0.3966\\
+Recruitment midpoint $T_{50}$ & mM & 134.9 & 24.80 & 69.84 & 3.277\\
+Recruitment steepness $\kappa$ & mM$^{-1}$ & 3.385 & 3.385 & 1.052 & 1.652\\
+Capacitance $C_a$ & model & 338.8 & 338.8 & 952.8 & 945.6\\
+Extracellular volume $\omega_o$ & model & 1614 & 1614 & 1906 & 1927\\
+Baseline exchange $\epsilon$ & model & 0.002200 & 0.002200 & 0.005049 & 0.004644\\
+Leak conductance $g_{\ell,a}$ & model & 2.198 & 2.198 & 0.01898 & $7.966\times10^{-4}$\\
+Syncytial potential $V_s$ & mV & $-$98.24 & $-$98.24 & $-$90.02 & $-$95.38\\
+Leak reversal $E_{\ell,a}$ & mV & $-$78.72 & $-$78.72 & $-$72.85 & $-$66.79\\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{figure}[p]\centering
+\includegraphics[width=\linewidth,height=.70\textheight,keepaspectratio]{chapters/ch2_presupervisor/article/figures/FigureS1.pdf}
+\caption{Potassium predictions of the four jointly supported models under identical exposure. At each delivery level, the reservoir concentration was set to the median of the twenty-model CONTROL calibration and the exchange coefficient to the median of the same calibration on a logarithmic scale; intrinsic parameters were unchanged. A, peak increment; B, recovery time constant (63.2\% crossing time, ms); C, final residual, the end-of-window concentration minus the pre-delivery value. Identical exposure fixes the two external inputs; the concentration-dependent net exchange remains a property of each model. Compare Fig.~11 and Table~7, which use the individually calibrated loading.}\label{figS:exposure}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=.9\linewidth,height=.6\textheight,keepaspectratio]{chapters/ch2_presupervisor/article/figures/FigureS3.pdf}
+\caption{Sensitivity of the discrete potassium comparison to scaling. Four-descriptor potassium distance (peak increment, recovery time constant, undershoot and final concentration) between pairs of the four jointly supported models at each delivery level, with each descriptor scaled by its standard deviation across the twenty-model CONTROL panel instead of its interquartile range (compare Fig.~11I). With the same cutoff of two, six of eighteen within-DH comparisons (D1--D2 at every level) and one of eighteen DH--VH comparisons (D3--V1 at 50\,nA) are classified as similar. The discrete labels depend on the scaling; the trajectories and the recovery difference are the principal result.}\label{figS:scaling}
+\end{figure}
+\clearpage
+
+\subsection{Supporting figures of the extended potassium analysis}\label{ch2:app-extension}
+\setcounter{figure}{0}\renewcommand{\thefigure}{KS\arabic{figure}}
+
+The figures of this section are cited from Section~\ref{ch2:extra}. Together with Figures~K1--K17 of that section, they reproduce the complete graphical output of the potassium analyses: 131 graphics, of which 110 come from the earlier analyses and 21 from the recruitment and uncertainty calculations. They show model output, not independent biological observations, and they document the range of each calculation rather than giving every variant equal weight. They comprise the full load families, missing recoveries, no-input controls, covariance and distance sensitivities, the earlier near-complete Kir reduction and its analytic limit, both background-conductance variants, graded interventions, restoration tests and alternative time-of-day mappings. Panel labels are those of the original analyses; the captions translate them into the notation of the chapter, summarized in the conventions at the start of Section~\ref{ch2:extra}. The primary mechanism-loss comparison remains the 50\% reduction of effective junctional permeability with Kir conductance retained.
+
+\newcommand{\KfigInline}[5][.6]{\begin{center}\includegraphics[width=\linewidth,height=#1\textheight,keepaspectratio]{\KAssetRoot#2}\captionof{figure}{\textbf{#3} #4}\label{#5}\end{center}\clearpage}
+\input{chapters/ch2_presupervisor/extra_figure_atlas.tex}

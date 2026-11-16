@@ -1,0 +1,1 @@
+{"Fixture": "SYNTHETIC_CLI_CONTRACT", "Files": 12, "Slots": 72, "Animals": 9, "VulnerabilityRows": 18, "NoOverwriteGuard": "PASS", "PhysicalFalse": "PASS", "TemporaryDirectoryOnly": true}

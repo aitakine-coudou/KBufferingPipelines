@@ -1,0 +1,19 @@
+csv_file,short_title,purpose
+experimental_dataset_ledger.csv,Experimental dataset ledger,Number of recordings/files/sweeps/regions/conditions used for feature extraction and threshold construction.
+ipatch_r_features_by_sweep_improved.csv,Experimental feature table,"Original ATF feature extraction output with peak, plateau slope, rise/decay, undershoot and return features."
+experimental_plateau_slope_by_condition.csv,Plateau-slope summary,Direct inspection of Reviewer 1 slope concern using the original plateau_slope_mV_per_s feature.
+reviewer_slope_overshoot_summary_by_condition_region_sweep.csv,Slope and overshoot diagnostic table,Reviewer-targeted downstream slope/overshoot diagnostics; not used to redefine the original feature vector.
+threshold_for_good_enough_fits_all_conditions.csv,Experimental threshold envelope,Feature-level empirical variability envelopes used to re-filter old model ensembles.
+fit_performance_by_trial.csv,Fit performance metrics,RMSE/NRMSE/MAE/R2 and feature-pass metrics per model trial.
+model_slope_overshoot_fit_metrics.csv,Model slope/overshoot metrics,Model plateau-slope and overshoot diagnostics relative to experimental threshold distributions.
+model_trial_features_thresholded.csv,Thresholded model feature table,Old model ensembles screened by experimental feature envelopes; no new Optuna optimization.
+accepted_mechanistic_scores_with_phenotypes_thresholded.csv,Mechanistic score and phenotype table,Flux/current/gating/Ko mechanistic scores and model phenotype labels.
+cluster_validation_metrics.csv,Cluster validation metrics,"Silhouette, Calinski-Harabasz, Davies-Bouldin and seed-stability metrics in original/effective/mechanistic spaces."
+cluster_validation_metrics_loaded_original_effective.csv,Loaded all-condition cluster metrics,Source-space clustering before final threshold filtering to answer all-condition R1 request.
+Ko_compensation_classes_by_trial_with_clusters.csv,Ko compensation class table,"Fast/slow/delayed/not-compensated Ko classes linked to input, parameters, clusters and mechanisms."
+Ko_class_vs_mechanistic_phenotype.csv,Ko class by phenotype cross-tab,Quantitative link between Ko trajectory behavior and mechanistic model class.
+local_jacobian_eigenmodes.csv,Local Jacobian/eigenmode table,"Stability and time-scale descriptors at baseline, stimulation and recovery states."
+phase_equilibria_and_eigenmodes.csv,Phase equilibria table,Approximate equilibria and eigenvalues for piecewise vector fields.
+virtual_perturbation_summary.csv,Virtual pharmacology summary,Model response to virtual MFA and MFA+Ba perturbation operators.
+model_class_to_region_alignment.csv,Region/mechanistic class alignment,Comparison of model-class perturbation fingerprints with region-dependent experimental fingerprints.
+remark_to_figure_table_full_revision.csv,Reviewer mapping table,"Reviewer remark to revised analysis, figure and table mapping."

@@ -1,0 +1,226 @@
+{
+  "ActiveComponents": [
+    "main",
+    "reference_v2",
+    "sensitivity_v2"
+  ],
+  "UniqueFigures": 20,
+  "PNGFiles": 20,
+  "PDFFiles": 20,
+  "FigureHashesVerified": true,
+  "InputHashesUnchanged": true,
+  "PNGDecodeVerified": true,
+  "PDFOnePageVerified": [
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/09_figures/main/animal_n_VoltagePXP.pdf",
+      "Pages": 1
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/09_figures/main/animal_n_HistoricalAppliedK.pdf",
+      "Pages": 1
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/09_figures/main/primary_EF_VoltagePXP.pdf",
+      "Pages": 1
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/09_figures/main/paired_DH_VH_EF_VoltagePXP.pdf",
+      "Pages": 1
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/09_figures/main/primary_EF_HistoricalAppliedK.pdf",
+      "Pages": 1
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/09_figures/main/paired_DH_VH_EF_HistoricalAppliedK.pdf",
+      "Pages": 1
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/09_figures/main/challenge_phenotypes_VoltagePXP.pdf",
+      "Pages": 1
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/09_figures/main/challenge_phenotypes_HistoricalAppliedK.pdf",
+      "Pages": 1
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/09_figures/main/challenge_protocol_coverage_VoltagePXP.pdf",
+      "Pages": 1
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/09_figures/main/challenge_protocol_coverage_HistoricalAppliedK.pdf",
+      "Pages": 1
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/09_figures/main/variability_repeatability_VoltagePXP.pdf",
+      "Pages": 1
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/09_figures/main/variability_repeatability_HistoricalAppliedK.pdf",
+      "Pages": 1
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/09_figures/reference_v2/healthy_reference_phenotypes_VoltagePXP.pdf",
+      "Pages": 1
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/09_figures/reference_v2/healthy_reference_phenotypes_HistoricalAppliedK.pdf",
+      "Pages": 1
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/09_figures/reference_v2/healthy_reference_coverage.pdf",
+      "Pages": 1
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/09_figures/reference_v2/healthy_reference_group_uncertainty_VoltagePXP.pdf",
+      "Pages": 1
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/09_figures/reference_v2/healthy_reference_group_uncertainty_HistoricalAppliedK.pdf",
+      "Pages": 1
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/09_figures/reference_v2/nested_healthy_manifold.pdf",
+      "Pages": 1
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/09_figures/sensitivity_v2/primary_EF_sensitivity_VoltagePXP.pdf",
+      "Pages": 1
+    },
+    {
+      "Path": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/09_figures/sensitivity_v2/primary_EF_sensitivity_HistoricalAppliedK.pdf",
+      "Pages": 1
+    }
+  ],
+  "InputChecks": [
+    {
+      "Path": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/05_corrected_database/animal_protocol_metrics.csv",
+      "SHA256": "982730da2f41514a01311f320dc7af261c531ce76b6679376760a2025f5e5cac",
+      "Unchanged": true
+    },
+    {
+      "Path": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/05_corrected_database/animal_challenge_fits.csv",
+      "SHA256": "b49570677c0225dd08a0e10ff1fc00a80cda87f947a8bcb8ab3682652aeb29dc",
+      "Unchanged": true
+    },
+    {
+      "Path": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/05_corrected_database/protocol_inference/group_summaries.csv",
+      "SHA256": "e9172cdfb52c540fc60638cbe480ed67738b17b970baa4f7d11398fa1f2ba129",
+      "Unchanged": true
+    },
+    {
+      "Path": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/05_corrected_database/protocol_inference/technical_repeatability.csv",
+      "SHA256": "1e60b8d841d051256a0c7d41e57300d7e4a67fd77d8083da3ffa3aec96745de9",
+      "Unchanged": true
+    },
+    {
+      "Path": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/05_corrected_database/protocol_inference/contrasts.csv",
+      "SHA256": "7d2c9ffd41625de29fe2aa1468449c38ebcfeb39d90c423a4fe64cd6b8335f47",
+      "Unchanged": true
+    },
+    {
+      "Path": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/05_corrected_database/challenge_inference/group_summaries.csv",
+      "SHA256": "cb7d2b6de9b73d60f9149fe95e8423b905c17d6c36539e57853e4eadc60ba7c7",
+      "Unchanged": true
+    },
+    {
+      "Path": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/05_corrected_database/animal_protocol_metrics.csv",
+      "SHA256": "982730da2f41514a01311f320dc7af261c531ce76b6679376760a2025f5e5cac",
+      "Unchanged": true
+    },
+    {
+      "Path": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/05_corrected_database/animal_challenge_fits.csv",
+      "SHA256": "b49570677c0225dd08a0e10ff1fc00a80cda87f947a8bcb8ab3682652aeb29dc",
+      "Unchanged": true
+    },
+    {
+      "Path": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/05_corrected_database/protocol_inference/group_summaries.csv",
+      "SHA256": "e9172cdfb52c540fc60638cbe480ed67738b17b970baa4f7d11398fa1f2ba129",
+      "Unchanged": true
+    },
+    {
+      "Path": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/05_corrected_database/protocol_inference/technical_repeatability.csv",
+      "SHA256": "1e60b8d841d051256a0c7d41e57300d7e4a67fd77d8083da3ffa3aec96745de9",
+      "Unchanged": true
+    },
+    {
+      "Path": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/05_corrected_database/protocol_inference/contrasts.csv",
+      "SHA256": "7d2c9ffd41625de29fe2aa1468449c38ebcfeb39d90c423a4fe64cd6b8335f47",
+      "Unchanged": true
+    },
+    {
+      "Path": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/05_corrected_database/challenge_inference/group_summaries.csv",
+      "SHA256": "cb7d2b6de9b73d60f9149fe95e8423b905c17d6c36539e57853e4eadc60ba7c7",
+      "Unchanged": true
+    },
+    {
+      "Path": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/07_matched_reference/final/protocol_resilience_residuals.csv",
+      "SHA256": "d8ffcb1f16b066c83cb0b4eddab8ea2f1323565f00a9571c4362db95a761fd78",
+      "Unchanged": true
+    },
+    {
+      "Path": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/07_matched_reference/final/animal_vulnerability_slopes.csv",
+      "SHA256": "c6e28930995a2dbcdeb41a6bf4d0848516bf6cb61ea80b8005d0ce3082886c77",
+      "Unchanged": true
+    },
+    {
+      "Path": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/07_matched_reference/final/matched_challenge_healthy_reference.csv",
+      "SHA256": "88bfe755fab862abeb76f753aed1ffbbf35d28311cbe81a6ff2e8c162735c087",
+      "Unchanged": true
+    },
+    {
+      "Path": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/07_matched_reference/final/matched_reference_group_contrasts.csv",
+      "SHA256": "8bc131d8b60d721205ab7cf4240bb9c1d44e93f07e1ee38197a7df209cb9580d",
+      "Unchanged": true
+    },
+    {
+      "Path": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/07_matched_reference/nested_manifold_final/nested_healthy_manifold_distances.csv",
+      "SHA256": "2d53d17f37974d35ff8c32c491466f5e73c6cceb13c5d0235769fb7f0b963e80",
+      "Unchanged": true
+    },
+    {
+      "Path": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/05_corrected_database/animal_protocol_metrics.csv",
+      "SHA256": "982730da2f41514a01311f320dc7af261c531ce76b6679376760a2025f5e5cac",
+      "Unchanged": true
+    },
+    {
+      "Path": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/05_corrected_database/animal_challenge_fits.csv",
+      "SHA256": "b49570677c0225dd08a0e10ff1fc00a80cda87f947a8bcb8ab3682652aeb29dc",
+      "Unchanged": true
+    },
+    {
+      "Path": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/05_corrected_database/protocol_inference/group_summaries.csv",
+      "SHA256": "e9172cdfb52c540fc60638cbe480ed67738b17b970baa4f7d11398fa1f2ba129",
+      "Unchanged": true
+    },
+    {
+      "Path": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/05_corrected_database/protocol_inference/technical_repeatability.csv",
+      "SHA256": "1e60b8d841d051256a0c7d41e57300d7e4a67fd77d8083da3ffa3aec96745de9",
+      "Unchanged": true
+    },
+    {
+      "Path": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/05_corrected_database/protocol_inference/contrasts.csv",
+      "SHA256": "7d2c9ffd41625de29fe2aa1468449c38ebcfeb39d90c423a4fe64cd6b8335f47",
+      "Unchanged": true
+    },
+    {
+      "Path": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/05_corrected_database/challenge_inference/group_summaries.csv",
+      "SHA256": "cb7d2b6de9b73d60f9149fe95e8423b905c17d6c36539e57853e4eadc60ba7c7",
+      "Unchanged": true
+    },
+    {
+      "Path": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/06_sensitivities/final/sensitivity_contrasts.csv",
+      "SHA256": "c2aa39025d042893aebf6636fd135e19f213564a275f55ff28d3392492b08681",
+      "Unchanged": true
+    }
+  ],
+  "VisualQA": "Representative templates and both-domain EF PNGs inspected; captions, units, denominator and missing-reference display checked",
+  "StatisticsRecomputed": false,
+  "PhysicalCalibrationCertified": false,
+  "PreservedSupersededComponents": [
+    "reference",
+    "sensitivity"
+  ],
+  "MainFigureExecutionSource": "provenance/executed_sources/24_summarize_population_r9.py",
+  "SupplementalFigureExecutionSource": "pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/summarize_population_r9.py"
+}

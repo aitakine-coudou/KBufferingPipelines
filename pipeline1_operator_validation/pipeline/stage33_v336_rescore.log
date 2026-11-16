@@ -1,0 +1,49 @@
+{
+  "version": "3.3.6-differential-sensitivity-profile-audit",
+  "stages": [
+    "rescore"
+  ],
+  "no_new_ODE_phases": [
+    "preflight",
+    "rescore",
+    "profile-bootstrap",
+    "bootstrap-candidates",
+    "bootstrap-targeted",
+    "review",
+    "figures",
+    "bootstrap-barium",
+    "final-review",
+    "final-figures"
+  ],
+  "targeted_ODE_phases": [
+    "old-mfa",
+    "mfa-ray",
+    "barium-zero"
+  ],
+  "strict_acceptance": "fixed 7-D chi-square radius",
+  "predictive_diagnostic": "current/region-specific empirical LOO-CV radius",
+  "whole_profile_primary": "equal-current regional Gaussian log-likelihood margin",
+  "whole_profile_sensitivity": "inverse empirical LOO-CV radius-squared weighting",
+  "hypotheses": [
+    "H0 identical point",
+    "H1 shared direction/different magnitude",
+    "H2 shared family/separate points",
+    "H3 independent family/point"
+  ]
+}
+
+=== rescore ===
+{
+  "stage": "differential_sensitivity_no_new_ODE_rescore",
+  "version": "3.3.6-differential-sensitivity-profile-audit",
+  "status": "PASS",
+  "n_checkpoint_files": 48,
+  "n_saved_prediction_rows_rescored": 2359296,
+  "n_point_source_profiles": 393216,
+  "n_point_phenotype_profiles": 98304,
+  "n_unique_operator_points": 49152,
+  "n_new_ODE_simulations": 0,
+  "primary_profile_score": "equal-current mean regional Gaussian log-likelihood margin",
+  "uncertainty_sensitivity_score": "inverse empirical LOO-CV radius-squared weighted margin",
+  "H1_sampled_pair_cosine_threshold": 0.98
+}

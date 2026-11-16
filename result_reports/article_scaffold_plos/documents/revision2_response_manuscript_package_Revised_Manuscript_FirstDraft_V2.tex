@@ -1,0 +1,346 @@
+
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,bm,mathtools}
+\usepackage{siunitx}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,longtable,tabularx,array}
+\usepackage{caption,subcaption}
+\usepackage{hyperref}
+\usepackage{lineno}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{natbib}
+\newcommand{\kplus}{K\textsuperscript{+}}
+\newcommand{\na}{Na\textsuperscript{+}}
+\newcommand{\ko}{\ensuremath{K_o}}
+\newcommand{\ka}{\ensuremath{K_a}}
+\newcommand{\FigMaybe}[3]{%
+\IfFileExists{figures/#1}{\includegraphics[width=#3]{figures/#1}}{%
+\fbox{\begin{minipage}[c][0.23\textheight][c]{#3}\centering\textbf{Figure placeholder}\\[6pt]\texttt{\detokenize{figures/#1}}\\[6pt]#2\end{minipage}}}}
+
+\title{Degeneracy in Astrocytic Potassium Buffering: A Reduced Dynamical Model Linking Local Uptake, Gap-Junctional Coupling, and State-Dependent Spatial Recruitment}
+\author{Aitakin Ezzati$^1$, Nariman Kiani$^1$, Anton Ivanov$^1$, Viktor Jirsa$^1$, Damien Depannemaecker$^{1,*}$, Christophe Bernard$^{1,*}$\\
+$^1$Aix Marseille Univ, INSERM, INS, Institut de Neurosciences des Syst\`emes, Marseille, France\\
+$^*$Co-last authors}
+\date{}
+
+\begin{document}
+\maketitle
+\doublespacing
+\linenumbers
+
+\begin{abstract}
+Astrocytes regulate extracellular potassium through local membrane uptake, gap-junctional electrical coupling, and long-range spatial redistribution. These processes are experimentally entangled: membrane potential is readily measured, whereas the hidden ionic fluxes that support buffering are not. We present a reduced dynamical model designed to test whether iontronic \kplus-pump membrane responses are consistent with distinct latent local/spatial buffering strategies. The model contains one astrocytic membrane compartment, an effective extracellular source/bath term, and an effective syncytial redistribution pathway. Kir-like uptake, passive conductance, leak closure, GHK-like gap-junctional current, and a state-dependent sigmoid recruitment term define the voltage and concentration dynamics. In the revised analysis, we do not equate multiple fitted parameter sets with biological degeneracy. Instead, we define candidate mechanistic degeneracy as the coexistence of accepted model configurations that reproduce the experimental feature envelope while displaying distinct hidden flux/current/gating mechanisms or distinct model-internal \ko recovery classes. We reanalyze the complete \kplus-pump dataset using the original feature-extraction logic, including plateau slope, rise and decay kinetics, undershoot, and return slope. These features define empirical variability envelopes for screening old optimization ensembles without new Optuna fitting. Accepted configurations are analyzed in original parameter space, effective parameter space, and mechanistic-score space; \ko trajectories are classified as fast-compensated, slow-compensated, delayed-compensated, or not-compensated; and local Jacobian/eigenmode analyses characterize the reduced vector field. The resulting framework supports a more limited but falsifiable claim: membrane-potential kinetics under the iontronic \kplus-pump protocol constrain a lower-dimensional projection of astrocytic buffering mechanisms, but do not by themselves prove full physiological \kplus homeostasis or molecular degeneracy.
+\end{abstract}
+
+\section*{Author summary}
+Astrocytes keep extracellular potassium within a range compatible with neuronal excitability. Several mechanisms can contribute: Kir channels, passive conductance, gap junctions, diffusion, and active pumps. The difficulty is that many of these mechanisms are hidden when the main observable is membrane potential. We therefore use a reduced model to ask a narrower question: can the same membrane-potential response arise from different local/spatial buffering mechanisms, and can those mechanisms be separated using hidden model variables and perturbation tests? The revised analysis treats degeneracy as a falsifiable hypothesis rather than as a direct consequence of multiple fits.
+
+\section{Introduction}
+Extracellular potassium regulation is essential for neuronal excitability. During neuronal and network activity, \kplus accumulates in the extracellular space and must be cleared or redistributed by extracellular diffusion, astrocytic membrane uptake, and astrocytic network pathways. Astrocytes are highly permeable to \kplus, express Kir4.1 channels, and are coupled through connexin-based gap junctions, making them central to both local uptake and spatial buffering. Yet the contribution of each pathway is difficult to infer from membrane voltage alone.
+
+Computational models are useful precisely because they make hidden states explicit. However, fitting a reduced model to a single observable creates a risk: multiple parameter sets may reproduce membrane potential without corresponding to distinct biological mechanisms. In the original manuscript we used the word degeneracy too broadly. Here we adopt a stricter operational distinction. \emph{Practical non-identifiability} denotes different parameter sets that fit the same membrane features without separable predictions. \emph{Parameter compensation} denotes tradeoffs among parameters within the same mechanism class. \emph{Candidate mechanistic degeneracy} denotes accepted configurations that reproduce the same experimental feature envelope while differing in hidden local/spatial fluxes, current dominance, recruitment state, \ko recovery class, or perturbation response.
+
+This revised manuscript asks four questions. First, can the reduced model reproduce the experimental feature envelope of iontronic \kplus-pump membrane responses? Second, are accepted configurations structured in original parameter space, effective parameter space, or mechanistic-score space? Third, do model-internal \ko trajectories fall into distinct fast/slow/not-compensated recovery classes, and are these classes linked to input current or mechanism? Fourth, which claims are supported by membrane potential alone, and which remain underdetermined without direct ionic or network measurements?
+
+\section{Results}
+
+\subsection{Experimental feature envelopes reveal that control plateau drift is present in the full dataset}
+The first revision step was to reanalyze the complete uploaded iontronic \kplus-pump recordings using the original ATF feature-extraction logic. This is important because Reviewer 1 identified an apparent mismatch between a stationary representative control trace and a model trace with a slow downward drift and early overshoot. Plateau slope was already part of the original feature vector. We therefore retained the original \texttt{plateau\_slope\_mV\_per\_s} calculation and added only downstream reviewer-targeted summaries.
+
+Across the complete dataset, control recordings were not uniformly stationary: the median control plateau slope was approximately \SI{-0.0208}{mV.s^{-1}}, and negative plateau slopes were present in approximately 74.2\% of control sweeps. MFA showed a weaker/near-zero median slope, whereas MFA+Ba showed a positive median plateau slope. Thus, the representative original control trace underrepresented the broader distribution of slow plateau drift. In the revised interpretation, the slow negative drift is treated as an effective leak/drift component, possibly related to whole-cell patch-induced leak or recording drift, not as a distinct buffering mechanism.
+
+\begin{figure}[H]
+\centering
+\FigMaybe{Fig2_experimental_feature_envelopes.tif}{Experimental feature envelopes and plateau-slope inspection. The figure summarizes the K-pump protocol, the original feature extraction windows, population distributions of plateau slope, rise/decay kinetics, undershoot, and return slope across control, MFA, and MFA+Ba conditions. The aim is to define empirical variability envelopes for model validation and to show that control recordings are not uniformly plateau-stationary across the full dataset.}{0.92\linewidth}
+\caption{\textbf{Experimental feature envelopes and plateau-slope inspection.} Experimental feature envelopes and plateau-slope inspection. The figure summarizes the K-pump protocol, the original feature extraction windows, population distributions of plateau slope, rise/decay kinetics, undershoot, and return slope across control, MFA, and MFA+Ba conditions. The aim is to define empirical variability envelopes for model validation and to show that control recordings are not uniformly plateau-stationary across the full dataset.}
+\label{fig:experimental_features}
+\end{figure}
+
+\begin{table}[H]
+\caption{Experimental feature and threshold tables. The filenames in parentheses identify the CSV files generated by the revision pipeline. These tables define the empirical variability envelope used to constrain old model ensembles.}
+\centering
+\begin{tabularx}{\linewidth}{p{0.27\linewidth}p{0.32\linewidth}X}
+\toprule
+Analysis & CSV filename & Aim \\
+\midrule
+Experimental dataset ledger & \texttt{experimental\_dataset\_ledger.csv} & Record files, sweeps, regions, conditions, and currents used for feature extraction. \\
+Original feature table & \texttt{ipatch\_r\_features\_by\_sweep\_improved.csv} & Store peak, plateau slope, rise/decay, undershoot, and return features. \\
+Plateau-slope summary & \texttt{experimental\_plateau\_slope\_by\_condition.csv} & Inspect Reviewer 1's plateau-slope concern directly. \\
+Threshold envelope & \texttt{threshold\_for\_good\_enough\_fits\_all\_conditions.csv} & Define experimental feature bands used to re-filter old ensembles. \\
+\bottomrule
+\end{tabularx}
+\label{tab:experimental_tables}
+\end{table}
+
+\subsection{Old model ensembles are re-filtered using experimental feature thresholds}
+No new Optuna optimization was performed in this revision pipeline. Instead, old fitted ensembles were re-simulated and re-filtered using the new experimental feature thresholds. Each model trace was mapped to the same membrane feature vector used for the experimental recordings: peak depolarization, rise slope, rise time constant, plateau slope, decay slope, decay time constant, undershoot magnitude, and return slope. A configuration was considered accepted when it passed a prespecified fraction of feature thresholds.
+
+The bounded run used top 20 old Optuna trials per database, yielding 360 screened configurations. With the current min--max feature-threshold screen, 159 configurations passed the 70\% feature-pass rule: 117/120 CONTROL, 42/102 MFA simulations, and 0/120 BARIUM/MFA+Ba simulations. The absence of accepted BARIUM/MFA+Ba configurations in this screen is reported as a constraint of the old ensemble under the new validation layer rather than hidden as a success.
+
+\begin{figure}[H]
+\centering
+\FigMaybe{Fig4_model_acceptance_and_thresholding.tif}{Threshold-based model acceptance. Old Optuna configurations are re-simulated and screened using empirical feature envelopes extracted from the new K-pump dataset. Panels show pass fraction by experiment and current, accepted/failed counts, and threshold sensitivity using min--max, q1--q3, and CI95 envelopes. The aim is to convert qualitative trace fitting into a reproducible validation criterion.}{0.92\linewidth}
+\caption{\textbf{Threshold-based model acceptance.} Threshold-based model acceptance. Old Optuna configurations are re-simulated and screened using empirical feature envelopes extracted from the new K-pump dataset. Panels show pass fraction by experiment and current, accepted/failed counts, and threshold sensitivity using min--max, q1--q3, and CI95 envelopes. The aim is to convert qualitative trace fitting into a reproducible validation criterion.}
+\label{fig:model_threshold}
+\end{figure}
+
+\begin{table}[H]
+\caption{Model fit and threshold-screening tables. Filenames in parentheses identify outputs generated by the no-new-Optuna validation pipeline.}
+\centering
+\begin{tabularx}{\linewidth}{p{0.27\linewidth}p{0.34\linewidth}X}
+\toprule
+Analysis & CSV filename & Aim \\
+\midrule
+Fit performance & \texttt{fit\_performance\_by\_trial.csv} & Report RMSE, NRMSE, MAE, $R^2$, feature-pass fraction, and feature z-error. \\
+Slope/overshoot diagnostics & \texttt{model\_slope\_overshoot\_fit\_metrics.csv} & Quantify plateau drift and early overshoot in model and empirical traces. \\
+Thresholded model features & \texttt{model\_trial\_features\_thresholded.csv} & Store model features and pass/fail state for old ensemble configurations. \\
+Threshold-mode sensitivity & \texttt{model\_features\_threshold\_passfail\_with\_all\_modes.csv} & Compare min--max, q1--q3, and CI95 thresholds. \\
+\bottomrule
+\end{tabularx}
+\label{tab:model_fit_tables}
+\end{table}
+
+\subsection{Fit residuals and slope/overshoot diagnostics distinguish model success from recording-artifact signatures}
+We next quantified the model features highlighted by Reviewer 1. The slow control drift appears in many experimental control recordings and accepted model traces. In contrast, rise-phase overshoot is more model-dependent and is treated as a residual feature unless it lies within the empirical distribution for that current and condition. This distinction prevents the model from overinterpreting a fitted leak/drift term as a biological buffering mechanism.
+
+\begin{figure}[H]
+\centering
+\FigMaybe{Fig3_fit_performance_residuals.tif}{Fit performance and residual diagnostics. The figure shows representative traces with pump-on shading, residuals, RMSE/NRMSE/MAE/R2 summaries, feature-pass fractions, plateau-slope residuals, and early overshoot diagnostics. The goal is to replace purely visual trace matching with quantitative metrics suitable for model comparison.}{0.92\linewidth}
+\caption{\textbf{Fit performance and residual diagnostics.} Fit performance and residual diagnostics. The figure shows representative traces with pump-on shading, residuals, RMSE/NRMSE/MAE/R2 summaries, feature-pass fractions, plateau-slope residuals, and early overshoot diagnostics. The goal is to replace purely visual trace matching with quantitative metrics suitable for model comparison.}
+\label{fig:fit_metrics}
+\end{figure}
+
+\subsection{Model level of description: latent local and spatial coordinates}
+The revised model is explicitly defined as a lower-dimensional projection of a richer astrocytic homeostatic system. It is not a literal multicellular syncytium model. It contains four state variables,
+\begin{equation}
+    x(t)=(V_a,K_t,K_s,K_g),
+\end{equation}
+where $V_a$ is membrane potential, $K_t$ is the local transmembrane intracellular K$^+$ load, $K_s$ is the syncytial/spatial redistribution coordinate, and $K_g$ is the effective bath/source contribution. Reconstructed concentrations are
+\begin{equation}
+    K_a=K_{a,0}+K_t+K_s,
+\end{equation}
+\begin{equation}
+    K_o=K_{o,0}-\frac{\omega_a}{\omega_o}K_t+K_g.
+\end{equation}
+The membrane equation is
+\begin{equation}
+    C_m\frac{dV_a}{dt}=-\left(I_{\mathrm{Kir}}+I_{K,a}+I_{\ell,a}+I_{K\mathrm{gap}}\right).
+\end{equation}
+The local K$^+$ load and spatial redistribution obey reduced current-to-concentration conversions,
+\begin{equation}
+    \frac{dK_t}{dt}=-\alpha_t\left(I_{\mathrm{Kir}}+I_{K,a}\right),
+\end{equation}
+\begin{equation}
+    \frac{dK_s}{dt}=-\Delta K_a\,\chi_K(K_t)\,\alpha_s I_{K\mathrm{gap}},
+\end{equation}
+with
+\begin{equation}
+    \chi_K(K_t)=\frac{1}{1+\exp[(Z_\theta-K_t)Z_s]}.
+\end{equation}
+The gap-junctional effective conductance/permeability proxy is
+\begin{equation}
+    P_{K\mathrm{gap}}=p_k d.
+\end{equation}
+The sigmoid is interpreted as a phenomenological recruitment fraction of available spatial transfer capacity, not as a literal connexin open probability. Thus $K_t$, $K_s$, $K_g$, and $\chi_K$ are latent reduced coordinates rather than directly measured compartments.
+
+\begin{figure}[H]
+\centering
+\FigMaybe{Fig1_model_reduced_system_and_protocol.tif}{Reduced model level of description and iontronic K-pump boundary condition. The figure defines the astrocyte membrane compartment, extracellular source/bath term, effective syncytial pathway, hidden variables, reconstructed concentrations, and the distinction between immediate electrical coupling and delayed recruited ionic redistribution.}{0.92\linewidth}
+\caption{\textbf{Reduced model level of description and iontronic K-pump boundary condition.} Reduced model level of description and iontronic K-pump boundary condition. The figure defines the astrocyte membrane compartment, extracellular source/bath term, effective syncytial pathway, hidden variables, reconstructed concentrations, and the distinction between immediate electrical coupling and delayed recruited ionic redistribution.}
+\label{fig:model_schematic}
+\end{figure}
+
+\begin{table}[H]
+\caption{Model variables and effective parameters. This table should be expanded in the final manuscript with units/ranges from the parameter registry.}
+\centering
+\begin{tabularx}{\linewidth}{p{0.22\linewidth}p{0.32\linewidth}X}
+\toprule
+Symbol & Meaning & Interpretation \\
+\midrule
+$V_a$ & Astrocyte membrane potential & Directly compared with current-clamp membrane recordings. \\
+$K_t$ & Local transmembrane K$^+$ load & Latent coordinate for local K$^+$ entry from the extracellular hot zone. \\
+$K_s$ & Spatial/syncytial redistribution coordinate & Latent coordinate for effective redistribution through recruited spatial transfer capacity. \\
+$K_g$ & Bath/source contribution & Effective representation of iontronic K$^+$ delivery and local extracellular approach to source. \\
+$g_{\mathrm{Kir}}$ & Kir-like local conductance & Local membrane-entry capacity. \\
+$P_{K\mathrm{gap}}=p_kd$ & Effective gap-junctional permeability/conductance & Electrical coupling proxy; better interpreted than $p_k$ or $d$ alone. \\
+$\alpha_s$ & Spatial current-to-flux conversion & Available spatial transfer surface-to-volume capacity. \\
+$\chi_K$ & Sigmoid recruitment fraction & Dynamically recruited fraction of available spatial transfer capacity. \\
+\bottomrule
+\end{tabularx}
+\label{tab:model_registry}
+\end{table}
+
+\subsection{Original, effective, and mechanistic source spaces reveal different levels of structure}
+The previous manuscript used UMAP/k-means as evidence of parameter-space multimodality. We now treat dimensionality reduction as visualization only. Clustering is performed and validated in the source spaces themselves. Three spaces are analyzed: the original optimization parameters, effective biophysical combinations, and mechanistic scores. Effective parameters include $P_{\mathrm{gap}}=p_kd$, $\alpha_s$, $\alpha_sP_{\mathrm{gap}}$, effective load, $g_{\mathrm{Kir}}$, and gate endpoints. Mechanistic scores include local/spatial flux dominance, Kir/gap current dominance, sigmoid state, $A_{dK_s}$, and \ko recovery descriptors.
+
+\begin{figure}[H]
+\centering
+\FigMaybe{Fig5_original_effective_parameter_space.tif}{Original and effective parameter-space structure. PCA/cluster panels summarize accepted and loaded model configurations in raw optimization coordinates and in effective biophysical coordinates such as $g_{\mathrm{Kir}}$, $P_{\mathrm{gap}}$, $\alpha_s$, and effective load. Cluster metrics are reported in CSV tables rather than inferred visually from UMAP alone.}{0.92\linewidth}
+\caption{\textbf{Original and effective parameter-space structure.} Original and effective parameter-space structure. PCA/cluster panels summarize accepted and loaded model configurations in raw optimization coordinates and in effective biophysical coordinates such as $g_{\mathrm{Kir}}$, $P_{\mathrm{gap}}$, $\alpha_s$, and effective load. Cluster metrics are reported in CSV tables rather than inferred visually from UMAP alone.}
+\label{fig:param_spaces}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\FigMaybe{Fig6_mechanistic_score_space.tif}{Mechanistic-score space and local/spatial buffering modes. Accepted configurations are projected according to flux dominance, current dominance, sigmoid recruitment, $dK_s$ activation, and $K_o$ recovery features. This figure separates practical non-identifiability from candidate mechanistic degeneracy.}{0.92\linewidth}
+\caption{\textbf{Mechanistic-score space and local/spatial buffering modes.} Mechanistic-score space and local/spatial buffering modes. Accepted configurations are projected according to flux dominance, current dominance, sigmoid recruitment, $dK_s$ activation, and $K_o$ recovery features. This figure separates practical non-identifiability from candidate mechanistic degeneracy.}
+\label{fig:mech_space}
+\end{figure}
+
+\begin{table}[H]
+\caption{Clustering and mechanistic-score tables. Filenames in parentheses identify the generated source-space validation outputs.}
+\centering
+\begin{tabularx}{\linewidth}{p{0.27\linewidth}p{0.34\linewidth}X}
+\toprule
+Analysis & CSV filename & Aim \\
+\midrule
+Cluster validation & \texttt{cluster\_validation\_metrics.csv} & Report silhouette, Calinski--Harabasz, Davies--Bouldin, and seed-stability metrics. \\
+Loaded all-condition clustering & \texttt{cluster\_validation\_metrics\_loaded\_original\_effective.csv} & Analyze all loaded conditions before final threshold filtering. \\
+Mechanistic scores & \texttt{accepted\_mechanistic\_scores\_with\_phenotypes\_thresholded.csv} & Store local/spatial fluxes, current fractions, gate state, and phenotype labels. \\
+Parameter ranges & \texttt{parameter\_ranges\_before\_after\_thresholding.csv} & Quantify how threshold filtering restricts parameter ranges. \\
+\bottomrule
+\end{tabularx}
+\label{tab:cluster_tables}
+\end{table}
+
+\subsection{$K_o$ recovery classes link model-internal potassium dynamics to mechanism and input}
+Reviewer 1 identified approximately three model-internal \ko behaviors: fast recovery, slow recovery, and not compensated/overshooting trajectories. We formalized this observation by defining \ko recovery classes relative to stimulation offset and baseline tolerance. These classes are then linked to current input, effective parameter clusters, and mechanistic phenotypes.
+
+\begin{figure}[H]
+\centering
+\FigMaybe{Fig7_Ko_compensation_classes.tif}{Model-internal $K_o$ compensation classes. Trajectories are classified as fast-compensated, slow-compensated, delayed-compensated, or not-compensated using recovery-time and final-error criteria. Panels link $K_o$ class to input current, accepted parameter clusters, and mechanistic-score phenotypes.}{0.92\linewidth}
+\caption{\textbf{Model-internal $K_o$ compensation classes.} Model-internal $K_o$ compensation classes. Trajectories are classified as fast-compensated, slow-compensated, delayed-compensated, or not-compensated using recovery-time and final-error criteria. Panels link $K_o$ class to input current, accepted parameter clusters, and mechanistic-score phenotypes.}
+\label{fig:ko_classes}
+\end{figure}
+
+\begin{table}[H]
+\caption{$K_o$ recovery tables. These outputs address the reviewer request to link $K_o$ trajectory classes to input current and model mechanisms.}
+\centering
+\begin{tabularx}{\linewidth}{p{0.27\linewidth}p{0.36\linewidth}X}
+\toprule
+Analysis & CSV filename & Aim \\
+\midrule
+$K_o$ class by trial & \texttt{Ko\_compensation\_classes\_by\_trial\_with\_clusters.csv} & Assign each accepted configuration a fast/slow/delayed/not-compensated $K_o$ class. \\
+$K_o$ class by phenotype & \texttt{Ko\_class\_vs\_mechanistic\_phenotype.csv} & Test whether $K_o$ behavior is linked to mechanistic phenotype. \\
+$K_o$ features & \texttt{model\_trial\_features\_thresholded.csv} & Store $K_o$ peak, recovery, final error, undershoot and related model-internal features. \\
+\bottomrule
+\end{tabularx}
+\label{tab:ko_tables}
+\end{table}
+
+\subsection{Dynamical-system atlas of the reduced vector field}
+The model is a forced, piecewise-autonomous ODE under the K-pump protocol: baseline, stimulation, and recovery correspond to different effective boundary conditions. For accepted configurations, we compute local Jacobians, eigenvalues, approximate equilibria, and fast/slow mode descriptors. Frozen-gate comparisons separate purely local dynamics ($\chi=0$), original dynamic recruitment, and fully open spatial redistribution ($\chi=1$).
+
+\begin{figure}[H]
+\centering
+\FigMaybe{Fig8_dynamical_atlas_and_gate_ablations.tif}{Dynamical-system atlas and frozen-gate ablations. Panels show local stability, eigenmode time scales, phase-specific equilibria, dynamic versus closed/open gate simulations, and recruitment-transition maps. The aim is to characterize the reduced vector field rather than only classify traces.}{0.92\linewidth}
+\caption{\textbf{Dynamical-system atlas and frozen-gate ablations.} Dynamical-system atlas and frozen-gate ablations. Panels show local stability, eigenmode time scales, phase-specific equilibria, dynamic versus closed/open gate simulations, and recruitment-transition maps. The aim is to characterize the reduced vector field rather than only classify traces.}
+\label{fig:dynamical_atlas}
+\end{figure}
+
+\begin{table}[H]
+\caption{Dynamical-system analysis tables.}
+\centering
+\begin{tabularx}{\linewidth}{p{0.27\linewidth}p{0.36\linewidth}X}
+\toprule
+Analysis & CSV filename & Aim \\
+\midrule
+Local Jacobians & \texttt{local\_jacobian\_eigenmodes.csv} & Quantify local stability and fast/slow eigenmodes at trajectory states. \\
+Phase equilibria & \texttt{phase\_equilibria\_and\_eigenmodes.csv} & Estimate equilibria and stability for baseline/stimulation/recovery vector fields. \\
+Frozen-gate outcomes & \texttt{frozen\_gate\_comparison\_outcomes.csv} & Compare $\chi=0$, dynamic $\chi(t)$, and $\chi=1$ model variants. \\
+\bottomrule
+\end{tabularx}
+\label{tab:dynamical_tables}
+\end{table}
+
+\subsection{Virtual perturbation provides a falsifiable validation layer}
+We finally define virtual perturbation operators: reduced gap-junction/spatial transfer for MFA-like perturbation and combined gap-junction/Kir reduction for MFA+Ba-like perturbation. These perturbations are not treated as perfect molecular pharmacology; rather, they test whether model classes make distinct predictions when their inferred mechanisms are perturbed. In the current bounded screen, BARIUM/MFA+Ba configurations from the old ensemble do not pass the new threshold, which is interpreted as a useful constraint and motivation for model-variant testing rather than as evidence of universal success.
+
+\begin{figure}[H]
+\centering
+\FigMaybe{Fig9_virtual_perturbation_validation.tif}{Virtual perturbation and falsifiability. Accepted control configurations are perturbed by reduced gap-junction/spatial transfer and combined gap-junction/Kir reduction. Model-class perturbation fingerprints are compared with experimental feature envelopes and region/condition fingerprints.}{0.92\linewidth}
+\caption{\textbf{Virtual perturbation and falsifiability.} Virtual perturbation and falsifiability. Accepted control configurations are perturbed by reduced gap-junction/spatial transfer and combined gap-junction/Kir reduction. Model-class perturbation fingerprints are compared with experimental feature envelopes and region/condition fingerprints.}
+\label{fig:virtual_perturb}
+\end{figure}
+
+\begin{table}[H]
+\caption{Virtual perturbation and reviewer-response tables.}
+\centering
+\begin{tabularx}{\linewidth}{p{0.27\linewidth}p{0.36\linewidth}X}
+\toprule
+Analysis & CSV filename & Aim \\
+\midrule
+Virtual perturbation & \texttt{virtual\_perturbation\_summary.csv} & Quantify model predictions after MFA-like and MFA+Ba-like virtual perturbations. \\
+Model-region alignment & \texttt{model\_class\_to\_region\_alignment.csv} & Compare model-class perturbation fingerprints with experimental region/condition fingerprints. \\
+Reviewer map & \texttt{remark\_to\_figure\_table\_full\_revision.csv} & Map reviewer remarks to revised analyses, figures and tables. \\
+\bottomrule
+\end{tabularx}
+\label{tab:perturb_tables}
+\end{table}
+
+\section{Discussion}
+\subsection{A reduced model, not a full homeostasis model}
+The revised interpretation is narrower than in the original manuscript. The model does not prove that astrocytes maintain physiological \kplus homeostasis without Na/K-ATPase, calcium-dependent pathways, pH regulation, osmotic volume changes, explicit spatial gradients, or network geometry. Instead, it asks whether a K$^+$-dominant reduced model can reproduce membrane-potential features under a controlled K-pump protocol and whether accepted solutions imply separable latent local/spatial mechanisms.
+
+\subsection{Degeneracy, compensation, and non-identifiability}
+Multiple fits alone are not sufficient evidence of biological degeneracy. In the revised framework, configurations that only share membrane-feature fits are described as non-identifiability unless they can be separated by hidden mechanisms or perturbation predictions. Configurations that differ in parameters but remain in the same mechanism class are described as parameter compensation. Candidate mechanistic degeneracy requires similar accepted observables but distinct hidden mechanisms, $K_o$ recovery classes, or perturbation behavior.
+
+\subsection{Interpreting plateau drift and overshoot}
+The control plateau-drift issue raised by Reviewer 1 is now treated as a measurable feature rather than a visual discrepancy. Because the full experimental dataset contains negative plateau slopes in many control sweeps, a slow drift term is compatible with the experimental distribution. However, this does not imply that the drift is a biological buffering mechanism. It is more conservatively interpreted as an effective leak/drift component of the whole-cell recording/model closure. Rise-phase overshoot is reported separately as a residual feature.
+
+\subsection{Limitations and future work}
+The strongest limitation remains that membrane potential alone cannot fully identify hidden ionic dynamics. Direct extracellular K$^+$ recordings, intracellular K$^+$ imaging, dye coupling, paired recordings, Kir/GJ expression, and pharmacological variants would provide additional constraints. Future model variants should test explicit Na/K-ATPase dynamics, spatial ECS gradients, and multicellular network geometry. The present analysis provides the scaffolding for such tests by defining feature envelopes, mechanistic scores, source-space clustering, $K_o$ classes, and perturbation predictions.
+
+\section{Materials and Methods}
+\subsection{Experimental data and original feature extraction}
+The complete iontronic \kplus-pump dataset was processed with the original ATF feature-extraction logic. The feature vector includes peak depolarization, rise slope, rise time constant, plateau slope, decay slope, decay time constant, undershoot magnitude, and return slope. Reviewer-targeted slope/overshoot diagnostics were computed downstream and did not redefine the original feature vector.
+
+\subsection{Model equations and simulation protocol}
+The model equations are given in Results and in full in Supplementary Methods. Simulations reproduce the experimental protocol: baseline, K-pump stimulation, and recovery, with current-dependent effective K source parameters.
+
+\subsection{Optimization ensembles and threshold filtering}
+Old Optuna ensembles were re-used without new optimization. Model traces were resimulated and screened using the empirical feature envelopes. Threshold modes include min--max, q1--q3, and CI95.
+
+\subsection{Fit metrics}
+For each trial we computed RMSE, NRMSE, MAE, $R^2$, feature-pass fraction, and feature z-error. Plateau-slope and overshoot diagnostics were computed for both experimental and model traces.
+
+\subsection{Mechanistic scores}
+Mechanistic modes were quantified in baseline, stimulation, recovery, and total windows. Scores include local/spatial flux dominance, Kir/gap current dominance, sigmoid state, $dK_s$ activation, and $K_o$ features.
+
+\subsection{Source-space clustering}
+Clustering was performed in original parameter space, effective parameter space, and mechanistic-score space. Dimensionality reduction was used for visualization. Cluster validity was assessed by silhouette, Calinski--Harabasz, Davies--Bouldin and seed-stability metrics.
+
+\subsection{$K_o$ compensation classes}
+$K_o$ classes were defined by recovery time to baseline tolerance after stimulation offset and by final error/overshoot/undershoot criteria.
+
+\subsection{Dynamical-system analysis}
+For selected accepted configurations we computed local finite-difference Jacobians, eigenvalues, approximate equilibria, and frozen-gate ablations.
+
+\section{Data and code availability}
+All analysis scripts, processed tables, figure-generation code, model ensembles, and feature-extraction notebooks will be deposited in the public repository before resubmission. The current revision package contains the CSV and figure manifests used to generate this draft.
+
+\section{Acknowledgments}
+[To be completed.]
+
+\section{Funding}
+This work was supported by the European Commission under the Horizon 2020 research and innovation program, Grant ID 956325. [Confirm final wording.]
+
+\section{Competing interests}
+The authors declare no competing interests. [Confirm final wording.]
+
+\section{References}
+\begin{thebibliography}{99}
+\bibitem[Akiba et~al.(2019)]{Akiba2019Optuna} Akiba T, Sano S, Yanase T, Ohta T, Koyama M. Optuna: A next-generation hyperparameter optimization framework. KDD. 2019.
+\bibitem[Gutenkunst et~al.(2007)]{Gutenkunst2007} Gutenkunst RN, Waterfall JJ, Casey FP, Brown KS, Myers CR, Sethna JP. Universally sloppy parameter sensitivities in systems biology models. PLoS Computational Biology. 2007.
+\bibitem[Halnes et~al.(2013)]{Halnes2013} Halnes G, Ostby I, Pettersen KH, Omholt SW, Einevoll GT. Electrodiffusive model for astrocytic and neuronal ion concentration dynamics. PLoS Computational Biology. 2013.
+\bibitem[McInnes et~al.(2018)]{UMAP2018} McInnes L, Healy J, Melville J. UMAP: Uniform Manifold Approximation and Projection for dimension reduction. 2018.
+\bibitem[Prinz et~al.(2004)]{Prinz2004} Prinz AA, Bucher D, Marder E. Similar network activity from disparate circuit parameters. Nature Neuroscience. 2004.
+\bibitem[Transtrum et~al.(2015)]{Transtrum2015} Transtrum MK, Machta BB, Sethna JP. Geometry of nonlinear least squares with applications to sloppy models and optimization. 2015.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,16 @@
+display_id,test,max_abs_Ko_mM,max_abs_Ka_mM,max_abs_gate,max_abs_RHS_error
+D1,LSODA_tighter_vs_primary,4.06819930098834e-06,8.41635385029349e-05,1.420483795033789e-06,
+D1,Radau_tighter_vs_primary,4.139793288615579e-06,8.564395946564218e-05,1.4380309577566308e-06,
+D1,exact_physical_coordinate_RHS,,,,4.029963069688123e-13
+D1,cumulative_vs_generic_original_high_supply,4.527189190639547e-06,,,
+D2,LSODA_tighter_vs_primary,2.2736047355920164e-07,4.715521782827636e-06,6.945318342665985e-08,
+D2,Radau_tighter_vs_primary,2.3203503474178433e-07,4.811466965293221e-06,7.253991474165389e-08,
+D2,exact_physical_coordinate_RHS,,,,2.91138782741052e-13
+D2,cumulative_vs_generic_original_high_supply,8.388468231146362e-07,,,
+D3,LSODA_tighter_vs_primary,3.433428709342934e-06,4.606407975416005e-05,6.055446325481384e-07,
+D3,Radau_tighter_vs_primary,3.495612709514262e-06,4.690513497962456e-05,6.188219187075461e-07,
+D3,exact_physical_coordinate_RHS,,,,2.386459107930833e-13
+D3,cumulative_vs_generic_original_high_supply,0.0033743776332038067,,,
+V1,LSODA_tighter_vs_primary,5.406345060521289e-08,9.410686629962584e-08,9.77708594640525e-09,
+V1,exact_physical_coordinate_RHS,,,,8.934084621603814e-14
+V1,cumulative_vs_generic_original_high_supply,1.4389636501022096e-05,,,

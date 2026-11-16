@@ -1,0 +1,21 @@
+{
+  "results_root": "/mnt/data/cell_validation_report_work/stage2zip/complete_data_top300_stage2",
+  "figure_output": "/mnt/data/cell_validation_report_work/stage2zip/complete_data_top300_stage2/figures_top300_corrected",
+  "n_figures": 88,
+  "categories": {
+    "experimental": 17,
+    "pharmacology": 14,
+    "structural": 12,
+    "stimulation": 8,
+    "corrected pairwise degeneracy": 7,
+    "corrected selected-pair trajectories": 6,
+    "acceptance": 6,
+    "operator sources": 4,
+    "corrected replacement validation": 4,
+    "corrected identifiability/FIM": 3,
+    "parameter priors": 3,
+    "postprocess diagnostics": 3,
+    "corrected Kiani qualitative classification": 1
+  },
+  "source_policy": "Corrected Stage-2 tables only; invalid Stage-1 acceptance/structural figures are not reused."
+}

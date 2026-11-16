@@ -1,0 +1,91 @@
+{
+  "pipeline_version": "2.0.0-complete-data-operators-validation",
+  "n_atf_files_processed": 35,
+  "n_independent_cells": 35,
+  "cell_counts": {
+    "BARIUM_DH": 6,
+    "BARIUM_VH": 7,
+    "CONTROL_DH": 5,
+    "CONTROL_VH": 4,
+    "MFA_DH": 6,
+    "MFA_VH": 7
+  },
+  "n_evaluation_configs_rescored": 101,
+  "n_control_operator_sources": 6,
+  "n_MFA_grid_simulations": 360,
+  "n_MFA_Ba_grid_simulations": 1200,
+  "n_stimulation_grid_simulations": 324,
+  "validation_stimulation_grid": "3 calibrated Kbath values x [q10, median, q90] effective epsilon from all completed non-penalty DB trials, for six CONTROL source configurations",
+  "full_pipeline_grid": "5 Kbath x 5 effective-epsilon values; all selected condition-specific sources",
+  "control_threshold_policy": "pooled_primary_with_regional_sensitivity_outputs",
+  "perturbation_threshold_policy": "region_specific_DH_VH",
+  "Ko_evidence_boundary": "model_internal_only_no_cell_level_Ko_target",
+  "MFA_operator_grid_config": {
+    "gs_factors": [
+      0.3,
+      0.5,
+      0.7,
+      0.85,
+      1.0
+    ],
+    "gs_over_gt_factors": [
+      0.3,
+      0.5,
+      0.7,
+      0.85,
+      1.0
+    ],
+    "pkgap_factors": [
+      0.1,
+      0.3,
+      0.5,
+      0.7,
+      0.85,
+      1.0
+    ],
+    "gkir_factors": [
+      0,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "mfa_anchor_gs": 0.3,
+    "mfa_anchor_pkgap": 0.3,
+    "barium_anchor_gkir": 0.1,
+    "ratio_preserve_geometric_mean": true
+  },
+  "MFA_Ba_operator_grid_config": {
+    "gs_factors": [
+      0.3,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "gs_over_gt_factors": [
+      0.3,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "pkgap_factors": [
+      0.1,
+      0.3,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "gkir_factors": [
+      0,
+      0.1,
+      0.3,
+      0.6,
+      1.0
+    ],
+    "mfa_anchor_gs": 0.3,
+    "mfa_anchor_pkgap": 0.3,
+    "barium_anchor_gkir": 0.1,
+    "ratio_preserve_geometric_mean": true
+  }
+}

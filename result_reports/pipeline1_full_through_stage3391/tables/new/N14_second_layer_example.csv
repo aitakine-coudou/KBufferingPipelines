@@ -1,0 +1,4 @@
+scenario_id,gamma,scope,contrast,component,model_estimate,experimental_estimate,experimental_low,experimental_high,second_layer_status,second_layer_compatible,used_for_first_layer_acceptance,lane,minimum_coverage
+S72a1b954c42145eaeec48439,0.0003,predictive_MFA_ge6_fixed_subset,CONTROL_to_BARIUM,delta_DH,-1.338376327312056,0.4512680190476188,-0.2701736600680262,1.1664147875510202,NOT_COMPATIBLE,False,False,predictive,6
+S72a1b954c42145eaeec48439,0.0003,predictive_MFA_ge6_fixed_subset,CONTROL_to_BARIUM,delta_VH,-1.9570768591466985,-0.86464764244898,-1.30596267657143,-0.4203299120816326,NOT_COMPATIBLE,False,False,predictive,6
+S72a1b954c42145eaeec48439,0.0003,predictive_MFA_ge6_fixed_subset,CONTROL_to_BARIUM,delta_DH_minus_VH,0.6187005318346421,1.3159156614965988,0.4499745319047632,2.1733863234693875,COMPATIBLE,True,False,predictive,6

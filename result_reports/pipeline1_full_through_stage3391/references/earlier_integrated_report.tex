@@ -1,0 +1,1066 @@
+\documentclass[11pt,oneside,openany]{scrreprt}
+\usepackage[a4paper,margin=21mm,headheight=16pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Serif}
+\setsansfont{Lato}
+\setmonofont{DejaVu Sans Mono}[Scale=0.84]
+\usepackage{microtype,setspace}
+\setstretch{1.055}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx,booktabs,longtable,tabularx,array,multirow}
+\usepackage{siunitx}
+\sisetup{detect-all,group-separator={,},group-minimum-digits=4}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{caption,subcaption,float,placeins,enumitem,fancyhdr}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{pdflscape,ragged2e,pdfpages}
+\definecolor{navy}{HTML}{234E70}
+\definecolor{steel}{HTML}{4B7896}
+\definecolor{pale}{HTML}{EDF4F8}
+\definecolor{resultgreen}{HTML}{2F6B4F}
+\definecolor{caution}{HTML}{8A5A00}
+\definecolor{deepred}{HTML}{8B2E2E}
+\hypersetup{colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=steel,
+  pdftitle={Experimentally Constrained Degeneracy and Regional Phenotype Mapping in a Minimal Astrocytic Potassium-Buffering Model}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small Astrocyte K-buffering validation}
+\fancyhead[R]{\sffamily\small Integrated Results and Methods}\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setkomafont{chapter}{\sffamily\bfseries\color{navy}}
+\setkomafont{section}{\sffamily\bfseries\color{navy}}
+\setkomafont{subsection}{\sffamily\bfseries\color{steel}}
+\setkomafont{caption}{\small}\setkomafont{captionlabel}{\sffamily\bfseries}
+\newtcolorbox{analysisbox}[1]{enhanced,breakable,colback=pale,colframe=steel,boxrule=0.6pt,arc=1.5mm,title={#1},fonttitle=\sffamily\bfseries,coltitle=navy,left=2.5mm,right=2.5mm,top=1.5mm,bottom=1.5mm}
+\newtcolorbox{messagebox}[1]{enhanced,breakable,colback=white,colframe=resultgreen,boxrule=0.8pt,arc=1.5mm,title={#1},fonttitle=\sffamily\bfseries,coltitle=resultgreen}
+\newtcolorbox{boundarybox}[1]{enhanced,breakable,colback=white,colframe=caution,boxrule=0.8pt,arc=1.5mm,title={#1},fonttitle=\sffamily\bfseries,coltitle=caution}
+\newtcolorbox{negativebox}[1]{enhanced,breakable,colback=white,colframe=deepred,boxrule=0.8pt,arc=1.5mm,title={#1},fonttitle=\sffamily\bfseries,coltitle=deepred}
+\newcommand{\Ko}{K_{o}}
+\newcommand{\Ka}{K_{a}}
+\newcommand{\Va}{V_{a}}
+\newcommand{\EKa}{E_{K,a}}
+\newcommand{\IKir}{I_{\mathrm{Kir}}}
+\newcommand{\Igap}{I_{K,\mathrm{gap}}}
+\newcommand{\Jt}{J_{t}}
+\newcommand{\Js}{J_{s}}
+\newcommand{\Pkgap}{P_{K,\mathrm{gap}}}
+\newcommand{\DKt}{\Delta K_{a,t}}
+\newcommand{\DKs}{\Delta K_{a,s}}
+\newcommand{\DKa}{\Delta K_{a}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\stage}[1]{\textsc{#1}}
+\graphicspath{{main_figures/}{figures_atlas_stage2/}{figures_atlas_stage3/}}
+
+\title{\sffamily\bfseries Experimentally Constrained Degeneracy and Regional Phenotype Mapping in a Minimal Astrocytic Potassium-Buffering Model\\[4mm]
+\Large Integrated Results and Methods through Stage 3.2}
+\author{\parbox{0.90\textwidth}{\centering A publication-oriented scientific drafting report based on the complete DH/VH K-pump dataset,\\the corrected 5,400-candidate validation ensemble, multibasis identifiability, parameter-distance degeneracy,\\mechanism-directed source completion, and shared regional perturbation operators}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This report provides an integrated Results and Methods draft for the cell-level validation component of a minimal biophysical model of astrocytic potassium buffering. The pipeline was constructed as a deductive sequence in which each mechanistic claim required a preceding experimental, physical, structural, and statistical gate. Thirty-seven independent astrocyte recordings, comprising 222 iontronic-pump current-step traces across CONTROL, meclofenamic acid (MFA), and MFA-plus-barium conditions in dorsal (DH) and ventral (VH) hippocampus, were represented in a common seven-dimensional membrane-kinetic feature space. Condition-, current-, and region-aware covariance models rescored 5,400 previously optimized model configurations. Of these, 3,231 met corrected experimental and physical-sanity criteria, 3,230 were structurally resolved, and 3,077 passed five structural-robustness tests. Scope-aware pairwise analysis of 577,633 configuration pairs separated observable-function differences, practical non-identifiability, voltage-equivalent hidden-\(\Ko\) divergence, and model-internal functional-degeneracy candidates.
+
+Stage 3 extended the earlier analysis from a single raw-coordinate FIM to four coordinate bases and a separate latent-mechanism sensitivity analysis. Across 288 configurations and 413 experimental scopes, an effective six-coordinate intrinsic basis reduced the median FIM condition number from approximately \(2.35\times10^{10}\) to \(1.40\times10^{4}\), while retaining a median rank of only three. The result shows that effective coordinates substantially remove parameterization-induced ill-conditioning, but the finite cell-level voltage experiment still identifies only a small number of intrinsic buffering combinations. Parameters controlling recruitment and absolute spatial capacity were weakly constrained by voltage but influenced latent spatial flux, recruitment, and predicted \(\Ko\) in active regimes. Effective-parameter distances further showed that the important pairwise degeneracy classes did not collapse into near-duplicate parameter vectors.
+
+The original robust CONTROL ensemble was nevertheless strongly underpopulated in spatially recruited phenotypes. Stage 3.1 therefore treated source-phenotype coverage as a separate inference problem. All 1,323 robust CONTROL configurations were audited, 1,800 MFA-database configurations were resimulated under the CONTROL protocol, and 34,920 mechanism-directed candidates were synthesized in effective coupling, spatial-capacity, recruitment-gate, Kir-conductance, and exploratory Kir-rectification coordinates. The procedure produced 837 new structurally robust candidates and a final source library of 86 DH-like and 180 VH-like or VH-proximal CONTROL-equivalent configurations. Their mechanisms were strongly separated: the VH library exhibited much greater gap permeability, spatial readiness, gate recruitment, and nonzero-flux stationary behavior, together with lower Kir dominance.
+
+Stage 3.2 then applied one identical perturbation point to both baseline phenotype groups. A shared MFA operator reducing \(\Pkgap\), the relative spatial-conversion coordinate \(\rho_\alpha\), and recruitment slope accepted 40.7\% of DH-like and 25.6\% of VH-like sources in their expected regional voltage envelopes; 81 of 266 sources passed overall. The strongest independent VH contribution came from mechanism-directed synthetic sources, of which 36 of 128 passed the MFA/VH criterion. The effect was current dependent and regional discrimination remained incomplete, but it constitutes a substantive improvement over the earlier source panel, which yielded essentially no VH mapping. By contrast, MFA-plus-barium remained poorly explained: the best shared operator passed 10.5\% of DH-like and 4.4\% of VH-like sources and required near-complete Kir-conductance suppression together with altered rectification. Fixed-conductance rectification alone was not sufficient.
+
+The integrated conclusion is therefore layered. The model supports a large, structurally auditable and parameter-distinct ensemble of voltage-equivalent mechanisms; mechanism-directed completion demonstrates that CONTROL-compatible spatially recruited phenotypes are supported by the ODE structure; and a common MFA perturbation produces a partial, current-dependent DH/VH forward mapping. The corresponding MFA-plus-barium mapping remains unresolved. Throughout, membrane kinetics are the direct cell-level experimental target, whereas predicted \(\Ko\), spatial fluxes, and Kiani-inspired phenotype directions remain latent or qualitative until independently evaluated by the planned population-level neuronal-flux pipeline. The main text uses 20 composite figures; an integrated atlas contains 206 non-superseded single-panel plots, with 25 earlier Stage-2 plots explicitly registered as replaced by more informative Stage-3 through Stage-3.2 analyses.
+\end{abstract}
+
+\begin{center}\begin{minipage}{0.93\textwidth}\small
+\textbf{Intended use.} This document is a rigorous drafting resource for the Results and Methods sections of the article. Numerical statements are derived from final saved pipeline products. The report distinguishes direct cell-level voltage validation, model-internal latent predictions, directional regional phenotype hypotheses, and future population-level validation. It does not convert predicted \(\Ko\) into a measured cell-level function and does not interpret operator parameters as molecular blocker dose--response constants.
+\end{minipage}\end{center}
+
+\tableofcontents
+\listoffigures
+\listoftables
+\clearpage
+
+\chapter{Deductive architecture and inferential boundary}
+\section{The pipeline tests an ordered chain of claims rather than equating parameter multiplicity with degeneracy}
+The scientific objective was to determine whether a reduced astrocyte model could support defensible mechanistic diversity and forward perturbation prediction, not merely whether many parameter vectors could produce visually plausible voltage traces. In nonlinear biological models, broad accepted parameter sets may arise from structural coordinate redundancy, practical non-identifiability, algebraically redundant parameterizations, insufficient observables, or genuine compensatory mechanisms \cite{edelman2001,prinz2004,marder2004,gutenkunst2007}. Consequently, the pipeline was designed as a sequence of increasingly demanding gates.
+
+The first gate defines the experimentally observed cell-level function from independent cells and repeated current steps. The second converts experimental variability into a multivariate acceptance geometry. The third fixes the candidate pool and rescoring rules. The fourth removes nonphysical trajectories and explicitly audits the cumulative-state coordinate degeneracy. Only then are robust current, flux, and stationary-state quantities used for mechanistic interpretation. Pairwise analysis separates observable equivalence from hidden-function divergence and mechanism equivalence. Stage 3 asks which claims survive reparameterization, effective-coordinate FIMs, latent-output sensitivities, and explicit parameter-space distance. Stage 3.1 then recognizes that a perturbation test is uninterpretable if its baseline source library does not contain the hypothesized phenotypes; it therefore completes and structurally validates the source space before pharmacology. Stage 3.2 finally applies one common perturbation operator to DH-like and VH-like baseline sources and asks whether their different starting mechanisms generate different regional outcomes.
+
+\begin{analysisbox}{Pipeline architecture and primary evidence products}
+\textbf{Observable layer:} 37 independent cells, 222 traces, seven common kinetic features, pooled CONTROL covariance, and region-specific perturbation covariances.\\
+\textbf{Validated ensemble:} 5,400 fixed old candidates \(\rightarrow\) 3,231 accepted \(\rightarrow\) 3,077 structurally robust/resolved.\\
+\textbf{Degeneracy layer:} 577,633 scope-aware pairs, latent \(\Ko\) distance, robust mechanism distance, and effective-parameter distance.\\
+\textbf{Identifiability layer:} 288 configurations, 413 scope-specific FIMs, four coordinate bases, and separate latent-mechanism sensitivities.\\
+\textbf{Source-completion layer:} baseline phenotype audit, MFA-to-CONTROL cross-fit, mechanism-directed synthesis, structural revalidation, and a 266-source DH/VH library.\\
+\textbf{Perturbation layer:} 20 shared operator families, 1,032,080 global-screen simulations, 170,240 refinement simulations, regional-specificity scoring, and Pipeline-2 handoff.\\
+\textbf{Evidence boundary:} cell-level membrane kinetics are measured; \(\Ko\), recruitment, flux decomposition, and Kiani-inspired phenotype directions remain latent or qualitative.
+\end{analysisbox}
+
+\begin{table}[H]\centering
+\caption{Integrated numerical scope of the cell-level validation pipeline.}
+\small\input{tables/integrated_counts.tex}
+\label{tab:integrated-counts}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{main_figures/Figure01_pipeline_architecture.jpg}
+\caption[Deductive architecture of the integrated pipeline]{\textbf{Deductive architecture of the integrated cell-level validation and phenotype-mapping pipeline.} Experimental voltage traces define a seven-feature observable space, which constrains a fixed old candidate ensemble through covariance-aware acceptance and physical-sanity checks. Structural auditing separates coordinate artifacts from robust model diversity. Pairwise and identifiability layers then distinguish practical non-identifiability, parameter-distinct mechanism diversity, and falsifiable latent predictions. The original Stage-3 operator stress test revealed insufficient VH-like baseline coverage. Stage 3.1 therefore audits and completes the source-phenotype space before Stage 3.2 applies one shared perturbation to DH-like and VH-like sources. The final output is a partial shared MFA forward map, an unresolved MFA-plus-barium branch, and a declared candidate handoff for future population-level \(\Ko\) validation.}
+\label{fig:architecture}
+\end{figure}
+
+\begin{messagebox}{Central methodological principle}
+The pipeline is deliberately asymmetric: experimental data constrain the model, whereas model-internal variables do not redefine the experimental target. A downstream positive result is interpretable only if every preceding experimental, physical, structural, and provenance gate has passed.
+\end{messagebox}
+
+\chapter{Results}
+
+\section{The complete K-pump dataset defines the observable cell-level phenomenon}
+\subsection*{Aim and inferential role}
+The analysis first defined the cell-level response independently of model fitting. Each ATF file was treated as one independent patched astrocyte, and its six current steps were treated as repeated measures. This established the experimental units, regional labels, perturbation conditions, stimulus timing, and the limits of direct inference before any model parameter was considered.
+
+\begin{analysisbox}{Data products and calculations}
+\textbf{Source tables:} \code{complete\_kpump\_file\_ledger.csv}, \code{complete\_kpump\_downsampled\_traces.csv.gz}, \code{complete\_kpump\_features\_by\_cell\_sweep.csv}, and \code{complete\_kpump\_preprocess\_qc.csv}.\\
+\textbf{Operations:} ATF parsing; mutually exclusive condition and DH/VH labeling; command-channel or response-channel stimulus-edge detection; conservative isolated-artifact masking; baseline subtraction; repeated-measure bookkeeping; mean and standard-deviation trace envelopes.\\
+\textbf{Inferential unit:} independent cell, not individual sweep.
+\end{analysisbox}
+
+\begin{table}[H]\centering
+\caption{Complete experimental ledger used for cell-level validation.}
+\small\input{tables/dataset_ledger.tex}
+\label{tab:ledger}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{main_figures/Figure02_experimental_traces.jpg}
+\caption[Complete experimental K-pump response families]{\textbf{Complete experimental K-pump response families.} Panels show mean baseline-relative membrane-potential trajectories with across-cell variability for six pump-current levels in CONTROL, MFA, and MFA-plus-barium conditions in DH and VH. The ordered current families establish a monotone experimental load. CONTROL exhibits rapid depolarization and recovery, MFA produces an intermediate perturbation, and MFA-plus-barium produces the slowest, least plateaued responses and prolonged recovery. Regional divergence is modest in CONTROL and becomes most evident under perturbation. Source: \code{complete\_kpump\_downsampled\_traces.csv.gz}.}
+\label{fig:traces}
+\end{figure}
+
+\subsection*{What the figure shows and what it means}
+The traces define the model-validation target at the level directly observed in the experiments. The monotone current ordering supports a common load axis, but the different time courses show that amplitude alone cannot characterize the response. The broad and condition-dependent cell-to-cell envelopes also rule out validation against one representative trace. The strong perturbation-associated regional divergence motivates region-aware covariance models downstream, while the weaker CONTROL regional separation supports a pooled primary CONTROL acceptance model.
+
+\begin{messagebox}{Result conclusion}
+The complete dataset provides a direct cell-level target in all three experimental conditions. It also establishes the inferential boundary: regional membrane kinetics are observed, whereas regional \(\Ko\), current partitioning, and spatial recruitment remain model-predicted quantities.
+\end{messagebox}
+
+\section{Seven kinetic features expose perturbation-dependent regional structure}
+\subsection*{Aim and inferential role}
+The next objective was to translate complete trajectories into reproducible coordinates measurable in both experiments and simulations and to determine whether DH and VH could share one acceptance distribution. The selected features span response magnitude, onset kinetics, approach to the stimulated state, recovery, and undershoot.
+
+\begin{analysisbox}{Data products and calculations}
+\textbf{Source tables:} \code{complete\_kpump\_features\_by\_cell\_sweep.csv}, \code{regional\_mixed\_model\_terms.csv}, and \code{regional\_multivariate\_permutation\_by\_current.csv}.\\
+\textbf{Primary feature vector:} peak depolarization, rise slope, rise time constant, plateau slope, decay slope, decay time constant, and undershoot magnitude.\\
+\textbf{Statistics:} cell-random-intercept mixed models with region, centered current, and region-by-current interaction; Benjamini--Hochberg correction; current-specific multivariate DH--VH label permutation.
+\end{analysisbox}
+
+\begin{table}[H]\centering
+\caption{BH-significant regional mixed-model terms in the complete experimental dataset.}
+\small\resizebox{\textwidth}{!}{\input{tables/regional_evidence.tex}}
+\label{tab:regional}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{main_figures/Figure03_features_regions.jpg}
+\caption[Experimental kinetic features and regional statistical structure]{\textbf{Experimental kinetic features and regional statistical structure.} Panels summarize current dependence of peak depolarization, rise slope, rise time constant, decay time constant, mixed-model regional evidence, and current-specific multivariate DH--VH separation. CONTROL has no BH-significant regional main effect, although rise-slope current dependence differs by region. MFA shows regional structure in peak and selected kinetic interactions. MFA-plus-barium exhibits the broadest regional divergence, affecting amplitude, rise, plateau, decay time, and undershoot.}
+\label{fig:features-regions}
+\end{figure}
+
+\subsection*{What the figure shows and what it means}
+CONTROL responses are the fastest, MFA is intermediate, and MFA-plus-barium is slowest. Regional effects become increasingly extensive with perturbation. This pattern is not merely visual: mixed-effects and multivariate tests identify condition-specific regional structure, especially in MFA-plus-barium. The analysis therefore justifies pooled CONTROL covariance as the primary baseline criterion but requires DH- and VH-specific perturbation envelopes.
+
+\begin{messagebox}{Result conclusion}
+The regional statistical result determines the downstream validation architecture. The model is not asked to reproduce an arbitrary region label in CONTROL, but perturbation predictions are evaluated against region-specific kinetic covariance.
+\end{messagebox}
+
+\section{Complete-data covariance rescoring converts objective-ranked trials into an accepted ensemble}
+\subsection*{Aim and inferential role}
+The old Optuna objective values were not treated as acceptance evidence because the original optimization was based on limited experimental targets. The fixed first 300 completed, finite, non-penalty trials from each of 18 condition/current databases were therefore resimulated and rescored against the complete experimental covariance.
+
+\begin{analysisbox}{Data products and calculations}
+\textbf{Source tables:} \code{complete\_uncertainty\_registry.csv/.pkl}, \code{evaluation\_ensemble\_complete\_data\_rescore.csv}, and \code{accepted\_unique\_top300\_manifest.csv}.\\
+\textbf{Covariance:} Ledoit--Wolf shrinkage, required because regional sample sizes are comparable to the seven-dimensional feature space.\\
+\textbf{Distance:} \(d_M=\sqrt{(F-\mu)^\top\Sigma^+(F-\mu)}\). The primary boundary is \(d_M\leq\sqrt{\chi^2_{7,0.95}}=3.7506\).\\
+\textbf{Normalized distance:} \(d_{\mathrm{norm}}=d_M/d_{\mathrm{threshold}}\); acceptance requires \(d_{\mathrm{norm}}\leq1\) and physical sanity.\\
+\textbf{Policy:} pooled CONTROL; separate DH/VH MFA and MFA-plus-barium decisions; a perturbation candidate enters the accepted ensemble if it passes at least one regional scope.
+\end{analysisbox}
+
+\begin{table}[H]\centering
+\caption{Corrected acceptance counts among 300 candidates per condition and current.}
+\small\resizebox{\textwidth}{!}{\input{tables/acceptance_counts.tex}}
+\label{tab:acceptance}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{main_figures/Figure04_acceptance.jpg}
+\caption[Corrected complete-data acceptance]{\textbf{Corrected complete-data candidate acceptance.} The common seven-feature acceptance rule is combined with scope-specific covariance. Accepted fractions vary strongly across databases: CONTROL is abundant over much of the middle current range, MFA is sparse at low and intermediate currents and increases at high current, and MFA-plus-barium is broadly accepted. Histograms show normalized distances with unity as the acceptance boundary; the analysis-flow panel records the reduction from 5,400 screened trajectories to the structurally interpretable ensemble.}
+\label{fig:acceptance}
+\end{figure}
+
+\subsection*{What the figure shows and what it means}
+The old optimization studies differed greatly in how much of their top-ranked population survived complete-data rescoring. These differences reflect experimental covariance, search-space coverage, optimization history, and model flexibility; they cannot be assigned directly to biology. The accepted set contains 3,231 unique configurations and is the first defensible experimental/physical ensemble, but it still contains possible structural coordinate artifacts and practical non-identifiability.
+
+\begin{messagebox}{Result conclusion}
+Complete-data covariance converts qualitative fitting into an explicit and reproducible inclusion rule. Acceptance is necessary for all later claims, but acceptance alone does not establish a distinct mechanism or a stable dynamical model.
+\end{messagebox}
+
+\section{Structural auditing separates valid model diversity from cumulative-coordinate degeneracy}
+\subsection*{Aim and inferential role}
+The original cumulative-state formulation permits a neutral allocation direction among local, spatial, and bath-accounting variables. The structural analysis asked whether accepted configurations preserve their physical trajectories and robust mechanisms when this ambiguity is exposed, regularized, or perturbed.
+
+\begin{analysisbox}{Data products and calculations}
+\textbf{Source tables:} \code{structural\_robustness\_and\_NESS\_by\_scope.csv}, \code{structural\_robustness\_and\_NESS\_unique\_final.csv}, and \code{structural\_run\_summary\_final.json}.\\
+\textbf{Five tests:} exact \(G\leftrightarrow Y\) coordinate equivalence; finite-pulse compatibility under positive \(\lambda_s\); output stability under perturbations along \(v_0=(0,1,-1,\beta_a)^\top\); alternative recruitment-loading closures; preservation of robust mechanism quantities and labels.\\
+\textbf{Long-time analysis:} transformed sustained-bath integration, root finding, numerical Jacobian, eigenvalue stability, and throughput classification.
+\end{analysisbox}
+
+\begin{table}[H]\centering
+\caption{Structural resolution and robust-ensemble counts.}
+\small\input{tables/structural_counts.tex}
+\label{tab:structural-counts}
+\end{table}
+
+\begin{table}[H]\centering
+\caption{Transformed sustained-bath equilibrium and NESS classes.}
+\small\input{tables/equilibrium_classes.tex}
+\label{tab:equilibria}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{main_figures/Figure05_structural_ness.jpg}
+\caption[Structural robustness and stationary-state classification]{\textbf{Structural robustness and stationary-state classification.} The analysis flow yields 3,077 robust/resolved configurations. Heatmaps and current summaries report the five structural tests. Long-time calculations separate stable zero-throughput equilibria, stable nonzero-flux nonequilibrium stationary states (NESS), and unstable or unresolved outcomes. Throughput and maximum real Jacobian eigenvalue distinguish stationary source-to-syncytium operation from zero-flux rest states and unstable sustained behavior.}
+\label{fig:structural}
+\end{figure}
+
+\subsection*{What the figure shows and what it means}
+Only one accepted configuration remained structurally unresolved; 3,077 of 3,230 resolved configurations passed the complete audit. Most finite-pulse fits are therefore not produced solely by the former neutral coordinate. Sustained behavior remains heterogeneous: stable zero-throughput equilibria and stable nonzero-flux NESS coexist, and a smaller group is sustained-unstable or unresolved. A finite-pulse fit is therefore not sufficient evidence of stable homeostatic operation.
+
+\begin{messagebox}{Result conclusion}
+Structural state degeneracy and mechanistic diversity are separable. The 3,077 robust/resolved configurations constitute the valid base ensemble for subsequent mechanism, degeneracy, identifiability, and source-completion analyses.
+\end{messagebox}
+
+\section{Realized currents and fluxes reveal multiple local--spatial strategies}
+\subsection*{Aim and inferential role}
+The mechanism layer replaces raw parameter comparison with quantities that describe what the model actually did during the stimulation window. Integrated current budgets, signed local uptake, spatial export, recruitment, and electrochemical driving force provide an interpretable basis for comparing configurations.
+
+\begin{analysisbox}{Data products and calculations}
+\textbf{Source table:} \code{structurally\_robust\_resolved\_manifest\_enriched.csv}.\\
+\textbf{Electrical coordinates:} \(Q_{\mathrm{Kir}}=\int|\IKir|dt\), \(Q_{\mathrm{gap}}=\int|\Igap|dt\), \(\log_{10}(Q_{\mathrm{Kir}}/Q_{\mathrm{gap}})\), mean \(\Va-\EKa\), and normalized Kir/gap current fractions.\\
+\textbf{Flux coordinate:} \(D_F=\log_{10}[(\text{local uptake}+\varepsilon)/(\text{spatial export}+\varepsilon)]\).\\
+\textbf{Electrical balance:} \(D_I=\log_{10}[(\text{local current}+\varepsilon)/(\text{gap current}+\varepsilon)]\).\\
+\textbf{Mode margin:} \(\theta=\log_{10}(1.2)\). Both axes above \(\theta\) imply STRICTLY\_LOCAL; both below \(-\theta\) imply STRICTLY\_SPATIAL; opposite signs define mixed modes; remaining cases are BALANCED\_OR\_WEAK.
+\end{analysisbox}
+
+\begin{table}[H]\centering
+\caption{Realized mechanistic modes in the structurally robust ensemble.}
+\small\resizebox{\textwidth}{!}{\input{tables/mechanism_modes.tex}}
+\label{tab:modes}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{main_figures/Figure06_mechanisms.jpg}
+\caption[Realized local--spatial mechanism space]{\textbf{Realized local--spatial mechanism space in the robust ensemble.} Mode counts, integrated Kir-versus-gap planes, and electrical balance plots show that CONTROL spans strictly local, balanced, and mixed local-flux/gap-electrical strategies. MFA is mainly balanced or mixed. MFA-plus-barium candidates are overwhelmingly gap-electrical/mixed after Kir suppression. No robust original group occupies the complete STRICTLY\_SPATIAL quadrant, although electrical gap influence and gate recruitment can still occur outside that label.}
+\label{fig:mechanisms}
+\end{figure}
+
+\subsection*{What the figure shows and what it means}
+The 3,077 robust configurations do not represent one hidden mechanism. CONTROL alone contains 530 strictly local, 502 balanced/weak, and 291 mixed configurations. Nevertheless, the absence of a strict spatial class is a critical negative observation: the original accepted CONTROL population does not adequately cover the spatially recruited source phenotype required for a strong VH forward-prediction test. This later motivates source-phenotype completion rather than immediately interpreting a failed VH perturbation as failure of the ODE structure.
+
+\begin{messagebox}{Result conclusion}
+Robust voltage-equivalent configurations can use different realized current balances. This is stronger evidence than parameter spread, but pairwise analysis is still required to decide whether the configurations are functionally equivalent, hidden-function divergent, or merely redundant.
+\end{messagebox}
+
+\section{Scope-aware pairwise analysis separates observable equivalence, latent divergence, and mechanism diversity}
+\subsection*{Aim and inferential role}
+Rather than infer degeneracy from clusters or broad parameter histograms, the pipeline classified every valid within-scope pair according to observed voltage distance, latent \(\Ko\) distance, and mechanism distance. This directly operationalizes the distinction between parameter non-uniqueness and mechanism-level equivalence.
+
+\begin{analysisbox}{Data products and calculations}
+\textbf{Source tables:} \code{pairwise\_degeneracy\_classification\_corrected.csv} and \code{pairwise\_group\_summary\_corrected.csv}.\\
+\textbf{Scope:} 577,633 unordered pairs within the same condition, current, and accepted regional scope.\\
+\textbf{Distances:} experimental seven-feature pairwise Mahalanobis distance \(d_F\); robust mechanism distance \(d_M\); standardized predicted-\(\Ko\) distance \(d_{K_o}\).\\
+\textbf{Categories:} different observable function; voltage equivalence with hidden-\(\Ko\) divergence; model-internal functional-degeneracy candidate; parameter redundancy/practical non-identifiability. Structural state degeneracy is handled upstream.
+\end{analysisbox}
+
+\begin{table}[H]\centering
+\caption{Corrected scope-aware pairwise evidence categories.}
+\small\resizebox{\textwidth}{!}{\input{tables/pairwise_categories.tex}}
+\label{tab:pairwise}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{main_figures/Figure07_pairwise.jpg}
+\caption[Scope-aware pairwise degeneracy classification]{\textbf{Scope-aware pairwise degeneracy classification.} The global decision plane and category summaries show that the largest class consists of voltage-equivalent pairs with divergent predicted \(\Ko\). A second large class preserves both voltage and model-internal \(\Ko\) behavior through different robust mechanisms. Practical non-identifiability remains common, while only a small fraction of pairs has a different observable voltage function.}
+\label{fig:pairwise}
+\end{figure}
+
+\subsection*{What the figure shows and what it means}
+Of 577,633 pairs, 45.1\% are voltage-equivalent but predict different hidden \(\Ko\), 29.0\% are model-internal functional-degeneracy candidates, 24.3\% are redundancy/practical non-identifiability, and 1.7\% have different observable voltage function. The dominant result is therefore that voltage alone is insufficient to determine hidden potassium behavior. The restricted functional-degeneracy class asks a more demanding question: can similar voltage and similar predicted \(\Ko\) be generated by distinct robust mechanisms?
+
+\begin{boundarybox}{Evidence boundary}
+The latent \(\Ko\) component is not a matched single-cell measurement. These categories are model-internal, experimentally falsifiable predictions. They should not be described as direct proof that different patched cells achieved the same extracellular-potassium homeostasis.
+\end{boundarybox}
+
+\begin{messagebox}{Result conclusion}
+Pairwise analysis prevents the accepted ensemble from being summarized by a single vague label. It distinguishes observable failure, hidden-function uncertainty, mechanism-level compensation candidates, and ordinary parameter redundancy.
+\end{messagebox}
+
+\section{Effective-parameter distance shows that important pairwise classes survive removal of near-duplicate implementations}
+\subsection*{Aim and inferential role}
+The Stage-2 pairwise categories did not explicitly determine whether two apparently different configurations were far apart in the parameter combinations actually used by the ODE. Stage 3 therefore augmented every pair with robust raw- and effective-coordinate distances and calculated prototype counts over a range of parameter-space radii.
+
+\begin{analysisbox}{Data products and calculations}
+\textbf{Source tables:} \code{pairwise\_degeneracy\_augmented\_stage3.csv}, \code{parameter\_distance\_thresholds\_stage3.csv}, \code{control\_configuration\_category\_membership.csv}, and \code{prototype\_counts\_vs\_parameter\_radius.csv}.\\
+\textbf{Effective coordinates:} algebraically independent combinations including \(\Pkgap=d\,p_k\), \(\alpha_s\), \(\rho_\alpha=\alpha_s/\alpha_t\), gate midpoint and midpoint slope, effective stimulation exchange, and other independent electrical/geometry coordinates.\\
+\textbf{Distance:} log-transform positive coordinates, median-center and IQR-scale within current/family, then calculate robust standardized Euclidean distance; shrinkage-Mahalanobis distance is retained as a secondary audit.\\
+\textbf{Prototype analysis:} deterministic farthest-first coverage as a function of radius \(\delta\), producing \(N_{\mathrm{prototype}}(\delta)\) rather than one arbitrary unique-count threshold.
+\end{analysisbox}
+
+\begin{table}[H]\centering
+\caption{CONTROL prototype counts at effective-parameter radius \(\delta=1\). Counts are descriptive and depend on the declared distance scale.}
+\small\input{tables/stage3_control_prototypes.tex}
+\label{tab:prototypes}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{main_figures/Figure08_parameter_distance.jpg}
+\caption[Effective-parameter distance and prototype structure]{\textbf{Effective-parameter distance and prototype structure.} CONTROL-specific panels show category membership across current, parameter-near/intermediate/far composition, effective-parameter versus mechanism and hidden-\(\Ko\) distances, and prototype-count curves. The important hidden-\(\Ko\)-divergent and functional-degeneracy candidate classes retain multiple effective-parameter prototypes after near-neighbour configurations are collapsed.}
+\label{fig:param-distance}
+\end{figure}
+
+\subsection*{What the figure shows and what it means}
+The large pair counts are not explained only by repeated trials in one narrow parameter basin. At a representative radius of one robust standardized unit, multiple prototypes remain in both the hidden-\(\Ko\)-divergent and functional-degeneracy classes at every CONTROL current. The exact number is resolution dependent, so the prototype curve is more defensible than one binary declaration of “same” versus “different” parameters. The result strengthens the claim that the ensemble contains multiple effective implementations of similar voltage behavior.
+
+\begin{messagebox}{Result conclusion}
+Effective-parameter distance turns pairwise classification into an implementation-level analysis. Parameter-far/same-mechanism pairs represent compensation within one realized strategy; parameter-far/mechanism-divergent pairs are the strongest model-internal degeneracy candidates.
+\end{messagebox}
+
+\section{Selected trajectory pairs make hidden compensation dynamically explicit}
+\subsection*{Aim and inferential role}
+Six high-mechanism-distance pairs were resimulated to show how similar observable voltage can conceal different \(\Ko\), Kir-current, and gap-current trajectories. This step provides a transparent dynamical interpretation of otherwise abstract distance categories.
+
+\begin{analysisbox}{Data products and calculations}
+\textbf{Source table:} \code{selected\_degeneracy\_pairs\_corrected.csv}.\\
+\textbf{Selection:} high-\(d_M\) pairs from the model-internal functional-degeneracy candidate class, spanning CONTROL, MFA, and MFA-plus-barium scopes.\\
+\textbf{Direct outputs:} \(\Va(t)\), \(\Ko(t)\), \(\IKir(t)\), and \(\Igap(t)\) from targeted resimulation.
+\end{analysisbox}
+
+\begin{table}[H]\centering
+\caption{Distances for the six selected model-internal degeneracy pairs.}
+\small\input{tables/selected_pairs.tex}
+\label{tab:selected-pairs}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{main_figures/Figure09_selected_pairs.jpg}
+\caption[Selected-pair trajectory decompositions]{\textbf{Selected-pair trajectory decompositions.} Each panel compares two configurations in observed voltage and latent \(\Ko\), Kir-current, and gap-current domains. Several pairs align closely in voltage while exchanging large local and syncytial current contributions. Other pairs expose the boundary between model-internal functional equivalence and voltage-equivalent hidden-\(\Ko\) divergence.}
+\label{fig:selected-pairs}
+\end{figure}
+
+\subsection*{What the figure shows and what it means}
+The model can compensate large differences in Kir and gap-junction current through driving force, leak, recruitment, and local/spatial conversion while preserving the measured voltage trajectory. These examples are not selected by visual inspection; they are representatives of a declared pairwise class. They identify concrete experiments---direct \(\Ko\), Kir current, dye coupling, recruitment timing, or blocker response---that could distinguish otherwise voltage-equivalent mechanisms.
+
+\begin{messagebox}{Result conclusion}
+The trajectory decompositions make the candidate degeneracy claim falsifiable: configurations that are difficult to distinguish in voltage predict different hidden currents, fluxes, or blocker responses.
+\end{messagebox}
+
+\section{Multibasis FIMs separate parameterization-induced sloppiness from information absent in the experiment}
+\subsection*{Aim and inferential role}
+Stage 3 expanded the local identifiability analysis from one 11-coordinate diagnostic to four coordinate bases and separated observable-voltage sensitivity from latent-mechanism sensitivity. The purpose was not to recover every parameter, but to identify which combinations are informed by the finite K-pump voltage protocol and which remain mechanistically influential but observationally weak.
+
+\begin{analysisbox}{Data products and calculations}
+\textbf{Source tables:} \code{stage3\_identifiability\_source\_manifest.csv}, \code{observable\_sensitivities\_raw.csv}, \code{observable\_sensitivities\_effective.csv}, \code{mechanistic\_sensitivities\_raw.csv}, \code{mechanistic\_sensitivities\_effective.csv}, \code{FIM\_basis\_comparison.csv}, and the corresponding eigenspectrum/loading tables.\\
+\textbf{Sampling:} up to 20 mechanism-, parameter-, and \(\Ko\)-diverse robust configurations per database, yielding 288 configurations and 413 scope-specific FIMs.\\
+\textbf{Observable sensitivity:} symmetric log-coordinate perturbations of the seven voltage features.\\
+\textbf{FIM:} \(F=S_V^\top\Sigma_V^{-1}S_V\), calculated separately for each applicable experimental scope.\\
+\textbf{Bases:} full 11-coordinate diagnostic; intrinsic raw 7; intrinsic effective 6; and data-selected consensus subset of at most seven coordinates.\\
+\textbf{Latent analysis:} robust-IQR-scaled mechanism outputs and \(G_M=S_M^\top S_M\), explicitly described as a sensitivity Gram matrix rather than experimental Fisher information.
+\end{analysisbox}
+
+\begin{table}[H]\centering
+\caption{Median local-identifiability diagnostics across Stage-3 coordinate bases.}
+\small\input{tables/stage3_fim_bases.tex}
+\label{tab:fim-bases}
+\end{table}
+
+\begin{table}[H]\centering
+\caption{Frequency with which candidate coordinates entered the data-selected consensus FIM subset across 413 scope-specific analyses.}
+\small\input{tables/stage3_consensus_coordinates.tex}
+\label{tab:consensus-coordinates}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{main_figures/Figure10_identifiability_stage3.jpg}
+\caption[Multibasis observable and latent-mechanism sensitivity analysis]{\textbf{Multibasis observable and latent-mechanism sensitivity analysis.} FIM panels compare numerical rank, condition number, eigenspectrum span, and representative eigenspectra across the full, raw-intrinsic, effective-intrinsic, and consensus bases. Sensitivity panels compare experimentally observed voltage features with latent \(\Ko\), current, flux, and recruitment outputs. The effective basis removes much of the parameterization-induced ill-conditioning, while recruitment and absolute spatial-capacity coordinates remain weakly constrained by voltage but become active for latent mechanisms in selected regimes.}
+\label{fig:identifiability}
+\end{figure}
+
+\subsection*{What the figure shows and what it means}
+The full 11-coordinate FIM has median rank seven and spans approximately 10.37 decades, demonstrating severe sloppiness. Reparameterizing the intrinsic mechanism into six effective coordinates lowers the median condition number by approximately \(1.7\times10^6\), but its median rank is only three. Thus effective coordinates improve mathematical conditioning without creating information absent from the data. The most consistently observable coordinates are forcing/exchange, \(g_{\mathrm{Kir}}\), \(\Pkgap\), relative spatial conversion, and electrical closure. Gate midpoint, gate slope, and absolute \(\alpha_s\) are rarely selected by voltage. Yet latent sensitivity shows that these same coordinates can control recruitment, spatial export, and predicted \(\Ko\) when the baseline trajectory operates near an active gate regime.
+
+\begin{messagebox}{Result conclusion}
+The finite voltage protocol identifies a small set of effective buffering combinations, not the full raw parameter vector. Near-zero median voltage sensitivity of gate or spatial-capacity variables means local unobservability in many configurations, not biological irrelevance. This finding provides the mechanistic rationale for source-space enrichment in coordinates that can change latent spatial behavior while preserving CONTROL voltage acceptance.
+\end{messagebox}
+
+\section{A 300-source Stage-3 stress panel reveals that baseline phenotype coverage limits perturbation inference}
+\subsection*{Aim and inferential role}
+Before creating new sources, Stage 3 expanded the original 30-source panel into a 300-source hierarchical CONTROL panel spanning five mechanism neighbourhoods at six currents. This was a stress test of whether a more extensive but still naturally occurring source sample was sufficient for a generalized DH/VH operator.
+
+\begin{analysisbox}{Data products and calculations}
+\textbf{Source tables:} \code{operator\_source\_manifest\_hierarchical\_300.csv}, \code{operator\_source\_neighbourhood\_assignments.csv}, and the Stage-3 generalized-operator summary tables.\\
+\textbf{Selection:} five anchors per current; nearest-anchor mechanism neighbourhoods; maximin effective-parameter and latent-\(\Ko\) coverage within neighbourhoods.\\
+\textbf{Panel:} 300 CONTROL sources, 261 with stable sustained equilibrium/NESS and 39 finite-pulse-robust sustained unstable/unresolved sources.\\
+\textbf{Purpose:} distinguish failure of an operator family from failure to supply the baseline source phenotype on which that operator is meant to act.
+\end{analysisbox}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{main_figures/Figure11_stage3_hierarchical_baseline.jpg}
+\caption[Stage-3 hierarchical source panel and initial generalized-operator test]{\textbf{Stage-3 hierarchical source panel and initial generalized-operator test.} The panel reports neighbourhood size, parameter/mechanism/\(\Ko\) coverage, source roles, sustained-state metadata, and the performance hierarchy of anchors, globally shared points, held-out tests, and the exploratory configuration-dependent regression operator. Although the panel was broad in parameter space, it contained no true STRICTLY\_SPATIAL source and remained dominated by local, balanced, or mixed-local mechanisms; initial VH and joint operator performance remained near zero.}
+\label{fig:stage3-hierarchical}
+\end{figure}
+
+\subsection*{What the figure shows and what it means}
+Increasing source count alone did not solve the regional mapping problem because the source panel did not contain the required baseline mechanism. The exploratory configuration-dependent Ridge operator also did not consistently outperform a single shared point. It learned a source-specific operator coordinate from baseline descriptors rather than testing the stronger hypothesis that one intervention produces different outcomes because DH-like and VH-like sources begin in different states. The failure therefore motivated two changes: explicit baseline phenotype scoring and mechanism-directed source completion, followed by a return to a shared operator as the primary causal test.
+
+\begin{negativebox}{Why the configuration-dependent operator is not the primary result}
+The regression operator is a useful exploratory diagnostic, but it asks whether each source should receive a different numerical perturbation. The primary biological hypothesis is more falsifiable: the intervention is shared, and the regional response differs because the unperturbed mechanisms differ. Stage 3.2 therefore places the regression model in the background and applies one common point to both source phenotypes.
+\end{negativebox}
+
+\begin{messagebox}{Result conclusion}
+The Stage-3 stress test converted an apparent operator failure into a better-posed inference problem: first establish that the validated CONTROL source space contains the hypothesized regional baseline mechanisms, then test one shared perturbation on those mechanisms.
+\end{messagebox}
+
+\section{Baseline phenotype auditing and cross-condition recovery expose a missing-source problem}
+\subsection*{Aim and inferential role}
+Stage 3.1 classified all robust CONTROL configurations before perturbation and tested whether configurations optimized in MFA databases could recover alternative CONTROL-compatible mechanisms when resimulated under the CONTROL protocol. This separated baseline phenotype identity from post-operator mechanism change.
+
+\begin{analysisbox}{Data products and calculations}
+\textbf{Source tables:} \code{stage31\_baseline\_CONTROL\_source\_audit.csv}, \code{stage31\_baseline\_source\_audit\_summary.csv}, \code{stage31\_crossfit\_predictions.csv.gz}, and \code{stage31\_crossfit\_CONTROL\_accepted.csv}.\\
+\textbf{Baseline phenotype registry:} current-specific directional quantiles for four Kiani-inspired quantities and eight model-internal recruitment/mechanism quantities.\\
+\textbf{Spatial-readiness score:} percentile synthesis of local/spatial balance, Kir/gap balance, \(A_{dK_s}\), gate-end state, recruitment delay, gap coupling, Kir fraction, \(\alpha_s\), \(\Pkgap\), and \(g_{\mathrm{Kir}}\).\\
+\textbf{Cross-fit:} MFA-database parameters were simulated under the CONTROL protocol and accepted only against pooled CONTROL covariance and current physical-sanity rules; no old MFA label was inherited.
+\end{analysisbox}
+
+\begin{table}[H]\centering
+\caption{Baseline phenotype inventory among 1,323 robust CONTROL configurations.}
+\small\input{tables/stage31_baseline_phenotypes.tex}
+\label{tab:baseline-phenotypes}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{main_figures/Figure12_baseline_audit_crossfit.jpg}
+\caption[Baseline phenotype audit and MFA-to-CONTROL cross-fit]{\textbf{Baseline phenotype audit and MFA-to-CONTROL cross-fit.} The complete robust CONTROL ensemble is dominated by ambiguous configurations, with relatively small DH-like, VH-proximal, and VH-like recruited classes. Mechanism planes and recruitment summaries show that some sources activate the gate without satisfying the complete spatial phenotype. Resimulation of 1,800 MFA-database parameter sets under the CONTROL protocol yields 419 CONTROL-accepted configurations, but most remain phenotypically ambiguous; only a small minority contributes new VH-proximal or VH-like baseline seeds.}
+\label{fig:baseline-audit}
+\end{figure}
+
+\subsection*{What the figure shows and what it means}
+The original robust CONTROL population contains only 38 VH-like recruited configurations and 107 VH-proximal configurations, whereas 1,093 are ambiguous. This confirms that the earlier absence of VH operator success was confounded by baseline source coverage. MFA-to-CONTROL cross-fit provides 419 additional accepted parameterizations, demonstrating cross-condition observational flexibility, but 405 are still ambiguous. The cross-fit is therefore useful as a seed-discovery step rather than a complete source solution.
+
+\begin{messagebox}{Result conclusion}
+The baseline audit identifies a coverage deficit rather than an immediate structural impossibility. The model already contains some recruited configurations, but the required combination of CONTROL voltage acceptance, spatial readiness, low Kir dominance, structural robustness, and parameter diversity is too sparse for a balanced perturbation experiment.
+\end{messagebox}
+
+\section{Mechanism-directed synthesis populates structurally robust spatially recruited CONTROL phenotypes}
+\subsection*{Aim and inferential role}
+The next objective was to determine whether the model structure itself could support a robust VH-like CONTROL phenotype or whether the original optimization had simply failed to sample it. Existing CONTROL-valid or cross-fit seeds were perturbed in independent effective coordinates chosen to increase available coupling, spatial conversion, recruitment accessibility, and---in explicitly labelled exploratory branches---Kir conductance or rectification behavior.
+
+\begin{analysisbox}{Data products and calculations}
+\textbf{Source tables:} \code{stage31\_synthesis\_family\_registry.csv}, \code{stage31\_enrichment\_predictions\_full.csv.gz}, \code{stage31\_enrichment\_structural\_shortlist\_full.csv}, \code{stage31\_structural\_validation\_full.csv}, and \code{stage31\_structurally\_robust\_new\_candidates\_full.csv}.\\
+\textbf{Primary synthesis coordinates:} \(\Pkgap\), \(\alpha_s\) or \(\rho_\alpha\), negative gate-midpoint shift, and gate-slope factor.\\
+\textbf{Exploratory branches:} bidirectional Kir rectification with nominal \(g_{\mathrm{Kir}}\), and a separately labelled \(g_{\mathrm{Kir}}\)-reduction sensitivity branch.\\
+\textbf{Hard filters:} pooled CONTROL normalized distance \(\leq1\), physical sanity, five-part structural robustness, and sustained-state classification.\\
+\textbf{Mechanistic objective:} increase spatial readiness and recruitment while retaining diverse independent effective-parameter implementations; perturbation-region covariance was not used to synthesize the source phenotype.
+\end{analysisbox}
+
+\begin{table}[H]\centering
+\caption{Stage-3.1 source-completion flow.}
+\small\input{tables/stage31_flow.tex}
+\label{tab:stage31-flow}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{main_figures/Figure13_source_enrichment.jpg}
+\caption[Mechanism-directed source enrichment]{\textbf{Mechanism-directed source enrichment.} Panels summarize CONTROL acceptance across synthesis families, spatial-readiness and recruitment distributions, effective coupling and gate coordinates, phenotype class, and sustained-equilibrium outcomes. Of 34,920 synthetic trajectories, 28,479 retained CONTROL kinetic acceptance and physical sanity. Structural analysis of accepted and cross-fit candidates produced 837 new robust configurations. Recruited VH-like candidates occupy parameter regions with high effective gap permeability, increased relative spatial conversion, accessible gates, and lower Kir dominance.}
+\label{fig:source-enrichment}
+\end{figure}
+
+\subsection*{What the figure shows and what it means}
+Mechanism-directed perturbations can move accepted CONTROL sources into recruited spatial regimes without destroying their membrane-kinetic compatibility. This is a decisive structural result: the ODE formulation can simultaneously support CONTROL voltage equivalence and a VH-like latent mechanism. The prior absence of such candidates was therefore primarily an optimization/source-coverage limitation. Nevertheless, these are counterfactual model-derived sources and must remain clearly distinguished from directly measured regional single-cell phenotypes.
+
+\begin{messagebox}{Result conclusion}
+Stage 3.1 completes the missing source space while preserving the original experimental and structural gates. It creates a valid platform on which a shared regional perturbation operator can be tested without confusing source scarcity with pharmacological failure.
+\end{messagebox}
+
+\section{The final DH/VH source library separates baseline mechanisms before perturbation}
+\subsection*{Aim and inferential role}
+The source library was constructed to provide a balanced and auditable perturbation test. DH-like and VH-like sources were selected separately within current using maximin effective-parameter distance and phenotype-quality criteria, while retaining origin and sustained-state metadata.
+
+\begin{analysisbox}{Data products and calculations}
+\textbf{Source tables:} \code{stage31\_source\_library.csv}, \code{stage31\_DH\_source\_library.csv}, \code{stage31\_VH\_source\_library.csv}, and \code{stage31\_source\_library\_coverage.csv}.\\
+\textbf{Selection:} phenotype-specific eligibility; within-current robust scaling; maximin effective-parameter coverage; bonuses for source stability, phenotype strength, and objective quality; duplicate configuration IDs prohibited.\\
+\textbf{Origins retained:} original robust CONTROL, MFA-to-CONTROL cross-fit, and mechanism-directed synthesis.\\
+\textbf{Target:} up to 30 DH-like and 30 VH-like sources per current; shortages are reported rather than filled silently.
+\end{analysisbox}
+
+\begin{table}[H]\centering
+\caption{Origin of the final Stage-3.1 source library.}
+\small\input{tables/stage31_source_composition.tex}
+\label{tab:source-composition}
+\end{table}
+
+\begin{table}[H]\centering
+\caption{Current coverage of the final DH-like and VH-like source library.}
+\small\input{tables/stage31_source_coverage.tex}
+\label{tab:source-coverage}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{main_figures/Figure14_source_library_composition.jpg}
+\caption[Composition and coverage of the phenotype-completed source library]{\textbf{Composition and coverage of the phenotype-completed source library.} The final library contains 86 DH-like and 180 VH-like or VH-proximal CONTROL-equivalent sources. VH reaches the target of 30 sources at every current and is supplied by original CONTROL, cross-fit, and especially synthesis origins. DH is predominantly original CONTROL and becomes sparse at high current, with only one DH source at 175 nA. Equilibrium summaries show that every selected VH source is a stable nonzero-flux NESS, whereas DH includes stable NESS, stable zero-throughput equilibria, and four sustained unstable/unresolved finite-pulse sources.}
+\label{fig:source-composition}
+\end{figure}
+
+\subsection*{What the figure shows and what it means}
+The final library is intentionally a perturbation test panel rather than a prevalence estimate. Its regional groups are unequal in count because the pipeline reports source shortages rather than manufacturing balance. VH coverage is strong and diverse in origin; DH coverage is the limiting group at 150--175 nA. This imbalance is why the primary Stage-3.2 ranking uses the minimum of regional pass fractions rather than a pooled overall fraction.
+
+\begin{messagebox}{Result conclusion}
+The source library now makes the causal question explicit: can the same intervention transform a DH-like baseline into the DH perturbation envelope and a VH-like baseline into the VH perturbation envelope? Baseline regional identity is fixed before the operator is applied.
+\end{messagebox}
+
+\section{DH-like and VH-like source groups are separated in continuous mechanism space}
+\subsection*{Aim and inferential role}
+The source labels were audited against continuous mechanism coordinates to ensure that the regional source groups were not merely categorical bookkeeping. The expected phenotype should be visible in realized flux, recruitment, current balance, effective coupling, and stationary-state behavior before perturbation.
+
+\begin{analysisbox}{Data products and calculations}
+\textbf{Source table:} \code{stage31\_source\_library.csv}.\\
+\textbf{Compared quantities:} spatial-readiness score, \(A_{dK_s}\), gate-end state, \(D_F\), \(\log_{10}(Q_{\mathrm{Kir}}/Q_{\mathrm{gap}})\), \(\Pkgap\), \(\alpha_s\), \(\rho_\alpha\), \(g_{\mathrm{Kir}}\), predicted \(\Ko\) features, mechanistic mode, and equilibrium type.\\
+\textbf{Interpretation:} source phenotype is defined on the original unperturbed configuration; post-operator mechanistic direction is assessed separately.
+\end{analysisbox}
+
+\begin{table}[H]\centering
+\caption{Median baseline mechanism coordinates in the final source library.}
+\small\input{tables/stage31_mechanism_medians.tex}
+\label{tab:source-mechanisms}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{main_figures/Figure15_source_library_mechanisms.jpg}
+\caption[Mechanistic separation of the final DH-like and VH-like source groups]{\textbf{Mechanistic separation of the final DH-like and VH-like source groups.} Continuous distributions and the mechanism plane show that DH-like sources are predominantly local, Kir-dominant, recruitment-inactive, and low in effective gap permeability. VH-like sources exhibit much greater \(\Pkgap\), \(\rho_\alpha\), gate recruitment, and spatial readiness, together with lower Kir dominance. The regional source distinction is therefore present before pharmacological transformation and is not assigned from the post-operator trajectory.}
+\label{fig:source-mechanisms}
+\end{figure}
+
+\subsection*{What the figure shows and what it means}
+The DH and VH source groups occupy substantially different regions of continuous mechanism space. The median DH local/spatial ratio is many orders of magnitude more local than the VH median, while VH sources show gate opening and non-negligible recruited spatial redistribution. The VH library also has lower \(g_{\mathrm{Kir}}\) and a gap-dominant electrical balance. These differences supply the initial conditions needed for one shared intervention to generate different regional outcomes.
+
+\begin{boundarybox}{Phenotype interpretation boundary}
+The source labels combine model-internal recruitment mechanisms with directional regional hypotheses informed by population-level data. They are not directly measured single-cell DH/VH molecular identities. Their value is causal and predictive: they define prespecified baseline mechanism groups for held-out perturbation tests.
+\end{boundarybox}
+
+\begin{messagebox}{Result conclusion}
+Stage 3.1 successfully creates two distinct CONTROL-compatible baseline mechanism populations. The operator analysis can therefore test regional response as a consequence of baseline state rather than as a post hoc label assigned after drug simulation.
+\end{messagebox}
+
+\section{One shared MFA operator produces a partial, current-dependent DH/VH forward map}
+\subsection*{Aim and inferential role}
+Stage 3.2 tested the stronger perturbation hypothesis: one numerical MFA transformation is applied identically to every DH-like and VH-like source, and the resulting trajectories are evaluated against the expected regional covariance. Different outcomes must arise from the original mechanisms rather than source-specific operator tuning.
+
+\begin{analysisbox}{Data products and calculations}
+\textbf{Source tables:} \code{stage32\_shared\_operator\_scores\_full\_screen.csv}, \code{stage32\_shared\_operator\_predictions\_full\_refine.csv.gz}, reconstructed final preferred-score/source tables, and \code{stage32\_expected\_region\_accepted\_source\_transform\_pairs.csv}.\\
+\textbf{MFA families:} six shared combinations of \(\Pkgap\), \(\alpha_s\) or \(\rho_\alpha\), and optional gate midpoint or gate-slope changes.\\
+\textbf{Global search:} 192 Sobol points plus identity and biological anchor per family; 32 local refinement points per family around leading screen seeds.\\
+\textbf{Shared score:} \(p_{\mathrm{balanced}}=\min(p_{\mathrm{DH}},p_{\mathrm{VH}})\), followed by overall expected pass, post-operator mechanistic direction, expected-region distance, and operator complexity.\\
+\textbf{Regional outcomes:} expected-region specific; joint accepted with expected region closer; joint overlap; wrong-region only; neither. Normalized regional distance \(\leq1\) denotes acceptance.
+\end{analysisbox}
+
+\begin{table}[H]\centering
+\caption{Preferred Stage-3.2 shared operators and overall expected-region performance.}
+\small\resizebox{\textwidth}{!}{\input{tables/stage32_preferred_performance.tex}}
+\label{tab:stage32-preferred}
+\end{table}
+
+\begin{table}[H]\centering
+\caption{Coordinates of the preferred shared MFA and MFA-plus-barium operators. A factor of one or shift of zero denotes no change.}
+\small\input{tables/stage32_operator_coordinates.tex}
+\label{tab:operator-coordinates}
+\end{table}
+
+\begin{table}[H]\centering
+\caption{Expected-region acceptance of the preferred shared MFA operator by source current.}
+\small\input{tables/stage32_mfa_current_acceptance.tex}
+\label{tab:mfa-current}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{main_figures/Figure16_shared_MFA_operator.jpg}
+\caption[Shared MFA operator across phenotype-completed sources]{\textbf{Shared MFA operator across phenotype-completed sources.} Full-screen and refinement panels compare families, anchors, balanced regional pass fractions, regional specificity, expected-versus-other distance, current dependence, source origin, baseline phenotype, and mechanism mode. The preferred operator, \code{rhoAlpha\_x\_Pkgap\_x\_kappa}, reduces effective gap permeability, relative spatial conversion, and recruitment slope while preserving \(g_{\mathrm{Kir}}\) and Kir rectification. It passes 35 of 86 DH-like and 46 of 180 VH-like sources in their expected regional envelopes.}
+\label{fig:mfa-operator}
+\end{figure}
+
+\subsection*{What the figure shows and what it means}
+The preferred shared MFA point is
+\[
+\Pkgap'\approx0.113\Pkgap,\qquad
+\rho_\alpha'\approx0.301\rho_\alpha,\qquad
+\kappa_\chi'\approx0.292\kappa_\chi.
+\]
+It accepts 40.7\% of DH-like and 25.6\% of VH-like sources, with 81 of 266 passing overall. DH success is concentrated at 100--150 nA, while VH success is concentrated at 150--175 nA. Among VH origins, 10 of 11 MFA-cross-fit sources pass, but the more important independent contribution is 36 of 128 mechanism-directed synthetic sources. Original CONTROL VH sources do not pass this point, indicating that the successful VH map relies on the source-completion layer rather than simply relabeling the original ensemble.
+
+Regional specificity is incomplete. The DH group contains 33 DH-specific and two joint-but-DH-closer responses; the VH group contains 19 VH-specific, 20 joint-but-VH-closer, seven joint-overlap, and 38 wrong-region-only responses. Thus the shared operator creates a real regional signal but not universal discrimination. The optimized balanced pass fraction improves only modestly over the biological anchor, suggesting that the positive result is not confined to one narrow post hoc point.
+
+\begin{messagebox}{Result conclusion}
+Pipeline 1 now supports a partial shared MFA forward map: distinct CONTROL-compatible baseline mechanisms respond differently to one common intervention, and nontrivial subsets enter the corresponding DH and VH kinetic envelopes. The map is current dependent and incomplete, so it should be reported as partial predictive compatibility rather than universal regional identification.
+\end{messagebox}
+
+\section{MFA-plus-barium remains poorly captured despite explicit Kir-conductance and rectification hypotheses}
+\subsection*{Aim and inferential role}
+The combined perturbation was tested against three competing Kir hypotheses rather than assuming one molecular representation: altered rectification with nominal maximal conductance, maximal \(g_{\mathrm{Kir}}\) reduction with nominal rectification, and a combined conductance-plus-rectification change. Each was embedded in shared spatial/gate operator families.
+
+\begin{analysisbox}{Data products and calculations}
+\textbf{Source tables:} Stage-3.2 full-screen/refinement score and source tables, \code{stage32\_shared\_operator\_family\_registry.csv}, bidirectional rectification design audit, and preferred-by-hypothesis summaries.\\
+\textbf{Hypothesis classes:} six BARIUM fixed-\(g_{\mathrm{Kir}}\) bidirectional-rectification families; six \(g_{\mathrm{Kir}}\)-reduction families; two combined \(g_{\mathrm{Kir}}\)+rectification families.\\
+\textbf{Rectification search:} slope factor 0.5--2 and voltage shift \(-30\) to \(+30\) mV; exploratory anchor chosen in the reduced-inward-rectification direction; actual direction audited from the simulated rectification curve.\\
+\textbf{Ranking and regional metrics:} identical to the shared MFA analysis.
+\end{analysisbox}
+
+\begin{table}[H]\centering
+\caption{Best balanced performance within the three MFA-plus-barium Kir hypotheses.}
+\small\input{tables/stage32_barium_hypotheses.tex}
+\label{tab:barium-hypotheses}
+\end{table}
+
+\begin{table}[H]\centering
+\caption{Expected-region acceptance of the preferred shared MFA-plus-barium operator by source current.}
+\small\input{tables/stage32_barium_current_acceptance.tex}
+\label{tab:barium-current}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{main_figures/Figure17_BARIUM_operator.jpg}
+\caption[Shared MFA-plus-barium operator and Kir-hypothesis comparison]{\textbf{Shared MFA-plus-barium operator and Kir-hypothesis comparison.} Panels compare the full-screen and refined landscapes, hypothesis-class winners, biological anchors, regional pass fractions, current dependence, regional specificity, source origin and mechanism, and bidirectional rectification design. The best combined operator reduces \(\Pkgap\) and \(\rho_\alpha\), delays recruitment, suppresses \(g_{\mathrm{Kir}}\) to approximately 3.3\% of baseline, and alters rectification. It passes only 9 of 86 DH-like and 8 of 180 VH-like sources. Fixed-conductance rectification alone performs worst.}
+\label{fig:barium-operator}
+\end{figure}
+
+\subsection*{What the figure shows and what it means}
+The preferred combined point is approximately
+\[
+\Pkgap'=0.600\Pkgap,\quad
+\rho_\alpha'=0.591\rho_\alpha,\quad
+T_{50}'=T_{50}+43.65\ \mathrm{mM},
+\]
+\[
+g_{\mathrm{Kir}}'=0.0326g_{\mathrm{Kir}},\quad
+s_{\mathrm{rect}}'=0.781s_{\mathrm{rect}},\quad
+\Delta V_{\mathrm{rect}}=-28.89\ \mathrm{mV}.
+\]
+It produces only 10.5\% DH and 4.4\% VH expected-region success, with a median expected-region normalized distance of 1.68. The median source is actually closer to the other regional center. The fixed-\(g_{\mathrm{Kir}}\), rectification-only branch has only 1.2\% balanced success and a median expected distance above four. The best solution therefore still depends mainly on extreme maximal Kir suppression and does not support reduced inward rectification as a sufficient explanation in the current minimal model.
+
+\begin{negativebox}{Negative result and model boundary}
+The MFA-plus-barium branch does not provide a robust shared regional forward map. This may indicate that the reduced current/recruitment operator space is incomplete, that explicit pump or additional ionic dynamics are required, or that the regional phenotype cannot be represented as a perturbation of the current CONTROL source library alone.
+\end{negativebox}
+
+\begin{messagebox}{Result conclusion}
+The BARIUM analysis is an informative falsification result. It distinguishes competing Kir hypotheses and shows that neither bidirectional rectification alone nor the current combined operator yields broad DH/VH compatibility. This branch should remain unresolved rather than being forced into the positive MFA narrative.
+\end{messagebox}
+
+\section{Stimulation-vector analysis separates uncertainty in experimental forcing from intrinsic mechanism failure}
+\subsection*{Aim and inferential role}
+The operator analyses change intrinsic mechanism parameters. A separate analysis asked whether cross-current inconsistencies could instead be explained by uncertainty in the mapping from iontronic-pump current to effective bath concentration and exchange rate while retaining one intrinsic configuration.
+
+\begin{analysisbox}{Data products and calculations}
+\textbf{Source tables:} \code{stimulation\_vector\_grid\_full.csv}, \code{stimulation\_global\_shared\_best\_by\_current.csv}, \code{stimulation\_cross\_current\_coverage.csv}, \code{stimulation\_leave\_one\_configuration\_out.csv}, and nominal-anchor tables.\\
+\textbf{Input vector:} \(u=(K_{\mathrm{bath,middle}},\epsilon_{\mathrm{eff}})\), with \(\epsilon_{\mathrm{eff}}=\epsilon\epsilon_{\mathrm{middle}}\).\\
+\textbf{Evidence hierarchy:} nominal calibrated anchor; leave-one-configuration-out; one globally shared point per target current; configuration-specific best as an optimistic upper bound.\\
+\textbf{Interpretation:} intrinsic parameters are frozen; only the external stimulation mapping changes.
+\end{analysisbox}
+
+\begin{table}[H]\centering
+\caption{Globally shared stimulation vectors across target currents.}
+\small\input{tables/stimulation_shared.tex}
+\label{tab:stim-shared}
+\end{table}
+
+\begin{table}[H]\centering
+\caption{Source-level all-six-current coverage under progressively stricter stimulation criteria.}
+\small\input{tables/stimulation_coverage.tex}
+\label{tab:stim-coverage}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{main_figures/Figure18_stimulation.jpg}
+\caption[Stimulation-vector generalization]{\textbf{Stimulation-vector generalization across currents and mechanisms.} Shared current-specific bath/exchange vectors perform well through the middle current range and less well at the boundaries. Configuration-specific optimization yields all-six-current coverage in 26 of 30 sources, falling to 14 under leave-one-configuration-out and two at the nominal anchor. Acceptance matrices show which current/source combinations generalize without intrinsic refitting.}
+\label{fig:stimulation}
+\end{figure}
+
+\subsection*{What the figure shows and what it means}
+A common intrinsic mechanism can often reproduce multiple current levels when the external load vector is adjusted within calibrated uncertainty. This explains a substantial fraction of cross-current inconsistency and prevents uncertain input calibration from being misattributed automatically to astrocyte biology. The sharp decline from configuration-specific best to nominal anchor also shows that input flexibility can overstate predictive performance if the stimulation vector is selected post hoc.
+
+\begin{messagebox}{Result conclusion}
+Input uncertainty is a major but incomplete component of the inference problem. Future optimization should estimate multiple currents jointly with a shared intrinsic parameter set and an explicitly calibrated stimulation mapping.
+\end{messagebox}
+
+\section{Parameter priors, provenance, and latent phenotype directions are descriptive layers rather than causal evidence}
+\subsection*{Aim and inferential role}
+The final descriptive analysis records how independently optimized databases shifted parameter distributions, how source origins contributed to the phenotype-completed library, and how latent \(\Ko\) and Kiani-inspired directions were used. These products are important for future priors and Pipeline-2 design but are placed after the causal validation layers because they are vulnerable to compensation and cross-dataset mismatch.
+
+\begin{analysisbox}{Data products and calculations}
+\textbf{Source tables:} \code{db\_condition\_parameter\_prior\_summary.csv}, \code{db\_median\_fold\_vs\_control.csv}, Stage-3/3.1 source provenance tables, phenotype-direction registries, and Pipeline-2 handoff manifests.\\
+\textbf{Parameter summaries:} medians and log-fold changes among completed non-penalty trials; not interpreted as molecular blocker fractions.\\
+\textbf{Regional phenotype directions:} Kiani-inspired Kir, coupling, and predicted-\(\Ko\) tendencies retained separately from model-internal gate/recruitment hypotheses.\\
+\textbf{Handoff:} expected-region accepted transforms retain source identity, origin, baseline phenotype, operator coordinates, regional distances, transformed parameters, predicted voltage/\(\Ko\), equilibrium class, and a placeholder for neuronal flux \(J_N(t)\).
+\end{analysisbox}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{main_figures/Figure19_priors_provenance.jpg}
+\caption[Parameter priors, source provenance, and external phenotype directions]{\textbf{Parameter priors, source provenance, and external phenotype directions.} Full-database medians and condition-to-CONTROL fold changes reveal extensive compensation in independently optimized studies. Source-provenance panels show that the successful VH library is supplied largely by mechanism-directed synthesis and a smaller MFA-to-CONTROL cross-fit contribution. Latent \(\Ko\) and Kiani-inspired phenotype directions are retained as hypothesis-generating annotations rather than matched cell-level acceptance criteria.}
+\label{fig:priors}
+\end{figure}
+
+\subsection*{What the figure shows and what it means}
+Independent condition-specific optimization can produce counterintuitive parameter shifts and should not be interpreted as estimating molecular block. The provenance analysis is more informative: original robust CONTROL supplies almost all DH sources, whereas the VH population requires alternative basins and explicit mechanism-directed completion. The expected-region transform inventory contains 81 MFA and 17 MFA-plus-barium source--operator pairs; the MFA subset is the more defensible candidate set for Pipeline 2.
+
+\begin{boundarybox}{External-validation boundary}
+Kiani-inspired regional directions are population-level biological constraints, not cell-matched \(\Ko\) observations. They guide source phenotype and mechanistic plausibility but do not independently validate the current cells. Population \(\Ko(t)\) should be reserved for the next pipeline after addition of the neuronal flux \(J_N(t)\), avoiding circular fitting and validation.
+\end{boundarybox}
+
+\begin{messagebox}{Result conclusion}
+Parameter priors and external phenotype directions organize future experiments and optimization. They support the construction of a transparent forward-model handoff but do not add another direct cell-level validation layer.
+\end{messagebox}
+
+\section{Integrated result and article-level claim}
+The completed pipeline now supports a more specific claim than the Stage-2 analysis. First, the complete experimental covariance admits a large but structurally auditable ensemble of model implementations. Second, pairwise observable equivalence does not collapse into one mechanism or one effective parameter basin: many configurations are parameter-distinct and either predict different hidden \(\Ko\) or preserve similar model-internal \(\Ko\) through different current/flux strategies. Third, multibasis FIM analysis shows that the experimentally observed voltage constrains only a few effective intrinsic combinations, while latent mechanisms remain sensitive to gate and spatial coordinates in selected regimes. Fourth, source-space completion demonstrates that the ODE structure can support CONTROL-compatible, structurally robust spatially recruited phenotypes that were absent from the original optimization cohort. Finally, one common MFA operator transforms nontrivial subsets of both DH-like and VH-like baseline mechanisms into their expected regional kinetic envelopes, whereas the corresponding MFA-plus-barium mapping remains weak and dependent on extreme Kir suppression.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{main_figures/Figure20_integrated_evidence.jpg}
+\caption[Integrated evidence hierarchy and final pipeline verdict]{\textbf{Integrated evidence hierarchy and final pipeline verdict.} The figure summarizes the sequential evidence gates and the quantitative outcomes of Stage 2 through Stage 3.2. The validated model ensemble supports parameter-distinct and mechanistically distinct voltage-equivalent configurations. Source-phenotype completion converts the earlier VH operator failure into a partial shared MFA success, but the result remains current dependent and regionally imperfect. The MFA-plus-barium branch remains unresolved. The final Pipeline-2 handoff therefore prioritizes accepted MFA transform pairs and treats latent population \(\Ko\) prediction as the next independent validation step.}
+\label{fig:integrated}
+\end{figure}
+
+\begin{messagebox}{Recommended central article claim}
+Experimentally constrained astrocyte membrane kinetics admit a non-unique but structurally auditable ensemble of effective local--spatial buffering mechanisms. After separating cumulative-state degeneracy, practical non-identifiability, and near-duplicate parameter implementations, the robust ensemble contains parameter-distinct mechanisms that are equivalent at the voltage level and make divergent or compensatory latent potassium predictions. Mechanism-directed source completion further shows that the reduced ODE can support CONTROL-compatible DH-like and spatially recruited VH-like baseline phenotypes. A single shared MFA transformation generates a partial, current-dependent mapping from these baseline mechanisms to the corresponding regional membrane-kinetic envelopes, whereas a generalized MFA-plus-barium mapping is not supported by the present model/operator space. These results make the candidate degeneracy and regional phenotype mapping falsifiable through independent population-level \(\Ko\), Kir, coupling, and neuronal-flux measurements.
+\end{messagebox}
+
+\chapter{Materials and Methods}
+
+\section{Study design and evidence hierarchy}
+The complete workflow was implemented as a series of prespecified inferential gates. The observable phenomenon was first defined from experimental membrane traces. Cell-to-cell variability was then converted into multivariate acceptance regions. A fixed old candidate pool was resimulated and rescored; no old acceptance labels were inherited. Physical-sanity and structural tests removed invalid or coordinate-sensitive solutions. Robust trajectories were characterized by realized currents, fluxes, recruitment, and stationary-state behavior. Pairwise and identifiability analyses distinguished non-unique inference from mechanism-level diversity. The initial perturbation panel was then stress-tested, its source-coverage limitation was diagnosed, and a separate source-completion stage was performed before the final shared-operator experiment.
+
+Five distinct evidence concepts were maintained. \emph{Structural state degeneracy} denotes equivalent physical concentrations represented by different cumulative allocation coordinates. \emph{Practical non-identifiability} denotes parameter vectors that cannot be distinguished adequately from the observed features. \emph{Observational equivalence with hidden-function divergence} denotes voltage-equivalent configurations predicting different latent \(\Ko\). \emph{Model-internal functional-degeneracy candidates} preserve voltage and model-internal \(\Ko\) behavior through distinct robust mechanisms. \emph{Different observable function} denotes configurations or pairs outside the experimental voltage-equivalence boundary. Regional source phenotype is an additional directional construct used to design a forward perturbation test; it is not a direct single-cell molecular measurement.
+
+\section{Experimental K-pump dataset and preprocessing}
+The dataset comprised 37 ATF files, each treated as one independent patched astrocyte. Six iontronic-pump currents---50, 75, 100, 125, 150, and 175 nA---were repeated within each cell, producing 222 traces. The ledger contained 11 CONTROL, 13 MFA, and 13 MFA-plus-barium cells, with 19 DH and 18 VH cells.
+
+ATF files were parsed into time, membrane response, patch-command, and pump-command channels. Condition labels were inferred through mutually exclusive filename rules in which MFA-plus-barium labels were resolved before MFA, and region labels were inferred from DH/VH tokens. A complete-ledger assertion required six sweeps per processed cell and no unknown condition or region. Stimulus onset and offset were obtained from the command channel when available and otherwise from response transitions.
+
+Transient artifacts were detected with robust local residual rules and condition-aware exclusion windows. Short isolated events could be interpolated or excluded from kinetic windows, but continuous portions of traces were not replaced wholesale. The pipeline saved per-file and per-sweep quality-control products and used downsampled trajectories only for visualization; feature extraction used the validated analysis resolution.
+
+\section{Common membrane-kinetic feature extraction}
+The same implementation was used for experimental and simulated voltage. The primary feature vector was
+\begin{equation}
+F_V=\left(\Delta V_{\mathrm{peak}},s_{\mathrm{rise}},\tau_{\mathrm{rise}},s_{\mathrm{plateau}},s_{\mathrm{decay}},\tau_{\mathrm{decay}},\Delta V_{\mathrm{undershoot}}\right)^\top.
+\end{equation}
+Baseline was estimated robustly from a guarded pre-stimulation window. Peak depolarization was the maximum stimulation voltage relative to baseline. Rise time used the 63.2\% crossing, and rise slope used the 20--80\% interval,
+\begin{equation}
+s_{\mathrm{rise}}=\frac{0.6\Delta V_{\mathrm{peak}}}{t_{80}-t_{20}}.
+\end{equation}
+Plateau slope was obtained by linear regression in a guarded late/central stimulation window. Decay was referenced to the robust stimulation-end level. Decay time used the 63.2\% descent, and decay slope used the 80--20\% descent interval. Undershoot magnitude was
+\begin{equation}
+\Delta V_{\mathrm{undershoot}}=\max\left(0,V_{\mathrm{baseline}}-V_{\min,\mathrm{post}}\right).
+\end{equation}
+Auxiliary timing and terminal features were retained for diagnostics but were excluded from the primary covariance when availability or finite-duration sensitivity was inferior.
+
+\section{Regional statistics and experimental covariance}
+For each primary feature, mixed-effects models included region, centered current, and their interaction with a random intercept for cell. Benjamini--Hochberg correction was applied across feature/term families. Current-specific multivariate DH--VH separation was calculated by permuting region labels on the seven-feature vectors.
+
+For each condition/current/scope, the experimental center \(\mu\) and Ledoit--Wolf covariance \(\Sigma\) were estimated \cite{ledoitwolf2004}. Candidate distance was
+\begin{equation}
+d_M(F)=\sqrt{(F-\mu)^\top\Sigma^+(F-\mu)}.
+\end{equation}
+The primary seven-dimensional boundary was
+\begin{equation}
+d_M\leq\sqrt{\chi^2_{7,0.95}}=3.7506.
+\end{equation}
+Normalized distance was \(d_{\mathrm{norm}}=d_M/d_{\mathrm{threshold}}\). CONTROL used pooled covariance; MFA and MFA-plus-barium retained separate DH and VH covariances. Bootstrap and cross-validation distances were saved as threshold diagnostics.
+
+\section{Old Optuna databases and fixed candidate screen}
+The simulation pool came from 18 SQLite Optuna studies: three conditions by six currents. Completed, finite, non-penalty trials were decoded from study distributions and merged with fixed study-level parameters \cite{akiba2019}. The first 300 objective-ranked candidates per database were resimulated, giving 5,400 configurations. Raw simulation outputs included full parameters, primary voltage features, latent \(\Ko\) features, current integrals, physical-domain extrema, and mechanism metrics. Experimental acceptance was recomputed from the final covariance registry.
+
+\section{Minimal astrocyte potassium-buffering model}
+The finite piecewise model uses
+\begin{equation}
+z=(\Va,T,S,G)^\top,\qquad T=\Delta K_{a,t},\qquad S=\Delta K_{a,s},
+\end{equation}
+with total intracellular loading
+\begin{equation}
+X=T+S,\qquad \Ka=K_{a0}+X,
+\end{equation}
+and extracellular potassium
+\begin{equation}
+\Ko=K_{o0}-\beta_aT+G,\qquad \beta_a=\frac{\omega_a}{\omega_o}.
+\end{equation}
+The membrane equation is
+\begin{equation}
+C_{m,a}\dot\Va=-\left(\IKir+I_{K,a}+I_{l,a}+\Igap\right).
+\end{equation}
+The nominal Kir current is
+\begin{equation}
+\IKir=A g_{\mathrm{Kir}}\sqrt{\Ko}(\Va-\EKa)
+\left[1+\exp\left(\frac{\Va-\EKa}{19.2}\right)\right]^{-1},
+\end{equation}
+with
+\begin{equation}
+\EKa=\frac{RT}{F}\ln\frac{\Ko}{\Ka}.
+\end{equation}
+The reduced leak is \(I_{l,a}=g_{l,a}(\Va-E_{l,a})\). Gap-junction electrical coupling is represented by a GHK-type current with \(\Pkgap=d_{\mathrm{gap}}P_K\). Near zero voltage difference, the implementation uses the analytic limit to avoid cancellation. The electrical current can remain nonzero when total intracellular loading is zero, supporting the intended separation between immediate electrical coupling and delayed ionic recruitment.
+
+Positive local uptake and spatial export rates are written
+\begin{equation}
+\Jt=-\alpha_t(\IKir+I_{K,a}),
+\end{equation}
+\begin{equation}
+\Js=\alpha_sX\chi(T)\Igap,
+\end{equation}
+with
+\begin{equation}
+\chi(T)=\left[1+\exp((Z_t-T)Z_s)\right]^{-1}.
+\end{equation}
+The original pathway-coordinate equations are
+\begin{equation}
+\dot T=\Jt,\qquad \dot S=-\Js,\qquad \dot G=\epsilon\left(K_{\mathrm{bath}}(t)-\Ko\right).
+\end{equation}
+The piecewise K-pump protocol is a switched nonautonomous forcing sequence; states remain continuous at switching times while the vector field changes.
+
+\section{Coordinate transformation, regularization, and sustained-state analysis}
+The total-gain coordinate
+\begin{equation}
+Y=G+\beta_aS
+\end{equation}
+rewrites extracellular potassium as
+\begin{equation}
+\Ko=K_{o0}-\beta_aX+Y.
+\end{equation}
+A slow compensated pathway-memory relaxation yields
+\begin{align}
+\dot T&=\Jt+\lambda_sS,\\
+\dot S&=-\Js-\lambda_sS,\\
+\dot Y&=\epsilon(K_{\mathrm{bath}}-\Ko)-\beta_a\Js,
+\end{align}
+so that
+\begin{equation}
+\dot X=\Jt-\Js,
+\qquad
+\dot\Ko=\epsilon(K_{\mathrm{bath}}-\Ko)-\beta_a\Jt.
+\end{equation}
+The \(\lambda_s\) terms redistribute pathway memory while cancelling from the physical intracellular balance. For finite protocols with \(\lambda_sT_{\mathrm{protocol}}\ll1\), the regularized and original trajectories remain compatible; under sustained forcing, the transformed state can approach a bounded stationary state.
+
+The original coordinate transformation
+\begin{equation}
+T\mapsto T+q,\qquad S\mapsto S-q,\qquad G\mapsto G+\beta_aq
+\end{equation}
+preserves \(X\) and \(\Ko\), with tangent
+\begin{equation}
+v_0=(0,1,-1,\beta_a)^\top.
+\end{equation}
+Where the vector field remains unchanged along this direction, the Jacobian has a zero mode. Numerical Jacobians were calculated by finite differences around transformed equilibrium roots. A stable nonzero-flux NESS has zero transformed-state derivatives but \(\Jt=\Js\neq0\) and a matching bath/source balance.
+
+\section{Five-part structural robustness}
+Every accepted configuration was assessed under: (1) exact trajectory equivalence of \(G\) and \(Y\) coordinates; (2) finite-pulse compatibility for pathway-memory timescales of 300, 1,800, and 7,200 s; (3) physical-output stability under initial perturbations along \(v_0\); (4) compatibility across original signed, smooth positive-part, and saturating positive recruitment-loading closures; and (5) preservation of robust mechanism quantities and labels. A configuration passed only when it passed in every experimental scope in which it had been accepted. Repeated numerical failure was recorded as unresolved, not silently recoded as non-robust.
+
+\section{Realized mechanism and recruitment coordinates}
+Robust electrical quantities over a declared window \(W\) were
+\begin{equation}
+Q_{\mathrm{Kir}}=\int_W|\IKir(t)|dt,
+\qquad
+Q_{\mathrm{gap}}=\int_W|\Igap(t)|dt.
+\end{equation}
+Signed flux budgets integrated positive local uptake and negative spatial-state derivative as spatial export. The principal Stage-2 mechanism vector was
+\begin{equation}
+M_6=\left(\log_{10}Q_{\mathrm{Kir}},\log_{10}Q_{\mathrm{gap}},\log_{10}\frac{Q_{\mathrm{Kir}}}{Q_{\mathrm{gap}}},\langle\Va-\EKa\rangle,f_{\mathrm{gap}},f_{\mathrm{Kir}}\right).
+\end{equation}
+Stage 3.1 added explicit recruitment measures. The fraction of available spatial ionic redistribution actually used was
+\begin{equation}
+A_{dK_s}=\frac{\int|\dot S_{\mathrm{actual}}|dt}{\int|\dot S_{\mathrm{fully\ open}}|dt+\varepsilon}.
+\end{equation}
+The delay between electrical gap current and ionic redistribution was estimated from threshold-crossing times. Effective spatial geometry was represented by
+\begin{equation}
+\alpha_t=\frac{g_t\Sigma_a}{\omega_aF},\qquad
+\alpha_s=\frac{g_s\Sigma_a}{\omega_aF},\qquad
+\rho_\alpha=\frac{\alpha_s}{\alpha_t}=\frac{g_s}{g_t}.
+\end{equation}
+
+\section{Pairwise degeneracy and effective-parameter distance}
+Pairwise analysis was restricted to the same condition, current, and accepted scope. Observable equivalence was tested in the relevant experimental Mahalanobis geometry. Latent \(\Ko\) and robust mechanism vectors were standardized before distance calculation. Category assignment followed the decision order described in the Results.
+
+Stage 3 augmented each pair with independent effective-coordinate distance. Positive quantities were log transformed, median centered, and divided by the IQR within the applicable current/family group. The primary effective distance was
+\begin{equation}
+d_{P,\mathrm{eff}}(i,j)=\sqrt{\frac{1}{q}\sum_{k=1}^{q}\left(\widetilde P_{ik}-\widetilde P_{jk}\right)^2}.
+\end{equation}
+Algebraically dependent coordinates were not included simultaneously; for example, \(d\), \(p_k\), and \(\Pkgap=d p_k\) were not treated as three independent dimensions. A farthest-first coverage procedure calculated prototype counts versus radius rather than imposing one universal biological distance threshold.
+
+\section{Observable and latent sensitivity analyses}
+For coordinate \(\theta_j\), symmetric log-coordinate perturbations estimated
+\begin{equation}
+S_{ij}\approx\frac{F_i(\theta_j e^h)-F_i(\theta_j e^{-h})}{2h}.
+\end{equation}
+The observable FIM for scope covariance \(\Sigma_V\) was
+\begin{equation}
+F_V=S_V^\top\Sigma_V^{-1}S_V.
+\end{equation}
+Four bases were evaluated: the existing full 11-coordinate diagnostic; an intrinsic raw seven-coordinate basis; an intrinsic effective six-coordinate basis \((g_{\mathrm{Kir}},\Pkgap,\alpha_s,\rho_\alpha,T_{50},\kappa_\chi)\); and a data-selected consensus subset of at most seven columns chosen through sensitivity magnitude, collinearity control, and pivoted matrix selection. Positive numerical rank used the declared eigenvalue tolerance; eigenspectrum span was \(\log_{10}(\lambda_{\max}/\lambda_{\min,+})\).
+
+Latent outputs comprised predicted \(\Ko\) kinetics, current integrals, local/spatial flux, gate recruitment, recruitment delay, available/recruited spatial capacity, and selected sustained-state outputs. Each output was robustly centered and IQR scaled before calculating the mechanism sensitivity matrix \(S_M\) and Gram matrix \(G_M=S_M^\top S_M\). Because no matched cell-level covariance exists for these latent outputs, \(G_M\) was not described as experimental Fisher information.
+
+\section{Stage-3 hierarchical source stress test}
+Five existing mechanism anchors were retained at each current: best objective, most local, most spatial available, most balanced, and maximin diverse. All robust CONTROL configurations were assigned to their nearest anchor in standardized mechanism space. Sources within each neighbourhood were then selected to span effective-parameter and predicted-\(\Ko\) distances. This produced a balanced 300-source stress panel. The panel was used to diagnose source-space limitations, not to estimate the prevalence of biological phenotypes.
+
+The exploratory configuration-dependent operator first selected an individually best operator point for each source and fitted a multivariate Ridge regression from baseline source descriptors to operator coordinates. Predicted coordinates were snapped to the nearest simulated point and evaluated under held-out neighbourhood/current splits. Because this procedure assigns different numerical operators to different sources and did not improve robust generalization, it was retained only as a secondary diagnostic.
+
+\section{Stage-3.1 baseline phenotype registry}
+Baseline phenotype was evaluated on the unperturbed CONTROL configuration. At each current, four Kiani-inspired directional quantities and eight model-internal recruitment/mechanism quantities were compared with robust CONTROL quantiles. The spatial-readiness score averaged percentile ranks of local/spatial balance, Kir/gap balance, \(A_{dK_s}\), gate end, recruitment latency, coupling, Kir fraction, \(\alpha_s\), \(\Pkgap\), and \(g_{\mathrm{Kir}}\). Recruitment-active status required gate or \(A_{dK_s}\) values above current-specific quantiles and a non-negligible absolute value.
+
+Configurations were labelled VH-like recruited when directional VH agreement and spatial readiness exceeded declared thresholds and recruitment was active; VH-proximal when readiness was elevated but the full criterion was not met; DH-like when DH directional agreement and a local/mixed/balanced mode criterion were met; remaining configurations were ambiguous. These labels were used to define baseline source groups, not post-operator outcomes.
+
+\section{MFA-to-CONTROL cross-fit}
+All decoded MFA-database configurations were resimulated using the CONTROL protocol. They were rescored against pooled CONTROL covariance and current physical-sanity constraints. Their original MFA optimization status was not retained as evidence. CONTROL-accepted cross-fit sources were then reclassified with the same baseline phenotype registry and subjected to structural validation before entering the candidate source pool.
+
+\section{Mechanism-directed source enrichment}
+Candidate parents were drawn from CONTROL-accepted original or cross-fit sources proximal to the desired spatial phenotype. Low-discrepancy designs perturbed independent effective coordinates. Primary families varied \(\Pkgap\), \(\alpha_s\) or \(\rho_\alpha\), gate midpoint, and gate slope with nominal \(g_{\mathrm{Kir}}\). Exploratory families also varied Kir rectification, and one sensitivity branch reduced \(g_{\mathrm{Kir}}\). Synthetic candidates were accepted only when they passed pooled CONTROL covariance, physical sanity, and the complete structural audit. Perturbation-region covariance was deliberately excluded from source synthesis to preserve the downstream forward-test character.
+
+\section{Stage-3.1 source-library selection}
+DH-like and VH-like eligible pools were selected separately within current. Continuous effective coordinates and latent mechanism/\(\Ko\) quantities were robustly scaled. A deterministic maximin procedure selected parameter-distinct representatives, with declared bonuses for source stability, phenotype strength, and objective quality. Original source origin and phenotype class were retained. The intended maximum was 30 sources per region/current; shortages were recorded explicitly.
+
+\section{Stage-3.2 shared operator registry}
+The final registry contained 20 operator families. Six MFA families varied \(\Pkgap\), either \(\alpha_s\) or \(\rho_\alpha\), and optional recruitment midpoint or slope. Six MFA-plus-barium fixed-conductance families added bidirectional Kir-rectification coordinates while keeping \(g_{\mathrm{Kir}}\) fixed. Six families tested \(g_{\mathrm{Kir}}\) reduction with nominal rectification, and two tested combined \(g_{\mathrm{Kir}}\) reduction plus rectification.
+
+Kir rectification was represented as
+\begin{equation}
+R(x)=\left[1+\exp\left(\frac{x-V_{\mathrm{shift}}}{s_{\mathrm{rect}}}\right)\right]^{-1},\qquad x=\Va-\EKa.
+\end{equation}
+The bidirectional search used rectification slope factors 0.5--2 and shifts \(-30\) to \(+30\) mV. An audit probe compared inward/outward availability at fixed driving-force values and classified whether a tested point reduced or strengthened inward rectification. This audit did not replace direct simulation of the Kir current.
+
+\section{Global low-discrepancy screen and local refinement}
+For each family, the full screen used 192 Sobol points plus identity and a prespecified biological anchor. The same numerical point was applied to every source. With 266 sources and 20 families, the screen generated 1,032,080 predictions. The postprocessor grouped source-level simulations by operator point and calculated shared DH/VH performance. Leading points from every family were retained as local refinement seeds. Thirty-two local Sobol points per family were then sampled around the leading regions, producing 170,240 additional predictions. Completed source/family jobs were checkpointed independently; failed simulations remained explicit in the output.
+
+\section{Shared-operator scoring and regional specificity}
+For each DH-like source, the expected scope was DH; for each VH-like source, it was VH. Expected pass fractions \(p_{\mathrm{DH}}\) and \(p_{\mathrm{VH}}\) were calculated separately. The primary score was
+\begin{equation}
+p_{\mathrm{balanced}}=\min(p_{\mathrm{DH}},p_{\mathrm{VH}}),
+\end{equation}
+which prevents the larger or easier phenotype from dominating. Ties were resolved by overall expected pass, post-operator mechanistic-direction fraction, median expected-region normalized distance, and operator complexity.
+
+Regional outcomes were classified as expected-region specific, wrong-region only, joint, or neither. Joint required both DH and VH acceptance. Joint responses were labelled expected-region closer when
+\begin{equation}
+d_{\mathrm{other}}-d_{\mathrm{expected}}\geq0.05,
+\end{equation}
+and otherwise as joint overlap. The joint category therefore reflects covariance-envelope overlap rather than simultaneous biological identity.
+
+Post-operator mechanism scoring was calculated relative to the source and asked whether the intervention moved the appropriate current, coupling, recruitment, or Kir quantities in the expected blocker direction. It was not used to redefine the baseline phenotype.
+
+\section{Stimulation-vector validation}
+Cross-current validation froze intrinsic model parameters and varied only
+\begin{equation}
+u_j=(K_{\mathrm{bath,middle},j},\epsilon_{\mathrm{eff}}),\qquad \epsilon_{\mathrm{eff}}=\epsilon\epsilon_{\mathrm{middle}}.
+\end{equation}
+Current-specific bath grids spanned the calibration value plus or minus 1 mM; effective-exchange values were derived from completed old trials. Configuration-specific best, globally shared, leave-one-configuration-out, and nominal-anchor evidence levels were reported separately.
+
+\section{Reproducibility, checkpoints, and figure provenance}
+Every critical stage used fail-fast assertions on row counts, configuration keys, feature dimensions, source/library coverage, physical domains, structural-error fields, operator-family registry, and checkpoint schemas. Long calculations were resumable at configuration or source/family granularity. Stage-2, Stage-3, and Stage-3.1/3.2 outputs were written to separate roots. Source hashes and final archive checksums were generated after validation.
+
+The integrated report uses 20 main composite figures. The atlas contains 206 non-superseded single-panel figures: 63 retained Stage-2 plots and all 143 Stage-3 through Stage-3.2 plots. Twenty-five Stage-2 plots are omitted because their identifiability, source-selection, pharmacology, or qualitative-phenotype content was directly replaced by later analyses; the omissions are listed explicitly rather than silently discarded.
+
+\begin{table}[H]\centering
+\caption{Primary source products for the integrated report.}
+\small\input{tables/source_registry_full.tex}
+\label{tab:source-registry}
+\end{table}
+
+\chapter{Limitations and interpretation boundaries}
+\section{Cell-level function remains defined by voltage}
+No matched single-cell extracellular-potassium trace was recorded for the patched cells used to build the covariance model. Predicted \(\Ko\), spatial flux, current partitioning, recruitment timing, and sustained-state throughput are therefore latent predictions. Similarity in these quantities strengthens model-internal functional-degeneracy classification but does not constitute direct biological homeostatic equivalence.
+
+\section{Regional source phenotype is a model-informed causal construct}
+The DH-like and VH-like source labels combine current-specific mechanism quantiles, directional Kir/coupling/\(\Ko\) hypotheses, and explicit recruitment requirements. They are designed to establish a baseline causal contrast for perturbation prediction. They should not be described as direct molecular classification of the experimental cells. The strongest validation of these labels will come from Pipeline 2, where independent regional population \(\Ko(t)\), Kir, coupling, and neuronal-source data are introduced.
+
+\section{Model reduction limits the perturbation interpretation}
+The model lacks explicit Na/K-ATPase, sodium, chloride, pH, osmosis, cell volume, connexin subtypes, and a spatially resolved syncytium. Immediate gap-junction electrical coupling and delayed long-range ionic redistribution are distinct reduced closures rather than a microscopic electrodiffusive identity. MFA and barium operators therefore represent mechanistically interpretable model transformations, not molecular binding curves or experimentally estimated block fractions.
+
+\section{The FIM is local and the source library is designed, not prevalence weighted}
+Local FIMs characterize neighbourhood identifiability and can miss disconnected parameter modes. Effective-coordinate improvements do not imply global parameter recovery. The source library deliberately balances and diversifies mechanisms; it is not an estimate of the biological prevalence of DH and VH phenotypes. DH current coverage is sparse at 150--175 nA, and this limits the precision of current-specific regional conclusions.
+
+\section{The MFA result is partial and the MFA-plus-barium result is negative}
+The preferred shared MFA operator produces nontrivial DH and VH expected-region success, including VH-specific and joint-but-VH-closer cases, but does not work universally and produces wrong-region outcomes. The success is concentrated in different current ranges for DH and VH. The MFA-plus-barium branch remains weak and requires extreme Kir suppression. The results therefore support a partial shared MFA mapping and an unresolved combined-perturbation model, not a universal regional operator.
+
+\chapter{Conclusions}
+The integrated pipeline supports a layered and falsifiable conclusion. The corrected experimental covariance admits thousands of old model configurations, but multibasis FIM analysis shows that their raw parameter multiplicity is heavily confounded by practical non-identifiability and poor coordinate choice. Structural auditing removes the principal cumulative-state ambiguity and yields a large robust ensemble. Within that ensemble, pairwise analysis identifies parameter-distinct mechanisms that are voltage-equivalent and either predict divergent hidden \(\Ko\) or preserve model-internal \(\Ko\) through different current/flux strategies.
+
+The original robust CONTROL population was not sufficient for a balanced regional perturbation experiment because spatially recruited VH-like sources were rare. Stage 3.1 demonstrates that this deficit is not an absolute structural limitation of the ODE: mechanism-directed changes in effective coupling, spatial capacity, and recruitment produce hundreds of CONTROL-compatible and structurally robust sources. The final DH-like and VH-like libraries are separated in continuous mechanism space before perturbation.
+
+When one common MFA operator is applied to both source groups, 40.7\% of DH-like and 25.6\% of VH-like configurations enter their expected regional kinetic envelopes. This partial success, particularly among independently synthesized VH sources, supports the central causal hypothesis that distinct baseline buffering mechanisms can generate different regional responses to the same intervention. The effect is not universal and remains current dependent. The MFA-plus-barium branch does not achieve comparable mapping and remains a target for model refinement, especially explicit pump and additional ionic mechanisms.
+
+The strongest article-level contribution is therefore not the existence of many parameter sets. It is the construction of an auditable inference ladder connecting experimental covariance, structural validity, effective-coordinate identifiability, parameter-distinct mechanism diversity, source-phenotype completion, and shared perturbation prediction. The resulting candidate transform pairs provide a transparent starting point for Pipeline 2, where a neuronal potassium flux \(J_N(t)\) and independent population-level \(\Ko(t)\) data can test whether the inferred cell-level mechanisms predict regional tissue-scale potassium dynamics.
+
+\appendix
+\chapter{Notation and interpretation guide}
+\begin{longtable}{p{0.25\textwidth}p{0.67\textwidth}}
+\toprule
+Symbol or term & Interpretation \\
+\midrule
+\endfirsthead
+\toprule
+Symbol or term & Interpretation \\
+\midrule
+\endhead
+\(T=\Delta K_{a,t}\) & Cumulative/pathway coordinate attributed to local transmembrane potassium uptake. \\
+\(S=\Delta K_{a,s}\) & Signed pathway coordinate attributed to spatial redistribution; not a separately measured syncytial concentration. \\
+\(X=T+S\) & Total astrocytic intracellular potassium loading relative to baseline. \\
+\(G\) & Original bath/source accounting coordinate. \\
+\(Y=G+\beta_aS\) & Total local astrocyte--ECS potassium-gain coordinate used for conservation and sustained-state analysis. \\
+\(\Igap\) & Immediate electrical gap-junction current in the membrane equation. \\
+\(\Js\) & Effective delayed long-range ionic-redistribution flux in the reduced model. \\
+\(\Pkgap\) & Effective total gap permeability, \(d\,p_k\); an effective coordinate rather than an independent pair with \(d\) and \(p_k\). \\
+\(\alpha_s\) & Absolute spatial current-to-concentration conversion/available spatial capacity. \\
+\(\rho_\alpha\) & Relative spatial-to-local conversion capacity, \(\alpha_s/\alpha_t=g_s/g_t\). \\
+\(A_{dK_s}\) & Fraction of fully available spatial ionic redistribution actually recruited during the declared window. \\
+Structural state degeneracy & Equivalent physical states represented by different cumulative allocation coordinates. \\
+Practical non-identifiability & Parameter directions not adequately distinguished by the measured voltage features. \\
+Hidden-\(\Ko\) divergence & Voltage-equivalent configurations with different model-predicted extracellular-potassium behavior. \\
+Model-internal functional-degeneracy candidate & Similar voltage and latent \(\Ko\) predictions through distinct robust mechanism coordinates; not direct cell-level biological validation. \\
+DH-like / VH-like source & Unperturbed CONTROL-compatible configuration meeting the declared directional and recruitment phenotype rules. \\
+Shared operator & One identical numerical transformation applied to all DH-like and VH-like source configurations. \\
+Balanced pass fraction & Minimum of the expected DH and expected VH pass fractions. \\
+Joint accepted & Transformed trajectory lies within both DH and VH covariance envelopes. \\
+Joint expected-region closer & Joint accepted and at least 0.05 normalized-distance units closer to the source's expected region. \\
+Biological anchor & Fixed, mechanistically motivated operator or stimulation point evaluated without performance-based selection. \\
+Pipeline-2 handoff & Candidate transformed source/operator record to be tested after addition of neuronal flux \(J_N(t)\) and independent population \(\Ko(t)\). \\
+\bottomrule
+\end{longtable}
+
+\chapter{Registry of superseded Stage-2 plots}
+The integrated atlas omits earlier plots only when a later analysis directly supersedes their scientific content. The exclusions are declared below. Raw Stage-2 files remain preserved in the original figure package.
+\input{tables/superseded_stage2_figures.tex}
+
+\chapter{Integrated figure atlas}
+The appended atlas contains 206 non-superseded single-panel figures: 63 retained Stage-2 plots and all 143 Stage-3 through Stage-3.2 plots. Each page reports the plot title, source table(s), and analytical note. The atlas is embedded as a prebuilt PDF to make compilation reliable while retaining the complete visual provenance.
+\includepdf[pages=-,pagecommand={\thispagestyle{empty}}]{integrated_figure_atlas.pdf}
+
+\begin{thebibliography}{99}
+\bibitem{edelman2001} Edelman GM, Gally JA. Degeneracy and complexity in biological systems. \emph{Proc Natl Acad Sci USA}. 2001;98:13763--13768.
+\bibitem{prinz2004} Prinz AA, Bucher D, Marder E. Similar network activity from disparate circuit parameters. \emph{Nat Neurosci}. 2004;7:1345--1352.
+\bibitem{marder2004} Marder E, Goaillard JM. Variability, compensation and homeostasis in neuron and network function. \emph{Nat Rev Neurosci}. 2006;7:563--574.
+\bibitem{gutenkunst2007} Gutenkunst RN, Waterfall JJ, Casey FP, Brown KS, Myers CR, Sethna JP. Universally sloppy parameter sensitivities in systems biology models. \emph{PLoS Comput Biol}. 2007;3:e189.
+\bibitem{raue2009} Raue A, Kreutz C, Maiwald T, Bachmann J, Schilling M, Klingm\"uller U, Timmer J. Structural and practical identifiability analysis of partially observed dynamical models by exploiting the profile likelihood. \emph{Bioinformatics}. 2009;25:1923--1929. doi:10.1093/bioinformatics/btp358.
+\bibitem{kreutz2013} Kreutz C, Raue A, Timmer J. Likelihood based observability analysis and confidence intervals for predictions of dynamic models. \emph{BMC Syst Biol}. 2012;6:120.
+\bibitem{ledoitwolf2004} Ledoit O, Wolf M. A well-conditioned estimator for large-dimensional covariance matrices. \emph{J Multivar Anal}. 2004;88:365--411.
+\bibitem{akiba2019} Akiba T, Sano S, Yanase T, Ohta T, Koyama M. Optuna: A next-generation hyperparameter optimization framework. In: \emph{KDD 2019}; 2019.
+\bibitem{sobol1967} Sobol IM. On the distribution of points in a cube and the approximate evaluation of integrals. \emph{USSR Comput Math Math Phys}. 1967;7:86--112.
+\bibitem{ma2016} Ma B, Buckalew R, Du Y, et al. Gap junction coupling confers isopotentiality on astrocyte syncytium. \emph{Glia}. 2016;64:214--226. doi:10.1002/glia.22924.
+\bibitem{halnes2013} Halnes G, \O stby I, Pettersen KH, Omholt SW, Einevoll GT. Electrodiffusive model for astrocytic and neuronal ion concentration dynamics. \emph{PLoS Comput Biol}. 2013;9:e1003386.
+\bibitem{hubel2014} H\"ubel N, Sch\"oll E, Dahlem MA. Bistable dynamics underlying excitability of ion homeostasis in neuron models. \emph{PLoS Comput Biol}. 2014;10:e1003551.
+\bibitem{cressman2009} Cressman JR, Ullah G, Ziburkus J, Schiff SJ, Barreto E. The influence of sodium and potassium dynamics on excitability, seizures, and the stability of persistent states: I. Single neuron dynamics. \emph{J Comput Neurosci}. 2009;26:159--170.
+\bibitem{wallraff2006} Wallraff A, K\"ohling R, Heinemann U, Theis M, Willecke K, Steinh\"auser C. The impact of astrocytic gap junctional coupling on potassium buffering in the hippocampus. \emph{J Neurosci}. 2006;26:5438--5447. doi:10.1523/JNEUROSCI.0037-06.2006.
+\bibitem{bellotsaez2021} Bellot-Saez A, Stevenson R, K\'ekesi O, et al. Neuromodulation of astrocytic K\textsuperscript{+} clearance. \emph{Int J Mol Sci}. 2021;22:2520. doi:10.3390/ijms22052520.
+\bibitem{chever2010} Chever O, Djukic B, McCarthy KD, Amzica F. Implication of Kir4.1 channel in excess potassium clearance: an in vivo study on anesthetized glial-conditional Kir4.1 knock-out mice. \emph{J Neurosci}. 2010;30:15769--15777.
+\bibitem{kiani2026} Kiani N, et al. Region- and circadian-dependent astrocytic potassium buffering reveals compensatory Kir4.1, gap-junction, and pump-associated phenotypes. \emph{Glia}. 2026;74:e70201. doi:10.1002/glia.70201. PMID:42423189.
+\bibitem{ezzati2025} Ezzati A, Kiani N, Ivanov A, Jirsa V, Depannemaecker D, Bernard C. Degeneracy in astrocytic potassium buffering: a minimal model capturing the interplay between local and long-range mechanisms. Manuscript/preprint supplied with the analysis package.
+\end{thebibliography}
+
+\end{document}

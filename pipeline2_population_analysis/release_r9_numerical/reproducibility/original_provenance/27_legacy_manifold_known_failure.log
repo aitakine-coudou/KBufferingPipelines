@@ -1,0 +1,55 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_ ReferenceLimitations.test_MANIFOLD_no_heldout_outcome_in_reference_through_derived_features _
+
+self = <test_r2_reference_limitations.ReferenceLimitations testMethod=test_MANIFOLD_no_heldout_outcome_in_reference_through_derived_features>
+
+    def test_MANIFOLD_no_heldout_outcome_in_reference_through_derived_features(self):
+        data = reference_fixture()
+        heldout = data.AnimalID.eq("Control_ZT3_230925")
+        original, _ = stats.healthy_reference_resilience(data)
+        changed = data.copy(); changed.loc[heldout, "T1e_Direct_s"] *= 7.
+        perturbed, _ = stats.healthy_reference_resilience(changed)
+        # Keep the evaluated point exactly fixed, so any distance change comes
+        # from the reference's dependence on this held-out animal's outcome.
+        for name in ["T1e_Direct_s", "LogT1e", "PrimaryResilienceResidual", "ResilienceResidual"]:
+            perturbed.loc[heldout, name] = original.loc[heldout, name]
+        first, _ = stats.healthy_manifold(original)
+        second, _ = stats.healthy_manifold(perturbed)
+        first = first[first.AnimalID.eq("Control_ZT3_230925")].set_index("Region")
+        second = second[second.AnimalID.eq("Control_ZT3_230925")].set_index("Region")
+        print(json.dumps({"Status": "EXPLORATORY_NOT_VALIDATED", "AnimalID": "Control_ZT3_230925",
+                          "OriginalDistances": first.HealthyManifoldDistance.to_dict(),
+                          "AfterHeldoutOutcomePerturbation_QueryFixed": second.HealthyManifoldDistance.to_dict()}, indent=2))
+>       np.testing.assert_allclose(first.HealthyManifoldDistance, second.HealthyManifoldDistance,
+                                   rtol=1e-10, atol=1e-10,
+                                   err_msg="Held-out outcome changes the reference through other animals' derived residuals")
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-10, atol=1e-10
+E       Held-out outcome changes the reference through other animals' derived residuals
+E       Mismatched elements: 2 / 2 (100%)
+E       Mismatch at indices:
+E        [0]: 3.740767255932845 (ACTUAL), 4.028348521262441 (DESIRED)
+E        [1]: 3.080564081607973 (ACTUAL), 3.973786119647127 (DESIRED)
+E       Max absolute difference among violations: 0.89322204
+E       Max relative difference among violations: 0.22477859
+E        ACTUAL: array([3.740767, 3.080564])
+E        DESIRED: array([4.028349, 3.973786])
+
+pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_r2_reference_limitations.py:35: AssertionError
+----------------------------- Captured stdout call -----------------------------
+{
+  "Status": "EXPLORATORY_NOT_VALIDATED",
+  "AnimalID": "Control_ZT3_230925",
+  "OriginalDistances": {
+    "DH": 3.740767255932845,
+    "VH": 3.080564081607973
+  },
+  "AfterHeldoutOutcomePerturbation_QueryFixed": {
+    "DH": 4.028348521262441,
+    "VH": 3.973786119647127
+  }
+}
+=========================== short test summary info ============================
+FAILED pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/tests/test_r2_reference_limitations.py::ReferenceLimitations::test_MANIFOLD_no_heldout_outcome_in_reference_through_derived_features
+1 failed in 1.36s

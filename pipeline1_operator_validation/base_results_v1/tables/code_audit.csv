@@ -1,0 +1,38 @@
+file,severity,issue,detail
+astro_kpump_atf_analysis.py,info,syntax,compiles
+astro_kpump_atf_analysis.py,warning,duplicate_definition,"plot_feature_by_file defined 2 times at lines [1654, 1693]"
+astro_kpump_atf_analysis.py,warning,duplicate_definition,"plot_feature_group_mean_ci_by_sweep defined 2 times at lines [1756, 1819]"
+astro_kpump_atf_analysis.py,warning,duplicate_definition,"plot_all_before_after_files defined 2 times at lines [1932, 1943]"
+astro_kpump_atf_analysis.py,warning,duplicate_definition,"plot_all_representative_sweeps defined 2 times at lines [1955, 1977]"
+astro_kpump_atf_analysis.py,warning,duplicate_definition,"_second_layer_output_dir defined 2 times at lines [3451, 3546]"
+astro_kpump_atf_analysis.py,warning,duplicate_definition,"_prepare_second_layer_df defined 2 times at lines [3458, 3553]"
+astro_kpump_atf_analysis.py,warning,duplicate_definition,"_bh_adjust defined 2 times at lines [3468, 3563]"
+astro_kpump_atf_analysis.py,warning,duplicate_definition,"_plot_heatmap_from_long defined 2 times at lines [3486, 3581]"
+astro_kpump_atf_analysis.py,warning,duplicate_definition,"_plot_signed_heatmap_from_long defined 2 times at lines [3505, 3600]"
+astro_kpump_atf_analysis.py,warning,duplicate_definition,"_condition_pair_label defined 2 times at lines [3527, 3622]"
+astro_kpump_atf_analysis.py,warning,duplicate_definition,"add defined 3 times at lines [3765, 4013, 4376]"
+astro_kpump_atf_analysis.py,warning,not_import_safe,"59 top-level calls; examples [(252, 'resolve_data_dir'), (260, 'print'), (261, 'print'), (2046, 'main'), (2523, '_find_feature_csv_after_main'), (2525, 'pd.read_csv'), (2526, 'build_threshold_for_good_enough_fits_all_conditions'), (2529, 'threshold_df.to_csv')]"
+astro_kpump_atf_analysis.py,warning,hardcoded_colab_paths,pattern found 6 time(s)
+astro_kpump_atf_analysis.py,warning,automatic_dependency_install,pattern found 1 time(s)
+astro_kpump_atf_analysis.py,warning,all_conditions_pooled_default,pattern found 1 time(s)
+astro_kpump_atf_analysis.py,warning,file_as_independent_unit,pattern found 2 time(s)
+filtered_basline_sweep.py,error,syntax_error,line 56: from __future__ imports must occur at the beginning of the file
+filtered_basline_sweep.py,warning,not_import_safe,"68 top-level calls; examples [(161, 'ensure_optuna'), (1238, 'RunConfig'), (1249, 'make_output_dirs'), (1259, 'infer_metadata_from_study_name'), (1271, 'print'), (1272, 'print'), (1273, 'print'), (1274, 'print')]"
+filtered_basline_sweep.py,warning,hardcoded_colab_paths,pattern found 7 time(s)
+filtered_basline_sweep.py,warning,automatic_dependency_install,pattern found 1 time(s)
+filtered_basline_sweep.py,warning,absolute_Ko_sqrt,pattern found 1 time(s)
+filtered_basline_sweep.py,warning,ratio_clipping,pattern found 1 time(s)
+filtered_basline_sweep.py,warning,denominator_clamp,pattern found 1 time(s)
+unified_astrocyte_k_buffering_characterization.py,error,syntax_error,line 139: from __future__ imports must occur at the beginning of the file
+unified_astrocyte_k_buffering_characterization.py,warning,not_import_safe,"24 top-level calls; examples [(159, 'matplotlib.use'), (2057, 'next'), (2068, 'next'), (2106, 'OUT_DIR.mkdir'), (2139, 'SimpleNamespace'), (2168, 'print'), (2169, 'print'), (2170, 'print')]"
+unified_astrocyte_k_buffering_characterization.py,warning,hardcoded_colab_paths,pattern found 7 time(s)
+unified_astrocyte_k_buffering_characterization.py,warning,automatic_dependency_install,pattern found 1 time(s)
+unified_astrocyte_k_buffering_characterization.py,warning,absolute_Ko_sqrt,pattern found 1 time(s)
+unified_astrocyte_k_buffering_characterization.py,warning,ratio_clipping,pattern found 1 time(s)
+unified_astrocyte_k_buffering_characterization.py,warning,denominator_clamp,pattern found 1 time(s)
+unified_astrocyte_k_buffering_characterization.py,warning,objective_fallback_acceptance,pattern found 1 time(s)
+filtered_basline_sweep.py / unified classifier,critical,categorical_optuna_decode,Direct SQLite param_value stores categorical indices; switching_function must be decoded from distribution_json.
+astro_kpump_atf_analysis.py,critical,experimental_unit,Repeated ATF files/rounds from the same biological cell must not be treated as independent cells.
+filtered_basline_sweep.py,critical,feature_definition_mismatch,Experimental and post-optimization feature extractors use different windows/crossing rules; threshold comparisons are not the same statistic.
+unified classifier,warning,quantile_phenotype_instability,33/67% bins are sample-dependent. Continuous mechanism scores should be primary and labels must pass structural robustness.
+legacy candidate table,critical,provisional_not_accepted,"The supplied old characterization rows use acceptance_source=top_objective_no_threshold_csv; they are provisional top-objective candidates, not experimentally threshold-accepted configurations."

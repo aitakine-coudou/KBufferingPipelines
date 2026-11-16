@@ -1,0 +1,39 @@
+{
+  "Version": "2026-09-02-clarified-ledger-v2",
+  "Rows": 47,
+  "Included": 46,
+  "Excluded": 1,
+  "BlockingHumanAmbiguities": 0,
+  "ByCell": [
+    {
+      "Condition": "Control",
+      "ZT": 3,
+      "NIncluded": 7
+    },
+    {
+      "Condition": "Control",
+      "ZT": 8,
+      "NIncluded": 8
+    },
+    {
+      "Condition": "Control",
+      "ZT": 15,
+      "NIncluded": 6
+    },
+    {
+      "Condition": "Epileptic",
+      "ZT": 3,
+      "NIncluded": 6
+    },
+    {
+      "Condition": "Epileptic",
+      "ZT": 8,
+      "NIncluded": 9
+    },
+    {
+      "Condition": "Epileptic",
+      "ZT": 15,
+      "NIncluded": 10
+    }
+  ]
+}

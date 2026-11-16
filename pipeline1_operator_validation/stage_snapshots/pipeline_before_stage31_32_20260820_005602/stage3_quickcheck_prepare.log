@@ -1,0 +1,25 @@
+{
+  "pipeline_version": "3.0.0",
+  "config_digest": "c8867a903e9cda4896338333d776790436c91030c2c26d97e36e934e9242ca75",
+  "n_configurations": 3077,
+  "n_control_configurations": 1323,
+  "n_scope_rows": 4610,
+  "scope_counts": {
+    "VH": 1653,
+    "DH": 1634,
+    "POOLED": 1323
+  },
+  "experiment_counts": {
+    "BARIUM": 1609,
+    "CONTROL": 1323,
+    "MFA": 145
+  },
+  "gate_family_counts": {
+    "sigmoid": 1573,
+    "tanh": 1504
+  },
+  "n_phenotype_direction_rules": 72,
+  "stage2_results": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage2",
+  "output_dir": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage3_quickcheck",
+  "stage2_read_only": true
+}

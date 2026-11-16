@@ -1,0 +1,17 @@
+operators pilot/screen: job 1/5 | source 1/5 | family 1/1 alphaS_x_Pkgap | rows=6 | failed=0
+operators pilot/screen: job 2/5 | source 2/5 | family 1/1 alphaS_x_Pkgap | rows=6 | failed=0
+operators pilot/screen: job 3/5 | source 3/5 | family 1/1 alphaS_x_Pkgap | rows=6 | failed=0
+operators pilot/screen: job 4/5 | source 4/5 | family 1/1 alphaS_x_Pkgap | rows=6 | failed=0
+operators pilot/screen: job 5/5 | source 5/5 | family 1/1 alphaS_x_Pkgap | rows=6 | failed=0
+{
+  "pipeline_version": "3.0.0",
+  "run_profile": "pilot",
+  "operator_phase": "screen",
+  "n_sources": 5,
+  "n_families": 1,
+  "n_source_family_jobs": 5,
+  "n_prediction_rows": 30,
+  "n_failed_simulations_seen_in_new_jobs": 0,
+  "runtime_seconds": 1.3151779174804688,
+  "predictions_file": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage3_quickcheck/tables/extended_operator_predictions_pilot_screen.csv.gz"
+}

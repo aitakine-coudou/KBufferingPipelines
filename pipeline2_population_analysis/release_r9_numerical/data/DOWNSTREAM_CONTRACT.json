@@ -1,0 +1,39 @@
+{
+  "Schema": "Pipeline2-R9-FrozenRelease-1",
+  "PrimaryDatabase": "animal_protocol_metrics.csv",
+  "BiologicalUnit": "AnimalID; date-folder proxy pending independent cross-ZT animal-identity confirmation",
+  "Cohort": {
+    "Animals": 45,
+    "AnimalRegionsPerDomain": 88,
+    "ProtocolSlotsPerDomain": 352,
+    "Excluded": [
+      "Control_ZT3_250401",
+      "Epileptic_ZT8_240515"
+    ]
+  },
+  "NumericalDomains": {
+    "VoltagePXP": "V; gain-dependent cross-sensor amplitude reference is diagnostic",
+    "HistoricalAppliedK": "hKU; source-supported historical numerical coordinate, conditional cross-session comparison, not physical mM"
+  },
+  "MeasurementAdmission": "per_trial_metric_eligibility.csv Eligible true plus exact source lineage; finite rejected values remain audit only",
+  "AnimalAggregation": "geometric technical mean for EF_AC; arithmetic other metrics; one valid trial sufficient",
+  "NTrials": "number of metric-eligible technical trials; never biological N",
+  "JointModelTrials": "predictor and response share precisely the same eligible technical repeats",
+  "AbsoluteRestingPotassium": "NOT_ESTABLISHED",
+  "PhysicalDeltaK": "NOT_CERTIFIED",
+  "PhysicalAdmission": false,
+  "Resilience": "predicted log(t1/e) minus observed log(t1/e) at actual peak load; exact Control ZT x Region x Protocol",
+  "Vulnerability": "negative slope of resilience versus log(actual peak), at least3 supported protocols",
+  "ReferenceUncertainty": "shared Control-animal bootstrap with held-out Control training; n<2 population cells have no population CI",
+  "PredictionIntervals": "use PreferredPI columns only; original normal-model intervals retained for diagnostics, never clipped",
+  "Manifold": "separate nested exploratory status; only estimable point distances may be consumed; never equate distance with homeostatic quality",
+  "LegacyInterfaces": "no legacy downstream table overwritten; explicit versioned schema requires consumer opt-in",
+  "PrimaryMissingValues": "must retain missing reason; never fill from extrapolation or conditional candidate tables",
+  "Conditional250424": "5Hz shape candidate separate, not primary; 2.5Hz not forced",
+  "PhenotypeVectors": "animal_region_phenotype_vectors.csv",
+  "OriginalSchema": "Pipeline2-R9-1",
+  "OriginalContract": "../reproducibility/original_provenance/ORIGINAL_DOWNSTREAM_CONTRACT.json",
+  "PerTrialMetricEligibility": "per_trial_metric_eligibility.csv",
+  "SourceEvidenceCompanion": "../acceptance_review/interfaces/SOURCE_EVIDENCE_CONTEXT_CROSSWALK.csv",
+  "SourceAdmissionProof": "Use exact current source lineage and metric eligibility; legacy context or presence-derived verification fields alone do not establish admission"
+}

@@ -1,0 +1,9 @@
+{
+  "stage": "profiles",
+  "profile": "pilot",
+  "status": "PASS",
+  "n_sources": 1,
+  "n_core": 1,
+  "n_gate_policy_pass": 1
+}
+

@@ -1,0 +1,4 @@
+Stage 3.3 corrected gate-aware confirmatory extension
+Version: 3.3.2-empty-safe
+Supersedes: 3.3.1-corrected
+Hotfix: optional/empty DH/VH structural shortlists and empty Core profile-structural sets are handled explicitly without invalid DataFrame merges.

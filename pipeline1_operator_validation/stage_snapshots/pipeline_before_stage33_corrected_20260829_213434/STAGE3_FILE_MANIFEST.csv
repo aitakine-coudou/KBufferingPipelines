@@ -1,0 +1,27 @@
+path,size_bytes,purpose
+README_STAGE3.md,12148,"Installation, execution, validation and output guide."
+configs/stage3_publication.json,1628,Publication-scale paths and numerical settings.
+configs/stage3_quickcheck.json,1008,Small installation/pilot configuration.
+postprocess_stage3.py,1143,CLI for operator screen/final postprocessing.
+prepare_stage3.py,521,CLI for Stage-3 preparation.
+requirements_stage3.txt,80,Additional Stage-3 Python dependencies.
+run_stage3.py,2955,Optional multi-stage orchestrator.
+run_stage3_identifiability.py,1099,CLI for observable/mechanistic sensitivity and FIM analyses.
+run_stage3_operators.py,1099,CLI for pilot/full operator screen and refinement.
+run_stage3_pairwise.py,1051,CLI for pairwise augmentation and CONTROL atlas.
+select_stage3_sources.py,918,CLI for hierarchical source selection.
+stage3/config.py,2916,Stage-3 configuration schema and deterministic digest.
+stage3/coordinates.py,8713,Raw/effective coordinate definitions and independent parameter bases.
+stage3/distances.py,5612,"Robust scaling, pair distances, covers and Pareto helpers."
+stage3/io.py,3929,"Read-only Stage-2 paths, output tree, source hashes and loaders."
+stage3/operators_extended.py,23163,Adaptive gate-aware MFA/MFA+Ba operator simulation and checkpoints.
+stage3/outputs.py,4080,Observable and latent-output registries.
+stage3/pairwise.py,13493,"Augment 577,633 corrected pairs with effective-parameter distances and prototypes."
+stage3/phenotypes.py,7881,Build auditable DH/VH phenotype-direction rules and score external versus model-internal recruitment hypotheses.
+stage3/plots.py,19431,"Stage-3 identifiability, pairwise, source and operator figures."
+stage3/postprocess.py,31551,Shared/anchor/Pareto/generalization/state-dependent operator analyses and Pipeline-2 handoff.
+stage3/prepare.py,3551,Validate/freeze Stage-2 inputs and create Stage-3 ensemble.
+stage3/sampling.py,12045,Select hierarchical 300-source CONTROL panel.
+stage3/sensitivity.py,28039,"Observable/mechanistic sensitivities, four FIM bases and latent Gram analysis."
+tests/test_stage3.py,7429,"Unit tests for coordinate transforms, FIM rank, operators, distances and labels."
+validate_stage3.py,6444,Stage-specific assertion suite.

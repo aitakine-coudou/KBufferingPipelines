@@ -1,0 +1,31 @@
+{
+  "version": "3.3.6-differential-sensitivity-profile-audit",
+  "installed_at": "20260904_122843",
+  "pipeline": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline",
+  "backup": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline_stage33_v336_backup_20260904_122843",
+  "base_version_expected": "3.3.5-realized-core-crossvalidated",
+  "base_version_observed": "Stage 3.3 realized-Core cross-validated operator continuation\nVersion: 3.3.5-realized-core-crossvalidated\nDate: 2026-08-31\nBase: 3.3.4-publication-seed-feasibility\nScientific change: use all strict six-current Core DH/VH sources as the primary operator panel; no hard parent-lineage or within-phenotype distance exclusion; lineage retained as secondary sensitivity metadata; coverage-Core exclusions retained as post-freeze backup/challenge sources only.",
+  "base_version_check": "PASS",
+  "payload_files": [
+    "README_INSTALL_STAGE33_DIFFERENTIAL_SENSITIVITY.md",
+    "README_STAGE33_DIFFERENTIAL_SENSITIVITY.md",
+    "STAGE33_DIFFERENTIAL_SENSITIVITY_DESIGN_SPEC.md",
+    "STAGE33_DIFFERENTIAL_SENSITIVITY_TEST_REPORT.md",
+    "STAGE33_DIFFERENTIAL_SENSITIVITY_VERSION.txt",
+    "plot_stage33_differential_sensitivity.py",
+    "run_stage33_differential_sensitivity.py",
+    "stage33/_differential_sensitivity_version.py",
+    "stage33/differential_sensitivity.py",
+    "stage33/differential_sensitivity_plots.py",
+    "stage33/differential_sensitivity_validate.py",
+    "stage33/provenance.py",
+    "tests/test_stage33_differential_sensitivity.py",
+    "validate_stage33_differential_sensitivity.py"
+  ],
+  "backed_up_existing_destinations": [
+    "stage33/provenance.py"
+  ],
+  "upstream_hash_check": "PASS",
+  "result_directories_modified": false,
+  "next_command": "python -m compileall -q stage33 run_stage33_differential_sensitivity.py plot_stage33_differential_sensitivity.py validate_stage33_differential_sensitivity.py"
+}

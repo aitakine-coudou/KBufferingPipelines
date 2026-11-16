@@ -1,0 +1,10 @@
+{
+  "pipeline_version": "3.2.2-bidirectional-rectification",
+  "stage": "postprocess_screen",
+  "run_profile": "pilot",
+  "runtime_seconds": 0.42841482162475586,
+  "n_prediction_rows": 3600,
+  "n_shared_point_scores": 360,
+  "n_hypothesis_level_best_points": 4,
+  "n_refinement_seeds": 80
+}

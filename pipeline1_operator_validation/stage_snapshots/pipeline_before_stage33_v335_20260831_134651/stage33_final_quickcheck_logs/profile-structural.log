@@ -1,0 +1,11 @@
+{
+  "stage": "profile_structural",
+  "profile": "pilot",
+  "n_sources_tested": 1,
+  "n_all_six_structural": 1,
+  "n_errors": 0,
+  "skipped": false
+}
+
+/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/stage33/stimulation.py:327: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  base = pd.concat([base, vh], ignore_index=True, sort=False)

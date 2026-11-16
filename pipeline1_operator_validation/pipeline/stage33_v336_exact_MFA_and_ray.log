@@ -1,0 +1,68 @@
+{
+  "version": "3.3.6-differential-sensitivity-profile-audit",
+  "stages": [
+    "old-mfa",
+    "mfa-ray"
+  ],
+  "no_new_ODE_phases": [
+    "preflight",
+    "rescore",
+    "profile-bootstrap",
+    "bootstrap-candidates",
+    "bootstrap-targeted",
+    "review",
+    "figures",
+    "bootstrap-barium",
+    "final-review",
+    "final-figures"
+  ],
+  "targeted_ODE_phases": [
+    "old-mfa",
+    "mfa-ray",
+    "barium-zero"
+  ],
+  "strict_acceptance": "fixed 7-D chi-square radius",
+  "predictive_diagnostic": "current/region-specific empirical LOO-CV radius",
+  "whole_profile_primary": "equal-current regional Gaussian log-likelihood margin",
+  "whole_profile_sensitivity": "inverse empirical LOO-CV radius-squared weighting",
+  "hypotheses": [
+    "H0 identical point",
+    "H1 shared direction/different magnitude",
+    "H2 shared family/separate points",
+    "H3 independent family/point"
+  ]
+}
+
+=== old-mfa ===
+{
+  "stage": "exact_old_stage32_MFA_point_on_realized_core",
+  "status": "PASS",
+  "n_sources": 20,
+  "n_predictions": 120,
+  "n_failures": 0,
+  "operator_family": "rhoAlpha_x_Pkgap_x_kappa",
+  "coordinate_source": "exact_stage32_saved_preferred_operator",
+  "design_signature": "d78ed374dc6169b18702796510a794975b3846adc0a213ec3190df1734c0bfd5",
+  "checkpoint_namespace": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/differential_sensitivity_v336/exact_old_MFA_d78ed374dc6169b1",
+  "new_ODE_simulations": 120
+}
+
+=== mfa-ray ===
+{
+  "stage": "MFA_fixed_direction_differential_sensitivity_ray",
+  "status": "PASS",
+  "operator_family": "rhoAlpha_x_Pkgap_x_kappa",
+  "coordinate_source": "exact_stage32_saved_preferred_operator",
+  "n_lambdas": 21,
+  "lambda_min": 0.0,
+  "lambda_max": 1.0,
+  "n_sources": 20,
+  "n_predictions": 2520,
+  "n_failures": 0,
+  "design_signature": "9c0afd299b167144ecb9dc7414d6a2954224ae3a52fa14616671428504a2ed4b",
+  "checkpoint_namespace": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/checkpoints/differential_sensitivity_v336/mfa_sensitivity_ray_9c0afd299b167144",
+  "new_ODE_simulations": 2520,
+  "nested_source_crossvalidation": "leave-one-source-out; operator magnitude selected inside each fold",
+  "nested_current_crossvalidation": "leave-one-current-out; operator magnitude selected on the other five currents",
+  "interpretation": "lambda=0 is identity; lambda=1 is the saved Stage-3.2 MFA endpoint; no per-source or per-current tuning"
+}

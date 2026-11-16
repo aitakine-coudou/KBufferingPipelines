@@ -1,0 +1,67 @@
+{
+  "data_dir": "/mnt/data/astrocyte_degeneracy_validation/input/db/data",
+  "atf_dir": "/mnt/data/astrocyte_degeneracy_validation/input/atf/K+ Pumps Data",
+  "legacy_candidate_csv": "/mnt/data/astrocyte_degeneracy_validation/input/legacy/astrocyte_dynamical_analysis_package/outputs/mechanistic_classifier/tables/all_top_trial_features_and_acceptance.csv",
+  "output_dir": "/mnt/data/astrocyte_degeneracy_validation/results/demo",
+  "top_n_per_db": 10,
+  "simulation_dt_ms": 25.0,
+  "n_workers": 1,
+  "random_seed": 20260729,
+  "acceptance_alpha": 0.95,
+  "bootstrap_reps": 400,
+  "require_physical_sanity": true,
+  "ko_bounds_mM": [
+    0.5,
+    30.0
+  ],
+  "ka_bounds_mM": [
+    50.0,
+    400.0
+  ],
+  "va_bounds_mV": [
+    -150.0,
+    50.0
+  ],
+  "accepted_cap_per_db": 8,
+  "lambda_s_timescales_s": [
+    300.0,
+    7200.0
+  ],
+  "residual_r0_values": [
+    0.0,
+    0.05
+  ],
+  "v0_q_values_mM": [
+    -5.0,
+    0.0,
+    5.0
+  ],
+  "alternative_recruitment": [
+    "original_signed",
+    "positive_part",
+    "saturating_positive"
+  ],
+  "mfa_remaining_fraction": 0.286,
+  "barium_remaining_fraction": 0.05,
+  "sensitivity_parameters": [
+    "gki",
+    "Pkgap",
+    "gs",
+    "gt",
+    "eps",
+    "K_bath_value_middle",
+    "gl_a",
+    "Va_s",
+    "Va_l",
+    "zth",
+    "zs"
+  ],
+  "sensitivity_relative_step": 0.02,
+  "profile_bins": 12,
+  "pairwise_max_per_group": 70,
+  "sustained_bath_duration_s": 120.0,
+  "sustained_dt_ms": 100.0,
+  "identifiability_top_per_db": 1,
+  "run_no_refit_pharmacology": true,
+  "run_cross_current_validation": true
+}

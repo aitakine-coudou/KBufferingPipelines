@@ -1,0 +1,62 @@
+{
+  "Status": "PASS",
+  "Revision": "Bounded final thesis revision 2026-10-20",
+  "PDFPages": 9,
+  "CompiledFromDeliveredLaTeX": true,
+  "Compiler": "Tectonic 0.17.0 / XeTeX / BibTeX",
+  "SourceDateEpoch": 1792454400,
+  "BodySHA256": "b9f03412a8194dc3889e3fe200899ed4c9d35778ed627b2d104fbf2bbecbe829",
+  "PDFSHA256": "1c7bf88ae4ee30a3f45249cfd3622a4268c35f002d82bc593f292f721e04dc3a",
+  "RenderedAndVisuallyInspectedPages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "PageRenderSHA256": {
+    "page-1.png": "16c112e6f990efcaed2f40a26892417c96767e79784bcaadf6049345e96b0f5e",
+    "page-2.png": "66e7dfc7014c88420525d143ebb5302ccc07754534e2ebf294f79efb5c5ba039",
+    "page-3.png": "0ccd0c1e0cc34e98cf28e1a4063e004bd84bf46c175ce9186da1c856affbd6a8",
+    "page-4.png": "cb7cb55e573eed7d9431e36a11c007c85da7a32a486915b44800a2bafb729078",
+    "page-5.png": "71225ad82fc1aeef8786b1db949f55e94fc2b08cdfbd778e2ef989eed115d5ae",
+    "page-6.png": "1cd67da6597eafcf6370a8429fe4b9edcd4d2c34998fe77250f44104cfad5d01",
+    "page-7.png": "2f3841c48c7e0005504768146304d60893380748b847c6eee1fe59fef11a56fa",
+    "page-8.png": "aab299bb80e695cc9db9ee7269ad6a9dda3d8ded2b90c37e14eca6ca62fac718",
+    "page-9.png": "5b62c62405674056c31fc47e15cbf5893c32646e04656efca6b47fb89d4ac283"
+  },
+  "NoOverfullBoxes": true,
+  "CitationsAndReferencesResolved": true,
+  "ExternalThesisLabelsChecked": [
+    "app:ngu",
+    "ch2:closing-discussion",
+    "ch2k:EF",
+    "ch2k:resilience",
+    "chapter2",
+    "fig:appA-arc",
+    "fig:effective-buffering",
+    "sec:functional-buffering"
+  ],
+  "ReferenceEquationNumber": "B.5",
+  "ExistingNumericalFieldChecksPassed": 268,
+  "NewRegionalDisplayCellsChecked": 54,
+  "NoNumericalTranscriptionRepairRequired": true,
+  "AcceptedNumericalSourcesUnchanged": 31,
+  "OriginalThesisInputsUnchanged": 3,
+  "PriorDeliveryPreserved": true,
+  "PreExistingTrackedDiffByteIdentical": true,
+  "ExistingSelectedTableCSVsAndWaveformInputsByteIdentical": true,
+  "CommonFigureVerticalLimits": [
+    -3,
+    9
+  ],
+  "AllFigureCoordinatesPreserved": true,
+  "ScientificAnalysisRerun": false,
+  "PhysicalMMCertification": false,
+  "NothingStagedCommittedMergedOrPushed": true,
+  "CleanZIPBuild": "PENDING"
+}

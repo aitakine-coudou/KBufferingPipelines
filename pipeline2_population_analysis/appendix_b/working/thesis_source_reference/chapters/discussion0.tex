@@ -1,0 +1,479 @@
+\chapter[Discussion - Conclusio]{Conclusion}
+\label{ch:discussion}
+
+\section{Overview of the thesis}
+
+The central question of this thesis was how astrocytic potassium buffering contributes
+to normal brain function and to vulnerability or resilience to seizures.
+Starting from the observation that neurons are inseparable from their
+extracellular milieu and that extracellular potassium is a key determinant of
+excitability, we asked how glial mechanisms that regulate $[K^+]_{\mathrm{ext}}$
+shape the distance to critical transitions between physiological and pathological
+dynamics.
+
+In Chapter~\ref{ch:intro} we introduced the conceptual and experimental background.
+We reviewed how seizure dynamics can be described in terms of fast–slow
+decompositions, with a slow ``permittivity'' variable that modulates the onset
+and offset of epileptic events.\cite{Jirsa2014,Saggio2024}
+We then focused on astrocytes as major regulators of extracellular potassium,
+emphasizing the distinction between \emph{local} uptake mechanisms (e.g.\ Kir4.1 and
+Na$^+$/K$^+$–ATPase) and \emph{spatial} buffering via gap–junction coupled syncytia.%
+\cite{Kofuji2004,BellotSaez2017}
+To organize this diversity we proposed the heuristic notion of an \emph{effective
+buffering efficiency} $E_{\mathrm{buf}}$, which summarizes how capture and clearance of
+activity–evoked $[K^+]_{\mathrm{ext}}$ transients constrain neuronal excitability.
+
+Chapter~\ref{ch:astrocyte} developed a minimal but biophysically grounded astrocyte
+model designed to capture the core features of K$^+$ buffering with as few
+state variables as possible.
+The model separates a fast local uptake component from a slower spatial
+buffering component recruited by a sigmoidal gating function, and it is driven
+by K$^+$ input from an infinite bath.
+Using ex vivo patch–clamp recordings combined with iontronic potassium
+injection, we calibrated this model against experimental traces, and showed that it
+reproduces the biphasic kinetics of astrocytic responses:
+a rapid depolarization and rise in intracellular K$^+$, followed by a slower
+relaxation shaped by syncytial redistribution.
+Parameter inference with Bayesian optimization revealed broad manifolds of
+parameter sets that fit the same data, demonstrating substantial
+\emph{homeostatic degeneracy} in astrocytic buffering.
+
+In Chapter~\ref{ch:ngu} we coupled this validated astrocyte model to the
+potassium–sensitive neuron of Depannemaecker \emph{et al.}\cite{Depannemaecker2022}
+via a shared extracellular space, thereby defining a minimal
+\emph{Neuron–Glia Unit} (NGU).
+This model explicitly incorporates three time scales:
+fast membrane dynamics, slow local ionic dynamics, and ultra–slow bath and
+syncytial dynamics.
+We used the NGU to show how astrocytic buffering can rescue neurons from
+pathological dynamics that arise in the neuron–only model under elevated
+$[K^+]_{\mathrm{bath}}$, to characterize degeneracy in neuron–astrocyte configurations at
+rest, and to probe resilience and vulnerability under potassium ramps and
+brief perturbations.
+Finally, we used the NGU as a testbed for our heuristic $E_{\mathrm{buf}}$,
+relating resilience metrics to quantitative features of $[K^+]_{\mathrm{ext}}$ transients.
+
+Together, these chapters move from phenomenological slow variables and
+heuristic buffering efficiency to explicit biophysical models that integrate
+neurons and astrocytes, and that connect astrocyte parameters, potassium
+dynamics and seizure propensity within a single framework.
+
+\section{Astrocytic buffering as a slow controller of excitability}
+
+A first global message of this work is that astrocytes act as a slow controller
+of neuronal excitability.
+In the potassium–sensitive neuron model, $[K^+]_{\mathrm{ext}}$ is treated as a slow
+variable that drives the fast subsystem across saddle–node, SNIC and Hopf
+bifurcations, reproducing a repertoire of seizure–like patterns.\cite{Depannemaecker2022}
+By adding an explicit astrocyte with local uptake and spatial buffering,
+the NGU replaces this abstract slow drive by a concrete biophysical mechanism:
+$[K^+]_{\mathrm{ext}}$ evolves according to the balance of neuronal release, glial
+uptake, syncytial redistribution and bath diffusion.
+
+In this setting, the astrocyte does not simply ``clamp'' extracellular potassium
+to a fixed value; instead it shapes the trajectory of $[K^+]_{\mathrm{ext}}$ in time.
+Local uptake via Kir conductance and Na$^+$/K$^+$–ATPase primarily affects the
+peak and fast decay of activity–evoked transients, whereas spatial buffering and
+bath diffusion determine how much of the load is redistributed and how much
+residual elevation persists.\cite{Somjen2004,Amzica2002,BellotSaez2017}
+The resulting effective buffering efficiency depends on the \emph{combination} of
+these mechanisms rather than on any single conductance.
+
+The astrocyte model of Chapter~\ref{ch:astrocyte} shows that a simple sigmoidal
+gate controlling spatial buffering is sufficient to reproduce
+experimentally observed fast and slow components of K$^+$ clearance and to
+capture state-dependent recruitment of the syncytium.
+In the NGU, this gate operates on an ultra–slow time scale compared with
+neuronal spiking, turning the astrocytic network into a dynamic low–dimensional
+controller that modulates the slow variable of the Epileptor–like
+decomposition.\cite{Jirsa2014,Saggio2024}
+Changes in gap–junction coupling or in the threshold for spatial buffering
+($Z_{\mathrm{th}}$ and $Z_s$) therefore correspond to changes in the effective slow
+permittivity of the system, altering when and how the neuron crosses seizure
+bifurcations.
+
+Our proof–of–concept resilience analysis in Chapter~\ref{ch:ngu} takes a step
+toward operationalizing this idea.
+By fixing a neuron and bath concentration, sampling astrocyte parameters and
+measuring the minimal stimulation required to elicit a seizure–like event, we
+defined a resilience score that can be compared across NGU configurations.
+Preliminary analyses show that configurations with higher resilience tend to
+exhibit smaller and faster $[K^+]_{\mathrm{ext}}$ transients and minimal baseline drift
+for a given subthreshold stimulus, whereas fragile configurations display larger,
+longer–lasting excursions and residual elevation.
+This supports the intuition that effective buffering efficiency, defined in terms
+of K$^+$ transient kinetics, acts as a slow control parameter for excitability and
+seizure propensity, in line with classical observations relating glial K$^+$
+handling to seizure dynamics.\cite{Somjen2004,Amzica2002}
+
+\section{Degeneracy, robustness and latent vulnerability}
+
+A second major message is that neuro–glia systems are deeply degenerate:
+many structurally different configurations can support similar functions under
+baseline conditions, yet differ markedly in how they respond to perturbations.
+
+In the astrocyte model, Bayesian optimization of parameters against experimental
+traces produced broad, multimodal distributions of solutions.
+Clustering and dimensionality reduction revealed that these solutions occupy
+extended manifolds in parameter space rather than isolated points.
+Within these manifolds, Kir conductance, spatial buffering strength and bath
+diffusion can trade off against each other to preserve similar $[K^+]_{\mathrm{ext}}$
+time courses and membrane potential trajectories.
+This is a clear example of \emph{homeostatic degeneracy}: different combinations
+of mechanisms achieve the same functional goal of maintaining potassium
+homeostasis.\cite{MarderGoaillard2006,AlonsoMarder2019}
+
+When coupled to a neuron in the NGU, this astrocytic degeneracy interacts with
+neural degeneracy in non-trivial ways.
+Different NGU configurations can display indistinguishable resting behaviour:
+similar firing patterns, membrane potentials and extracellular potassium levels.
+Yet, as we showed by ramping $[K^+]_{\mathrm{bath}}$ or applying brief perturbations,
+these configurations may fail in qualitatively different ways and at different
+thresholds.
+Some regimes dominated by strong local uptake appear robust up to moderate
+hyperkalemia but then collapse abruptly into depolarization block.
+Others, with stronger and earlier spatial buffering, tolerate higher bath
+concentrations but are prone to prolonged ictal activity with Infinity offsets,
+echoing experimental findings that gap-junction coupling can both support
+homeostasis and promote seizure propagation.\cite{Wallraff2006,Carlen2002}
+
+This coexistence of robustness and fragility is what we refer to as \emph{latent
+vulnerability}.
+Two neuron–astrocyte systems may look identical under standard tests
+(resting $[K^+]_{\mathrm{ext}}$, basic excitability, responses to mild stimulation), yet
+differ drastically in how close they are to a critical transition when subjected
+to stronger or prolonged challenges.
+In a wider perspective, this suggests that inter-individual variability in
+astrocytic mechanisms---for example in Kir4.1 expression, Na$^+$/K$^+$–ATPase
+activity or gap–junction coupling---could underlie differences in seizure
+propensity even when conventional markers of excitability appear normal.
+
+\section{Methodological contributions and broader relevance}
+
+Beyond the specific biological insights, this thesis introduces a modelling and
+analysis pipeline that may be useful more broadly.
+
+First, we formulated a minimal syncytial astrocyte model and a minimal NGU
+that combine biophysical interpretability with computational tractability.
+The models keep track of ionic concentrations and currents while collapsing
+spatial structure into a small number of compartments, making it possible to
+embed them into larger-scale simulations or to use them as building blocks for
+neural mass models.
+
+Second, we used simulation-based inference and machine–learning inspired
+tools to explore high-dimensional parameter spaces.
+Bayesian optimization with Optuna allowed us to fit the astrocyte model and
+the NGU to experimental and phenomenological targets without requiring
+closed-form likelihoods.
+Dimensionality reduction, clustering and dedicated visualization tools
+revealed the structure of degenerate solution manifolds and helped us design
+representative examples, in the spirit of Alonso and Marder’s work on conductance
+degeneracy.\cite{AlonsoMarder2019,AlonsoMarder2020}
+
+Third, we developed an automated analysis pipeline for classifying NGU
+time series into dynamotypes based on neuronal membrane potentials.
+By adapting existing classifiers to handle long simulations with sequential
+transitions, we were able to compare neuron–only and neuro–glia models
+within a common taxonomy and to define resilience metrics grounded in
+bifurcation phenomenology.
+
+Taken together, these methodological contributions illustrate how relatively
+simple biophysical models, coupled with modern optimization and analysis
+tools, can be used to bridge detailed cellular mechanisms and coarse-grained
+phenomenology.
+
+\section{Limitations}
+
+The models developed in this thesis are deliberately minimal, and their
+limitations are important to acknowledge.
+
+Geometrically, the astrocyte is represented by a single compartment plus a
+lumped syncytium, and the neuron by a single isopotential soma.
+This abstraction precludes the study of spatial gradients within cells,
+morphology-dependent effects, and the fine structure of perisynaptic processes.
+It also collapses a heterogeneous astrocyte network into a single effective
+coupling strength, ignoring regional differences in connexin expression and
+microdomain organization.\cite{Kofuji2004,Rash2016}
+
+Biophysically, we focused on K$^+$-selective mechanisms and did not
+explicitly model sodium, calcium or neurotransmitter dynamics in the
+astrocyte; Na$^+$/K$^+$–ATPase and cotransporters are effectively lumped into
+a phenomenological uptake term.
+Gliotransmission, metabolic coupling and vascular regulation are also omitted.
+As a result, the models cannot address questions where glutamate uptake,
+astrocytic calcium signalling or energy supply play a central role, although the
+framework could be extended in that direction.
+
+At the network level, the NGU represents only a single neuron and its local
+astrocyte environment, with the rest of the tissue approximated by a
+diffusive potassium bath.
+This prevents us from studying spatial seizure propagation, wavefronts and
+regional heterogeneities.
+Similarly, we did not incorporate synaptic connectivity or population effects,
+so the interaction between astrocytes and recurrent networks remains
+unexplored here.
+
+From an inference perspective, the strong degeneracy we observed means that
+many parameter combinations are compatible with the available data.
+While we embraced this degeneracy as a feature rather than a bug, it also
+highlights the underconstrained nature of current experimental datasets and
+the need for multi-modal measurements (e.g.\ simultaneous K$^+$, Ca$^{2+}$ and
+metabolic readouts) to pin down specific mechanisms.
+
+Finally, our resilience and buffering-efficiency analyses were carried out in a
+restricted region of parameter space and under a finite set of stimulation
+protocols.
+The quantitative relationships between resilience, K$^+$ transients and
+astrocyte parameters may evolve as these explorations are extended; for now,
+our results should be viewed as a proof of concept rather than a definitive map.
+
+\section{Future directions}
+
+Despite these limitations, the thesis opens several avenues for future work.
+
+\subsection{Towards spatially extended and network neuro--glia models}
+
+A natural next step is to extend the NGU to spatially extended and multi-cell
+systems.
+At the mesoscale, this could involve coupling multiple NGUs via shared
+extracellular spaces and astrocytic syncytia, allowing the study of spatial
+gradients, buffering ``siphoning'' and wave-like seizure propagation.\cite{Somjen2004}
+At the macroscale, mean–field reductions of such neuro–glia networks could be
+used to build glia-aware neural mass models and to enrich whole-brain
+simulators such as The Virtual Brain with astrocytic state variables.\cite{Rabuffo2021,Saggio2024}
+This would provide a principled way to link local buffering efficiency and
+regional seizure propensity in connectome-based models.
+
+\subsection{Towards data-driven phenotyping}
+
+Another direction is to use the astrocyte and NGU models as generative
+priors for data–driven inference.
+Given experimental recordings of $[K^+]_{\mathrm{ext}}$, local field potentials or
+astrocytic signals, one could invert the models to estimate effective
+astrocyte parameters and thereby construct ``computational phenotypes'' of
+astrocytic buffering in individual animals or patients.
+Combining such phenotypes with structural and genetic information
+could help disentangle how variations in Kir4.1, Na$^+$/K$^+$–ATPase or
+gap–junction coupling translate into differences in resilience.
+
+\subsection{Towards interventions and translation}
+
+Finally, the models suggest possible intervention points.
+Modest up–regulation of local uptake or carefully tuned modulation of spatial
+buffering can increase resilience in the NGU without grossly altering baseline
+excitation.
+Conversely, excessive gap–junction coupling or impaired pumping yield
+fragile regimes.
+Although translating such insights into therapies requires substantial further
+work, they provide mechanistic hypotheses for how pharmacological or genetic
+manipulations of astrocytic K$^+$ handling might influence seizure
+vulnerability.\cite{Wallraff2006,BellotSaez2017}
+
+\section{Concluding remarks}
+
+In summary, this thesis develops a biophysical account of how astrocytic K$^+$
+buffering shapes neuronal excitability and seizure dynamics.
+By combining a minimal astrocyte model, a minimal neuron–glia unit and
+systematic exploration of parameter space, we showed how local and spatial
+buffering mechanisms cooperate to control a slow variable governing
+transitions between healthy and pathological regimes, and how degeneracy in
+these mechanisms produces both robustness and latent vulnerability.
+
+Framed in this way, epilepsy appears not only as a disorder of neuronal
+excitability but also as a disorder of homeostatic regulation across
+neuron–glia units.
+The notion of effective buffering efficiency provides a bridge between cellular
+mechanisms, extracellular potassium dynamics and phenomenological slow
+variables used in large-scale seizure models.
+By tightening this bridge, we hope that future work will move toward
+multi-scale, glia-aware models that can both explain and eventually help
+control the diverse trajectories that brains take into and out of seizures.
+%====================================
+
+\chapter[Discussion - Conclusion]{Conclusion}
+\label{ch:conclusion_alt}
+
+\section{A unified picture of astrocytic K\texorpdfstring{$^+$}{+} buffering and slow variables}
+
+The work presented in this thesis set out to understand how astrocytic K$^+$
+buffering contributes to normal neuronal function and to seizure vulnerability
+or resilience.
+Across three chapters we developed a conceptual, biophysical and computational
+framework in which astrocytes, neurons and the extracellular space form an
+integrated dynamical system spanning multiple time scales.
+
+In Chapter~\ref{ch:intro} we framed seizure dynamics in terms of fast–slow
+systems.
+Seizures arise when a slow variable drifts across a bifurcation of the fast
+subsystem, changing the stability of the resting state and allowing oscillatory
+or depolarized regimes to appear.\cite{Jirsa2014,Saggio2024}
+Classical phenomenological models, such as the Epileptor, treat this slow
+permittivity variable as an abstract quantity summarizing many processes.
+Here, guided by experimental evidence that extracellular potassium is both a
+powerful modulator of excitability and tightly controlled by astrocytes,
+we hypothesized that astrocytic K$^+$ buffering is a key biophysical
+implementation of this slow control dimension.\cite{Somjen2004,Kofuji2004,Amzica2002}
+
+Chapter~\ref{ch:astrocyte} introduced a minimal astrocyte model designed to make
+this hypothesis concrete.
+By separating local uptake mechanisms from a gated spatial buffering pathway
+and driving the system with K$^+$ input from a bath, we showed that a small
+set of equations can reproduce the fast and slow components of astrocytic
+responses observed in slice experiments.
+The model captures how neuromodulator- and activity-dependent changes in
+Kir conductance or gap–junction coupling alter the kinetics of $[K^+]_{\mathrm{ext}}$
+transients and, consequently, the time course of excitability.
+
+In Chapter~\ref{ch:ngu} we embedded this astrocyte into a neuron–glia unit by
+coupling it to a potassium–sensitive neuron.
+This NGU exhibits a clear three–tier hierarchy of time scales: millisecond
+spiking, second-scale ionic shifts and minute-scale bath and syncytial
+dynamics.
+Within this hierarchy, astrocytic mechanisms shape the slow trajectory of
+$[K^+]_{\mathrm{ext}}$ that determines if and when the neuron crosses seizure
+bifurcations.
+Astrocytes thus appear not as passive buffers, but as active slow controllers
+that continuously retune the distance to critical points in excitability space.
+
+\section{Degeneracy as an organizer of resilience and vulnerability}
+
+The second key message is that this neuron–glia system is deeply degenerate:
+many different combinations of microscopic mechanisms can support similar
+macroscopic behaviour.
+Degeneracy is often invoked to explain robustness of biological systems, but
+here we also see how it organizes vulnerability.
+
+In the astrocyte model, we used Bayesian optimization to fit parameters to
+experimental traces and explored the resulting clouds of solutions.
+We found that diverse parameter sets---with different Kir conductances,
+syncytial coupling strengths and gating thresholds---can reproduce the same
+K$^+$ dynamics.
+Dimensionality reduction and clustering revealed that these solutions form
+extended manifolds in parameter space rather than collapsing onto a unique
+optimum, echoing findings in neuronal models where different conductance
+combinations yield the same firing pattern.\cite{MarderGoaillard2006,AlonsoMarder2019}
+
+When coupled to a neuron, this astrocytic degeneracy manifests at the level
+of the NGU.
+Distinct neuron–astrocyte parameter combinations can produce almost identical
+resting behaviour: similar membrane potentials, firing rates and
+$[K^+]_{\mathrm{ext}}$ levels.
+Yet, when challenged by increasing $[K^+]_{\mathrm{bath}}$ or by transient inputs,
+these configurations diverge.
+Some collapse into depolarization block at moderate perturbation levels,
+others maintain spiking but develop prolonged ictal activity, and still others
+remain resilient across the explored range.
+The bifurcation paths and dynamotypes realised along these trajectories
+differ, even when the starting point is effectively the same.
+
+This picture suggests that degeneracy is not merely a nuisance for parameter
+estimation but a structural feature that determines how resilience is
+distributed in parameter space.
+Robust resting behaviour can coexist with \emph{latent vulnerability}:
+systems that appear healthy under common conditions may be only a small
+parameter or perturbation step away from a catastrophic transition.
+In a translational perspective, this provides a mechanistic interpretation for
+why some brains seize under conditions that others tolerate, despite similar
+baseline measurements of excitability and potassium levels.
+Small differences in astrocytic mechanisms---for example in the balance
+between local uptake and spatial buffering---may reshape the topology of
+resilience without leaving a strong signature in standard assays.%
+\cite{Wallraff2006,Carlen2002,BellotSaez2017}
+
+\section{Effective buffering efficiency as a bridge between biophysics and phenomenology}
+
+A third central message concerns the relationship between effective buffering
+efficiency and phenomenological slow variables.
+In Chapter~\ref{ch:intro} we introduced $E_{\mathrm{buf}}$ as a heuristic functional quantity,
+defined in terms of how K$^+$ transients are captured and cleared during and
+after neuronal activity.
+The NGU allowed us to ground this concept in a concrete dynamical system
+and to link it to resilience.
+
+By fixing a potassium–sensitive neuron and sampling astrocyte parameters at
+given bath concentrations, we constructed families of NGU configurations that
+are degenerate at rest.
+For each configuration we measured the minimal stimulation required to
+trigger a seizure–like event, thereby defining a resilience score.
+We then related this score to features of the associated $[K^+]_{\mathrm{ext}}(t)$
+transients: peak amplitude, time to peak, decay times, undershoot depth and
+post-stimulus baseline.
+Preliminary analyses indicate that more resilient configurations tend to
+constrain the amplitude and duration of K$^+$ excursions and to avoid
+persistent elevation, whereas fragile ones exhibit larger, slower and less
+fully reversible transients, in line with experimental observations in slices
+and in vivo.\cite{Somjen2004,Amzica2002,Bazzigaluppi2017}
+
+Although these relationships need to be quantified more systematically, they
+already suggest a practical path for connecting biophysical models to
+phenomenological descriptions.
+A small number of K$^+$ features can summarize the effective buffering
+performance of an astrocyte–neuron system; these features can be estimated
+from data and predicted by models; and they correlate with a resilience
+metric grounded in dynamical systems theory.
+In this sense, $E_{\mathrm{buf}}$ provides a bridge:
+it is rooted in biophysics yet behaves like a slow permittivity variable in
+coarse-grained models of seizure dynamics.\cite{Jirsa2014,Depannemaecker2022}
+
+This bridge points toward a modelling strategy in which phenomenological
+slow variables are not purely abstract, but are linked to experimentally
+accessible features of neuro–glia interactions.
+Such a strategy could improve the interpretability of large-scale brain models
+and facilitate their use as tools for hypothesis generation and, ultimately,
+for patient-specific risk assessment.
+
+\section{From cells to networks and clinics}
+
+The models developed here are intentionally minimal, focusing on a single
+neuron, a single astrocyte and a lumped syncytium and bath.
+Yet many of the principles we uncovered naturally extend to larger scales.
+
+At the network level, one can imagine arrays of NGUs coupled through shared
+extracellular spaces and overlapping astrocyte syncytia.
+Such models would allow the study of how local buffering efficiency and gap–
+junction architecture influence the spread of pathological activity, the
+formation of seizure onset zones and the propagation of ictal waves.
+Mean–field or neural mass reductions of these networks would then introduce
+glia-aware state variables into population models, enriching existing
+formulations that focus solely on neuronal dynamics.\cite{Rabuffo2021,Saggio2024}
+
+At the experimental level, the link between resilience and K$^+$ transient
+features suggests potential biomarkers.
+Imaging or electrode-based measurements of $[K^+]_{\mathrm{ext}}$ and of astrocytic
+activity could be used, together with the models, to infer effective astrocyte
+parameters and to classify tissue into more or less resilient regimes.
+Combined with genetic or molecular data on Kir4.1, Na$^+$/K$^+$–ATPase or
+connexins, this could provide a multi-scale view of how astrocytic diversity
+contributes to epilepsy and other disorders of excitability.
+
+Finally, the identification of regimes where modest changes in local uptake or
+spatial buffering significantly alter resilience highlights possible intervention
+targets.
+Pharmacological modulation of Kir channels, pumps or gap junctions is not
+without risk, but the models provide hypotheses about which combinations of
+changes might shift the system toward more resilient regions of parameter
+space without disrupting normal activity.\cite{Wallraff2006,BellotSaez2017}
+Future work combining modelling, experimental validation and careful
+consideration of side effects will be needed to translate these ideas into
+therapeutic strategies.
+
+\section{Final conclusion}
+
+Across this thesis, astrocytes move from the periphery to the centre of the
+story of excitability.
+By placing K$^+$ buffering at the heart of a multi-scale, neuron–glia framework,
+we showed how local and spatial mechanisms cooperate to control a slow
+variable that governs transitions between healthy and pathological dynamics.
+We demonstrated that degeneracy in these mechanisms supports robust
+function yet conceals multiple, distinct routes to failure, and we proposed
+effective buffering efficiency as a concrete bridge between biophysical detail
+and phenomenological models of seizures.
+
+This perspective encourages a shift from viewing epilepsy solely as a disorder
+of neurons to seeing it as a disorder of homeostatic regulation across
+neuron–glia units.
+If we can learn to map how astrocytes shape the landscape of resilience in
+each brain, then glia-aware models may eventually help explain why seizures
+emerge when and where they do—and perhaps open new ways to prevent
+them.
+

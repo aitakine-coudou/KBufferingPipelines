@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/pipeline2_acceptance_archive.py", line 29, in <module>
+    assert check.returncode==0,(rel,check.stdout,check.stderr)
+           ^^^^^^^^^^^^^^^^^^^
+AssertionError: ('pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/audit_240325_smooth60_acceptance.py', b'', b'')

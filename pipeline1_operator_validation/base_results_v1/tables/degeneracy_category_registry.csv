@@ -1,0 +1,6 @@
+category_id,category,unit,observable_criterion,mechanism_criterion,validation_status
+1,structural_state_degeneracy,single configuration / state representation,same physical state under v0 allocation shift,not applicable,tested separately by v0 and Y-coordinate analyses
+2,parameter_redundancy_or_practical_nonidentifiability,configuration pair,voltage Mahalanobis distance below bootstrap pairwise threshold,robust and state-sensitive mechanism distances below operational thresholds,model-level; identifiability diagnostics required
+3,observational_equivalence_hidden_Ko_prediction_divergence,configuration pair,voltage-equivalent under experimental covariance,model-internal Ko distance above sensitivity threshold,"prediction divergence, not biological degeneracy"
+4,model_internal_functional_degeneracy_candidate_not_cell_level_validated,configuration pair,voltage-equivalent under experimental covariance,model-internal Ko similar and robust mechanism distance large,candidate only; no cell-level Ko equivalence target
+5,different_observable_function,configuration pair,voltage Mahalanobis distance exceeds bootstrap threshold,not used,heterogeneity/different function rather than degeneracy

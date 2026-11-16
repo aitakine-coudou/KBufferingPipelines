@@ -1,0 +1,47 @@
+{
+  "dataset": {
+    "DH": {
+      "CONTROL": 7,
+      "MFA": 6,
+      "BARIUM": 6,
+      "Total": 19
+    },
+    "VH": {
+      "CONTROL": 4,
+      "MFA": 7,
+      "BARIUM": 7,
+      "Total": 18
+    },
+    "Total": {
+      "CONTROL": 11,
+      "MFA": 13,
+      "BARIUM": 13,
+      "Total": 37
+    }
+  },
+  "acceptance_total": 3231,
+  "structural": {
+    "n_accepted_configurations": 3231,
+    "n_scope_jobs": 4894,
+    "n_successful_scope_jobs": 4893,
+    "n_failed_scope_jobs": 1,
+    "n_structurally_resolved_configurations": 3230,
+    "n_structurally_robust_resolved": 3077,
+    "n_structurally_resolved_nonrobust": 153,
+    "n_structurally_unresolved": 1
+  },
+  "mechanism_counts": {
+    "MIXED_LOCAL_FLUX_GAP_ELECTRICAL": 1948,
+    "BALANCED_OR_WEAK": 597,
+    "STRICTLY_LOCAL": 532
+  },
+  "pairwise_total": 577633,
+  "pairwise_categories": {
+    "observational_equivalence_hidden_Ko_prediction_divergence": 260616,
+    "model_internal_functional_degeneracy_candidate_not_cell_level_validated": 167318,
+    "parameter_redundancy_or_practical_nonidentifiability": 140101,
+    "different_observable_function": 9598
+  },
+  "identifiability_configs": 148,
+  "identifiability_fims": 223
+}

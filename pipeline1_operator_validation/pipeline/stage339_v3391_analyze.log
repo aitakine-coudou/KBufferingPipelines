@@ -1,0 +1,10 @@
+{
+  "status": "COMPLETE_QUANTIFIED_DIAGNOSTIC",
+  "scenarios": 34,
+  "predictive_primary_scenarios_with_any_joint_source_in_both_regions": 12,
+  "predictive_primary_scenarios_passing_all_frozen_MFA_eligible_sources": 0,
+  "predictive_primary_scenarios_passing_all_original_sources": 0,
+  "MFA_failures_remain_outside_conditional_membership_but_in_original_denominator": true,
+  "second_layer_does_not_gate_first_layer": true,
+  "new_secondary_features_fitted": false
+}

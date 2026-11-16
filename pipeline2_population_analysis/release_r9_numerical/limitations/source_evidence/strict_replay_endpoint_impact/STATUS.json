@@ -1,0 +1,10 @@
+{
+  "FailedWaves": 21,
+  "FiniteMismatchingWaves": 18,
+  "UnavailableInputStates": 3,
+  "EndpointRows": 294,
+  "QCChanges": 0,
+  "NoThresholdOrToleranceChanges": true,
+  "NoPrimaryAdmissionChanged": true,
+  "AllPhysicalAdmission": false
+}

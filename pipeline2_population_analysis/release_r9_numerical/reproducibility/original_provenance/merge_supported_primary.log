@@ -1,0 +1,14 @@
+{
+  "Animals": 45,
+  "VoltageTrials": 704,
+  "HistoricalTrials": 700,
+  "Regions": 88,
+  "VoltageSourceFailures": 1,
+  "HistoricalSourceFailures": 22,
+  "H5AndH2p5_250424_NAPrimary": true,
+  "PhysicalCalibrationAdmission": false,
+  "SourceExtensionRecords": 7
+}
+Domain
+HistoricalAppliedK    8176
+VoltagePXP            8533

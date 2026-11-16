@@ -1,0 +1,19 @@
+remark,revised_location,evidence_files,resolved_state
+Editor: response letter/source/figures/CRediT,Administrative submission package,Response_to_Reviewers_draft.tex; Revised_Manuscript_FirstDraft_V2.tex; figure_manifest.csv; table_manifest.csv,Response letter and manuscript source prepared; CRediT and Fig 3A photo confirmation still need author metadata.
+Reviewer 1 Major 1: control slope and overshoot,"Fig 2, Fig 3, Fig S1, Fig S2",experimental_plateau_slope_by_condition.csv; reviewer_slope_overshoot_summary_by_condition_region_sweep.csv; model_slope_overshoot_fit_metrics.csv,Plateau slope inspected with original feature; model overshoot reported as residual/artifact signature.
+Reviewer 1 Major 2: missing fit metrics,"Fig 3, Fig 4",fit_performance_by_trial.csv; model_trial_features_thresholded.csv,"RMSE, NRMSE, MAE, R2, pass fraction and feature z-error included."
+Reviewer 1 Major 3: unclear replication/numerosity,Fig 2; Table 1,experimental_dataset_ledger.csv; ipatch_r_features_by_sweep_improved.csv,Recording-file/sweep/condition/current ledger included; animal age/cell counts require final metadata fill.
+"Reviewer 1 Major 4: UMAP/k-means insufficient, barium only","Fig 5, Fig 6, Fig S6, Fig S7",cluster_validation_metrics.csv; cluster_validation_metrics_loaded_original_effective.csv,Clustering shifted to original/effective/mechanistic source spaces with validation metrics.
+Reviewer 1 Major 5: local/spatial interactions barium only,"Fig 5, Fig 6, Fig S5, Fig S13",parameter_ranges_before_after_thresholding.csv; parameter_map_*; local_spatial_gki_pkgap_Ko_peak.png,Effective local/spatial parameters defined and analyzed across loaded conditions.
+Reviewer 1 Major 6: Ko fast/slow/not compensated,"Fig 7, Fig S9",Ko_compensation_classes_by_trial_with_clusters.csv; Ko_class_vs_mechanistic_phenotype.csv,Ko classes linked to input current and mechanistic phenotype.
+Reviewer 1 minor: animal age,Methods 2.1; Table 1,experimental_dataset_ledger.csv,Placeholder included; exact age must be inserted.
+Reviewer 1 minor: figure labels/relative voltage/time axes,Fig 3,Fig3_fit_performance_residuals.tif,"Captions specify treatment, pump timing, current legend and absolute vs relative voltage labels."
+Reviewer 1 minor: Fig 4/6/7 feature methods,Methods; Fig 4,fit_performance_by_trial.csv,"Rise, decay, plateau and undershoot features defined and quantified."
+Reviewer 2: weak operational definition of degeneracy,Introduction; Fig 6; Discussion,accepted_mechanistic_scores_with_phenotypes_thresholded.csv,Degeneracy separated from non-identifiability and compensation.
+Reviewer 2: experimental uncertainty not articulated,Fig 2; Table 1,threshold_for_good_enough_fits_all_conditions.csv,Experimental feature envelopes added.
+Reviewer 2: unclear model formulation/units,Fig 1; Table model registry,Revised_Manuscript_FirstDraft_V2.tex,State variables and effective parameters defined as latent coordinates.
+"Reviewer 2: sigmoid, Kt proxy, local/syncytial split","Fig 1, Fig 8, Fig S11, Fig S12",frozen_gate_comparison_outcomes.csv; sigmoid_transition_chi_end.png,Sigmoid reframed as phenomenological recruitment; frozen-gate controls included.
+Reviewer 2: weak parameter constraints/out-of-range parameters,"Fig 5, Fig S5",parameter_ranges_before_after_thresholding.csv,Raw vs effective parameter analysis and threshold contraction reported.
+Reviewer 2: figures and data presentation,All main figures,figure_manifest.csv,Figure set reorganized into composite grids with units/captions.
+Reviewer 2: overclaiming homeostasis,"Fig 7, Discussion",Ko_compensation_classes_by_trial_with_clusters.csv,Claim narrowed to model-internal Ko recovery under K-pump protocol.
+Reviewer 2: perturbation robustness,"Fig 9, Fig S14",virtual_perturbation_summary.csv; model_class_to_region_alignment.csv,Virtual perturbation/falsification layer included; negative BARIUM result reported honestly.

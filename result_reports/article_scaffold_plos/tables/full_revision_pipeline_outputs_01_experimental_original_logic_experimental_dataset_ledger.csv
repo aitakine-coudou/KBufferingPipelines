@@ -1,0 +1,7 @@
+region,condition,group_label,n_files,n_sweeps,sweep_min,sweep_max,files
+DH,MFA,DH_MFA,6,36,1,6,DH_1_MFA.atf; DH_2_MFA.atf; DH_3_MFA.atf; DH_4_MFA.atf; DH_5_MFA.atf; DH_6_MFA.atf
+DH,MFA_BA,DH_MFA_BA,6,36,1,6,DH_1_MFA_Ba.atf; DH_2_MFA_Ba.atf; DH_3_MFA_Ba.atf; DH_4_MFA_Ba.atf; DH_5_MFA_Ba.atf; DH_6_MFA_Ba.atf
+DH,control,DH_control,7,42,1,6,1_DH_1.atf; 1_DH_2.atf; 2_DH_1.atf; 3_DH_1.atf; 3_DH_2.atf; DH_old.atf; DH_old_2.atf
+VH,MFA,VH_MFA,7,42,1,6,VH_1_MFA.atf; VH_2_MFA.atf; VH_3_MFA.atf; VH_4_MFA.atf; VH_5_MFA.atf; VH_6_MFA.atf; VH_OG_MFA.atf
+VH,MFA_BA,VH_MFA_BA,7,42,1,6,VH_1_MFA_Ba.atf; VH_2_MFA_Ba.atf; VH_3_MFA_Ba.atf; VH_4_MFA_Ba.atf; VH_5_MFA_Ba.atf; VH_6_MFA_Ba.atf; VH_OG_MFA_Ba.atf
+VH,control,VH_control,4,24,1,6,1_VH_1.atf; 1_VH_2.atf; 2_VH_1.atf; 3_VH_1.atf

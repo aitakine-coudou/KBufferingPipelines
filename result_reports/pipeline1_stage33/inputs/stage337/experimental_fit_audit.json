@@ -1,0 +1,613 @@
+[
+  {
+    "feature": "peak_depolarization_mV",
+    "method": "complete_balanced_profiles_exact_GEE_mean_shortcut",
+    "missing_rows": 0,
+    "n_cells": 37,
+    "n_rows": 222,
+    "status": "PASS",
+    "valid_bootstrap_draws": 2000,
+    "warnings": [],
+    "working_correlation": "exchangeable"
+  },
+  {
+    "bootstrap_independence_fallbacks": 0,
+    "failed_draws": [
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 9
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 17
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 66
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 76
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 96
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 113
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 157
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 184
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 206
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 212
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 219
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 242
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 250
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 252
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 276
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 279
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 284
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 294
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 296
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 301
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 302
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 305
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'Iteration limit reached prior to convergence', 'independence: ContractError: GEE did not converge']",
+        "replicate": 309
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 338
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 339
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 361
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 391
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 399
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 405
+      },
+      {
+        "error": "A condition/region lacks finite plateau_level_mV",
+        "replicate": 413
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 439
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 443
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 453
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 464
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 506
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 513
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 522
+      },
+      {
+        "error": "A condition/region lacks finite plateau_level_mV",
+        "replicate": 538
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 539
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 549
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'Iteration limit reached prior to convergence', 'independence: ContractError: GEE did not converge']",
+        "replicate": 554
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 559
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 572
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 582
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 586
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 596
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 637
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 659
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 665
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 677
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 689
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 696
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 698
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 703
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 719
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 729
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 737
+      },
+      {
+        "error": "A condition/region lacks finite plateau_level_mV",
+        "replicate": 757
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 803
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 823
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 843
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE did not converge', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 895
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 912
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 915
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 916
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 927
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 938
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 960
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 982
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 985
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 987
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1018
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1027
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1063
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1064
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1068
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1077
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1089
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1128
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1147
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1158
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1176
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1195
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1199
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE did not converge', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1201
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1207
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1211
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1225
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1237
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1251
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1271
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1290
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1299
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1306
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1359
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1376
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1381
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1385
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1405
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1431
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1436
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1437
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1453
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1458
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1459
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1485
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1500
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1502
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1505
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1555
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1598
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1633
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1666
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1698
+      },
+      {
+        "error": "A condition/region lacks finite plateau_level_mV",
+        "replicate": 1701
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1703
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1705
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1709
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1735
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1747
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1755
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1771
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1776
+      },
+      {
+        "error": "A condition/region lacks finite plateau_level_mV",
+        "replicate": 1787
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1803
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1806
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1816
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1823
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE did not converge', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1833
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1854
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1868
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1870
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1873
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1876
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1884
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1886
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1911
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1919
+      },
+      {
+        "error": "A condition/region lacks finite plateau_level_mV",
+        "replicate": 1920
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1934
+      },
+      {
+        "error": "GEE failed for plateau_level_mV: ['exchangeable: ContractError: GEE design rank deficient', 'The design matrix is rank-deficient. The model parameters are not uniquely determined.', 'independence: ContractError: GEE design rank deficient']",
+        "replicate": 1967
+      }
+    ],
+    "feature": "plateau_level_mV",
+    "method": "stratified_independent_cell_resample_original_GEE_refit",
+    "missing_rows": 105,
+    "n_cells": 30,
+    "n_rows": 117,
+    "status": "PASS",
+    "valid_bootstrap_draws": 1859,
+    "warnings": [],
+    "working_correlation": "exchangeable"
+  },
+  {
+    "feature": "stim_end_depolarization_mV",
+    "method": "complete_balanced_profiles_exact_GEE_mean_shortcut",
+    "missing_rows": 0,
+    "n_cells": 37,
+    "n_rows": 222,
+    "status": "PASS",
+    "valid_bootstrap_draws": 2000,
+    "warnings": [],
+    "working_correlation": "exchangeable"
+  },
+  {
+    "feature": "rise_tau_s",
+    "method": "complete_balanced_profiles_exact_GEE_mean_shortcut",
+    "missing_rows": 0,
+    "n_cells": 37,
+    "n_rows": 222,
+    "status": "PASS",
+    "valid_bootstrap_draws": 2000,
+    "warnings": [],
+    "working_correlation": "exchangeable"
+  }
+]

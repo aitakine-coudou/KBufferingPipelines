@@ -1,0 +1,72 @@
+{
+  "PolicySHA256": "a8609c7205b89eba3258d3e361af422132468fcc1b81f69046ca71ab1a907492",
+  "InputSHA256": {
+    "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/04_advanced_database/animal_protocol_metrics.csv": "ecf1228e54758deb2c834a9edf6b218d58e20bc1c844c5e4eceebc798fc14ef9",
+    "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/04_advanced_database/per_trial_metric_eligibility.csv": "080c8aaf91ceefcf4c8dc1c4c1b1c8d97114587bb2f46fd9858597104c7610c0",
+    "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/04_advanced_database/trial_features.csv": "93630005e8d95dfb243e24344b8d9150dc975068fc8c63e75a8ea8a1a169d645",
+    "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/04_advanced_database/animal_challenge_fits.csv": "585e2bbd4eeabde6558717c9ecdbd05a7e2ad041f8a7819461c7cea45e1cd573",
+    "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/04_advanced_database/joint_challenge_protocols.csv": "8bef621dd925d93afbbf47a1ec5b146b66b526386513684c5cb205d3d49232f4",
+    "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/04_advanced_database/joint_peak_T1e_long.csv": "0bebdd94d43792ea7a22d3d50881a9ec42eca55bb7a0e2b18c65c5aa8edef0d1",
+    "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/04_advanced_database/challenge_metric_long.csv": "88bbb7fb3149b09b6a2ed21281899924d6e998ebf93fa05635d6620241eaba28"
+  },
+  "SourceLedgerSHA256": "516a02294af86fe664d857f52db969e4a8bc264f309e120ec926c83d57295cf0",
+  "BiologicalAnimals": 45,
+  "AnimalRegionsPerDomain": 88,
+  "DesignProtocolSlotsPerDomain": 352,
+  "AnalysisDomains": [
+    "HistoricalAppliedK",
+    "VoltagePXP"
+  ],
+  "Status": "QUALIFIED_NUMERICAL_PASS_METADATA_INTERFACE_GAPS",
+  "Aggregation": {
+    "MaximumAggregateOrTechnicalError": 2.842170943040401e-14,
+    "OneValidTrialAnimalProtocolMetrics": 2579,
+    "AnimalProtocolMetricRows": 16192,
+    "MetricCount": 23
+  },
+  "EFIdentity": {
+    "EligibleEFTrials": 1288,
+    "MaximumEFRateIdentityError": 4.4924064468432334e-12,
+    "MaximumEFTimeIdentityError": 3.552713678800501e-15
+  },
+  "JointTrialsAndSlopes": {
+    "EstimatedChallengeFits": 1022,
+    "MaximumJointAggregateError": 3.552713678800501e-15,
+    "MaximumNumPySlopeOrInterceptError": 1.7577050925865478e-12,
+    "JointReferenceRows": 1408
+  },
+  "SourceProvenance": {
+    "AdmittedUniqueSourceTrials": 1366,
+    "AggregateSelectedLineageRecords": 27695,
+    "SourceFilesCheckedByExistenceOnly": 46,
+    "ExplicitFrozenSourceSchemaAliasRows": {
+      "SourceFile": 200,
+      "SourceSHA256": 200,
+      "CalibrationExpressionFromSelectedExpression": 200
+    },
+    "CanonicalSourceFieldsRecoveredFromPreservedR7FeatureFields": 400,
+    "CanonicalHistoricalExpressionMissingAdmittedTraceRows": 199,
+    "AggregateCanonicalLineageMissingFields": {
+      "SourceDecision": 17066
+    },
+    "MetadataInterfaceStatus": "QUALIFIED_CANONICAL_METADATA_OVERLAY_REQUIRED",
+    "RawRecordingsDecoded": false,
+    "PhysicalCalibrationCertified": false
+  },
+  "NumericalValidationStatus": "PASS",
+  "ProtocolInference": {
+    "GroupSummaryRows": 2208,
+    "ContrastRows": 7728,
+    "MaximumInferenceCenterOrContrastError": 2.842170943040401e-14
+  },
+  "ChallengeInference": {
+    "GroupSummaryRows": 192,
+    "ContrastRows": 672,
+    "MaximumInferenceCenterOrContrastError": 4.440892098500626e-16
+  },
+  "ScopeLimits": [
+    "metadata/numerical interface checks, not physical calibration certification",
+    "source paths/hashes crosschecked against saved ledger; raw recordings not opened",
+    "bootstrap intervals/permutation p-values not independently recomputed by this validator"
+  ]
+}

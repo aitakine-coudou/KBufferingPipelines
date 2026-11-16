@@ -1,0 +1,17 @@
+{
+  "Status": "PASS",
+  "AcceptedOriginalInputsIndependentlyCompared": true,
+  "AnimalRegionCurves": 86,
+  "AcceptedGroupMeanCurves": 12,
+  "AnimalResponseCoordinatesCompared": 137686,
+  "AcceptedMeanResponseCoordinatesCompared": 19212,
+  "AnimalResponseAndTimeCoordinatesComparedToOriginalNPZ": 275372,
+  "AllAnimalCurvesExactCopy": true,
+  "AllAcceptedGroupMeansExactCopy": true,
+  "AllPanelAnimalIDsAndNMatch": true,
+  "PointwiseMeanConsistencyMaxAbsError": 0.0,
+  "PhysicalMMAdmission": false,
+  "AdditionalFilterOrFeatureEstimation": false,
+  "FigurePDFSHA256": "2f30d507dc8b3e93fbd0aef0909b9160e5c7bfab2b5426c99794ed188de13878",
+  "FigurePNGSHA256": "282671ed921aeb90b29dcb43a92c6129bd237db7586e29b9bf054952b1819466"
+}

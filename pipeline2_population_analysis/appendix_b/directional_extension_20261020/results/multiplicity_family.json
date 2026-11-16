@@ -1,0 +1,24 @@
+{
+  "MultiplicityFamily": "APPENDIX_B_DIRECTIONAL_NEW_LOG_AND_WAVE_COMPARISONS",
+  "AdjustmentMethod": "BH_FDR",
+  "NDeclaredTests": 140,
+  "NEstimableTests": 140,
+  "NUnavailableTests": 0,
+  "Metrics": [
+    "DecayTime_75_25_s_EFEligibleGeometric",
+    "FractionPeakRemainingAtOffset",
+    "PeakAmplitude",
+    "PeakBeforeOffset",
+    "RiseTime_25_75_s_EFEligibleGeometric",
+    "TauDecay_s",
+    "Terminal10sMedianResponse"
+  ],
+  "PlannedPerMetric": {
+    "PAIRED_REGION": 6,
+    "CONDITION": 6,
+    "ZT8_and_ZT15_vs_ZT3": 8
+  },
+  "MissingTestAdjustment": "P_EQUALS_1_FOR_DENOMINATOR_ONLY_REPORTED_P_REMAINS_NA",
+  "ExistingFamilies": "UNCHANGED_HOLM_15_AND_BH_3849",
+  "DifferenceFromExisting": "GEOMETRIC_POSITIVE_COMPARISON_SCALE_AND_EXACT_EF_REPEAT_GEOMETRIC_DURATION_AGGREGATES_ARE_NEW"
+}

@@ -1,0 +1,473 @@
+note: "version 2" Tectonic command-line interface activated
+note: Running TeX ...
+(main.tex
+LaTeX2e <2021-11-15> patch level 1
+L3 programming layer <2022-02-24> (report.cls
+Document Class: report 2021/10/04 v1.4n Standard LaTeX document class
+(size12.clo)) (geometry.sty (keyval.sty) (ifvtex.sty (iftex.sty))) (fontenc.sty
+(t1lmr.fd)) (inputenc.sty
+
+Package inputenc Warning: inputenc package ignored with utf8 based engines.
+
+) (babel.sty (xebabel.def (txtbabel.def)) (english.ldf)) (amsmath.sty
+For additional information on amsmath, use the `?' option.
+(amstext.sty (amsgen.sty)) (amsbsy.sty) (amsopn.sty)) (amssymb.sty
+(amsfonts.sty)) (graphicx.sty (graphics.sty (trig.sty) (graphics.cfg)
+(xetex.def))) (booktabs.sty) (array.sty) (tabularx.sty) (caption.sty
+(caption3.sty)) (csquotes.sty (etoolbox.sty) (csquotes.def) (csquotes.cfg))
+(biblatex.sty (pdftexcmds.sty (infwarerr.sty) (ltxcmds.sty)) (kvoptions.sty
+(kvsetkeys.sty)) (logreq.sty (logreq.def)) (ifthen.sty) (url.sty) (blx-dm.def)
+(blx-unicode.def) (blx-compat.def) (blx-bibtex.def
+
+Package biblatex Warning: Using fall-back BibTeX(8) backend:
+(biblatex)                functionality may be reduced/unavailable.
+
+) (biblatex.def) (blx-natbib.def) (authoryear.bbx (standard.bbx))
+(authoryear.cbx) (biblatex.cfg) (expl3.sty (l3backend-xetex.def))
+(blx-case-expl3.sty (xparse.sty))) (hyperref.sty (kvdefinekeys.sty)
+(pdfescape.sty) (hycolor.sty) (letltxmacro.sty) (auxhook.sty) (pd1enc.def)
+(intcalc.sty) (etexcmds.sty) (puenc.def) (bitset.sty (bigintcalc.sty))
+(atbegshi-ltx.sty)) (hxetex.def (stringenc.sty) (rerunfilecheck.sty
+(atveryend-ltx.sty) (uniquecounter.sty))) (fancyhdr.sty) (t1ccr.fd)
+No file main.aux.
+(ts1cmr.fd)
+*geometry* driver: auto-detecting
+*geometry* detected driver: xetex
+(english.lbx)
+No file main.bbl.
+(nameref.sty (refcount.sty) (gettitlestring.sty))
+
+Package hyperref Warning: Rerun to get /PageLabels entry.
+
+(appendix_b
+Appendix B.
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 7.
+
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 11.
+
+
+LaTeX Warning: Citation 'abubakar2026thesis' on page 1 undefined on input line 
+17.
+
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 17.
+
+
+LaTeX Warning: Citation 'kiani2026' on page 1 undefined on input line 17.
+
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 17.
+
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 21.
+
+(umsa.fd) (umsb.fd)
+warning: appendix_b:25: Underfull \vbox (badness 2469) has occurred while \output is active
+Underfull \vbox (badness 2469) has occurred while \output is active [1]note: downloading eorm8.tfm
+note: downloading msam5.tfm
+note: downloading msbm5.tfm
+note: downloading eorm7.tfm
+
+[2]
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 53.
+
+
+LaTeX Warning: Citation 'efron1979' on page 3 undefined on input line 65.
+
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 65.
+
+
+LaTeX Warning: Citation 'ernst2004' on page 3 undefined on input line 65.
+
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 65.
+
+
+LaTeX Warning: Citation 'holm1979' on page 3 undefined on input line 67.
+
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 67.
+
+
+LaTeX Warning: Citation 'benjamini1995' on page 3 undefined on input line 67.
+
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 67.
+
+[3]note: downloading eorm6.tfm
+ [4]
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 90.
+
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 93.
+
+
+LaTeX Warning: Reference `fig:appB-waveforms' on page 5 undefined on input line
+ 93.
+
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 98.
+
+
+LaTeX Warning: Reference `appB:measurements' on page 5 undefined on input line 
+98.
+
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 98.
+
+
+LaTeX Warning: Reference `appB:measurements' on page 5 undefined on input line 
+98.
+
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 102.
+
+
+LaTeX Warning: Reference `tab:appB-sustained' on page 5 undefined on input line
+ 102.
+
+(tables/sustained_results.tex)
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 110.
+
+
+LaTeX Warning: Reference `tab:appB-regional' on page 5 undefined on input line 
+110.
+
+[5] [6] (tables/paired_regional_results.tex)
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 120.
+
+
+warning: appendix_b:125: Underfull \vbox (badness 1953) has occurred while \output is active
+Underfull \vbox (badness 1953) has occurred while \output is active [7]
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 137.
+
+)
+
+LaTeX Warning: Empty bibliography on input line 46.
+
+[8] [9] (main.aux)
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `main.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+
+Package biblatex Warning: Please (re)run BibTeX on the file(s):
+(biblatex)                main
+(biblatex)                and rerun LaTeX afterwards.
+
+ )
+(see the transcript file for additional information)
+Output written on main.xdv (9 pages, 34932 bytes).
+Transcript written on main.log.
+note: Running BibTeX on main.aux ...
+Biblatex version: 3.17
+note: Rerunning TeX because bibtex was run ...
+(main.tex
+LaTeX2e <2021-11-15> patch level 1
+L3 programming layer <2022-02-24> (report.cls
+Document Class: report 2021/10/04 v1.4n Standard LaTeX document class
+(size12.clo)) (geometry.sty (keyval.sty) (ifvtex.sty (iftex.sty))) (fontenc.sty
+(t1lmr.fd)) (inputenc.sty
+
+Package inputenc Warning: inputenc package ignored with utf8 based engines.
+
+) (babel.sty (xebabel.def (txtbabel.def)) (english.ldf)) (amsmath.sty
+For additional information on amsmath, use the `?' option.
+(amstext.sty (amsgen.sty)) (amsbsy.sty) (amsopn.sty)) (amssymb.sty
+(amsfonts.sty)) (graphicx.sty (graphics.sty (trig.sty) (graphics.cfg)
+(xetex.def))) (booktabs.sty) (array.sty) (tabularx.sty) (caption.sty
+(caption3.sty)) (csquotes.sty (etoolbox.sty) (csquotes.def) (csquotes.cfg))
+(biblatex.sty (pdftexcmds.sty (infwarerr.sty) (ltxcmds.sty)) (kvoptions.sty
+(kvsetkeys.sty)) (logreq.sty (logreq.def)) (ifthen.sty) (url.sty) (blx-dm.def)
+(blx-unicode.def) (blx-compat.def) (blx-bibtex.def
+
+Package biblatex Warning: Using fall-back BibTeX(8) backend:
+(biblatex)                functionality may be reduced/unavailable.
+
+) (biblatex.def) (blx-natbib.def) (authoryear.bbx (standard.bbx))
+(authoryear.cbx) (biblatex.cfg) (expl3.sty (l3backend-xetex.def))
+(blx-case-expl3.sty (xparse.sty))) (hyperref.sty (kvdefinekeys.sty)
+(pdfescape.sty) (hycolor.sty) (letltxmacro.sty) (auxhook.sty) (pd1enc.def)
+(intcalc.sty) (etexcmds.sty) (puenc.def) (bitset.sty (bigintcalc.sty))
+(atbegshi-ltx.sty)) (hxetex.def (stringenc.sty) (rerunfilecheck.sty
+(atveryend-ltx.sty) (uniquecounter.sty))) (fancyhdr.sty) (t1ccr.fd) (main.aux)
+(ts1cmr.fd)
+*geometry* driver: auto-detecting
+*geometry* detected driver: xetex
+(english.lbx) (main.bbl) (nameref.sty (refcount.sty) (gettitlestring.sty))
+(main.out) (main.out) (appendix_b
+Appendix B.
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 7.
+
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 11.
+
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 21.
+
+(umsa.fd) (umsb.fd)
+warning: appendix_b:25: Underfull \vbox (badness 2469) has occurred while \output is active
+Underfull \vbox (badness 2469) has occurred while \output is active [1]
+[2]
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 53.
+
+[3]
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 90.
+
+[4] (tables/sustained_results.tex) (tables/paired_regional_results.tex)
+warning: appendix_b:118: Underfull \vbox (badness 2020) has occurred while \output is active
+Underfull \vbox (badness 2020) has occurred while \output is active [5]
+[6]
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 120.
+
+
+warning: appendix_b:125: Underfull \vbox (badness 10000) has occurred while \output is active
+Underfull \vbox (badness 10000) has occurred while \output is active [7]
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 137.
+
+) [8]
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 46.
+
+(t1lmtt.fd) [9] (main.aux)
+
+LaTeX Warning: There were undefined references.
+
+
+Package biblatex Warning: Please rerun LaTeX.
+(biblatex)                Page breaks have changed.
+
+ )
+(see the transcript file for additional information)
+Output written on main.xdv (9 pages, 40344 bytes).
+Transcript written on main.log.
+note: Rerunning TeX because "main.run.xml" changed ...
+(main.tex
+LaTeX2e <2021-11-15> patch level 1
+L3 programming layer <2022-02-24> (report.cls
+Document Class: report 2021/10/04 v1.4n Standard LaTeX document class
+(size12.clo)) (geometry.sty (keyval.sty) (ifvtex.sty (iftex.sty))) (fontenc.sty
+(t1lmr.fd)) (inputenc.sty
+
+Package inputenc Warning: inputenc package ignored with utf8 based engines.
+
+) (babel.sty (xebabel.def (txtbabel.def)) (english.ldf)) (amsmath.sty
+For additional information on amsmath, use the `?' option.
+(amstext.sty (amsgen.sty)) (amsbsy.sty) (amsopn.sty)) (amssymb.sty
+(amsfonts.sty)) (graphicx.sty (graphics.sty (trig.sty) (graphics.cfg)
+(xetex.def))) (booktabs.sty) (array.sty) (tabularx.sty) (caption.sty
+(caption3.sty)) (csquotes.sty (etoolbox.sty) (csquotes.def) (csquotes.cfg))
+(biblatex.sty (pdftexcmds.sty (infwarerr.sty) (ltxcmds.sty)) (kvoptions.sty
+(kvsetkeys.sty)) (logreq.sty (logreq.def)) (ifthen.sty) (url.sty) (blx-dm.def)
+(blx-unicode.def) (blx-compat.def) (blx-bibtex.def
+
+Package biblatex Warning: Using fall-back BibTeX(8) backend:
+(biblatex)                functionality may be reduced/unavailable.
+
+) (biblatex.def) (blx-natbib.def) (authoryear.bbx (standard.bbx))
+(authoryear.cbx) (biblatex.cfg) (expl3.sty (l3backend-xetex.def))
+(blx-case-expl3.sty (xparse.sty))) (hyperref.sty (kvdefinekeys.sty)
+(pdfescape.sty) (hycolor.sty) (letltxmacro.sty) (auxhook.sty) (pd1enc.def)
+(intcalc.sty) (etexcmds.sty) (puenc.def) (bitset.sty (bigintcalc.sty))
+(atbegshi-ltx.sty)) (hxetex.def (stringenc.sty) (rerunfilecheck.sty
+(atveryend-ltx.sty) (uniquecounter.sty))) (fancyhdr.sty) (t1ccr.fd) (main.aux)
+(ts1cmr.fd)
+*geometry* driver: auto-detecting
+*geometry* detected driver: xetex
+(english.lbx) (main.bbl) (nameref.sty (refcount.sty) (gettitlestring.sty))
+(main.out) (main.out) (appendix_b
+Appendix B.
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 7.
+
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 11.
+
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 21.
+
+(umsa.fd) (umsb.fd)
+warning: appendix_b:25: Underfull \vbox (badness 2469) has occurred while \output is active
+Underfull \vbox (badness 2469) has occurred while \output is active [1]
+[2]
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 53.
+
+[3]
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 90.
+
+[4] (tables/sustained_results.tex) (tables/paired_regional_results.tex)
+warning: appendix_b:118: Underfull \vbox (badness 2020) has occurred while \output is active
+Underfull \vbox (badness 2020) has occurred while \output is active [5]
+[6]
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 120.
+
+
+warning: appendix_b:125: Underfull \vbox (badness 10000) has occurred while \output is active
+Underfull \vbox (badness 10000) has occurred while \output is active [7]
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 137.
+
+) [8]
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 46.
+
+(t1lmtt.fd) [9] (main.aux) )
+(see the transcript file for additional information)
+Output written on main.xdv (9 pages, 40344 bytes).
+Transcript written on main.log.
+note: Rerunning TeX because "main.run.xml" changed ...
+(main.tex
+LaTeX2e <2021-11-15> patch level 1
+L3 programming layer <2022-02-24> (report.cls
+Document Class: report 2021/10/04 v1.4n Standard LaTeX document class
+(size12.clo)) (geometry.sty (keyval.sty) (ifvtex.sty (iftex.sty))) (fontenc.sty
+(t1lmr.fd)) (inputenc.sty
+
+Package inputenc Warning: inputenc package ignored with utf8 based engines.
+
+) (babel.sty (xebabel.def (txtbabel.def)) (english.ldf)) (amsmath.sty
+For additional information on amsmath, use the `?' option.
+(amstext.sty (amsgen.sty)) (amsbsy.sty) (amsopn.sty)) (amssymb.sty
+(amsfonts.sty)) (graphicx.sty (graphics.sty (trig.sty) (graphics.cfg)
+(xetex.def))) (booktabs.sty) (array.sty) (tabularx.sty) (caption.sty
+(caption3.sty)) (csquotes.sty (etoolbox.sty) (csquotes.def) (csquotes.cfg))
+(biblatex.sty (pdftexcmds.sty (infwarerr.sty) (ltxcmds.sty)) (kvoptions.sty
+(kvsetkeys.sty)) (logreq.sty (logreq.def)) (ifthen.sty) (url.sty) (blx-dm.def)
+(blx-unicode.def) (blx-compat.def) (blx-bibtex.def
+
+Package biblatex Warning: Using fall-back BibTeX(8) backend:
+(biblatex)                functionality may be reduced/unavailable.
+
+) (biblatex.def) (blx-natbib.def) (authoryear.bbx (standard.bbx))
+(authoryear.cbx) (biblatex.cfg) (expl3.sty (l3backend-xetex.def))
+(blx-case-expl3.sty (xparse.sty))) (hyperref.sty (kvdefinekeys.sty)
+(pdfescape.sty) (hycolor.sty) (letltxmacro.sty) (auxhook.sty) (pd1enc.def)
+(intcalc.sty) (etexcmds.sty) (puenc.def) (bitset.sty (bigintcalc.sty))
+(atbegshi-ltx.sty)) (hxetex.def (stringenc.sty) (rerunfilecheck.sty
+(atveryend-ltx.sty) (uniquecounter.sty))) (fancyhdr.sty) (t1ccr.fd) (main.aux)
+(ts1cmr.fd)
+*geometry* driver: auto-detecting
+*geometry* detected driver: xetex
+(english.lbx) (main.bbl) (nameref.sty (refcount.sty) (gettitlestring.sty))
+(main.out) (main.out) (appendix_b
+Appendix B.
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 7.
+
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 11.
+
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 21.
+
+(umsa.fd) (umsb.fd)
+warning: appendix_b:25: Underfull \vbox (badness 2469) has occurred while \output is active
+Underfull \vbox (badness 2469) has occurred while \output is active [1]
+[2]
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 53.
+
+[3]
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 90.
+
+[4] (tables/sustained_results.tex) (tables/paired_regional_results.tex)
+warning: appendix_b:118: Underfull \vbox (badness 2020) has occurred while \output is active
+Underfull \vbox (badness 2020) has occurred while \output is active [5]
+[6]
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 120.
+
+
+warning: appendix_b:125: Underfull \vbox (badness 10000) has occurred while \output is active
+Underfull \vbox (badness 10000) has occurred while \output is active [7]
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 137.
+
+) [8]
+
+LaTeX Font Warning: Font shape `T1/ccr/b/n' undefined
+(Font)              using `T1/ccr/bx/n' instead on input line 46.
+
+(t1lmtt.fd) [9] (main.aux) )
+(see the transcript file for additional information)
+Output written on main.xdv (9 pages, 40344 bytes).
+Transcript written on main.log.
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+note: Running xdvipdfmx ...
+[1][2note: downloading sform8.pfb
+note: downloading sform7.pfb
+][3note: downloading cmr7.pfb
+][4][5][6][7][8][9]1532345 bytes written
+note: Writing `working/latex-build-final-revision/main.run.xml` (2.58984375 KiB)
+note: Writing `working/latex-build-final-revision/main.log` (25.0322265625 KiB)
+note: Writing `working/latex-build-final-revision/main.bbl` (6.00390625 KiB)
+note: Writing `working/latex-build-final-revision/main.blg` (302 B)
+note: Writing `working/latex-build-final-revision/main.aux` (5.287109375 KiB)
+note: Writing `working/latex-build-final-revision/main.out` (1.5009765625 KiB)
+note: Writing `working/latex-build-final-revision/main-blx.bib` (340 B)
+note: Writing `working/latex-build-final-revision/main.pdf` (1.4613580703735352 MiB)

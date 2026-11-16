@@ -1,0 +1,10 @@
+{
+  "n_files": 37,
+  "n_sweeps": 222,
+  "plateau_reached_count": 117,
+  "plateau_not_reached_count": 105,
+  "has_undershoot_count": 156,
+  "no_undershoot_count": 66,
+  "mean_artifact_fraction": 0.0010684243930819271,
+  "median_artifact_fraction": 0.0
+}

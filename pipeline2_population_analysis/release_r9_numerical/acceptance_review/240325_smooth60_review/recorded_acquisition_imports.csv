@@ -1,0 +1,23 @@
+NodeID,ImportName,Path,Group,SeriesCount,AcquisitionLabel,Sweep,TraceOrdinal,ADC,Units,SamplingHz,FixedGain,OffsetFitted,Filter
+23,DH_Cond_100Hz_1_2_1_2,/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Control Experiment/ZT15/240325/slice1_DHC.dat,1,2,train100Hz,1,2,3,V,100,1.0,False,ACCEPTED_R6_FIXED_G9
+25,DH_100Hz_1_1_4_1_2,/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Control Experiment/ZT15/240325/slice1_DHC.dat,1,4,train100Hz,1,2,3,V,100,1.0,False,ACCEPTED_R6_FIXED_G9
+27,DH_100Hz_2_1_10_1_2,/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Control Experiment/ZT15/240325/slice1_DHC.dat,1,10,train100Hz,1,2,3,V,100,1.0,False,ACCEPTED_R6_FIXED_G9
+29,DH_10Hz10_1_1_6_1_2,/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Control Experiment/ZT15/240325/slice1_DHC.dat,1,6,train10Hz,1,2,3,V,100,1.0,False,ACCEPTED_R6_FIXED_G9
+31,DH_10Hz10_2_1_12_1_2,/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Control Experiment/ZT15/240325/slice1_DHC.dat,1,12,train10Hz,1,2,3,V,100,1.0,False,ACCEPTED_R6_FIXED_G9
+33,DH_10Hz30_1_1_8_1_2,/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Control Experiment/ZT15/240325/slice1_DHC.dat,1,8,train10Hz30sec,1,2,3,V,100,1.0,False,ACCEPTED_R6_FIXED_G9
+35,DH_10Hz30_2_1_14_1_2,/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Control Experiment/ZT15/240325/slice1_DHC.dat,1,14,train10Hz30sec,1,2,3,V,100,1.0,False,ACCEPTED_R6_FIXED_G9
+37,DH_5Hz40_1_1_16_1_2,/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Control Experiment/ZT15/240325/slice1_DHC.dat,1,16,5Hz20sec,1,2,3,V,100,1.0,False,ACCEPTED_R6_FIXED_G9
+39,DH_5Hz40_2_1_20_1_2,/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Control Experiment/ZT15/240325/slice1_DHC.dat,1,20,5Hz20sec,1,2,3,V,100,1.0,False,ACCEPTED_R6_FIXED_G9
+41,DH_2_5Hz40_1_1_18_1_2,/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Control Experiment/ZT15/240325/slice1_DHC.dat,1,18,2.5Hz40s,1,2,3,V,100,1.0,False,ACCEPTED_R6_FIXED_G9
+43,DH_2_5Hz40_2_1_22_1_2,/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Control Experiment/ZT15/240325/slice1_DHC.dat,1,22,2.5Hz40s,1,2,3,V,100,1.0,False,ACCEPTED_R6_FIXED_G9
+1,VH_10Hz10_1_1_6_1_2,/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Control Experiment/ZT15/240325/slice2_VHC.dat,1,6,train10Hz,1,2,3,V,100,1.0,False,ACCEPTED_R6_FIXED_G9
+3,VH_10Hz10_2_1_12_1_2,/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Control Experiment/ZT15/240325/slice2_VHC.dat,1,12,train10Hz,1,2,3,V,100,1.0,False,ACCEPTED_R6_FIXED_G9
+5,VH_100Hz_1_1_4_1_2,/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Control Experiment/ZT15/240325/slice2_VHC.dat,1,4,train100Hz,1,2,3,V,100,1.0,False,ACCEPTED_R6_FIXED_G9
+7,VH_100Hz_2_1_10_1_2,/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Control Experiment/ZT15/240325/slice2_VHC.dat,1,10,train100Hz,1,2,3,V,100,1.0,False,ACCEPTED_R6_FIXED_G9
+9,VH_Cond_100Hz_1_2_1_2,/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Control Experiment/ZT15/240325/slice2_VHC.dat,1,2,train100Hz,1,2,3,V,100,1.0,False,ACCEPTED_R6_FIXED_G9
+11,VH_10Hz30_1_1_8_1_2,/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Control Experiment/ZT15/240325/slice2_VHC.dat,1,8,train10Hz30sec,1,2,3,V,100,1.0,False,ACCEPTED_R6_FIXED_G9
+13,VH_10Hz30_2_1_14_1_2,/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Control Experiment/ZT15/240325/slice2_VHC.dat,1,14,train10Hz30sec,1,2,3,V,100,1.0,False,ACCEPTED_R6_FIXED_G9
+15,VH_5Hz20_1_1_16_1_2,/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Control Experiment/ZT15/240325/slice2_VHC.dat,1,16,5Hz20sec,1,2,3,V,100,1.0,False,ACCEPTED_R6_FIXED_G9
+17,VH_5Hz20_2_1_20_1_2,/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Control Experiment/ZT15/240325/slice2_VHC.dat,1,20,5Hz20sec,1,2,3,V,100,1.0,False,ACCEPTED_R6_FIXED_G9
+19,VH_2_5Hz40_1_1_18_1_2,/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Control Experiment/ZT15/240325/slice2_VHC.dat,1,18,2.5Hz40s,1,2,3,V,100,1.0,False,ACCEPTED_R6_FIXED_G9
+21,VH_2_5Hz40_2_1_22_1_2,/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/Kabeer_data/Control Experiment/ZT15/240325/slice2_VHC.dat,1,22,2.5Hz40s,1,2,3,V,100,1.0,False,ACCEPTED_R6_FIXED_G9

@@ -1,0 +1,59 @@
+{
+  "version": "3.3.5-realized-core-crossvalidated",
+  "stages": [
+    "classifier",
+    "manifold",
+    "prior"
+  ],
+  "primary_weighting": "source_equal",
+  "lineage": "secondary_sensitivity_only",
+  "dimension_total_sobol_points": {
+    "2": 256,
+    "3": 512,
+    "4": 1024
+  },
+  "identity_anchor_points_per_family": 2,
+  "max_convergence_budget": 1024
+}
+
+=== classifier ===
+{
+  "stage": "experimental_classifier_calibration",
+  "feature_names": [
+    "peak_depolarization_mV",
+    "rise_slope_mV_per_s",
+    "rise_tau_s",
+    "plateau_slope_mV_per_s",
+    "decay_slope_mV_per_s",
+    "decay_tau_s",
+    "undershoot_magnitude_mV"
+  ],
+  "n_LOO_rows": 444,
+  "LDA_accuracy": 0.7387387387387387,
+  "QDA_accuracy": 0.7612612612612613,
+  "bootstrap_reps": 1000
+}
+
+=== manifold ===
+{
+  "stage": "source_manifold",
+  "n_edges_audited": 84,
+  "n_simulations": 1260,
+  "n_structural_tests": 661,
+  "n_audited_corridors": 16,
+  "median_edge_accept_fraction": 0.5333333333333333,
+  "median_structural_robust_fraction": 1.0
+}
+
+=== prior ===
+Traceback (most recent call last):
+  File "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/run_stage33_realized_core.py", line 73, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/run_stage33_realized_core.py", line 45, in main
+    scores,bounds=build_previous_screen_prior(cfg); out={'stage':'prior','n_old_scores':len(scores),'n_focused_bounds':len(bounds)}
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/stage33/operators.py", line 133, in build_previous_screen_prior
+    phenotype_col = next(c for c in ["expected_phenotype", "baseline_expected_phenotype", "source_phenotype"] if c in predictions)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration

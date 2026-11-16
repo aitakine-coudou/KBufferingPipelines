@@ -1,0 +1,7 @@
+Stage 3.3.7 sidecar patch
+Version: 3.3.7-v337.2-trace-qc-and-secondary-sensitivity-repair
+
+Purpose:
+- Add targeted six-current membrane time-series visual QC without altering the frozen stage337/ implementation digest.
+- Repair statsmodels-0.15 secondary sensitivity design-matrix construction in separate versioned outputs.
+- Never overwrite primary Stage-3.3.7 acceptance/hypothesis results.

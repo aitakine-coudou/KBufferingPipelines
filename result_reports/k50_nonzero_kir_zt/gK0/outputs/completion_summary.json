@@ -1,0 +1,149 @@
+{
+  "n_runs": 2560,
+  "events": {
+    "none": 2560
+  },
+  "positive_Kir_fractions": [
+    0.01,
+    0.03,
+    0.1,
+    0.3,
+    0.6,
+    1.0
+  ],
+  "design": {
+    "analysis": "Fixed 50-percent effective-gap reduction, nonzero Kir and passive-current sensitivity",
+    "source_population": {
+      "DH": 12,
+      "VH": 8,
+      "primary": "all CONTROL-qualified models; no post-drug survivor filtering",
+      "selected_four": "D1,D2,D3,V1 highlighted only"
+    },
+    "main_shared_MFA": {
+      "operator_id": "USER_FIXED_50pct_PKGAP",
+      "Pkgap_factor": 0.5,
+      "alpha_s_factor": 0.8669547693399716,
+      "rho_alpha_factor": 1.0,
+      "gate_midpoint_shift_mM": 8.88818612211339,
+      "gate_slope_factor": 1.0,
+      "gki_factor": 1.0,
+      "identity": false
+    },
+    "MFA_choice": "User-defined replacement of coupling factor by0.5; retain previous alpha_s and midpoint factors to isolate changed coupling from prior experiment. Not reoptimized.",
+    "barium_gamma": 0.1,
+    "source_scenario": "S34983332222e3363ddb915ce",
+    "common_input": {
+      "bath_mM": [
+        5.0,
+        10.0,
+        12.5,
+        15.0,
+        20.0,
+        25.0
+      ],
+      "eps_per_s": 0.1,
+      "baseline_bath_mM": 4.8,
+      "prep_s": 20.0,
+      "on_s": 30.0,
+      "end_after_onset_s": 180.0,
+      "rationale": "Preserve the prior five-level grid and add the midpoint 12.5mM between10 and15 to define six ordered common loads. A new model-input grid, not six known tissue stimulation protocols.",
+      "relative_load": "eps*(bath-4.8), mM/s; eps*bath also exported but not called net influx"
+    },
+    "calibrated_arm": "Original per-model per-current CONTROL exposure, with the CONTROL protocol for every pharmacological condition. Report separately from the new common thirty-second pulse; no re-optimization.",
+    "formulations": [
+      "cumulative",
+      "generic7200"
+    ],
+    "primary_formulation": "cumulative",
+    "active_equations": "Copied unchanged astrodeg.model; exact physical coordinate evaluation at fixed beta",
+    "numerics": {
+      "solver": "LSODA",
+      "rtol": 1e-08,
+      "atol": 1e-10,
+      "max_step_ms": 250.0,
+      "output_dt_ms": 100.0
+    },
+    "main_conditions": [
+      "CONTROL",
+      "MFA",
+      "MFA_BA"
+    ],
+    "distance_design": {
+      "primary_features": [
+        "log_peak_amplitude",
+        "log_rise25_75",
+        "log_t1e",
+        "log_positive_AUC",
+        "end_minus_baseline"
+      ],
+      "burden_features": [
+        "log_absolute_peak",
+        "asinh_positive_AUC",
+        "end_minus_baseline"
+      ],
+      "ruler": "Baseline-only pooled within-region/by-load standardized residual covariance; equal region and load weight; fixed across conditions. Separate protocol-arm ruler; generic comparison uses cumulative ruler.",
+      "shrinkage": "Fixed diagonal shrinkage 0.2; sensitivity0.05,0.5 and diagonal1.0. User-approved regularization; not estimated biological covariance.",
+      "profile": "RMS of matched-load per-feature-normalized Mahalanobis distances; also maximum; no pair-specific missing-coordinate deletion.",
+      "recovery_domains": [
+        "all six loads",
+        "prespecified high-input subprofile with bath>=10mM"
+      ],
+      "no_probabilistic_gate": "No chi-square physiological acceptance threshold derived from 20 simulations",
+      "bootstrap_reps": 2000,
+      "bootstrap_seed": 73419,
+      "uncertainty": "descriptive whole-model composition resampling, not animal confidence"
+    },
+    "EF": "rise25_75_rate / decay75_25_rate; natural log; preoffset recovery flags exported separately",
+    "robustness": "OLS logEF vs log(relative observed amplitude), and vs log imposed excess-source amplitude; >=3usable levels, >=2 distinct x; absolute and signed slopes retained",
+    "model_reference_recovery": {
+      "target": "log direct t1e",
+      "design": "intercept + log amplitude + region + categorical load; held-out model excluded; training CONTROL only",
+      "reference": "not experimental healthy reference",
+      "extrapolation": "flag amplitude outside training same-region same-load support; descriptive scores retained separately"
+    },
+    "experimental_resilience": "not executable without healthy-reference fit objects and protocol mapping; do not train on simulated data and call biological reference",
+    "graded_MFA_lambda": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "graded_Kir_gamma": [
+      1.0,
+      0.6,
+      0.3,
+      0.1,
+      0.03,
+      0.01
+    ],
+    "graded_scope": "common input, cumulative; all20 at six levels",
+    "reversible_test": {
+      "bath_mM": [
+        15.0,
+        25.0
+      ],
+      "conditions": [
+        "MFA",
+        "MFA_BA"
+      ],
+      "formulation": "cumulative",
+      "design": "CONTROL preparation, drug during30s stimulus, restore CONTROL at offset without resetting state; compare matching CONTROL reference",
+      "return_tolerances_fraction_of_control_peak": [
+        0.01,
+        0.05,
+        0.1
+      ]
+    },
+    "baseline_pairs": "K-near lower quartile of baseline burden-profile distance and mechanism-separated upper half of baseline mechanism-profile distance; sensitivity curves across cutoffs; descriptor, not biological equivalence proof",
+    "no_change": [
+      "No original model-cell labels changed",
+      "No experimental reference fit",
+      "No manuscript edits",
+      "Positive passive-current branch explicitly modifies previously CONTROL-qualified model variants; no new voltage revalidation claimed"
+    ],
+    "barium_choice": "Declared sensitivity setting: ten percent of each cell original Kir coefficient remains. Nonzero values only.",
+    "passive_gK_native": 0.0,
+    "passive_choice": "Archived passive-current-zero comparator; Kir always strictly positive"
+  }
+}

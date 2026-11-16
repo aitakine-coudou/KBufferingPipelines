@@ -1,0 +1,20 @@
+[
+  {
+    "type": "wave_error",
+    "error": "ValueError('buffer is smaller than requested size')",
+    "folder_path": [
+      "root",
+      "LFPs"
+    ],
+    "length": 384
+  },
+  {
+    "type": "wave_error",
+    "error": "ValueError('buffer is smaller than requested size')",
+    "folder_path": [
+      "root",
+      "LFPs"
+    ],
+    "length": 384
+  }
+]

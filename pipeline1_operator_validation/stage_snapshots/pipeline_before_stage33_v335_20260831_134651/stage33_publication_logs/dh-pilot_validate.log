@@ -1,0 +1,8 @@
+{
+  "stage": "enrichment",
+  "profile": "pilot",
+  "status": "PASS",
+  "n_rows": 360,
+  "n_failures": 0,
+  "n_origin_accepted": 320
+}

@@ -1,0 +1,49 @@
+{
+  "InputPDF": "context/157997_ABUBAKAR _2026_archivage.pdf",
+  "InputSHA256": "553d96ba9d088c94baef22ca0dea866fbb8498eaa0d5c8bf7c54444e1ee4733b",
+  "PDFPages": 262,
+  "FullPagesInspected": [
+    80,
+    81,
+    82,
+    87,
+    89,
+    90,
+    91,
+    109,
+    172,
+    173,
+    174,
+    175,
+    205,
+    218,
+    250
+  ],
+  "VisuallyInspected": [
+    91
+  ],
+  "ImportantPDFToPrintedPage": {
+    "80": 61,
+    "81": 62,
+    "82": 63,
+    "87": 68,
+    "89": 70,
+    "90": 71,
+    "91": 72,
+    "109": 90,
+    "172": 95,
+    "173": 96,
+    "174": 97,
+    "175": 98,
+    "205": 128,
+    "218": 141
+  },
+  "CoreIntegrationRecipeDocumented": true,
+  "ExplicitPopulationSpikeInversionAboutOnsetDocumented": true,
+  "NumericIntegrationOrBlankingWindowsDocumented": false,
+  "FiveSecondAdaptationRecipeDocumented": false,
+  "PopSpikeSignatureDefined": false,
+  "OfficialCitedMethodURL": "https://www.frontiersin.org/journals/neuroenergetics/articles/10.3389/fnene.2011.00002/full",
+  "RecordingAnalysisExecuted": false,
+  "EarlierDeliveryModified": false
+}

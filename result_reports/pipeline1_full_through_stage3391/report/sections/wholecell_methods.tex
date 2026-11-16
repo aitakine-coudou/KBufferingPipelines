@@ -1,0 +1,170 @@
+\chapter{Materials and Methods: whole-cell sources, peak contrasts and conditional pharmacology}
+
+\section{Analysis scopes and frozen source identity}
+The later programme separates four objects: an intrinsic source, its external stimulation profile, a numerical operator, and a source-scoped scenario. The intrinsic hash excludes current-dependent forcing fields so that changing current does not create a new source. Source origin and computational parent identifiers remain provenance. The realized-Core analysis uses equal source weights and does not impose the superseded hard parent cap or effective-distance exclusion.
+
+The 20-source panel is held fixed for whole-cell interpretation. The retrospective convergence archive uses an explicitly labeled eight-source diagnostic panel; pilot and exact-ray archives use the twenty-source panel. Numerical source counts are never converted into biological cell counts. Region labels remain the source's baseline mechanistic designation rather than a post-perturbation relabeling.
+
+\section{CONTROL-only source enrichment and gate-aware challenges}
+The saved DH enrichment selected up to twelve parents per origin current and evaluated six synthesis families, with 96 scrambled Sobol proposals plus an identity per parent/family. It varied effective gap permeability, either absolute spatial conversion or the spatial/local conversion ratio, optional gate midpoint or slope, and Kir conductance. The recorded full bounds were
+\[
+f_{\Pkgap}\in[0.05,1],\quad
+f_{\alpha_s},f_{\rho_\alpha}\in[0.1,1],\quad
+\Delta T_{50}\in[0,120]\ {\mathrm{mM}},
+\]
+\[
+f_{\kappa}\in[0.1,1],\qquad f_{g_{\mathrm{Kir}}}\in[1,5].
+\]
+These are search bounds, not inferred biological parameter ranges. Candidate acceptance used pooled CONTROL observations. The high-current DH challenge at 150 and 175 nA required a recorded end-gate value no greater than 0.25, recruitment score no greater than 0.25, and the declared local/DH-proximal mechanism condition.
+
+The nominal VH audit tested 50 and 75 nA. The strict low-current rule required end-gate at least 0.75, recruitment score at least 0.50, the declared spatial/VH-proximal state, and CONTROL compatibility. The optional VH completion used up to 64 synthesis points per family, with recorded factor bounds $[1,5]$ for permeability and spatial conversion, midpoint shifts $[-100,0]$ mM, slope factors $[1,4]$, and Kir factors $[0.2,1]$. Shortlisting and subsequent structural tests were distinct from the eventual multicurrent qualification \cite{archive33}.
+
+\section{Regularized six-current input calibration}
+For a fixed intrinsic source, the external pair
+\[
+u_{s,c}=\bigl(K_{{\mathrm{bath}},s,c},\epsilon_{{\mathrm{eff}},s,c}\bigr)
+\]
+was explored under CONTROL over a finite grid at each current. The saved configuration uses five bath-potassium and five exchange values, yielding 25 nodes per current and 150 per source. Bath variation spans the declared near-nominal range, including a recorded $\pm1$ mM window. Independent per-current winners serve as a best-possible local diagnostic. The Core definition instead uses a regularized path across currents.
+
+The path combines a node fit cost, a near-nominal anchor penalty and an adjacent-current smoothness penalty. The saved configuration records anchor weight 0.15, smoothness weight 0.25 and failure penalty 1,000. Dynamic programming selects a path through the ordered current grid. These coefficients belong to input calibration, not to endpoint classifier weighting. Once selected, $u_{s,c}$ remains unchanged under MFA or barium; intrinsic source parameters also remain fixed except for the declared drug operator.
+
+The complete candidate qualification requires six-current CONTROL acceptance, physical validity, phenotype-specific gate policy and at least five mechanism-consistent currents, followed by the recorded six-current structural checks. The independent-best count is not substituted for the regularized path count.
+
+\section{Finite-pulse structural and sustained-state interpretation}
+The Stage-3.3 wrapper reuses the earlier physical, coordinate and structural tests while preserving source IDs and requested currents. Alternative neutral-coordinate allocations, memory regularization and recruitment closures test sensitivity of a fitted pulse response to the reduced representation. Sustained forcing, roots, Jacobians and throughput are evaluated separately to classify zero-throughput equilibrium, nonzero-flux stationary behavior, or unstable/unresolved sustained states.
+
+A finite-pulse pass does not require every sustained state to belong to one stable class unless that requirement is explicitly part of the selected branch. The report therefore retains the mixed sustained classes of DH sources rather than relabeling them as uniformly homeostatic. Saved source-level aggregate fields cannot establish an unrecorded current-specific stationary class.
+
+\section{Source-space interpolation and proposal-prior construction}
+The manifold is a finite graph in declared effective intrinsic coordinates. Source nodes and ambiguous comparison nodes define candidate edges; interpolation is restricted to those coordinates rather than arbitrary numeric metadata. The saved audit uses five interpolation fractions and three currents. CONTROL-accepted interpolation points receive structural testing. The denominator for structural robustness is therefore conditional on prior acceptance; edge acceptance and structural robustness are reported separately.
+
+The earlier operator screen informs a proposal prior, not a posterior estimate of physiological drug action. Current/phenotype-balanced prior scoring uses smoothing to avoid overconfident sparse strata. Elite points define expanded focused coordinate intervals, while a separately allocated full-range design retains exploration beyond them. The 38 stored focused bounds are plotted as recorded. No prior-bound recalculation is used to alter this draft's source results.
+
+\section{Nested effective perturbation families}
+Six MFA families combine $\Pkgap$ with either $\alpha_s$ or $\rho_\alpha$, optionally including $T_{50}$ or recruitment slope $\kappa$. Positive factors are represented logarithmically; the midpoint shift is additive. The recorded MFA bounds are
+\[
+f_{\Pkgap}\in[0.1,1],\qquad
+f_{\alpha_s},f_{\rho_\alpha}\in[0.3,1],\qquad
+\Delta T_{50}\in[0,50]\ {\mathrm{mM}},\qquad
+f_\kappa\in[0.25,1].
+\]
+MFA leaves the Kir factor unchanged. Six simultaneous combined-condition families add effective Kir reduction; the earlier continuous bounds use $10^{-3}\le f_{g_{\mathrm{Kir}}}\le1$, with exact-zero analysis added explicitly. These operators are effective transformations within a reduced model, not direct molecular dose--response constants.
+
+The effective coordinate definitions distinguish $\Pkgap=d\,p_k$, $\alpha_s=g_s\Sigma/(\omega_aF)$ and $\rho_\alpha=g_s/g_t$. A ratio transformation must be documented in the associated primitive parameterization; an $\alpha_s$ intervention and a $\rho_\alpha$ intervention are not treated as identical simply because they both involve spatial conversion.
+
+\section{What the H0--H3 hierarchy tests}
+H0 applies one numerical point identically to both source groups. H1 uses a common family and direction with two phenotype-level magnitudes; ordered H1 additionally requires a VH magnitude no larger than DH for the stated MFA sensitivity hypothesis. H2 allows two numerical points in one family. H3 allows separate families. No hypothesis permits a unique operator for every source or current.
+
+For positive multiplicative coordinates, an exact identity-to-endpoint ray is
+\[
+f_k(\lambda)=\exp\{\lambda\log f_k^\star\},\qquad 0\le\lambda\le1;
+\]
+for a midpoint shift, $\Delta T_{50}(\lambda)=\lambda\Delta T_{50}^{\star}$. The stored exact old-MFA ray uses 21 levels from zero to one. A near-collinear pair selected from a generic cloud is an approximate sampled-direction test, not an exact ray. An identity reference is a negative/control calculation, not a requirement that a drug resemble a numerical anchor.
+
+\section{Sampling budgets and retrospective comparisons}
+The Stage-3.3.5 convergence archive contains four scrambles over twelve families, with 1,024 points per family and eight sources, each at six currents. It yields 2,359,296 saved source-current endpoints. The full-panel pilot has 312 points, giving 37,440 endpoints; the exact twenty-one-level MFA ray has 2,520 endpoints and the single old-MFA audit 120.
+
+Stage-3.3.7 rescoring asks a later objective of these saved predictions. Its nested-prefix plots are therefore retrospective coverage analyses, not proof that the old optimization was designed for the final peak signature. Cross-region pair selection is restricted to declared candidate pools; truncation remains in the pool audit. Failure to find a pair within those pools does not prove failure over the continuous operator domain.
+
+\section{Two independent covariance acceptance lanes}
+For each condition, current and expected region,
+\[
+d_M(F)=\sqrt{(F-\mu)^\top\Sigma^{+}(F-\mu)}.
+\]
+The established seven-feature primary radius is approximately $3.7506$. The predictive lane uses the saved empirical leave-one-cell-out radius for that scope. Both distances use the same frozen covariance geometry; the radius changes the acceptance boundary, not the underlying metric. The empirical radius can be smaller or larger than the primary radius, so the two lanes are not assumed to be nested.
+
+Physical and simulation-status checks accompany covariance acceptance. Feature availability follows the saved scoring policy, and the number of finite features is retained explicitly. A reduced-feature result cannot be silently presented as a complete seven-feature comparison. The all-seven-feature flags reported in the leading Stage-3.3.9 outcomes remain part of their evidence records.
+
+If the expected region passes, acceptance by the other region does not reduce success. Expected-only and overlap cases are separated descriptively. Wrong-region-only and neither-region cases fail the expected-region test. LDA/QDA likelihood preference is a different quantity and does not define these outcomes.
+
+\section{Whole-source coverage and cohort-level peak transformation}
+For lane $\ell$ and source $s$, current-level indicators $A^\ell_{s,c}$ yield
+\[
+N^\ell_s=\sum_{c=1}^{6} A^\ell_{s,c}.
+\]
+$N^\ell_s=6$ is a full-profile match. Thresholds of five or four remain explicitly partial. Regional coverage fractions use a fixed source denominator, and balance is the weaker of the two regional fractions.
+
+The primary transformation feature is \path{peak_depolarization_mV}. Its \emph{loading slope} is distinct from the within-trace rise slope. At the six equally spaced sweep indices $j=1,\ldots,6$,
+\[
+\widehat\beta_s=\frac{1}{17.5}\sum_{j=1}^{6}(j-3.5)F_{s,j}.
+\]
+One sweep increment corresponds to 25 nA. Peak slopes are reported in mV/sweep, not mV/nA; dividing by 25 gives the latter unit. A source's drug-minus-CONTROL loading-slope change is averaged across the specified source cohort.
+
+\section{Independent-group experimental contrasts and bootstrap uncertainty}
+The historical feature-wise mean model is Gaussian GEE with region, condition, centered numeric sweep and all interactions, clustered by cell file. Exchangeable working correlation is used with a documented independence fallback. For complete balanced peak profiles, the mean group slope is equivalently the mean of the cell-wise slopes. Missing secondary features do not justify inventing missing primary values.
+
+For transition $a\rightarrow b$,
+\[
+\delta_r^{a\rightarrow b}=\beta_{r,b}-\beta_{r,a},\qquad
+\Delta\Delta^{a\rightarrow b}=\delta_{\mathrm{DH}}^{a\rightarrow b}-\delta_{\mathrm{VH}}^{a\rightarrow b}.
+\]
+The saved primary targets use 2,000 cell-level bootstrap draws. Cells are resampled independently within each region-by-condition group, with the six sweeps of each draw kept together. The resulting intervals concern \emph{group mean contrasts}. They are compared with model-cohort mean contrasts, not imposed as per-model-cell prediction intervals.
+
+All three components are required for the complete Stage-3.3.7 peak match. The DD is algebraically dependent on the two regional changes; the procedure is a consistency rule, not three independent tests or a formal simultaneous equivalence test. A direction is not imposed where the experimental interval includes zero. There is no arbitrary extra weight for peak inside the existing endpoint covariance.
+
+\section{Stage-3.3.8 reachability as a conditional stopping calculation}
+The all-source audit evaluates forty boundary points within the declared MFA families on twenty sources and six currents. It asks whether sampled regional mean changes overlap the empirical peak intervals before an expensive new global screen. A negative audit is evidence about the tested points and bounds, not a theorem about the nonlinear model image.
+
+The archived run stopped at this gate. Proposed subsequent budgets, refinements and basin experiments remain implementation plans rather than executed results in this draft. Stage 3.3.9 does not inherit a passed reachability flag; it uses a separately stated conditional endpoint definition.
+
+\section{Stage-3.3.9 catalogue freezing and numerical deduplication}
+The archived conditional branch imports the forty boundary aliases and the saved forty MFA-finalist aliases. A numerical operator is defined by its transformation coordinates; an alias records its historical source. A scenario additionally includes the DH/VH map pair and the original source ID set. Exact duplicates are simulated once, but all aliases remain available for provenance. A four-plus-four-source scenario retains that restricted scope.
+
+Membership is fixed by first-layer expected-region MFA acceptance, independently for $\ell\in\{\text{strict},\text{predictive}\}$ and $k\in\{6,5,4\}$. Peak signature, endpoint classifier and discontinued secondary signatures do not determine admission. Simulation work is deduplicated over the union of the admitted operator--source pairs, while each scenario's membership and denominator remain separate.
+
+\section{Cumulative pharmacological composition and protocol controls}
+The final combined parameter set is obtained as
+\[
+\theta_{s,M}=\mathcal O_{M,r}(\theta_s),\qquad
+\theta_{s,B}(\gamma)=\mathcal O_{B,\gamma}(\theta_{s,M}),
+\]
+where $\mathcal O_{B,\gamma}$ changes only the effective Kir contribution by the same factor $\gamma$ for every source and current in the scenario. Intrinsic source identity and CONTROL-calibrated stimulation are unchanged; MFA is not reselected after barium.
+
+The saved branch simulates condition-specific protocols from their declared initialization. It is cumulative parameter composition, not a continuous state-transfer bath-perfusion experiment. Hence $\gamma=1$ is a BARIUM-protocol no-additional-Kir-change control. $\gamma=0$ is exact effective Kir removal. Neither is automatically identified with a separately simulated MFA or CONTROL protocol.
+
+\section{Conditional success, original-panel coverage and common-current intersection}
+For scenario $j$, let $\mathcal S_{j,r}$ be the original region-specific source set. Define the frozen entry set
+\[
+\mathcal E_{j,r}^{\ell,k}
+=\left\{s\in\mathcal S_{j,r}:\sum_c A^\ell_{s,c,M}\ge k\right\}.
+\]
+Joint MFA and combined-condition coverage uses the \emph{same} currents:
+\[
+J_s^\ell(\gamma)=\sum_c
+\mathbf1\!\left(A^\ell_{s,c,M}\land A^\ell_{s,c,B(\gamma)}\right),
+\]
+\[
+K_{j,r}^{\ell,k}(\gamma)
+=\sum_{s\in\mathcal E_{j,r}^{\ell,k}}
+\mathbf1\{J_s^\ell(\gamma)\ge k\}.
+\]
+The conditional and original-scope fractions are
+\[
+P_{{\mathrm{cond}},j,r}=\frac{K_{j,r}^{\ell,k}}{|\mathcal E_{j,r}^{\ell,k}|},
+\qquad
+P_{{\mathrm{orig}},j,r}=\frac{K_{j,r}^{\ell,k}}{|\mathcal S_{j,r}|}.
+\]
+Conditional balance is the minimum of the two regional conditional fractions only when both entry sets are nonempty. Otherwise it is undefined. Original-scope coverage keeps sources that failed MFA in the denominator. Post-barium failures remain in the entry denominator.
+
+The 6/6 stratum is primary; the at-least-5 and at-least-4 strata are sensitivities with different entry sets. Gamma selection uses endpoint quantities, preserves tied leaders and does not use peak or classifier evidence. This draft shows one representative best gamma per scenario while retaining the complete ties table in the source package.
+
+\section{Total-effect and incremental peak checks after conditional admission}
+The final-state comparison always uses the total CONTROL-to-MFA+Ba peak change. The incremental MFA-to-MFA+Ba change is calculated separately on the same source/current records, with the identity
+\[
+(B-C)=(M-C)+(B-M)
+\]
+retained in the archived analysis. Population-contrast uncertainty still derives from independent experimental condition groups.
+
+For the conditional peak layer, regional model means use the fixed MFA-entry cohort, not only the final barium survivors. The three mean contrasts and their experimental intervals are output separately. No peak failure changes the first-layer endpoint membership. Conversely, a compatible DD alone does not create a complete peak match.
+
+\section{Source omission, classifiers and human inspection}
+Source-omission procedures that reselect an operator inside a fold estimate robustness of that selection procedure. They are distinct from deletion sensitivity of one already selected map and from an independent experimental validation cohort. Computational parent records are useful sensitivity metadata rather than hard biological lineage labels.
+
+Existing LDA/QDA and synchronized cell-bootstrap annotations remain a stronger optional evidence layer. A missing score for a newly selected point is unavailable, not a probability of zero. No classifier result is fabricated for Stage-3.3.9 scenarios by copying a different point's label. All primary operator decisions remain independent of classifier preference.
+
+Human inspection provides a trace/feature sanity check, particularly when acceptance depends on the empirical predictive radius. It may document an implausible trace, mismatched alignment or unreviewed case, but it does not redefine success, penalize regional overlap or silently remove unfavorable sources. This report plots only supplied trajectories and table-derived quantities; it does not synthesize a voltage waveform from feature values.
+
+\section{Age-composition sensitivity, figure generation and reproducible reporting}
+The CONTROL cohort contains a disclosed age imbalance. The named subset \path{4_DH_1}, \path{4_DH_2} is described as a file-ID sensitivity until laboratory ages are confirmed. The descriptive eleven-feature DD heatmap applies Benjamini--Hochberg correction over 33 contrast tests separately within each cohort. These experimental comparisons do not reinstate secondary model-signature selection.
+
+The reporting script reads immutable copies of archived tables, computes display aggregations and writes figures with captions, source references and hashes. It makes no ODE calls, performs no correction of the original predictions and does not merge revalidation branches. The source register records Drive identifiers and local byte hashes. Methods text, numerical tables and figures are separated so a later corrected snapshot can replace evidence products without losing the article structure.

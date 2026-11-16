@@ -1,0 +1,20 @@
+{
+  "edition": "archived_results_draft_2026_09_17",
+  "main_pages": 112,
+  "completion_supplement_pages": 40,
+  "results_sections": 43,
+  "methods_sections": 39,
+  "numbered_main_figures": 48,
+  "numbered_main_tables": 31,
+  "new_completion_plots": 38,
+  "control_source_trajectory_plates": 20,
+  "downloaded_completion_inputs": 31,
+  "reporting_tests_passed": 16,
+  "new_ODE_calls": 0,
+  "revalidation_branches_used": false,
+  "secondary_signature_selection_restarted": false,
+  "pdf_outputs": {
+    "Full_Pipeline_Results_Methods_Archived_Draft.pdf": "1e805c4ec0186b1bfccc4632492bc7da9c0c9049af1ac766ac13b59ef4fa6242",
+    "Completion_Figure_Supplement.pdf": "fa01714cad46684003fc31626bcf361223602ca417cab9e263b29d19aa0bd708"
+  }
+}

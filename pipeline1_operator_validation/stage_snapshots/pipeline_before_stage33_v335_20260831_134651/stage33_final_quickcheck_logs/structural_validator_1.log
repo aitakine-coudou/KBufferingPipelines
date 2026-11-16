@@ -1,0 +1,13 @@
+{
+  "stage": "structural",
+  "profile": "pilot",
+  "status": "PASS",
+  "n_rows": 2,
+  "n_robust": 2,
+  "n_errors": 0,
+  "n_DH_rows": 2,
+  "n_DH_robust": 2,
+  "n_VH_rows": 0,
+  "n_VH_robust": 0
+}
+

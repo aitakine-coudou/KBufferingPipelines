@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/noise_sensitivity_population_r9.py", line 186, in <module>
+    run(parser.parse_args())
+  File "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/pipeline/K_BUFFERING_FULL_DATASET_CLARIFIED_V2/scripts/noise_sensitivity_population_r9.py", line 110, in run
+    a, b = float(standard.get(metric, np.nan)), float(row.get(metric, np.nan))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: float() argument must be a string or a real number, not 'NoneType'

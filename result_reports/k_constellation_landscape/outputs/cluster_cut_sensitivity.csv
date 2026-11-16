@@ -1,0 +1,9 @@
+space,k,silhouette,minimum_cluster_size,admissible_min2
+parameter,2,0.47163115739013,6,True
+parameter,3,0.37168507740681894,6,True
+parameter,4,0.4481037089394319,2,True
+parameter,5,0.4338641937325409,2,True
+response,2,0.45741088704332566,4,True
+response,3,0.5372311128822684,4,True
+response,4,0.5914289433534734,2,True
+response,5,0.6578653772041674,2,True

@@ -1,0 +1,11 @@
+# Reproducing the qualified numerical analysis
+
+1. Verify the package with `python3 reproducibility/verify_release.py`.
+2. Use the recorded Python/scientific-library versions in `runtime_versions.json` and the lock file. The local `kbuffer_full` source is supplied under `workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/src`; do not replace it with a similarly named package. No environment installation or full analysis rerun is performed by package verification.
+3. To explicitly request a fresh numerical reproduction, run `python reproducibility/reproduce_numerical.py --output /absolute/path/to/a/new/output`. The path must not exist and must be outside the frozen package. This optional script runs the supplied scalar/challenge, matched-reference and nested-distance entry points from admitted features with20,000 bootstrap draws, seed20261017 and the recorded run identity. It is supplied as a reproducibility instruction; packaging and package verification do not execute it.
+4. The source-input snapshots and original R6 lineage table are included under the supplied workspace layout. Exact original commands, input hashes, source/config versions and test evidence accompany the acceptance review. Technical aggregation, common-trial intersections, biological pairing and missingness must remain unchanged.
+5. Compare numerical values, eligibility, actual animal sets, source hashes, multiplicity families and valid-refit fractions with the packaged tables. Floating-point/CSV representation metadata and external absolute source paths may differ after relocation; do not replace required quantitative checks with an unconditional success flag.
+
+The accepted numerical features are the starting point for this reproduction. Replaying acquisition-to-PXP history requires the external original recordings and the archived source-specific helpers; their hashes and original locations remain recorded. Those raw files, historical source snapshots and R4–R9 runs are not overwritten or silently converted. Physical calibration certification remains a separate unresolved question.
+
+The legacy non-nested manifold and generic old runner are not the release entry points. Their known limitations are preserved, not suppressed.

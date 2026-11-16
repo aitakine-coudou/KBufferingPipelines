@@ -1,0 +1,612 @@
+{
+  "Status": "PASS",
+  "AnimalCurves": 86,
+  "AcceptedMeanCurves": 12,
+  "TotalResponseCoordinates": 156898,
+  "AllLineCoordinatesExactlyEqualPackagedInputs": true,
+  "DisplayWidth_inches": 5.65,
+  "DisplayHeight_inches": 4.8,
+  "PanelSpecificVerticalScales": false,
+  "CommonVerticalLimits": [
+    -3.0,
+    9.0
+  ],
+  "AcceptedResponseExtrema": [
+    -1.9431491099117975,
+    8.189969885445791
+  ],
+  "AllCoordinatesWithinCommonVerticalLimits": true,
+  "ResponseUnitAlias": "u_K = hKU, identical numerical values",
+  "NoFeatureOrStatisticalEstimation": true,
+  "NoAdditionalSmoothing": true,
+  "Curves": [
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Control__ZT3__DH__Control_ZT3_230925",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Control__ZT3__DH__Control_ZT3_230926",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Control__ZT3__DH__Control_ZT3_231002",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Control__ZT3__DH__Control_ZT3_231003",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Control__ZT3__DH__Control_ZT3_231010",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Control__ZT3__DH__Control_ZT3_240430",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Control__ZT3__DH__Control_ZT3_240502",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AcceptedEqualAnimalMean",
+      "Key": "GROUP__Control__ZT3__DH",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Control__ZT3__VH__Control_ZT3_230925",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Control__ZT3__VH__Control_ZT3_230926",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Control__ZT3__VH__Control_ZT3_231002",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Control__ZT3__VH__Control_ZT3_231003",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Control__ZT3__VH__Control_ZT3_231010",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Control__ZT3__VH__Control_ZT3_240430",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Control__ZT3__VH__Control_ZT3_240502",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AcceptedEqualAnimalMean",
+      "Key": "GROUP__Control__ZT3__VH",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Control__ZT8__DH__Control_ZT8_240205",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Control__ZT8__DH__Control_ZT8_240206",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Control__ZT8__DH__Control_ZT8_240213",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Control__ZT8__DH__Control_ZT8_240214",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Control__ZT8__DH__Control_ZT8_240220",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Control__ZT8__DH__Control_ZT8_240228",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Control__ZT8__DH__Control_ZT8_240312",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Control__ZT8__DH__Control_ZT8_250204",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AcceptedEqualAnimalMean",
+      "Key": "GROUP__Control__ZT8__DH",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Control__ZT8__VH__Control_ZT8_240205",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Control__ZT8__VH__Control_ZT8_240206",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Control__ZT8__VH__Control_ZT8_240213",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Control__ZT8__VH__Control_ZT8_240214",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Control__ZT8__VH__Control_ZT8_240220",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Control__ZT8__VH__Control_ZT8_240228",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Control__ZT8__VH__Control_ZT8_240312",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Control__ZT8__VH__Control_ZT8_250204",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AcceptedEqualAnimalMean",
+      "Key": "GROUP__Control__ZT8__VH",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Control__ZT15__DH__Control_ZT15_240222",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Control__ZT15__DH__Control_ZT15_240226",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Control__ZT15__DH__Control_ZT15_240227",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Control__ZT15__DH__Control_ZT15_240326",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Control__ZT15__DH__Control_ZT15_240411",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AcceptedEqualAnimalMean",
+      "Key": "GROUP__Control__ZT15__DH",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Control__ZT15__VH__Control_ZT15_240222",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Control__ZT15__VH__Control_ZT15_240226",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Control__ZT15__VH__Control_ZT15_240227",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Control__ZT15__VH__Control_ZT15_240326",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Control__ZT15__VH__Control_ZT15_240411",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AcceptedEqualAnimalMean",
+      "Key": "GROUP__Control__ZT15__VH",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT3__DH__Epileptic_ZT3_240319",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT3__DH__Epileptic_ZT3_240321",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT3__DH__Epileptic_ZT3_240403",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT3__DH__Epileptic_ZT3_240418",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT3__DH__Epileptic_ZT3_250127",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AcceptedEqualAnimalMean",
+      "Key": "GROUP__Epileptic__ZT3__DH",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT3__VH__Epileptic_ZT3_240319",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT3__VH__Epileptic_ZT3_240321",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT3__VH__Epileptic_ZT3_240403",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT3__VH__Epileptic_ZT3_240418",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT3__VH__Epileptic_ZT3_240516",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT3__VH__Epileptic_ZT3_250127",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AcceptedEqualAnimalMean",
+      "Key": "GROUP__Epileptic__ZT3__VH",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT8__DH__Epileptic_ZT8_240404",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT8__DH__Epileptic_ZT8_240514",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT8__DH__Epileptic_ZT8_250128",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT8__DH__Epileptic_ZT8_250219",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT8__DH__Epileptic_ZT8_250327",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT8__DH__Epileptic_ZT8_250415",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT8__DH__Epileptic_ZT8_250505",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT8__DH__Epileptic_ZT8_250506",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AcceptedEqualAnimalMean",
+      "Key": "GROUP__Epileptic__ZT8__DH",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT8__VH__Epileptic_ZT8_240404",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT8__VH__Epileptic_ZT8_240514",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT8__VH__Epileptic_ZT8_250219",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT8__VH__Epileptic_ZT8_250327",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT8__VH__Epileptic_ZT8_250415",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT8__VH__Epileptic_ZT8_250505",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT8__VH__Epileptic_ZT8_250506",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AcceptedEqualAnimalMean",
+      "Key": "GROUP__Epileptic__ZT8__VH",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT15__DH__Epileptic_ZT15_250121",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT15__DH__Epileptic_ZT15_250122",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT15__DH__Epileptic_ZT15_250211",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT15__DH__Epileptic_ZT15_250226",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT15__DH__Epileptic_ZT15_250402",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT15__DH__Epileptic_ZT15_250403",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT15__DH__Epileptic_ZT15_250422",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT15__DH__Epileptic_ZT15_250424",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT15__DH__Epileptic_ZT15_250429",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT15__DH__Epileptic_ZT15_250430",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AcceptedEqualAnimalMean",
+      "Key": "GROUP__Epileptic__ZT15__DH",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT15__VH__Epileptic_ZT15_250121",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT15__VH__Epileptic_ZT15_250122",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT15__VH__Epileptic_ZT15_250211",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT15__VH__Epileptic_ZT15_250226",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT15__VH__Epileptic_ZT15_250402",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT15__VH__Epileptic_ZT15_250403",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT15__VH__Epileptic_ZT15_250422",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT15__VH__Epileptic_ZT15_250424",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT15__VH__Epileptic_ZT15_250429",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AnimalTechnicalMean",
+      "Key": "HistoricalAppliedK__Epileptic__ZT15__VH__Epileptic_ZT15_250430",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    },
+    {
+      "Kind": "AcceptedEqualAnimalMean",
+      "Key": "GROUP__Epileptic__ZT15__VH",
+      "NPoints": 1601,
+      "ExactLineCoordinates": true
+    }
+  ]
+}

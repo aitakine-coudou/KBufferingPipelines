@@ -1,0 +1,44 @@
+{
+  "coverages": [
+    6,
+    5,
+    4
+  ],
+  "dt_ms": 25.0,
+  "first_layer_definition": "expected-region acceptance; overlap allowed",
+  "gamma_values": [
+    0.0,
+    1e-06,
+    1e-05,
+    0.0001,
+    0.0003,
+    0.001,
+    0.003,
+    0.01,
+    0.03,
+    0.1,
+    0.3,
+    0.6,
+    1.0
+  ],
+  "include_reachability": true,
+  "include_saved_stage337_finalists": true,
+  "inference": "conditional adaptive model diagnostic, not independent confirmation",
+  "lanes": [
+    "strict",
+    "predictive"
+  ],
+  "output_dir": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/stage339_diagnostic_barium",
+  "pipeline_root": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline",
+  "primary_coverage": 6,
+  "replay_atol": 1e-06,
+  "replay_rtol": 1e-05,
+  "second_layer_policy": "peak only, separate descriptor; never gates this branch",
+  "selection_uses_classifier": false,
+  "selection_uses_peak_signature": false,
+  "sequence_semantics": "cumulative parameter composition, separate condition protocols; not state-continuous drug perfusion",
+  "simulation_admission_minimum_coverage": 4,
+  "stage338_config": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/configs/stage338_final_search_v3382.json",
+  "timeout_s": 120,
+  "version": "3.3.9-diagnostic-barium-acceptance-first"
+}

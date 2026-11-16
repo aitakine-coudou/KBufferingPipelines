@@ -1,0 +1,34 @@
+{
+  "RunID": "pipeline2_full_advanced_r9_20261017T183242Z",
+  "Input": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/05_corrected_database/joint_peak_T1e_long.csv",
+  "InputSHA256": "b34676a572c995b9cf085af4f0b8d6721978848488bec91f7aa97a38a8be436e",
+  "ChallengeInput": "/Users/aitakinezzati/Documents/Aiti_Pipeline2_Workspace/extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_full_advanced_r9_20261017T183242Z/05_corrected_database/challenge_metric_long.csv",
+  "ChallengeInputSHA256": "30dd6604992040aa7e7f82ea5ecc75605242a9dd54ef98254966c0ded4f512ad",
+  "Bootstrap": 20000,
+  "Seed": 20261017,
+  "ProtocolSlots": 704,
+  "Animals": 45,
+  "AnimalRegionRows": 176,
+  "ResilienceStatusCounts": {
+    "NOT_ESTIMABLE_REFERENCE_LOAD_OUTSIDE_TRAINING_SUPPORT": 360,
+    "ESTIMATED_WITHIN_MATCHED_CONTROL_LOAD_SUPPORT": 327,
+    "NOT_ESTIMABLE_TARGET_METRIC_MISSING": 17
+  },
+  "VulnerabilityStatusCounts": {
+    "NOT_ESTIMABLE_FEWER_THAN_3_PROTOCOLS": 107,
+    "ESTIMATED": 69
+  },
+  "GroupContrasts": 60,
+  "Challenge": {
+    "Rows": 1408,
+    "StatusCounts": {
+      "ESTIMATED_CONDITIONAL_CHALLENGE_PHENOTYPE_REFERENCE": 1368,
+      "NOT_ESTIMABLE_TARGET_METRIC_MISSING": 40
+    }
+  },
+  "PhysicalCalibrationCertification": false,
+  "ReferenceInterpretation": "Historical unit/session conditional; voltage electrode-response diagnostic",
+  "GroupUncertainty": "Shared Control reference/target animal bootstrap; independent Epileptic target animal bootstrap; paired regions",
+  "GroupPValueStatus": "Not assigned to generated residuals without reference refitting under a valid null",
+  "ManifoldStatus": "SEPARATE_NESTED_MANIFOLD_EXECUTION_REQUIRED; see its own complete status ledger"
+}

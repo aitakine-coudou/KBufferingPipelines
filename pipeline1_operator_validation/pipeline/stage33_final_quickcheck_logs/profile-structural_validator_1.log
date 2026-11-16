@@ -1,0 +1,9 @@
+{
+  "stage": "profile-structural",
+  "profile": "pilot",
+  "status": "PASS",
+  "n_sources": 1,
+  "n_all_six": 1,
+  "n_errors": 0
+}
+

@@ -1,0 +1,1098 @@
+[
+  {
+    "OutputWave": "root:K_DH_10Hz10_1",
+    "CalibrationEvents": [
+      {
+        "NodeID": 50,
+        "Line": 151,
+        "Command": "K_DH_10Hz10_1=4.46*exp('DH_10Hz10_1_K'/0.288)-1.11",
+        "Expression": "4.46*exp('DH_10Hz10_1_K'/0.288)-1.11",
+        "NormalizedExpression": "4.46*exp(v0/0.288)-1.11",
+        "InputNames": [
+          "DH_10Hz10_1_K"
+        ],
+        "SensorCalibration": true
+      }
+    ],
+    "Operations": [
+      {
+        "NodeID": 50,
+        "Line": 151,
+        "Kind": "EXPR",
+        "Command": "K_DH_10Hz10_1=4.46*exp('DH_10Hz10_1_K'/0.288)-1.11",
+        "Metadata": {
+          "Expression": "4.46*exp('DH_10Hz10_1_K'/0.288)-1.11",
+          "NormalizedExpression": "4.46*exp(v0/0.288)-1.11",
+          "InputNames": [
+            "DH_10Hz10_1_K"
+          ],
+          "SensorCalibration": true
+        }
+      },
+      {
+        "NodeID": 90,
+        "Line": 225,
+        "Kind": "SMOOTH",
+        "Command": "Smooth 60, K_DH_10Hz10_1,K_DH_10Hz10_2,K_VH_10Hz10_1,K_VH_10Hz10_2,K_VH_10Hz30_1",
+        "Metadata": {
+          "Algorithm": "BINOMIAL_ORIGINAL_CANDIDATE",
+          "Num": 60,
+          "Even": false,
+          "End": 0,
+          "Passes": 1,
+          "RuntimeVariantUnresolved": true
+        }
+      },
+      {
+        "NodeID": 118,
+        "Line": 738,
+        "Kind": "SMOOTH",
+        "Command": "Smooth/EVEN/B 100, K_DH_10Hz10_1,K_DH_10Hz10_2,K_VH_10Hz10_1,K_VH_10Hz10_2",
+        "Metadata": {
+          "Algorithm": "BOXCAR",
+          "Num": 100,
+          "Even": true,
+          "End": 0,
+          "Passes": 1,
+          "RuntimeVariantUnresolved": false
+        }
+      }
+    ],
+    "Origins": [
+      "INFER_UNRECORDED_FOLDER_RELOCATION:root:OLD WAVES:DH_10Hz10_1_K->DH_10Hz10_1_K",
+      "READ_FINAL_PXP:root:OLD WAVES:DH_10Hz10_1_K"
+    ],
+    "Errors": []
+  },
+  {
+    "OutputWave": "root:K_DH_10Hz10_2",
+    "CalibrationEvents": [
+      {
+        "NodeID": 52,
+        "Line": 153,
+        "Command": "K_DH_10Hz10_2=4.46*exp('DH_10Hz10_2_K'/0.288)-1.11",
+        "Expression": "4.46*exp('DH_10Hz10_2_K'/0.288)-1.11",
+        "NormalizedExpression": "4.46*exp(v0/0.288)-1.11",
+        "InputNames": [
+          "DH_10Hz10_2_K"
+        ],
+        "SensorCalibration": true
+      }
+    ],
+    "Operations": [
+      {
+        "NodeID": 52,
+        "Line": 153,
+        "Kind": "EXPR",
+        "Command": "K_DH_10Hz10_2=4.46*exp('DH_10Hz10_2_K'/0.288)-1.11",
+        "Metadata": {
+          "Expression": "4.46*exp('DH_10Hz10_2_K'/0.288)-1.11",
+          "NormalizedExpression": "4.46*exp(v0/0.288)-1.11",
+          "InputNames": [
+            "DH_10Hz10_2_K"
+          ],
+          "SensorCalibration": true
+        }
+      },
+      {
+        "NodeID": 91,
+        "Line": 225,
+        "Kind": "SMOOTH",
+        "Command": "Smooth 60, K_DH_10Hz10_1,K_DH_10Hz10_2,K_VH_10Hz10_1,K_VH_10Hz10_2,K_VH_10Hz30_1",
+        "Metadata": {
+          "Algorithm": "BINOMIAL_ORIGINAL_CANDIDATE",
+          "Num": 60,
+          "Even": false,
+          "End": 0,
+          "Passes": 1,
+          "RuntimeVariantUnresolved": true
+        }
+      },
+      {
+        "NodeID": 110,
+        "Line": 710,
+        "Kind": "SMOOTH",
+        "Command": "Smooth/EVEN/B 100, K_DH_10Hz10_2,K_VH_10Hz30_1,K_VH_10Hz30_2,K_DH_10Hz30_1",
+        "Metadata": {
+          "Algorithm": "BOXCAR",
+          "Num": 100,
+          "Even": true,
+          "End": 0,
+          "Passes": 1,
+          "RuntimeVariantUnresolved": false
+        }
+      },
+      {
+        "NodeID": 119,
+        "Line": 738,
+        "Kind": "SMOOTH",
+        "Command": "Smooth/EVEN/B 100, K_DH_10Hz10_1,K_DH_10Hz10_2,K_VH_10Hz10_1,K_VH_10Hz10_2",
+        "Metadata": {
+          "Algorithm": "BOXCAR",
+          "Num": 100,
+          "Even": true,
+          "End": 0,
+          "Passes": 1,
+          "RuntimeVariantUnresolved": false
+        }
+      }
+    ],
+    "Origins": [
+      "INFER_UNRECORDED_FOLDER_RELOCATION:root:OLD WAVES:DH_10Hz10_2_K->DH_10Hz10_2_K",
+      "READ_FINAL_PXP:root:OLD WAVES:DH_10Hz10_2_K"
+    ],
+    "Errors": []
+  },
+  {
+    "OutputWave": "root:K_VH_10Hz10_1",
+    "CalibrationEvents": [
+      {
+        "NodeID": 54,
+        "Line": 156,
+        "Command": "K_VH_10Hz10_1=4.46*exp('VH_10Hz10_1_K'/0.288)-1.11",
+        "Expression": "4.46*exp('VH_10Hz10_1_K'/0.288)-1.11",
+        "NormalizedExpression": "4.46*exp(v0/0.288)-1.11",
+        "InputNames": [
+          "VH_10Hz10_1_K"
+        ],
+        "SensorCalibration": true
+      }
+    ],
+    "Operations": [
+      {
+        "NodeID": 54,
+        "Line": 156,
+        "Kind": "EXPR",
+        "Command": "K_VH_10Hz10_1=4.46*exp('VH_10Hz10_1_K'/0.288)-1.11",
+        "Metadata": {
+          "Expression": "4.46*exp('VH_10Hz10_1_K'/0.288)-1.11",
+          "NormalizedExpression": "4.46*exp(v0/0.288)-1.11",
+          "InputNames": [
+            "VH_10Hz10_1_K"
+          ],
+          "SensorCalibration": true
+        }
+      },
+      {
+        "NodeID": 92,
+        "Line": 225,
+        "Kind": "SMOOTH",
+        "Command": "Smooth 60, K_DH_10Hz10_1,K_DH_10Hz10_2,K_VH_10Hz10_1,K_VH_10Hz10_2,K_VH_10Hz30_1",
+        "Metadata": {
+          "Algorithm": "BINOMIAL_ORIGINAL_CANDIDATE",
+          "Num": 60,
+          "Even": false,
+          "End": 0,
+          "Passes": 1,
+          "RuntimeVariantUnresolved": true
+        }
+      },
+      {
+        "NodeID": 120,
+        "Line": 738,
+        "Kind": "SMOOTH",
+        "Command": "Smooth/EVEN/B 100, K_DH_10Hz10_1,K_DH_10Hz10_2,K_VH_10Hz10_1,K_VH_10Hz10_2",
+        "Metadata": {
+          "Algorithm": "BOXCAR",
+          "Num": 100,
+          "Even": true,
+          "End": 0,
+          "Passes": 1,
+          "RuntimeVariantUnresolved": false
+        }
+      }
+    ],
+    "Origins": [
+      "INFER_UNRECORDED_FOLDER_RELOCATION:root:OLD WAVES:VH_10Hz10_1_K->VH_10Hz10_1_K",
+      "READ_FINAL_PXP:root:OLD WAVES:VH_10Hz10_1_K"
+    ],
+    "Errors": []
+  },
+  {
+    "OutputWave": "root:K_VH_10Hz10_2",
+    "CalibrationEvents": [
+      {
+        "NodeID": 58,
+        "Line": 162,
+        "Command": "K_VH_10Hz10_2=4.46*exp('VH_10Hz10_2_K'/0.288)-1.11",
+        "Expression": "4.46*exp('VH_10Hz10_2_K'/0.288)-1.11",
+        "NormalizedExpression": "4.46*exp(v0/0.288)-1.11",
+        "InputNames": [
+          "VH_10Hz10_2_K"
+        ],
+        "SensorCalibration": true
+      }
+    ],
+    "Operations": [
+      {
+        "NodeID": 58,
+        "Line": 162,
+        "Kind": "EXPR",
+        "Command": "K_VH_10Hz10_2=4.46*exp('VH_10Hz10_2_K'/0.288)-1.11",
+        "Metadata": {
+          "Expression": "4.46*exp('VH_10Hz10_2_K'/0.288)-1.11",
+          "NormalizedExpression": "4.46*exp(v0/0.288)-1.11",
+          "InputNames": [
+            "VH_10Hz10_2_K"
+          ],
+          "SensorCalibration": true
+        }
+      },
+      {
+        "NodeID": 93,
+        "Line": 225,
+        "Kind": "SMOOTH",
+        "Command": "Smooth 60, K_DH_10Hz10_1,K_DH_10Hz10_2,K_VH_10Hz10_1,K_VH_10Hz10_2,K_VH_10Hz30_1",
+        "Metadata": {
+          "Algorithm": "BINOMIAL_ORIGINAL_CANDIDATE",
+          "Num": 60,
+          "Even": false,
+          "End": 0,
+          "Passes": 1,
+          "RuntimeVariantUnresolved": true
+        }
+      },
+      {
+        "NodeID": 121,
+        "Line": 738,
+        "Kind": "SMOOTH",
+        "Command": "Smooth/EVEN/B 100, K_DH_10Hz10_1,K_DH_10Hz10_2,K_VH_10Hz10_1,K_VH_10Hz10_2",
+        "Metadata": {
+          "Algorithm": "BOXCAR",
+          "Num": 100,
+          "Even": true,
+          "End": 0,
+          "Passes": 1,
+          "RuntimeVariantUnresolved": false
+        }
+      }
+    ],
+    "Origins": [
+      "INFER_UNRECORDED_FOLDER_RELOCATION:root:OLD WAVES:VH_10Hz10_2_K->VH_10Hz10_2_K",
+      "READ_FINAL_PXP:root:OLD WAVES:VH_10Hz10_2_K"
+    ],
+    "Errors": []
+  },
+  {
+    "OutputWave": "root:K_VH_10Hz30_1",
+    "CalibrationEvents": [
+      {
+        "NodeID": 59,
+        "Line": 163,
+        "Command": "K_VH_10Hz30_1=4.46*exp('VH_10Hz30_1_K'/0.288)-1.11",
+        "Expression": "4.46*exp('VH_10Hz30_1_K'/0.288)-1.11",
+        "NormalizedExpression": "4.46*exp(v0/0.288)-1.11",
+        "InputNames": [
+          "VH_10Hz30_1_K"
+        ],
+        "SensorCalibration": true
+      }
+    ],
+    "Operations": [
+      {
+        "NodeID": 59,
+        "Line": 163,
+        "Kind": "EXPR",
+        "Command": "K_VH_10Hz30_1=4.46*exp('VH_10Hz30_1_K'/0.288)-1.11",
+        "Metadata": {
+          "Expression": "4.46*exp('VH_10Hz30_1_K'/0.288)-1.11",
+          "NormalizedExpression": "4.46*exp(v0/0.288)-1.11",
+          "InputNames": [
+            "VH_10Hz30_1_K"
+          ],
+          "SensorCalibration": true
+        }
+      },
+      {
+        "NodeID": 94,
+        "Line": 225,
+        "Kind": "SMOOTH",
+        "Command": "Smooth 60, K_DH_10Hz10_1,K_DH_10Hz10_2,K_VH_10Hz10_1,K_VH_10Hz10_2,K_VH_10Hz30_1",
+        "Metadata": {
+          "Algorithm": "BINOMIAL_ORIGINAL_CANDIDATE",
+          "Num": 60,
+          "Even": false,
+          "End": 0,
+          "Passes": 1,
+          "RuntimeVariantUnresolved": true
+        }
+      },
+      {
+        "NodeID": 111,
+        "Line": 710,
+        "Kind": "SMOOTH",
+        "Command": "Smooth/EVEN/B 100, K_DH_10Hz10_2,K_VH_10Hz30_1,K_VH_10Hz30_2,K_DH_10Hz30_1",
+        "Metadata": {
+          "Algorithm": "BOXCAR",
+          "Num": 100,
+          "Even": true,
+          "End": 0,
+          "Passes": 1,
+          "RuntimeVariantUnresolved": false
+        }
+      },
+      {
+        "NodeID": 122,
+        "Line": 739,
+        "Kind": "SMOOTH",
+        "Command": "Smooth/EVEN/B 100, K_VH_10Hz30_1,K_VH_10Hz30_2,K_DH_10Hz30_1,K_DH_10Hz30_2",
+        "Metadata": {
+          "Algorithm": "BOXCAR",
+          "Num": 100,
+          "Even": true,
+          "End": 0,
+          "Passes": 1,
+          "RuntimeVariantUnresolved": false
+        }
+      }
+    ],
+    "Origins": [
+      "INFER_UNRECORDED_FOLDER_RELOCATION:root:OLD WAVES:VH_10Hz30_1_K->VH_10Hz30_1_K",
+      "READ_FINAL_PXP:root:OLD WAVES:VH_10Hz30_1_K"
+    ],
+    "Errors": []
+  },
+  {
+    "OutputWave": "root:K_VH_10Hz30_2",
+    "CalibrationEvents": [
+      {
+        "NodeID": 61,
+        "Line": 165,
+        "Command": "K_VH_10Hz30_2=4.46*exp('VH_10Hz30_2_K'/0.288)-1.11",
+        "Expression": "4.46*exp('VH_10Hz30_2_K'/0.288)-1.11",
+        "NormalizedExpression": "4.46*exp(v0/0.288)-1.11",
+        "InputNames": [
+          "VH_10Hz30_2_K"
+        ],
+        "SensorCalibration": true
+      }
+    ],
+    "Operations": [
+      {
+        "NodeID": 61,
+        "Line": 165,
+        "Kind": "EXPR",
+        "Command": "K_VH_10Hz30_2=4.46*exp('VH_10Hz30_2_K'/0.288)-1.11",
+        "Metadata": {
+          "Expression": "4.46*exp('VH_10Hz30_2_K'/0.288)-1.11",
+          "NormalizedExpression": "4.46*exp(v0/0.288)-1.11",
+          "InputNames": [
+            "VH_10Hz30_2_K"
+          ],
+          "SensorCalibration": true
+        }
+      },
+      {
+        "NodeID": 95,
+        "Line": 226,
+        "Kind": "SMOOTH",
+        "Command": "Smooth 60, K_VH_10Hz30_2,K_DH_10Hz30_1,K_DH_10Hz30_2,K_DH_5Hz20_1,K_DH_5Hz20_2",
+        "Metadata": {
+          "Algorithm": "BINOMIAL_ORIGINAL_CANDIDATE",
+          "Num": 60,
+          "Even": false,
+          "End": 0,
+          "Passes": 1,
+          "RuntimeVariantUnresolved": true
+        }
+      },
+      {
+        "NodeID": 112,
+        "Line": 710,
+        "Kind": "SMOOTH",
+        "Command": "Smooth/EVEN/B 100, K_DH_10Hz10_2,K_VH_10Hz30_1,K_VH_10Hz30_2,K_DH_10Hz30_1",
+        "Metadata": {
+          "Algorithm": "BOXCAR",
+          "Num": 100,
+          "Even": true,
+          "End": 0,
+          "Passes": 1,
+          "RuntimeVariantUnresolved": false
+        }
+      },
+      {
+        "NodeID": 123,
+        "Line": 739,
+        "Kind": "SMOOTH",
+        "Command": "Smooth/EVEN/B 100, K_VH_10Hz30_1,K_VH_10Hz30_2,K_DH_10Hz30_1,K_DH_10Hz30_2",
+        "Metadata": {
+          "Algorithm": "BOXCAR",
+          "Num": 100,
+          "Even": true,
+          "End": 0,
+          "Passes": 1,
+          "RuntimeVariantUnresolved": false
+        }
+      }
+    ],
+    "Origins": [
+      "INFER_UNRECORDED_FOLDER_RELOCATION:root:OLD WAVES:VH_10Hz30_2_K->VH_10Hz30_2_K",
+      "READ_FINAL_PXP:root:OLD WAVES:VH_10Hz30_2_K"
+    ],
+    "Errors": []
+  },
+  {
+    "OutputWave": "root:K_DH_10Hz30_1",
+    "CalibrationEvents": [
+      {
+        "NodeID": 63,
+        "Line": 167,
+        "Command": "K_DH_10Hz30_1=4.46*exp('DH_10Hz30_1_K'/0.288)-1.11",
+        "Expression": "4.46*exp('DH_10Hz30_1_K'/0.288)-1.11",
+        "NormalizedExpression": "4.46*exp(v0/0.288)-1.11",
+        "InputNames": [
+          "DH_10Hz30_1_K"
+        ],
+        "SensorCalibration": true
+      }
+    ],
+    "Operations": [
+      {
+        "NodeID": 63,
+        "Line": 167,
+        "Kind": "EXPR",
+        "Command": "K_DH_10Hz30_1=4.46*exp('DH_10Hz30_1_K'/0.288)-1.11",
+        "Metadata": {
+          "Expression": "4.46*exp('DH_10Hz30_1_K'/0.288)-1.11",
+          "NormalizedExpression": "4.46*exp(v0/0.288)-1.11",
+          "InputNames": [
+            "DH_10Hz30_1_K"
+          ],
+          "SensorCalibration": true
+        }
+      },
+      {
+        "NodeID": 96,
+        "Line": 226,
+        "Kind": "SMOOTH",
+        "Command": "Smooth 60, K_VH_10Hz30_2,K_DH_10Hz30_1,K_DH_10Hz30_2,K_DH_5Hz20_1,K_DH_5Hz20_2",
+        "Metadata": {
+          "Algorithm": "BINOMIAL_ORIGINAL_CANDIDATE",
+          "Num": 60,
+          "Even": false,
+          "End": 0,
+          "Passes": 1,
+          "RuntimeVariantUnresolved": true
+        }
+      },
+      {
+        "NodeID": 113,
+        "Line": 710,
+        "Kind": "SMOOTH",
+        "Command": "Smooth/EVEN/B 100, K_DH_10Hz10_2,K_VH_10Hz30_1,K_VH_10Hz30_2,K_DH_10Hz30_1",
+        "Metadata": {
+          "Algorithm": "BOXCAR",
+          "Num": 100,
+          "Even": true,
+          "End": 0,
+          "Passes": 1,
+          "RuntimeVariantUnresolved": false
+        }
+      },
+      {
+        "NodeID": 124,
+        "Line": 739,
+        "Kind": "SMOOTH",
+        "Command": "Smooth/EVEN/B 100, K_VH_10Hz30_1,K_VH_10Hz30_2,K_DH_10Hz30_1,K_DH_10Hz30_2",
+        "Metadata": {
+          "Algorithm": "BOXCAR",
+          "Num": 100,
+          "Even": true,
+          "End": 0,
+          "Passes": 1,
+          "RuntimeVariantUnresolved": false
+        }
+      }
+    ],
+    "Origins": [
+      "INFER_UNRECORDED_FOLDER_RELOCATION:root:OLD WAVES:DH_10Hz30_1_K->DH_10Hz30_1_K",
+      "READ_FINAL_PXP:root:OLD WAVES:DH_10Hz30_1_K"
+    ],
+    "Errors": []
+  },
+  {
+    "OutputWave": "root:K_DH_10Hz30_2",
+    "CalibrationEvents": [
+      {
+        "NodeID": 65,
+        "Line": 169,
+        "Command": "K_DH_10Hz30_2=4.46*exp('DH_10Hz30_2_K'/0.288)-1.11",
+        "Expression": "4.46*exp('DH_10Hz30_2_K'/0.288)-1.11",
+        "NormalizedExpression": "4.46*exp(v0/0.288)-1.11",
+        "InputNames": [
+          "DH_10Hz30_2_K"
+        ],
+        "SensorCalibration": true
+      }
+    ],
+    "Operations": [
+      {
+        "NodeID": 65,
+        "Line": 169,
+        "Kind": "EXPR",
+        "Command": "K_DH_10Hz30_2=4.46*exp('DH_10Hz30_2_K'/0.288)-1.11",
+        "Metadata": {
+          "Expression": "4.46*exp('DH_10Hz30_2_K'/0.288)-1.11",
+          "NormalizedExpression": "4.46*exp(v0/0.288)-1.11",
+          "InputNames": [
+            "DH_10Hz30_2_K"
+          ],
+          "SensorCalibration": true
+        }
+      },
+      {
+        "NodeID": 97,
+        "Line": 226,
+        "Kind": "SMOOTH",
+        "Command": "Smooth 60, K_VH_10Hz30_2,K_DH_10Hz30_1,K_DH_10Hz30_2,K_DH_5Hz20_1,K_DH_5Hz20_2",
+        "Metadata": {
+          "Algorithm": "BINOMIAL_ORIGINAL_CANDIDATE",
+          "Num": 60,
+          "Even": false,
+          "End": 0,
+          "Passes": 1,
+          "RuntimeVariantUnresolved": true
+        }
+      },
+      {
+        "NodeID": 125,
+        "Line": 739,
+        "Kind": "SMOOTH",
+        "Command": "Smooth/EVEN/B 100, K_VH_10Hz30_1,K_VH_10Hz30_2,K_DH_10Hz30_1,K_DH_10Hz30_2",
+        "Metadata": {
+          "Algorithm": "BOXCAR",
+          "Num": 100,
+          "Even": true,
+          "End": 0,
+          "Passes": 1,
+          "RuntimeVariantUnresolved": false
+        }
+      }
+    ],
+    "Origins": [
+      "INFER_UNRECORDED_FOLDER_RELOCATION:root:OLD WAVES:DH_10Hz30_2_K->DH_10Hz30_2_K",
+      "READ_FINAL_PXP:root:OLD WAVES:DH_10Hz30_2_K"
+    ],
+    "Errors": []
+  },
+  {
+    "OutputWave": "root:K_DH_5Hz20_1",
+    "CalibrationEvents": [
+      {
+        "NodeID": 67,
+        "Line": 173,
+        "Command": "K_DH_5Hz20_1=4.46*exp('DH_5Hz20_1_K'/0.288)-1.11",
+        "Expression": "4.46*exp('DH_5Hz20_1_K'/0.288)-1.11",
+        "NormalizedExpression": "4.46*exp(v0/0.288)-1.11",
+        "InputNames": [
+          "DH_5Hz20_1_K"
+        ],
+        "SensorCalibration": true
+      }
+    ],
+    "Operations": [
+      {
+        "NodeID": 67,
+        "Line": 173,
+        "Kind": "EXPR",
+        "Command": "K_DH_5Hz20_1=4.46*exp('DH_5Hz20_1_K'/0.288)-1.11",
+        "Metadata": {
+          "Expression": "4.46*exp('DH_5Hz20_1_K'/0.288)-1.11",
+          "NormalizedExpression": "4.46*exp(v0/0.288)-1.11",
+          "InputNames": [
+            "DH_5Hz20_1_K"
+          ],
+          "SensorCalibration": true
+        }
+      },
+      {
+        "NodeID": 98,
+        "Line": 226,
+        "Kind": "SMOOTH",
+        "Command": "Smooth 60, K_VH_10Hz30_2,K_DH_10Hz30_1,K_DH_10Hz30_2,K_DH_5Hz20_1,K_DH_5Hz20_2",
+        "Metadata": {
+          "Algorithm": "BINOMIAL_ORIGINAL_CANDIDATE",
+          "Num": 60,
+          "Even": false,
+          "End": 0,
+          "Passes": 1,
+          "RuntimeVariantUnresolved": true
+        }
+      },
+      {
+        "NodeID": 126,
+        "Line": 740,
+        "Kind": "SMOOTH",
+        "Command": "Smooth/EVEN/B 100, K_DH_5Hz20_1,K_DH_5Hz20_2,K_VH_5Hz20_1,K_VH_5Hz20_2",
+        "Metadata": {
+          "Algorithm": "BOXCAR",
+          "Num": 100,
+          "Even": true,
+          "End": 0,
+          "Passes": 1,
+          "RuntimeVariantUnresolved": false
+        }
+      }
+    ],
+    "Origins": [
+      "INFER_UNRECORDED_FOLDER_RELOCATION:root:OLD WAVES:DH_5Hz20_1_K->DH_5Hz20_1_K",
+      "READ_FINAL_PXP:root:OLD WAVES:DH_5Hz20_1_K"
+    ],
+    "Errors": []
+  },
+  {
+    "OutputWave": "root:K_DH_5Hz20_2",
+    "CalibrationEvents": [
+      {
+        "NodeID": 69,
+        "Line": 175,
+        "Command": "K_DH_5Hz20_2=4.46*exp('DH_5Hz20_2_K'/0.288)-1.11",
+        "Expression": "4.46*exp('DH_5Hz20_2_K'/0.288)-1.11",
+        "NormalizedExpression": "4.46*exp(v0/0.288)-1.11",
+        "InputNames": [
+          "DH_5Hz20_2_K"
+        ],
+        "SensorCalibration": true
+      }
+    ],
+    "Operations": [
+      {
+        "NodeID": 69,
+        "Line": 175,
+        "Kind": "EXPR",
+        "Command": "K_DH_5Hz20_2=4.46*exp('DH_5Hz20_2_K'/0.288)-1.11",
+        "Metadata": {
+          "Expression": "4.46*exp('DH_5Hz20_2_K'/0.288)-1.11",
+          "NormalizedExpression": "4.46*exp(v0/0.288)-1.11",
+          "InputNames": [
+            "DH_5Hz20_2_K"
+          ],
+          "SensorCalibration": true
+        }
+      },
+      {
+        "NodeID": 99,
+        "Line": 226,
+        "Kind": "SMOOTH",
+        "Command": "Smooth 60, K_VH_10Hz30_2,K_DH_10Hz30_1,K_DH_10Hz30_2,K_DH_5Hz20_1,K_DH_5Hz20_2",
+        "Metadata": {
+          "Algorithm": "BINOMIAL_ORIGINAL_CANDIDATE",
+          "Num": 60,
+          "Even": false,
+          "End": 0,
+          "Passes": 1,
+          "RuntimeVariantUnresolved": true
+        }
+      },
+      {
+        "NodeID": 127,
+        "Line": 740,
+        "Kind": "SMOOTH",
+        "Command": "Smooth/EVEN/B 100, K_DH_5Hz20_1,K_DH_5Hz20_2,K_VH_5Hz20_1,K_VH_5Hz20_2",
+        "Metadata": {
+          "Algorithm": "BOXCAR",
+          "Num": 100,
+          "Even": true,
+          "End": 0,
+          "Passes": 1,
+          "RuntimeVariantUnresolved": false
+        }
+      }
+    ],
+    "Origins": [
+      "INFER_UNRECORDED_FOLDER_RELOCATION:root:OLD WAVES:DH_5Hz20_2_K->DH_5Hz20_2_K",
+      "READ_FINAL_PXP:root:OLD WAVES:DH_5Hz20_2_K"
+    ],
+    "Errors": []
+  },
+  {
+    "OutputWave": "root:K_VH_5Hz20_1",
+    "CalibrationEvents": [
+      {
+        "NodeID": 71,
+        "Line": 177,
+        "Command": "K_VH_5Hz20_1=4.46*exp('VH_5Hz20_1_K'/0.288)-1.11",
+        "Expression": "4.46*exp('VH_5Hz20_1_K'/0.288)-1.11",
+        "NormalizedExpression": "4.46*exp(v0/0.288)-1.11",
+        "InputNames": [
+          "VH_5Hz20_1_K"
+        ],
+        "SensorCalibration": true
+      }
+    ],
+    "Operations": [
+      {
+        "NodeID": 71,
+        "Line": 177,
+        "Kind": "EXPR",
+        "Command": "K_VH_5Hz20_1=4.46*exp('VH_5Hz20_1_K'/0.288)-1.11",
+        "Metadata": {
+          "Expression": "4.46*exp('VH_5Hz20_1_K'/0.288)-1.11",
+          "NormalizedExpression": "4.46*exp(v0/0.288)-1.11",
+          "InputNames": [
+            "VH_5Hz20_1_K"
+          ],
+          "SensorCalibration": true
+        }
+      },
+      {
+        "NodeID": 100,
+        "Line": 227,
+        "Kind": "SMOOTH",
+        "Command": "Smooth 60, K_VH_5Hz20_1,K_VH_5Hz20_2,K_VH_2_5Hz40_1,K_VH_2_5Hz40_2,K_DH_2_5Hz40_1",
+        "Metadata": {
+          "Algorithm": "BINOMIAL_ORIGINAL_CANDIDATE",
+          "Num": 60,
+          "Even": false,
+          "End": 0,
+          "Passes": 1,
+          "RuntimeVariantUnresolved": true
+        }
+      },
+      {
+        "NodeID": 128,
+        "Line": 740,
+        "Kind": "SMOOTH",
+        "Command": "Smooth/EVEN/B 100, K_DH_5Hz20_1,K_DH_5Hz20_2,K_VH_5Hz20_1,K_VH_5Hz20_2",
+        "Metadata": {
+          "Algorithm": "BOXCAR",
+          "Num": 100,
+          "Even": true,
+          "End": 0,
+          "Passes": 1,
+          "RuntimeVariantUnresolved": false
+        }
+      }
+    ],
+    "Origins": [
+      "INFER_UNRECORDED_FOLDER_RELOCATION:root:OLD WAVES:VH_5Hz20_1_K->VH_5Hz20_1_K",
+      "READ_FINAL_PXP:root:OLD WAVES:VH_5Hz20_1_K"
+    ],
+    "Errors": []
+  },
+  {
+    "OutputWave": "root:K_VH_5Hz20_2",
+    "CalibrationEvents": [
+      {
+        "NodeID": 73,
+        "Line": 179,
+        "Command": "K_VH_5Hz20_2=4.46*exp('VH_5Hz20_2_K'/0.288)-1.11",
+        "Expression": "4.46*exp('VH_5Hz20_2_K'/0.288)-1.11",
+        "NormalizedExpression": "4.46*exp(v0/0.288)-1.11",
+        "InputNames": [
+          "VH_5Hz20_2_K"
+        ],
+        "SensorCalibration": true
+      }
+    ],
+    "Operations": [
+      {
+        "NodeID": 73,
+        "Line": 179,
+        "Kind": "EXPR",
+        "Command": "K_VH_5Hz20_2=4.46*exp('VH_5Hz20_2_K'/0.288)-1.11",
+        "Metadata": {
+          "Expression": "4.46*exp('VH_5Hz20_2_K'/0.288)-1.11",
+          "NormalizedExpression": "4.46*exp(v0/0.288)-1.11",
+          "InputNames": [
+            "VH_5Hz20_2_K"
+          ],
+          "SensorCalibration": true
+        }
+      },
+      {
+        "NodeID": 101,
+        "Line": 227,
+        "Kind": "SMOOTH",
+        "Command": "Smooth 60, K_VH_5Hz20_1,K_VH_5Hz20_2,K_VH_2_5Hz40_1,K_VH_2_5Hz40_2,K_DH_2_5Hz40_1",
+        "Metadata": {
+          "Algorithm": "BINOMIAL_ORIGINAL_CANDIDATE",
+          "Num": 60,
+          "Even": false,
+          "End": 0,
+          "Passes": 1,
+          "RuntimeVariantUnresolved": true
+        }
+      },
+      {
+        "NodeID": 129,
+        "Line": 740,
+        "Kind": "SMOOTH",
+        "Command": "Smooth/EVEN/B 100, K_DH_5Hz20_1,K_DH_5Hz20_2,K_VH_5Hz20_1,K_VH_5Hz20_2",
+        "Metadata": {
+          "Algorithm": "BOXCAR",
+          "Num": 100,
+          "Even": true,
+          "End": 0,
+          "Passes": 1,
+          "RuntimeVariantUnresolved": false
+        }
+      }
+    ],
+    "Origins": [
+      "INFER_UNRECORDED_FOLDER_RELOCATION:root:OLD WAVES:VH_5Hz20_2_K->VH_5Hz20_2_K",
+      "READ_FINAL_PXP:root:OLD WAVES:VH_5Hz20_2_K"
+    ],
+    "Errors": []
+  },
+  {
+    "OutputWave": "root:K_VH_2_5Hz40_1",
+    "CalibrationEvents": [
+      {
+        "NodeID": 75,
+        "Line": 183,
+        "Command": "K_VH_2_5Hz40_1=4.46*exp('VH_2_5Hz40_1_K'/0.288)-1.11",
+        "Expression": "4.46*exp('VH_2_5Hz40_1_K'/0.288)-1.11",
+        "NormalizedExpression": "4.46*exp(v0/0.288)-1.11",
+        "InputNames": [
+          "VH_2_5Hz40_1_K"
+        ],
+        "SensorCalibration": true
+      }
+    ],
+    "Operations": [
+      {
+        "NodeID": 75,
+        "Line": 183,
+        "Kind": "EXPR",
+        "Command": "K_VH_2_5Hz40_1=4.46*exp('VH_2_5Hz40_1_K'/0.288)-1.11",
+        "Metadata": {
+          "Expression": "4.46*exp('VH_2_5Hz40_1_K'/0.288)-1.11",
+          "NormalizedExpression": "4.46*exp(v0/0.288)-1.11",
+          "InputNames": [
+            "VH_2_5Hz40_1_K"
+          ],
+          "SensorCalibration": true
+        }
+      },
+      {
+        "NodeID": 102,
+        "Line": 227,
+        "Kind": "SMOOTH",
+        "Command": "Smooth 60, K_VH_5Hz20_1,K_VH_5Hz20_2,K_VH_2_5Hz40_1,K_VH_2_5Hz40_2,K_DH_2_5Hz40_1",
+        "Metadata": {
+          "Algorithm": "BINOMIAL_ORIGINAL_CANDIDATE",
+          "Num": 60,
+          "Even": false,
+          "End": 0,
+          "Passes": 1,
+          "RuntimeVariantUnresolved": true
+        }
+      },
+      {
+        "NodeID": 130,
+        "Line": 741,
+        "Kind": "SMOOTH",
+        "Command": "Smooth/EVEN/B 100, K_VH_2_5Hz40_1,K_VH_2_5Hz40_2,K_DH_2_5Hz40_1,K_DH_2_5Hz40_2",
+        "Metadata": {
+          "Algorithm": "BOXCAR",
+          "Num": 100,
+          "Even": true,
+          "End": 0,
+          "Passes": 1,
+          "RuntimeVariantUnresolved": false
+        }
+      }
+    ],
+    "Origins": [
+      "INFER_UNRECORDED_FOLDER_RELOCATION:root:OLD WAVES:VH_2_5Hz40_1_K->VH_2_5Hz40_1_K",
+      "READ_FINAL_PXP:root:OLD WAVES:VH_2_5Hz40_1_K"
+    ],
+    "Errors": []
+  },
+  {
+    "OutputWave": "root:K_VH_2_5Hz40_2",
+    "CalibrationEvents": [
+      {
+        "NodeID": 77,
+        "Line": 185,
+        "Command": "K_VH_2_5Hz40_2=4.46*exp('VH_2_5Hz40_2_K'/0.288)-1.11",
+        "Expression": "4.46*exp('VH_2_5Hz40_2_K'/0.288)-1.11",
+        "NormalizedExpression": "4.46*exp(v0/0.288)-1.11",
+        "InputNames": [
+          "VH_2_5Hz40_2_K"
+        ],
+        "SensorCalibration": true
+      }
+    ],
+    "Operations": [
+      {
+        "NodeID": 77,
+        "Line": 185,
+        "Kind": "EXPR",
+        "Command": "K_VH_2_5Hz40_2=4.46*exp('VH_2_5Hz40_2_K'/0.288)-1.11",
+        "Metadata": {
+          "Expression": "4.46*exp('VH_2_5Hz40_2_K'/0.288)-1.11",
+          "NormalizedExpression": "4.46*exp(v0/0.288)-1.11",
+          "InputNames": [
+            "VH_2_5Hz40_2_K"
+          ],
+          "SensorCalibration": true
+        }
+      },
+      {
+        "NodeID": 103,
+        "Line": 227,
+        "Kind": "SMOOTH",
+        "Command": "Smooth 60, K_VH_5Hz20_1,K_VH_5Hz20_2,K_VH_2_5Hz40_1,K_VH_2_5Hz40_2,K_DH_2_5Hz40_1",
+        "Metadata": {
+          "Algorithm": "BINOMIAL_ORIGINAL_CANDIDATE",
+          "Num": 60,
+          "Even": false,
+          "End": 0,
+          "Passes": 1,
+          "RuntimeVariantUnresolved": true
+        }
+      },
+      {
+        "NodeID": 131,
+        "Line": 741,
+        "Kind": "SMOOTH",
+        "Command": "Smooth/EVEN/B 100, K_VH_2_5Hz40_1,K_VH_2_5Hz40_2,K_DH_2_5Hz40_1,K_DH_2_5Hz40_2",
+        "Metadata": {
+          "Algorithm": "BOXCAR",
+          "Num": 100,
+          "Even": true,
+          "End": 0,
+          "Passes": 1,
+          "RuntimeVariantUnresolved": false
+        }
+      }
+    ],
+    "Origins": [
+      "INFER_UNRECORDED_FOLDER_RELOCATION:root:OLD WAVES:VH_2_5Hz40_2_K->VH_2_5Hz40_2_K",
+      "READ_FINAL_PXP:root:OLD WAVES:VH_2_5Hz40_2_K"
+    ],
+    "Errors": []
+  },
+  {
+    "OutputWave": "root:K_DH_2_5Hz40_1",
+    "CalibrationEvents": [
+      {
+        "NodeID": 79,
+        "Line": 187,
+        "Command": "K_DH_2_5Hz40_1=4.46*exp('DH_2_5Hz40_1_K'/0.288)-1.11",
+        "Expression": "4.46*exp('DH_2_5Hz40_1_K'/0.288)-1.11",
+        "NormalizedExpression": "4.46*exp(v0/0.288)-1.11",
+        "InputNames": [
+          "DH_2_5Hz40_1_K"
+        ],
+        "SensorCalibration": true
+      }
+    ],
+    "Operations": [
+      {
+        "NodeID": 79,
+        "Line": 187,
+        "Kind": "EXPR",
+        "Command": "K_DH_2_5Hz40_1=4.46*exp('DH_2_5Hz40_1_K'/0.288)-1.11",
+        "Metadata": {
+          "Expression": "4.46*exp('DH_2_5Hz40_1_K'/0.288)-1.11",
+          "NormalizedExpression": "4.46*exp(v0/0.288)-1.11",
+          "InputNames": [
+            "DH_2_5Hz40_1_K"
+          ],
+          "SensorCalibration": true
+        }
+      },
+      {
+        "NodeID": 104,
+        "Line": 227,
+        "Kind": "SMOOTH",
+        "Command": "Smooth 60, K_VH_5Hz20_1,K_VH_5Hz20_2,K_VH_2_5Hz40_1,K_VH_2_5Hz40_2,K_DH_2_5Hz40_1",
+        "Metadata": {
+          "Algorithm": "BINOMIAL_ORIGINAL_CANDIDATE",
+          "Num": 60,
+          "Even": false,
+          "End": 0,
+          "Passes": 1,
+          "RuntimeVariantUnresolved": true
+        }
+      },
+      {
+        "NodeID": 132,
+        "Line": 741,
+        "Kind": "SMOOTH",
+        "Command": "Smooth/EVEN/B 100, K_VH_2_5Hz40_1,K_VH_2_5Hz40_2,K_DH_2_5Hz40_1,K_DH_2_5Hz40_2",
+        "Metadata": {
+          "Algorithm": "BOXCAR",
+          "Num": 100,
+          "Even": true,
+          "End": 0,
+          "Passes": 1,
+          "RuntimeVariantUnresolved": false
+        }
+      }
+    ],
+    "Origins": [
+      "INFER_UNRECORDED_FOLDER_RELOCATION:root:OLD WAVES:DH_2_5Hz40_1_K->DH_2_5Hz40_1_K",
+      "READ_FINAL_PXP:root:OLD WAVES:DH_2_5Hz40_1_K"
+    ],
+    "Errors": []
+  },
+  {
+    "OutputWave": "root:K_DH_2_5Hz40_2",
+    "CalibrationEvents": [
+      {
+        "NodeID": 81,
+        "Line": 189,
+        "Command": "K_DH_2_5Hz40_2=4.46*exp('DH_2_5Hz40_2_K'/0.288)-1.11",
+        "Expression": "4.46*exp('DH_2_5Hz40_2_K'/0.288)-1.11",
+        "NormalizedExpression": "4.46*exp(v0/0.288)-1.11",
+        "InputNames": [
+          "DH_2_5Hz40_2_K"
+        ],
+        "SensorCalibration": true
+      }
+    ],
+    "Operations": [
+      {
+        "NodeID": 81,
+        "Line": 189,
+        "Kind": "EXPR",
+        "Command": "K_DH_2_5Hz40_2=4.46*exp('DH_2_5Hz40_2_K'/0.288)-1.11",
+        "Metadata": {
+          "Expression": "4.46*exp('DH_2_5Hz40_2_K'/0.288)-1.11",
+          "NormalizedExpression": "4.46*exp(v0/0.288)-1.11",
+          "InputNames": [
+            "DH_2_5Hz40_2_K"
+          ],
+          "SensorCalibration": true
+        }
+      },
+      {
+        "NodeID": 105,
+        "Line": 228,
+        "Kind": "SMOOTH",
+        "Command": "Smooth 60, K_DH_2_5Hz40_2,K_DH_100Hz_1,K_DH_100Hz_2,K_VH_100Hz_1,K_VH_100Hz_2",
+        "Metadata": {
+          "Algorithm": "BINOMIAL_ORIGINAL_CANDIDATE",
+          "Num": 60,
+          "Even": false,
+          "End": 0,
+          "Passes": 1,
+          "RuntimeVariantUnresolved": true
+        }
+      },
+      {
+        "NodeID": 133,
+        "Line": 741,
+        "Kind": "SMOOTH",
+        "Command": "Smooth/EVEN/B 100, K_VH_2_5Hz40_1,K_VH_2_5Hz40_2,K_DH_2_5Hz40_1,K_DH_2_5Hz40_2",
+        "Metadata": {
+          "Algorithm": "BOXCAR",
+          "Num": 100,
+          "Even": true,
+          "End": 0,
+          "Passes": 1,
+          "RuntimeVariantUnresolved": false
+        }
+      }
+    ],
+    "Origins": [
+      "INFER_UNRECORDED_FOLDER_RELOCATION:root:OLD WAVES:DH_2_5Hz40_2_K->DH_2_5Hz40_2_K",
+      "READ_FINAL_PXP:root:OLD WAVES:DH_2_5Hz40_2_K"
+    ],
+    "Errors": []
+  }
+]

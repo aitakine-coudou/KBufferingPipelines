@@ -1,0 +1,10 @@
+{
+  "output_dir": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage31_32_source_completion/figures_stage3_to_stage32_complete",
+  "n_figures": 98,
+  "figures_by_category": {
+    "01_stage3_identifiability": 17,
+    "02_stage3_degeneracy_parameter_distance": 17,
+    "03_stage3_hierarchical_panel_and_operator_baseline": 22,
+    "04_stage31_source_phenotype_completion": 42
+  }
+}

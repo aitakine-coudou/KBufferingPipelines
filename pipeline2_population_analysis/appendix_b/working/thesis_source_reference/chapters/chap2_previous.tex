@@ -1,0 +1,544 @@
+%\chapter{Degeneracy in Astrocytic Potassium Buffering}\label{chap:astrocyte-paper}
+
+% ----- Prelude (short, unnumbered) -----
+\section*{Prelude}
+% Brief context for how this article fits into the thesis, what changes you made, etc.
+% If you want it in the TOC:
+\addcontentsline{toc}{section}{Prelude}
+
+% (Optional) Paper header styled for a thesis chapter (no \maketitle here)
+\begin{center}
+\Large\bfseries Degeneracy in Astrocytic Potassium Buffering: A Minimal Model\\[4pt]
+\large A. Ezzati, N. Kiani, S. Ivanov, V. Jirsa, D. Depannemaecker, C. Bernard
+\end{center}
+\vspace{1ex}
+
+\begin{document}
+\maketitle
+*co-last author\\
+\Envelope\hspace{1px}  Aitakin.ezzati@univ-amu.fr\\
+\Envelope\hspace{1px}  damien.depannemaecker@univ-amu.fr\\
+\Envelope\hspace{1px}  christophe.bernard@univ-amu.fr
+
+
+\begin{abstract}
+Maintaining extracellular potassium (K+) homeostasis is critical for neuronal function, and astrocytes achieve this through a combination of local uptake and long-range spatial buffering. While degeneracy—the ability of different mechanisms to achieve the same function—is a fundamental property of biological systems, its role in astrocytic potassium buffering has remained unexplored. 
+
+We present a minimal mathematical model that identifies essential buffering mechanisms while ensuring tractability and interpretability. Incorporating Kir channels and gap junction coupling, the model reproduces experimentally observed astrocyte membrane dynamics under various pharmacological conditions
+
+Parameter exploration reveals two levels of degeneracy. At the single-cell level, multiple parameter configurations yield similar membrane potential dynamics, indicating flexibility in local and spatial buffering contributions. At the functional level, despite variations in astrocyte morphology and buffering efficiency, homeostasis of extracellular K+ is restored, demonstrating homeostatic degeneracy.
+
+These findings highlight the robustness of astrocytic potassium regulation, showing that diverse buffering strategies ensure stability. Our work establishes a theoretical framework for understanding how astrocytic heterogeneity contributes to robust ionic homeostasis and offers perspectives for studying pathological conditions where buffering mechanisms are impaired.
+\end{abstract}
+Keywords: Astrocytes, computational neuroscience, dynamical modeling, patch-clamp, potassium dynamics. 
+\section{Introduction}
+Astrocytes, the most abundant glial cells in the central nervous system, are essential for maintaining neuronal homeostasis and supporting various neural functions \cite{Verkhratsky2018}. These star-shaped cells are involved in many processes, including maintaining the blood-brain barrier, modulation of synaptic transmission through gliotransmission, and participating in neurovascular coupling, linking neuronal activity to blood flow. Astrocytes also play a critical role in neurogenesis and synapse formation, as well as in the CNS's response to injury through reactive astrogliosis \cite{Sofroniew2009}. One of their most important functions is the regulation of extracellular ion concentrations, particularly potassium. The potassium ion ($K^{+}$) plays a crucial role in the central nervous system, even small changes in its concentration can have a significant impact on neuronal excitability \cite{Somjen2002, Balestrino1986}. Paradoxically, neuronal activity contributes to $K^{+}$ accumulation in the extracellular space, necessitating extra-neuronal mechanisms to maintain $K^{+}$ homeostasis. Failure of these clearance mechanisms has been implicated in pathologies such as epilepsy \cite{deCurtis2018}. By efficiently buffering extracellular potassium ions, astrocytes prevent the hyperexcitability of neurons. Multiple mechanisms participate to this buffering process, including direct uptake via the astrocytic Na+/K+-ATPase (NKA), which is particularly sensitive to extracellular $K^+$ concentrations \cite{Larsen2014}.
+
+Spatial buffering involves astrocytes using their extensive interconnected network, linked by gap junctions composed of connexin43 and connexin30, along with inward-rectifying potassium channels (Kir4.1), to redistribute $K^+$ ions. This process transfers excess potassium from regions of high neuronal activity to areas where levels are more balanced, helping maintain ionic homeostasis \cite{Orkand1966,Nagy2000}. The membrane of mature protoplasmic astrocytes is highly permeable to $K^{+}$, characterized by numerous channels that constitute the majority of astrocytic conductances \cite{Zhou2021}. This permeability, combined with extensive gap junction coupling, imparts isopotentiality to the astrocytic network, where neighboring coupled astrocytes contribute to the passive current profile via their junctional conductance \cite{Ma2015}. Despite extensive research, our understanding of the interactions between individual astrocytes and extracellular ionic compositions remains incomplete. This knowledge gap is primarily attributed to the limited biophysical data available for astrocytes, a consequence of their electrical passivity and the technical difficulties associated with isolating specific ionic currents using conventional electrophysiological methods. Furthermore, the dynamical nature of these processes adds another layer of complexity to studying astrocytic functions in ionic regulation.
+
+In the context of epilepsy, core astrocytic mechanisms such as Kir4.1 channels and connexin-mediated coupling have been particularly well-characterized, highlighting their critical roles in potassium buffering \cite{Djukic2007,HajYasein2011}. Nevertheless, several important questions remain unanswered. The dynamic regulation of Kir4.1 expression during different epileptic phases and the optimal balance of gap junction coupling needed to maintain effective potassium clearance without provoking excessive neuronal synchronization continue to be debated \cite{Nagao2013,Onodera2021,Bedner2023}. Additionally, significant uncertainties persist regarding regional differences in buffering efficiency, notably between hippocampal and cortical astrocytes \cite{Wallraff2006,Steinhuser2012,Chever2016}, as well as the impacts of neuroinflammatory and neuromodulatory factors on potassium homeostasis \cite{BellotSaez2021}. Addressing these gaps necessitates advanced computational models that accurately capture the intricate dynamics of astrocytic potassium regulation, providing deeper insights into their physiological and pathological roles and informing potential therapeutic strategies \cite{Ohno2018,Crunelli2014}. Given the complexity of astrocytic functions, spanning metabolic, homeostatic, and neuromodulatory roles, and their highly plastic morphology and spatiotemporal variability, modeling becomes an invaluable tool for testing hypotheses and understanding system dynamics. The reductionist approach in modeling, emphasizing the capture of essential dynamics with a minimal number of variables, has proven effective in neuroscience by offering a simplified framework for understanding the interplay of mechanisms.\cite{Saggio2017,Sheheitli2024}.
+
+
+In this study, we aim to create a simple reduced model for astrocyte membrane dynamics, with a focus on both short- and long-range potassium buffering capabilities. Our approach is based on the idea that, despite the variability in astrocytic properties, certain dynamical features of cell membranes remain consistent. We expect that different mechanisms can produce the same observed dynamics, a concept known as degeneracy. To explore this, we developed a model that incorporates key elements of astrocytes involved in [$K^+$] dynamics, as identified in the literature, and validated it against experimental data. Using parameter optimization techniques, we were able to identify a range of parameter sets that produce similar observed dynamics, confirming degeneracy. This study not only sheds light on the mechanisms of astrocytic potassium buffering but also highlights the effectiveness of minimal modeling in capturing complex biological processes. By uncovering potential degeneracy in astrocytic functions, our work enhances our understanding of the robustness and adaptability of these critical central nervous system components. 
+\section{Materials and Methods}
+\label{sec:methods}
+This project aimed to develop a minimal biophysical model of astrocyte function to investigate its role in maintaining ionic homeostasis within the interstitial space. The model was designed to incorporate only the essential mechanisms contributing to potassium ($K^{+}$) buffering capacity, as identified through experimental electrophysiological studies. By focusing on a reduced set of fundamental processes, we sought to capture the core dynamics underlying astrocytic $K^{+}$ regulation, providing a simplified but dynamically accurate representation of their contribution to ionic homeostasis in the central nervous system.
+
+\subsection{Ex vivo experiments: Brain slice preparation}
+Male FVB mice, anesthetized with sevoflurane, were decapitated. The brain was swiftly removed from the skull and submerged in ice-cold artificial cerebrospinal fluid (ACSF) (in mM): NaCl 126 mM, KCl 3.50 mM, NaH$_2$PO$_4$ 1.25 mM, NaHCO$_3$ 25 mM, CaCl$_2$ 2 mM, MgCl$_2$ 1.3 mM, and glucose 10 mM, with a pH value maintained between 7.3 and 7.4. The ACSF was aerated with a 95\% O$_2$/5\% CO$_2$ gas mixture. Using a tissue slicer (Leica VT 1200s, Leica Microsystem, Germany), coronal slices measuring \SI{300}{\micro\metre} were cut. Before slicing, the brain was immersed in an ice-cold cutting solution (in mM): K-gluconate 140 mM, HEPES 10 mM, Na-gluconate 15 mM, EGTA 0.2 mM, and NaCl 4 mM, with the pH adjusted to 7.2 with KOH. Subsequently, to preserve the surface from damage resultant from slicing, the slices were incubated for 15 to 20 minutes at room temperature in a choline chloride solution (in mM): Choline Chloride 110 mM, KCl 2.5 mM, NaH$_2$PO$_4$ 1.25 mM, MgCl$_2$ 10 mM, CaCl$_2$ 0.5 mM, NaHCO$_3$ 25 mM, Glucose 10 mM, Na-Pyruvate 5 mM, constantly bubbled with a 95\% O$_2$/5\% CO$_2$ gas mixture. To label the astrocytes, the slices were incubated for 20 minutes in a modified ACSF solution containing \SI{1}{\micro\mole\per\litre} of sulforhodamine 101 (SR101, Merk), a fluorescent dye specifically absorbed by astrocytes and not neurons. The slices were allowed to recover in a dual-side perfusion holding chamber with continuously circulating ACSF for at least one hour before experimentation.
+
+\subsection{Electrophysiological recording of the astrocytes}\label{experimental method}
+For the electrophysiological recordings, slices were immersed in a low-volume (2 mL) recording chamber and continuously perfused with ACSF at 32°C and a 5 mL/min perfusion rate. Astrocytes in the stratum radiatum of the CA1 region of the hippocampus were identified using excitation/emission light wavelengths of 586/605 nm. Patch pipettes were fabricated from borosilicate glass tubing (1.5 mm outer diameter, 0.5 mm wall thickness) and filled with an intrapipette solution (in mM): 20 KCl, 115 K-gluconate, 10 HEPES, 1.1 EGTA, 4 MgATP, 10 Na-phosphocreatine, and 0.4 Na2GTP. Signals were transmitted to a Multiclamp 700A amplifier (Molecular Devices), digitized at a rate of 10 kHz using a DigiData 1550 interface (Molecular Devices) connected to a personal computer, and analyzed using ClampFit software (Molecular Devices). The membrane potential of astrocytes was measured using the patch-clamp technique, whole-cell configuration, in the current clamp mode. 
+$K^{+}$ delivery.
+The iontronic micropipette was connected to the second head-stage. A chlorinated silver wire facilitated the transfer of current from the head stage to the reservoir, filled with 100 mM KCl.  The protocol has already been established in previous work \cite{ArbringSjstrm2025}. In brief, the iontronic pump operated in current clamp mode, allowing driving current control. $K^{+}$ delivery to the patched astrocyte. $K^{+}$ delivery was performed in 6 trials, beginning with a 50 nA current drive and increasing by 25 nA per trial. Each trial consisted of a 20-second baseline, a 20-second drive, and a 30-second recovery period. In experiments involving blockers, a round of 6 trials was designated for ACSF containing meclofenamic acid, MFA (0.1 mM) a blocker of gap junctions in the astrocytes, followed by another round of trials with MFA-containing ACSF supplemented with 0.1 mM BaCl2, a blocker of inward-rectifying $K^{+}$ channels (Kir4.1). 
+\subsection{Calibration of the iontronic [$K^{+}$] delivery pump }\label{Calibration}
+Potassium-selective microelectrodes were fabricated following the procedure outlined by Lux and Neher (1973) \cite{Lux1973}. In summary, electrodes were pulled from double-barrel theta glass (TG150-4, Warner Instruments, Hamden, CT, USA). The reference barrel was filled with a 154 mM NaCl solution. The silanized ion-sensitive barrel tip (prepared with 5\% trimethyl-1-chlorosilane in dichloromethane) was filled with a potassium ionophore I cocktail A (60031 Fluka, distributed by Sigma-Aldrich, Lyon, France) and backfilled with 100 mM KCl. Measurements of K\textsuperscript{+}-dependent potentials were conducted using a high-impedance differential DC amplifier equipped with negative capacitance feedback control. This setup enabled compensation for the microelectrode capacitance necessary for recording rapid changes in extracellular K\textsuperscript{+} [K\textsuperscript{+}]\textsubscript{ext}. The electrodes were calibrated before each experiment. Pulses lasting 7 seconds with a 30-second interval between pulses (from the onset of one to the onset of the next) were utilized. The iontronic pump was placed at the immediate vicinity of the K\textsuperscript{+} sensor, less than 5 \(\mu\)m, inside the recording chamber containing only ACSF and was driven in 5 nA increments, commencing from 5 nA and culminating at 190 nA. The steady-state value from each trial was fitted in the calibration monoexponential fitting to obtain the resulting K\textsuperscript{+} concentration, which was then plotted against the drive. The relationship between the K\textsuperscript{+} from the iontronic pump and the pump current drive had a linear fit (R\textsuperscript{2} = 0.99).
+
+
+ \subsection{Syncytial Astrocyte Model} \label{Framework}
+We considered a model of a single astrocyte connected via gap junction to other astrocytes through the syncytium that is assumed to be in the steady state, as done in previous work \cite{Huguet2016}. 
+
+\begin{figure}[H]
+    \begin{center}
+        \includegraphics[width=1.1\linewidth]{chapters/version_1/Syncy_astrocyte.png}
+        \caption{\textbf{  
+    A single astrocyte compartment (A) is connected to the syncytium (Syn) via a gap junction (Gap) and interfaces with the extracellular space (ECS) through three types of transmembrane conductances: a general leak, a passive K$^+$ channel (K$_\text{rev}$), and the Kir4.1 channel. The ECS is coupled to a potassium reservoir (Bath) to account for lateral diffusion. This configuration ensures ionic mass conservation across compartments while enabling the study of short- and long-range K$^+$ buffering dynamics.}}
+        \label{Fig1}
+    \end{center}
+\end{figure}
+
+As shown in the schematic in Fig. \ref{Fig1},  on one hand, the astrocyte is surrounded by the extracellular space (ECS) and connected to the syncytium through gap junctions. The ECS, on the other hand, is coupled to an infinite $K^{+}$ reservoir which resembles the long-range diffusion in the tissue or the bath in slice experiments. In this configuration, the ECS and syncytium are only connected indirectly via astrocytic transmembrane currents. This indirect connection is reflected in the mass conservation equation\eqref{eq:potassium}.
+%Introducing these compartments adds another dimension to the model which is not preferred. However, it would make it possible to incorporate a real sense of spatial extension for a point model. The consequence of this separation will be discussed further in the results section. 
+
+Incorporating $K^{+}$ channels and the gap junction connection replicates biophysical features such as high $K^{+}$ permeability and hyperpolarized membrane. These are the main mechanisms behind passive $K^{+}$ conductance. According to \cite{Zhou2021} , the main functional implication of this passivity is a strong buffering capacity. 
+%Although this is a point model, relying on the biophysical properties mentioned above, we could effectively incorporate different modalities of $K^{+}$ buffering in this model, namely local uptake, lateral diffusion in  ECS, and thus spatial buffering. 
+Although this model does not consider the three-dimensional space, it instead relies on the biophysical properties mentioned above as phenomena, we could effectively incorporate different modalities of $K^{+}$ buffering in this model, namely local uptake, lateral diffusion in ECS, and intracellular electrical coupling, thus spatial buffering.
+The dynamics of the astrocyte membrane potential is modeled by the following differential equation:
+
+\begin{equation}
+ \frac{\mathrm{d}V_a}{\mathrm{d}t} = \frac{-1}{C_ma}(I_{kir}+I_{Ka}+ I_{la}+ I_{Kgap})   
+\end{equation}
+Due to the high permeability of astrocytic membrane to $K^{+}$ compared to other ions, we decided to only consider the effect of $K^{+}$ dynamics on the variation of the membrane potential as it has been done before, \cite{Janjic2023} , by including the following currents:
+
+\begin{equation} 
+\begin{split}
+I_{kir} &= A g_{kir}\sqrt{[K^+]_{ext}}\frac{V_{a} - E_{Ka}}{1+\exp(\frac{(V_{a} - E_{Ka})}{19.2})} \\
+E_{Ka} &= \frac{RT}{F}\log\Big(\frac{[K^+]_{ext}}{[K^{+}]_{a}}\Big)\Big) \\
+I_{Kgap} &= P_{Kgap}* F \Phi_{a}\frac{[K^+]_{a}\exp(-\Phi_{a}) - [K^{+}]_{0,a}}{\exp(-\Phi_{a}) - 1} \\
+\Phi_{a} &= \frac{F}{RT}(V_{a}-V_{a,S})\\
+%\frac{F}{RT} &= 0.04\\
+P_{Kgap} &= d_{gap}P_{K} \\
+I_{la} &= g_{la}(V_{a}-E_{la}) 
+\label{eq:currents}
+\end{split}
+\end{equation}
+The $I_{kir}$ is the inward rectifying current that is modeled as in Ransom et al.\cite{Ransom1995}. The A parameter is a scaling factor of dimension $mM^{-\frac{1}{2}}$. $E_{Ka}$ is the reversal potential of $K^{+}$. 
+To have access to some biophysical parameters such as coupling strength, we resorted to a more precise description using Goldman-Hodgkin-Katz formalism for gap junction current $I_{Kgap}$, as it was done previously in \cite{Ma2015}. This formulation includes the explicit term for averaged permeability over the cell $P_{Kgap} = d_{gap}P_{K}$.  As it was shown in \cite{Huguet2016, Terman2019} the overall permeability depends on the number of connected astrocytes and the coupling coefficient. Here $d_{gap}$ is defined as the coupling strength, which can be a proxy for these values. (check this further). This nonlinear function increases as a function of both the potential difference and the concentration gradient between the astrocyte and the syncytium. It integrates elements of ionic coupling and isopotentiality, contributing to the spatial buffering of ions.
+ $I_{la}$ is a general leak current with a small conductance to compensate for the contribution of  $K^{+}$ and $Na^+$ leaks that are not explicitly modeled as a common practice in other models previously described.\cite{Sibille2018}. 
+ 
+\textbf{Ionic concentrationn}
+\begin{equation} \label{}
+\begin{split}
+\frac{\mathrm{d}[K^+]_{a,t}}{\mathrm{d}t} &= - \frac{\gamma_t}{\omega_a}(I_{kir}+I_{Ka})\\
+\frac{\mathrm{d}[K^+]_{a,s}}{\mathrm{d}t} &= - \frac{\textbf{\textit{S}} *\gamma_s}{\omega_a}(I_{Kgap})\\ 
+\frac{\mathrm{d}[K^+]_g}{\mathrm{d}t} &= \epsilon ([K^+]_{bath} - [K^{+}]_{ext})\\  
+\end{split}   
+\label{eq:Ionic dynamics}
+\end{equation}
+The intracellular concentration change, $\Delta[K^+]_{a}$  is due to the contribution of the transmembrane mechanisms at the side of the ECS and gap junctional coupling. Here, we decided to separate each contribution as an independent variable as $\Delta[K^+]_{a,t}$ and $[K^+]_{a,s}$ respectively, as each of them is in direct contact with a different compartment. 
+To convert the rate of concentration change to current, as explained in Cressman et al. \cite{Cressman2009}, we use a conversion factor
+$\gamma = \frac{A_{m}}{F\,\omega_{a}}$. Note that since we are using \si{\micro\metre} as the morphological unit while concentrations are expressed in \si{\mole\per\litre}, we need to multiply the right-hand side of these equations by 10 to correct for the unit incompatibility~\cite{Hbel2014b}.
+
+
+
+\[\textbf{\textit{S}} = \frac{\Delta K_{a}}{1 + \exp\left((Z_{t} - \Delta K_{at}) \times Z_{s}\right)}\]
+
+The function $\textbf{\textit{S}}$ represents a sigmoïd function that models the threshold-dependent behavior of the astrocytic spatial buffering of $K^{+}$. This formulation is designed to capture the adaptability of spatial buffering engagement in response to varying extracellular $K^{+}$ concentrations. The incorporation of this function was motivated by recent findings from Bellot-Saez et al. \cite{BellotSaez2021}, which demonstrated that the rate of extracellular $K^{+}$ clearance by astrocytes exhibits a non-linear dependence on $K^{+}$concentration. Specifically, their observations revealed that $K^{+}$ clearance becomes more rapid and efficient at higher extracellular $K^{+}$ concentrations, suggesting an adaptive mechanism for $K^{+}$ homeostasis.
+
+%Here, $Th_{s}$ is a sigmoidal or logistic function that describes threshold-like behavior for the degree of engagement of the spatial buffering. We were inspired by recent observations of Bellot-Saez et al.  \cite{Bellot-Saez2021NeuromodulationClearance} which demonstrate that rate of ECS $K^{+}$ clearance by astrocytes depends on the magnitude of $K^{+}$ concentration in a non-linear fashion in such a way that it is faster (more efficient) for higher concentrations. 
+ 
+According to their experiments involving blocking Kir4.1 channel and gap junctions, they concluded that for the low concentrations, only the local uptake mechanisms are effectively involved, and after the accumulation of high concentrations, such as above 10 mM, the spatial buffering is engaged effectively, which makes the clearance rate much faster. Their observations also indicated that blocking Kir 4.1 effectively hampers the efficacy of the spatial buffering. Previous literature shows that blocking Kir channel currents by Ba+ is effectively possible when gap junctions are blocked as well \cite{Seifert2009}, \cite{Wallraff2006} .
+
+Hence, to capture the interdependence between these two mechanisms, we needed to introduce a function that can limit the capacity of gap junctions, which hampers but does not abolish the local uptake mechanism. Furthermore, the function should detect the accumulation of $K^{+}$ as a threshold for switching to the full capacity of the gap junction. Therefore, a sigmoid that could introduce flexible thresholds depending on its parameters is the most suitable choice.
+Here, $Z_{t}$ represents the threshold for intracellular flux to accumulate and $Z_{s}$ controls the degree to which the spatial buffering is limited before the threshold is reached. 
+These values could depend on many factors such as experimental conditions, specific characteristics of the astrocyte phenotype, which varies depending on the region in the brain, as well as temporal variability due to circadian and multidian cycles\cite{Oberheim2011,Viana2023}. Additionally, according to Buskila et al.\cite{BellotSaez2021}  the presence of some neuromodulators, such as norepinephrine and Dopamine, to name a few, has been shown to control the level of gap junction coupling and thus, via modulating the speed of buffering, effectively shape the dynamics of extracellular $K^{+}$. Therefore, it is safe to say that our formulation captures a certain bidirectional aspect of neuron-astrocyte interaction.
+
+Since the gap junction is only indirectly connected to the ECS (as shown in the schematic \ref{Fig1}) via trans-membrane currents, the logical choice was to set a threshold based on $\Delta[K^+]_{t}$ and not $[K^+]_{o}$. Therefore, the accumulation of $K^{+}$ inside the astrocyte is a proxy for accumulation of $K^{+}$ in the ECS in this formulation.
+
+To clarify this further, we have to describe the forth equation, which represents the diffusion of $K^{+}$ in or out of the ECS to-from the bath depending on the difference between the two concentrations, and, diffusion coefficient$\epsilon$. Ergo, the competition between the influx from the bath $K_{g}$ and the change of astrocyte interacellular potassium, $\Delta[K^+]_{a}$, rise up to the change in $\Delta[K^+]_{o}$.
+  
+The magnitude of the rate of change in spatial siphoning $[K^+]_{s}$, intuitively relates to the change in intracellular concentration $\Delta[K^+]_{a}$. This guaranties that the steady state is at the point where $\Delta[K^+]_{t}= - [K^+]_{s}$,.
+Its worth mentioning that here we are dealing with an open system which can have a constant flow between sinks and sources as the condition for steady states. $[K^+]_{t}$, $[K^+]_{s}$ and $[K^+]_{g}$ all are associated with the change of concentration. Therefore, as long as the rate of change of these variables amount to a constant value, be it 0 or not, that could satisfy the condition of zero sum total currents in and out of membrane. 
+The following mass conservation equations match the model configuration.
+\begin{equation} 
+\begin{split}
+\Delta [K^{+}]_{a} &=\Delta [K^{+}]_{a,t} + [K^{+}]_{a,s}\\
+\Delta [K^{+}]_{a,ext} &= -\beta_{a}\:\Delta [K^{+}]_{a,t}\\
+[K^{+}]_{a} &= K_{a0} +\Delta [K^{+}]_{a}\\
+[K^{+}]_{ext} &= [K^{+}]_{0,ext} +\Delta [K^{+}]_{a,ext}+[K^{+}]_g 
+\end{split}
+\label{eq:potassium}
+\end{equation}
+ These relationships define the constraints on $K^+$ movement between compartments, ensuring proper accounting of their inflow and outflow within the system.
+
+Since we only considered the change in the concentration of $K^{+}$, a cation, in order to ensure electroneutrality in this system, we added a general leak term which can be considered as the average leak over the whole membrane for other ion species such as $Na^+$ and $Cl^-$. These currents could provide the counterbalance needed to guarantee electroneutrality.
+%time scale  explain gamma further that 
+%ionic symetry?  
+% ionic neutrality through 
+% leak and steady state 
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{ l|c|c } 
+%\hline
+\textbf{Name} & \textbf{Value and Unit} & \textbf{Description} \\ 
+%\thickhline
+\multicolumn{3}{l}{\textbf{Astrocyte:}} \\
+$C_{a}$ & $100 \,\mu\text{F/cm}^2$ & Membrane capacitance\\
+$g_{Kir}$ & $10 \,\text{mS/cm}^2$ & Maximal potassium conductance of Kir channel\\
+$A$ & $1 \,\text{mM}^{-\frac{1}{2}}$ & Pseudo parameter \\
+$g_{la}$ & $0.37 \,\text{mS/cm}^2$ & General leak conductance\\
+$\omega_{a}$ & $2160 \,\mu\text{m}^3$ & Extracellular volume \\
+$\gamma_{t}$ & $5 \,\mu\text{m}^2\text{mol}^{-1}\text{C}^{-1}$ & Conversion factor\\
+$\gamma_{s}$ & $6 \,\mu\text{m}^2\text{mol}^{-1}\text{C}^{-1}$ & Conversion factor\\
+$\omega_{a}$ & $2000 \,\mu\text{m}^3$ & Volume \\
+$\omega_{o}$ & $720 \,\mu\text{m}^3$ & Volume \\
+$\beta_{a}=\omega_{a}/\omega_{ext}$ & $2.77$ & Intra/extracellular volume ratio \\
+$\sigma_{a}$ & $1600 \,\mu\text{m}^2$ & Surface\\
+$P_{k}$ & $4.8 \times 10^{-5} \,\text{cm/s}$ & Membrane potassium permeability \\ 
+$d$ & $1$ & Gap junction coupling strength \\ 
+$F$ & $96458.0 \,\text{C/mol}$ & Faraday constant\\
+$RT$ & $0.593 \,\text{Kcal/mol}$ & $Gas constant \times Absolute temperature$ \\
+$\epsilon$ & $10^{-3} \,\text{m}^{-1}\text{s}^{-1}$ & Diffusion coefficient in bath \\
+$V_{a,l}$ & $-70 \,\text{mV}$ & Reversal leak potential \\
+$V_{s}$ & $-90 \,\text{mV}$ & Steady-state syncytium membrane potential\\
+%\thickhline
+\end{tabular}
+\caption{\textbf{Model parameters and their definitions.}  
+List of an example parameter configuration within biophysical range, used in the syncytial astrocyte model, including membrane conductances, ionic concentrations, coupling strengths, and bath properties. Units and brief descriptions are provided to clarify each parameter's role in governing transmembrane fluxes and compartmental interactions.
+}
+\label{Tab1}
+\end{table}
+
+%\subsection{Parameter space characterisation}
+%The aforementioned experimental protocol granted us access to the empirical data from astrocyte stimulation by $K^{+}$ pump under protocols specifically designed for targeting specific components of spatial buffering mechanisms one at a time.  
+%We leveraged this data to find the appropriate parameter space for each experimental condition by Utilizing a hyper parameter optimization method. 
+%Using this method,elaborated in the following, we could test the degree of fidelity of the formulation in reproducing different features of astrocyte membrane potential dynamics of the observed data. Moreover, the data produced during the numerous trials of optimization experiments provided a valuble source for further investigating the capability of the model`s pridictions, regarding existence of possible degeneracy in states of simillar dynamics.
+%Therefore, using this method not only helped us navigate the possible dynamic repertoire of the model, but also lead to valuable predictions that can inform future experiments which is the main goal of modeling. 
+
+\subsubsection{Optimization algorithm}
+\label{subsubsec:optimization}
+To find the sets of parameters leading to the observed dynamics in each experiment, we utilized an automatic hyperparameter optimization framework, Optuna \cite{Akiba2019}. It primarily uses the Tree-structured Parzen Estimator (TPE) approach, which models the search space probabilistically using Bayesian optimization principles. It is particularly effective because it can quickly converge to the optimal parameters by prioritizing hyperparameter configurations that appear more promising.
+
+
+For calculating the time constant, $\tau_{rise-decay}$ we employed curve-fit as in \cite{Stevenson2023} well as optuna to find the best exponential fit for the 10-90(90-10) percent\cite{BellotSaez2021} of the rise and decay section of the traces. 
+The decay time constant ($\tau$) was determined by fitting the membrane potential traces to a single-exponential decay function of the form:
+\begin{equation}
+V(t) = A e^{-t/\tau} + C
+\end{equation}
+where $A$ is the amplitude, $\tau$ is the decay time constant, and $C$ represents the steady-state offset. The fitting was performed using nonlinear least-squares optimization (\texttt{curve\_fit} from SciPy) on the post-stimulation segment of the traces, when the iontronic pump stops.
+\newpage
+
+
+\section{Results}
+\label{sec:results}
+
+The results are organized in two main parts: (1) the underlying dynamics and validation against experimental data, and (2) the exploration of parameter space to characterize degeneracy in astrocytic potassium buffering.
+ 
+ %By demonstrating that diverse parameter combinations can yield similar functional outcomes, our results highlight the complex nature of astrocyte function and the potential for multiple strategies in maintaining neural homeostasis.
+\begin{figure}[H]
+    \begin{center}
+        \includegraphics[width=1.1\linewidth]{chapters/version_1/FIG2.pdf}
+        \caption{Astrocyte dynamics under varying levels of local $K^+$ input reveal distinct temporal profiles. Simulation results from a fixed parameter configuration illustrate how changes in extracellular potassium concentration---driven by varying the intensity of \( K^+ \) input from the bath (parameter \( \epsilon \))---affect astrocyte dynamics. Each panel shows the temporal evolution of a key variable: membrane potential (\( V_a \), top), transmembrane potassium flux (\( K_t \), middle), and intracellular potassium concentration (\( K_a \), bottom). Colored traces correspond to increasing values of \( \epsilon \), as indicated in the legend. Higher input levels result in faster dynamics across all variables. The membrane potential (\( V_a \)) depolarizes rapidly; \( K_a \) displays a biphasic profile with a fast rise followed by a slower decay; and \( K_t \) evolves more gradually. Red arrows highlight the fast rise in \( V_a \) and \( K_a \), while blue arrows indicate the slower dynamics of \( K_t \) and the slow decay of \( K_a \).
+  }
+        \label{Fig2}
+    \end{center}
+\end{figure}
+
+\subsection{Kinetics of K+ buffering}
+Our model captures the response of astrocytes to changes in extracellular potassium concentration through the parameter $\epsilon$~(s$^{-1}$), which controls the diffusion of potassium from an infinite source bath (equation~(3)). The initial condition of the simulation for the unperturbed system is at $K_{\text{Bath}} = K_o$. To probe the effect of elevated levels of K$^+$ on the dynamics, we set $K_{\text{Bath}}$ to a fixed higher value for the duration of the simulation.
+
+Figure~\ref{Fig2} illustrates the temporal evolution of membrane potential ($V_a$), transmembrane K$^+$ flux ($K_t$), and intracellular K$^+$ concentration ($K_a$) in response to an increase in $K_{\text{Bath}}$ as a function of different $\epsilon$ values. The time series reveals a clear separation between fast and slow transients. The membrane potential ($V_a$) changes rapidly, while the transmembrane potassium flux ($K_{a,t}$) evolves more slowly. The intracellular potassium concentration ($K_a$) contains both a fast and a slow component. Increasing $\epsilon$ accelerates both the fast and slow kinetics.
+
+The rate of change in intracellular potassium concentration ($K_a$) is governed by equations involving the local potassium current through Kir channels ($I_{\text{Kir}}$) and the gap junctional potassium current ($I_{k,\text{gap}}$). The parameters controlling these currents are the maximum potassium conductance of Kir channels ($g_{\text{Kir}}$), the membrane potassium permeability ($p_k$), and the gap junction coupling strength ($d$).
+
+For instance, increasing $g_{\text{Kir}}$ enhances the astrocyte’s ability to rapidly uptake extracellular potassium, thereby accelerating the initial response to potassium surges. Similarly, variations in $p_k$ affect the membrane’s permeability, modulating the rate at which potassium ions cross the membrane, while adjustments in $d$ influence the extent of potassium redistribution through gap junctions, affecting spatial buffering capacity. Thus, these parameters directly control the speed and efficiency of potassium clearance, shaping the balance between fast transients and slower, sustained adaptations in astrocyte function. This interplay of parameters reflects the system’s capacity to adapt to varying physiological conditions, highlighting the critical role of biophysical processes in modulating the astrocyte’s temporal dynamics.
+
+This timescale separation allows the system to flexibly adjust its response to external stimuli by balancing immediate transients with longer-term adaptations. For instance, rapid changes in membrane potential can quickly modulate ionic currents, while slower adjustments in potassium fluxes through channels and gap junctions sustain prolonged responses\cite{izhikevich2007dynamical}.
+
+According to the literature\cite{Wallraff2006,BellotSaez2021}, astrocytes exhibit both slow and fast potassium buffering modes that become dominant at lower or higher extracellular K$^+$ concentrations, respectively. The slow mode is frequently attributed to local mechanisms such as Na$^+$/K$^+$-ATPase activity, whereas the fast mode primarily involves Kir channels in conjunction with gap junctions. Our model replicates these two modalities by including a sigmoidal gating function that modulates spatial buffering. This approach captures the essential effects of local buffering without explicitly modeling the Na$^+$/K$^+$-ATPase or additional exchangers, thereby keeping the model minimal and avoiding the need to track Na$^+$ dynamics.
+
+
+\subsection{Experimental validation of the model}
+\label{sssec: xp_observations}
+The validation of the model was treated as an optimization problem. We used the membrane potential recordings from patch-clamp experiments (see \ref{experimental method}) as our target trajectories. The estimated range of extracellular K$^+$ concentrations, derived from iontronic pump calibration (see \ref{Calibration}), was used to define the interval for the $K_{\text{Bath}}$ parameter in the optimization algorithm (see \ref{subsubsec:optimization}). 
+
+To validate our model, we compared simulated membrane potential traces with experimental recordings obtained under three conditions: control, meclofenamic acid (MFA, a gap junction blocker), and MFA plus barium chloride (which additionally blocks Kir4.1 channels).
+
+To simulate the iontronic K$^+$-pump experimental conditions (Fig \ref{fig:ionotronic_pump}), we initialized the model with identical K$^+$ concentrations in the bath and extracellular space (ECS). We then introduced the $K_{\text{Bath}}$ hyperparameter elevation only during active iontronic pump delivery, so that diffusion from the bath would approximate the K$^+$ delivery from the iontronic pump (Figure~\ref{fig:ionotronic_pump}). 
+
+We used six membrane potential traces recorded under each of the three experimental conditions—one for each increment of K$^+$ delivery by the iontronic pump—as optimization targets. The parameter configurations resulting in the best fits for the experimental potential traces were achieved after 2500 converged trials of parameter search.
+
+The model successfully reproduced key aspects of astrocyte membrane dynamics across all experimental conditions (Figure~\ref{fig:Best_fits_potential}). Under control conditions (Figure~\ref{fig:sub2-control}), we observed a slight downward slope during active iontronic pump stimulation that disappeared with MFA application. Both control and MFA conditions exhibited undershoots whose amplitudes increased with higher iontronic pump currents, with deeper troughs in control conditions suggesting enhanced buffering capacity due to gap junctions.
+
+After adding barium to MFA treatment (Figure~\ref{fig:sub4-barium}), the undershoot disappeared for all traces, consistent with the impairment of gap junction coupling and blockage of Kir channels. Despite not including other buffering mechanisms such as the Na$^+$/K$^+$-ATPase pump, our model successfully reproduced these experimental results, suggesting that the basic mechanisms in our framework are sufficient to capture the key dynamics.
+
+
+\begin{figure}[htbp]
+\centering
+% First row with two plots, combined under one caption (A)
+\begin{subfigure}[b]{.5\textwidth}
+  \centering
+  % Nested subfigure 1
+  \begin{subfigure}{\textwidth}
+    \centering
+    \includegraphics[width=1.05\linewidth]{figures/patch_clamp.pdf}
+  \end{subfigure}\\ % Ends the first nested subfigure, starts a new row for the next
+  % Nested subfigure 2
+  \vspace{-1. cm}
+  \begin{subfigure}{\textwidth}
+    \centering
+    \captionsetup{position=top}
+    \includegraphics[width=\linewidth]{figures/pump_schematic.jpeg}
+  \end{subfigure}
+  \caption{}
+  \label{fig:ionotronic_pump}
+\end{subfigure}%
+\begin{subfigure}[b]{.5\textwidth}
+  \centering
+  \captionsetup{position=top}
+  \includegraphics[width=\linewidth]{chapters/version_1/control_fig3.png}
+  \caption{}
+  \label{fig:sub2-control}
+\end{subfigure}
+
+% Second row with two plots
+\begin{subfigure}[b]{.5\textwidth}
+  \centering
+  \captionsetup{position=top}
+  \includegraphics[width=\linewidth]{chapters/version_1/MFA_MATCH.png}
+  \caption{}
+  \label{fig:sub3-mfa}
+\end{subfigure}%
+\begin{subfigure}[b]{.5\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{chapters/version_1/BA_match.png}
+  \captionsetup{position=top}
+  \caption{}
+  \label{fig:sub4-barium}
+\end{subfigure}
+\caption{\textbf{Reproducing experimental observations}. (a) On the upper left, an image of the experimental setup featuring a patched astrocyte with a \(K^{+}\) iontronic pump positioned at a \(10\, \mu M\) distance. The bottom panel presents a schematic of the astrocyte model, illustrating the mechanisms incorporated under the iontronic pump experiment, noting that the \(K^{+}\) bath is replaced by the iontronic pump. Panels (b)control condition, (c) MFA condition: treatment with meclofenamic acid and (d) BA+ MFA condition: treatment with both meclofenamic acid and Barium, display membrane potential time series for each experimental condition. Each colored trace corresponds to a different  iontronic pump current value (blue: 50, green: 75, red: 100, cyan: 125, purple: 150, yellow: 175). Solid lines represent the real, experimentally measured traces, compared with their simulated counterparts generated by the model.}
+\label{fig:Best_fits_potential}
+\end{figure}
+
+
+\subsubsection{Astrocyte membrane potential as a function of extracellular $K^+$}\label{Depolarisation amplitude}
+The model correctly simulated the depolarizing effect of increased extracellular potassium on astrocyte membrane potential (Figure~\ref{Fig4: depolarisation amplitude}). We quantified this by calculating the amplitude of membrane potential increase across increments of iontronic pump currents for each experimental condition.
+
+After barium application, the lower yet increasing depolarization amplitude (Figure~\ref{Fig4: depolarisation amplitude}, red curve) can be attributed to the decrease in K$^+$ gradient due to accumulation in the extracellular space. Under control conditions and MFA, the high K$^+$ conductance led to greater depolarization amplitude, indicating stronger depolarizing currents compared to the barium condition.
+\begin{figure}[H]
+    \begin{center}
+        \includegraphics[width=1.1\linewidth]{chapters/version_1/AMPLITUDE.png}
+        \caption{\textbf{Amplitude of depolarization as a function of estimated potassium input.} Experimental and simulated membrane potential amplitudes are plotted against \(\Delta K^+\), the estimated increase in extracellular potassium concentration delivered by the iontronic pump. Data are shown for three pharmacological conditions: control, MFA, and BA+MFA. Solid lines represent experimental recordings, and dashed lines show the corresponding model simulations. Each point indicates the peak depolarization during the stimulation window for a given level of \(\Delta K^+\).}
+        \label{Fig4: depolarisation amplitude}
+    \end{center}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{chapters/version_1/Nerst.png}
+    \caption{\textbf{Reference map of reversal potential shifts induced by differential intra- and extracellular potassium dynamics.} 
+Each line shows the potassium reversal potential $E_K$, computed using the Nernst equation, for different combinations of intracellular ($K_a$) and extracellular ($K_o$) potassium concentrations. The blue line shows $E_K$ as $K_a$ increases while $K_o$ is held constant; the green line shows $E_K$ as $K_o$ increases while $K_a$ is fixed. The red line corresponds to constant $K_o/K_a$, resulting in a fixed $E_K$. Dashed and dotted orange lines represent intermediate conditions where $K_o$ increases faster than $K_a$, producing depolarizing trajectories. The dashed and dotted red lines show the complementary case where $K_a$ increases faster than $K_o$, producing hyperpolarizing trajectories. The bottom and top axes indicate the corresponding values of $K_o$ and $K_a$, respectively.}
+
+    \label{fig:nernst_potential}
+\end{figure}
+The flux of K$^+$ through the membrane is determined by the Nernst potential ($E_K$), which depends upon the intracellular and extracellular ratio of K$^+$. Increasing $K_a$ (for a fixed $K_{\text{ext}} = 5$~mM) hyperpolarizes $E_K$, while increasing $K_{\text{ext}}$ (for a fixed $K_a = 140$~mM) depolarizes $E_K$ (Figure~\ref{fig:nernst_potential}, blue and green lines, respectively). Changing both concentrations while keeping a constant ratio does not change $E_K$ (Figure~\ref{fig:nernst_potential}, red line). The more biophysically probable scenarios are shown in dashed-dotted lines, where the $K_a$ rate of change is either faster (red) or slower (orange) than that of $K_{\text{ext}}$. The ratio was varied from 0.035 (solid red line) to the extreme cases (0.017 and 0.07, blue and green, respectively), including intermediate values (0.028--0.032, 0.038--0.043), shown as red and orange dotted and dashed lines.
+
+According to our formulation, $V_a$  finds its balance mostly between $V_s$ (associated with the steady state of the syncytium) and $E_K$. Therefore, we can safely assume that when $E_K$ is more positive, $V_a$ is pulled toward depolarization while maintaining a distance from $E_K$ due to the isopotentiality effect from the syncytium~\cite{Ma2015,Zhou2021}. This distance will be reduced after MFA treatment due to the decrease of gap junction connections. Nevertheless, in both conditions, $V_a$ will be depolarized. The least depolarized (dotted orange lines) and the most depolarized (dashed orange lines) curves have the same range of $K_{\text{ext}}$ ($K_o$: 5--10~mM), with a larger range over $K_a$ for the dotted line ($K_a$: 140--270~mM $<$ 140--230~mM). Therefore, over the same rate of $K_{\text{ext}}$ increments, a faster rising $K_a$ (dotted line) leads to a slightly less depolarized $E_K$.
+
+Considering the reduction of gap junction permeability in the MFA condition, in principle, we should have a higher rate of intracellular K$^+$ accumulation at steady state compared with control, which corresponds to the dotted and dashed orange lines observed here. Thus, while $V_a$ maintains a certain distance from $E_K$, it can still be pulled to a higher depolarized state, corresponding to what we observed in Figure~\ref{fig:nernst_potential}, for MFA and control conditions.
+
+It is important to note that we do not have access to the absolute values of membrane potentials in the experiments. However, under control conditions, the initial potential is in a hyperpolarized range, whereas after barium is applied to the bath, the experiment starts from a depolarized value. Therefore, when comparing depolarization magnitude in the presence of barium, it is more accurate to consider the percentage of depolarization relative to the increments of K$^+$.
+
+Moreover, as mentioned before, under the effect of barium, membrane potential does not reach steady state during the 20 seconds of the experimental protocol, which means that the dynamics are much slower compared to the other cases. Given enough time, at steady state, it is quite probable (as reported in previous works\cite{Walz1984, Armbruster2022}) that it can reach higher depolarization states than other conditions, which is aligned with the intuition that in the case of negligible K$^+$ flux, the depolarization could be almost exclusively due to the increase of $K_{\text{ext}}$. Thus, we can extrapolate that the green curve in Figure~\ref{fig:nernst_potential} could be a possible prediction for the barium condition at steady state.
+
+\begin{figure}[H]
+\centering
+% First row with two plots
+\begin{subfigure}{.5\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{figures/5A_Slope_rise_high_res.png}
+  %\caption{Slope of rising membrane potential over $K^{+}$ pump derive. Rate of change of potential $volt/second$}
+  \caption{}
+  \label{fig6:slope rise}
+\end{subfigure}%
+\begin{subfigure}{.5\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{chapters/version_1/tau_rise_new_data.png}
+  %\caption{$\tau$ of membrane potential rise over $K^{+}$ pump derive change the x-axis to $\delta K_{pump_calibration}$}
+  \caption{}
+  \label{fig6:tau rise}
+\end{subfigure}
+\caption{Dynamics of the Rise (a) Slope of Rise: This panel depicts the rate of change of membrane potential relative to iontronic pump current increments, showcasing a comparison between experimental values (solid lines) and simulated values (dashed lines). (b) Time Constant of Rise \((\tau_{\text{rise}})\): This plot illustrates the time constant of the membrane potential's rise in response to iontronic pump current increments. It compares experimental data (solid lines) and simulations (dashed lines). Legends indicate the color codes corresponding to each experimental condition.
+%\textcolor{orange}{explain removed legends}
+}
+\label{fig6:Dynamic of the Rise}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+% First row with two plots
+\begin{subfigure}{.5\textwidth}
+ \centering
+  \includegraphics[width=\linewidth]{figures/6A_Slope_decay_high_res.png}
+  \caption{}
+  \label{fig7:slope decay}
+\end{subfigure}%
+\begin{subfigure}{.5\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{figures/Tau_Decay_Comparison_high_res.png}
+  \caption{}
+        %change the x-axis to $\delta K_{pump_calibration}$}
+  \label{fig7:tau decay}
+\end{subfigure}
+\caption{Dynamics of decay: (a) Slope of Decay: This panel depicts the rate of change of membrane potential decay, relative to iontronic pump current increments, showcasing a comparison between experimental values (solid lines) and simulated values (dashed lines). (b) Time Constant of Decay \((\tau_{\text{decay}})\): This plot illustrates the time constant of the membrane potential's decay in response to iontronic pump current increments. It compares experimental data (solid lines) and simulations (dashed lines). Legends indicate the colour codes corresponding to each experimental condition.}
+%\textcolor{red}{to be consistent in simulation time I had to cut the data of BA and MFA at 50 sec to match the control condition. due to this I didnt have the data points at which the decay in these experiments reaches the steady state. so I have to calculate the decay for these conditions again.}
+\label{Fig7}
+\end{figure}
+\subsubsection{Kinetic properties and buffering efficiency}
+To analyze the membrane's response to increased extracellular K$^+$, we examined two key parameters: the slope of the rise and the time constant $\tau$. Our model accurately reproduced the rising slope under all conditions and qualitatively matched the rise time constant (Figure~\ref{fig6:Dynamic of the Rise}).
+
+In the control condition, we observed the highest slope of rise, both in value and in the rate of increase over iontronic pump current increments. Under MFA treatment, the rate of change decreased, indicating slower dynamics during depolarization. With barium treatment, these metrics decreased dramatically, resulting in significantly slower dynamics (Figure~\ref{fig6:slope rise}).
+
+The time constant results further corroborated these observations (Figure~\ref{fig6:tau rise}). In control conditions, we observed the lowest time constant (approximately 300~ms), which nearly doubled under MFA and increased up to 3~seconds under barium treatment. These observations indicate that faster dynamics correlate with higher buffering efficiency.
+
+When examining the decay phase after stopping the iontronic pump (Figure~\ref{Fig7}), we observed that the control condition exhibited a rapid decline, the MFA condition a slower decline, and the barium-treated condition a very slow return to baseline. In all three cases, the rate of decline increased with successive iontronic pump increments, a trend that was qualitatively well reproduced by the simulated traces.
+
+\newpage
+\begin{figure}[H]
+\centering
+% First row with two plots
+\begin{subfigure}{.5\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]
+  {chapters/version_1/good-enough-barium.png}
+  \caption{}
+  \label{fig8a:good enough traces}
+\end{subfigure}%
+\begin{subfigure}{.5\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{figures/7B_BARIUM_175nA_centered_L2_2500t_200_umap.png}
+  
+  \caption{}
+  \label{fig8b:UMAP}
+\end{subfigure}
+
+% Second row with one plot that expands the whole row
+\begin{subfigure}{\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{figures/7C_BARIUM_150nA_centered_L2_2500t_top300_DISTRIBUTION_PLOT_SLICE (1).png}
+  \caption{}
+  \label{fig8c:slice plots}
+\end{subfigure}
+
+% Third row with one plot that expands the whole row
+\begin{subfigure}{\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{figures/7D_parameter_distribution_by_cluster.png}
+  \caption{}
+  \label{fig8d:box plots}
+\end{subfigure}
+\caption{\textbf{Degeneracy of model fits under the Barium condition.} 
+(a) Simulated membrane potential traces (yellow) from 300 final accepted trials of the optimization algorithm, overlaid on the experimental recording (red) for the 175 nA iontronic pump stimulation under Barium+MFA condition. These traces represent the subset of trials that yielded the lowest loss values and visually acceptable fits. 
+(b) Slice plot for the 175 nA condition showing parameter values (x-axis) against their associated loss scores (y-axis, color-coded), indicating multimodal regions of good performance. 
+(c) UMAP projection of 300 trials for the 150 nA condition, reduced from the full 14-dimensional parameter space to two dimensions and colored by unsupervised clustering. 
+(d) Distribution of parameter values for the 150 nA condition shown across three clusters from (c), visualized as box plots. Each box represents the interquartile range per cluster and parameter; outliers are marked with dots. 
+These panels collectively illustrate the model’s degeneracy—distinct parameter configurations producing similarly accurate fits—and support the inference of multiple biophysically plausible mechanisms underlying the Barium condition.}
+%\textcolor{orange}{find a way to align a and c}
+\label{fig:degenaracy_in_single_traces}
+\end{figure}
+
+\subsection{Parameter space exploration and degeneracy}
+\subsubsection{Simulated data accounting for different iontronic pump currents}
+Our parameter optimization process explored the parameter space extensively, resulting in numerous successful model fits. Figure~\ref{fig8a:good enough traces} presents 300 simulated membrane potential traces from the best-fitting parameter sets for the barium condition, all of which closely match the experimental recording.
+
+The distribution of optimized parameters revealed multimodal distributions when plotted against the objective score (Figure~\ref{fig8b:UMAP}), indicating degeneracy in our model---distinct parameter configurations can yield similar dynamic behaviors. To better understand the structure of the high-dimensional parameter space, we employed U-MAP dimension reduction (Figure~\ref{fig8c:slice plots}) and k-means clustering, which identified three clusters of parameter configurations.
+
+The distribution of parameters across clusters (Figure~\ref{fig8d:box plots}) showed that some parameters ($z_{\text{th}}$, $\epsilon$, and $g_{\text{Ki}}$) had relatively well-defined boundaries, while others ($K_{\text{bath}}$, $g_{\text{La}}$, $d$, $g_{\text{T}}$, and $g_{\text{S}}$) exhibited substantial overlap between clusters. This pattern of distribution supports the presence of multimodality in the parameter space.
+
+\subsubsection{Interaction Modality of Local and Spatial Buffering Parameters}
+Building on our distribution analysis, we applied spectral clustering to our best-fitting simulations (Figure~\ref{fig9:combined trials}). This analysis revealed three distinct clusters in the parameter space, particularly evident in the sigmoidal parameters that control spatial buffering. The clustering results suggest that the model's behavior can be categorized into at least two primary modes, likely corresponding to different states of the sigmoidal function governing buffering processes. To mitigate potential sampling bias, we increased the number of trials and combined optimization data from all barium experiments. The observed multimodality indicates model degeneracy, prompting further investigation.
+
+\begin{figure}[H]
+\centering
+% First row with one plot that expands the whole row
+\begin{subfigure}{\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{figures/8A_Combined_top300_DISTRIBUTION_PLOT_SLICE.png}
+  %\caption{parameter distribution of top 300 matches over all barium experiments}
+  \caption{}
+  \label{fig9a:Histogram_of_all_barium}
+\end{subfigure}
+
+% Second row with two plots in two columns
+\begin{subfigure}{.5\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{figures/8B_SpectralClustering_zyg_param_k3.png}
+  \caption{}
+  \label{fig9b:spectral_three_clusters}
+\end{subfigure}
+\begin{subfigure}{.5\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{figures/8C_SpectralClustering_k3.png}
+  \caption{}
+  %\caption{Spectral clustering over all parameters over all barium traces studies top 300 trials}
+  \label{fig9c:spectral_two_clusters}
+\end{subfigure}
+\caption{Modality due to the interplay of local and spatial buffering(a) Distribution histograms of parameter values from pooled top-performing trials across all barium experiment studies. The range of each parameter represents a subset of the predefined range of the optimization studies, shown across the pooled trials. The y-axis indicates the frequency of the loss function values or scores associated with each trial.
+(b): Spectral clustering visualization of the dataset with application of barium , with data points categorized into three distinct clusters based on their attributes for sigmoid  parameters. Each color in the scatter plot represents one of the three clusters, determined using the nearest-neighbor method. This plot highlights the inherent grouping and diversity within the dataset across the selected features.
+(c): Spectral clustering of the dataset with application of barium with three clusters, performed using all available parameters but visualized specifically through the parameters $z_{th}$ and $z_s$. This scatter plot effectively demonstrates the clustering patterns based on the comprehensive dataset attributes while highlighting the distribution and interaction between $z_{th}$ and $z_s$. Each color in the plot represents one of the three distinct clusters, illustrating how these key parameters vary across the identified groups.}
+\label{fig9:combined trials}
+\end{figure}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\textwidth]{chapters/version_1/K_o_trajectories_with_mirrored_distribution_colorbar_band.png}
+    \caption{Simulated extracellular potassium concentration ($K_o$) trajectories under different initial conditions and parameter configurations. Despite variations leading to undershoots and overshoots in $K_o$, most traces converge at their steady-state to the same range (yellow shade), illustrating the model's degeneracy in achieving potassium homeostasis.}
+    \label{fig10:K_o_homeostasis}
+\end{figure}
+
+
+
+\subsection{Degeneracy Supports Homeostatic Stability}
+To investigate whether our model demonstrates functional degeneracy over cell characteristics variability, we conducted simulations across a broad physiologically plausible range of K$^+$ inputs (2.5--25~mM) with variable parameter configurations (Figure~\ref{fig10:K_o_homeostasis}). These variations potentially reflect different astrocytic phenotypes across brain regions and physiological states.
+
+Despite variations in individual parameters and initial conditions, the model consistently maintained stable extracellular K$^+$ levels, displaying undershoots and overshoots before returning to steady-state levels within a physiological range (yellow shade in Figure~\ref{fig10:K_o_homeostasis}). This stability highlights how diffusion, local buffering, and spatial buffering mechanisms compensate for each other to maintain system homeostasis.
+
+The observation that most parameter configurations restore K$^+$ homeostasis across an extensive range of inputs suggests that the homeostatic degeneracy of astrocytic K$^+$ buffering is robustly represented by our model.
+
+\section{Discussion}
+\subsection{Membrane Kinetics as a Window into Buffering Efficiency}
+
+To characterize the membrane's response to elevated extracellular potassium ($[K^+]_{\text{ext}}$), we examined two kinetic parameters: the rate of change of membrane potential (slope) during the rise and decay phases, which reflects the speed of movement toward steady state, and the time constant $\tau$, defined as the time required to reach one-third of the maximum amplitude.
+
+Potassium influx into astrocytes is osmotically coupled with water entry, typically leading to an increase in cell volume under elevated $[K^+]_{\text{ext}}$ conditions~\cite{Kimelberg1988}. However, our use of an iontronic K$^+$ pump, as opposed to conventional KCl puffing methods, minimizes Cl$^-$-mediated osmotic loading~\cite{Hbel2016,Walz1985}. This moderate K$^+$ elevation is unlikely to cause significant volume changes. Furthermore, low-dose barium (100~$\mu$M) has been shown not to affect astrocyte volume~\cite{Walch2020}. Therefore, we assume negligible changes in membrane surface area and capacitance across conditions ($C_m \propto A$), allowing us to omit volume effects from our analysis. Although any increase in capacitance would reinforce the deductions that follow, our framework remains grounded in a constant-capacitance model.
+
+Under these assumptions, the slope of the membrane potential trace serves as a proxy for the total membrane current in somatic patch-clamp recordings, particularly during the transient to reach the steady state (as modeled by $I_m = C_m \frac{dv}{dt}$). This approximation also allows estimation of total membrane conductance through the time constant relationship $\tau = \frac{C_m}{G_{\text{tot}}}$. These assumptions are mostly valid in control and MFA conditions, where astrocytes are very sensitive to extracellular potassium dynamics and membrane potential shows strong correlation with $[K^+]_{\text{ext}}$~\cite{Chever2010} (see also Fig.~\ref{fig:Best_fits_potential}b--c).
+
+Given this framework, the higher slope values observed during both depolarization and repolarization phases in control versus MFA (Figs.~\ref{fig6:slope rise}, ~\ref{fig7:slope decay}) suggest higher total membrane current. This is corroborated by shorter time constants (Figs.~\ref{fig6:tau rise}, ~\ref{fig7:tau decay}), indicative of higher conductance in control. This aligns with the known effect of MFA in reducing gap junction-mediated intracellular connectivity and thus the associated conductance.
+
+This interpretation is further supported by Wallraff et al.~\cite{Wallraff2006}, who demonstrated that astrocytes in hippocampal slices from CX30/CX43 double knockout (dKO) mice---lacking gap junction coupling---exhibited a $\sim$30\% reduction in membrane current and increased membrane resistance. These observations mirror our findings under MFA treatment.
+
+The relatively constant $\tau$ values across increasing K$^+$ levels in both control and MFA suggest that membrane conductance remains approximately constant in these conditions. This can be explained by the limited recruitment of additional spatial connectivity (gap junctional connectivity/strength): in MFA due to gap junction blockade, and in control due to the moderate range of $[K^+]_{\text{ext}}$ elevation~\cite{albabellot-saezAstrocyticModulationNeuronal2019}.
+
+Given that conductance remains constant, the increasing slope across K$^+$ increments in both control and MFA conditions (Fig.~\ref{fig6:Dynamic of the Rise}a) must primarily reflect an increase in the electrochemical gradient ($V_a - E_K$), driven by the progressive depolarization of $E_K$ at higher extracellular K$^+$. In control, this effect is further amplified, especially at higher K$^+$ levels, by strong isopotentiality maintained through extensive gap junction coupling, which homogenizes the astrocytic membrane potential and holds $V_a$ close to the network potential ($V_{s} < V_{a} < E_{K}$)~\cite{Ma2015}. In MFA, despite impaired gap junction connectivity, the extended morphology of astrocytes still allows for a residual electrochemical gradient between $V_a$ and $E_K$, although this gradient is weaker compared to control. This morphological factor enables some degree of spatial potential coupling~\cite{Larsen2014a}, which supports a moderate increase in slope at higher K$^+$ levels, though less pronounced than in control.
+
+Interestingly, this discrepancy in slope at higher K$^+$ levels becomes less evident during the repolarization phase (Fig.~\ref{fig7:slope decay}), when the reversal potential begins to hyperpolarize as extracellular K$^+$ declines (Fig.~\ref{fig:nernst_potential}). The resulting reduction in the electrochemical gradient ($E_K \rightarrow V_a$) may diminish the contribution of Kir-mediated spatial currents, as well as other passive K$^+$ channels. Consequently, during decay, the slope difference between MFA and control exhibits a more linear trend across K$^+$ increments.
+
+This pattern is consistent with the observations of Larsen et al.~\cite{Larsen2014a}, who reported that Kir-mediated spatial buffering contributes primarily during the rise phase of K$^+$, whereas during decay, the dominant mechanism becomes the active Na$^+$/K$^+$-ATPase (NKA) pump.
+
+Wallraff et al.~\cite{Wallraff2006} similarly reported that spatial buffering contributes most strongly to the fast initial phase of K$^+$ clearance, particularly at high K$^+$ levels, with this component being more pronounced in wild-type mice than in dKO mice. While it remains experimentally challenging to isolate the specific contribution of spatial buffering during the rise phase---due to overlapping mechanisms of activation---the more elevated $[K^+]_{\text{ext}}$ amplitude observed in dKO mice suggests that gap junction-mediated spatial buffering effectively contributes during the rise phase of K$^+$, in agreement with~\cite{Larsen2014a}.
+
+Taken together, these observations support the hypothesis that the sharper depolarization rate in control compared to MFA (Fig.~\ref{fig6:Dynamic of the Rise}a) may serve as an indirect signature of enhanced Kir- and gap junction-mediated spatial buffering during the rise phase of K$^+$ under high K$^+$ conditions. 
+
+Further support comes from in vivo work by Chever et al.~\cite{Chever2010}, who showed that astrocytes in glial-conditional Kir4.1 knockout (cKO) mice exhibit markedly slower membrane dynamics that fail to track changes in $[K^+]_{\text{ext}}$. They concluded that the dominant mechanism underlying astrocytic potential transients in these mice was the Na$^+$/K$^+$-ATPase (NKA). This phenotype closely resembles our observations under the combined MFA + barium condition, where both slope and $\tau$ metrics reveal impaired dynamics and the membrane potential fails to reach steady state during depolarization, unlike in control and MFA conditions alone.
+
+Together, these studies link impaired K$^+$ clearance with slowed astrocytic membrane kinetics, supporting the broader hypothesis that, under the conditions of this model, faster membrane dynamics are associated with more efficient K$^+$ buffering.
+
+
+%\subsection{Broader Implications}
+
+Through systematic parameter searches and optimization, we found multiple distinct parameter sets that all produced similar astrocyte membrane dynamics. This underscores the inherent flexibility and robustness of astrocytic buffering. Rather than depending on a uniquely tuned set of parameters, astrocytes can achieve stable K$^+$ homeostasis through a variety of configurations that reflect their natural variability. This capacity to generate comparable functional outcomes from diverse underlying conditions highlights the complexity and adaptability of astrocytic systems and supports the notion that stable network performance may arise from multiple distinct solutions. The properties of astrocytes can change in pathological conditions. Our results show that one cannot rely on measuring only one parameter, as changes in other parameters may generate a fully functional system following the degeneracy concept.
+
+A key innovation of our approach lies in the introduction of a sigmoidal function that enables graded recruitment of spatial buffering in response to rising extracellular K$^+$ levels. Unlike previous models that assume static buffering capacities or impose discrete thresholds, our formulation captures a more physiologically plausible and continuous transition between buffering regimes. This is inspired by experimental evidence that astrocytes modulate their buffering behavior depending on neuromodulatory state and extracellular K$^+$ levels. Moreover, this flexibility may be shaped by cell volume changes, regional variations in syncytial coupling, or morphological differences, and may fluctuate over longer timescales such as circadian rhythms.
+
+Our model, while capturing key aspects of astrocytic potassium buffering dynamics, remains highly simplified. By focusing on a minimal set of mechanisms, we have deliberately omitted other processes that are known to influence K$^+$ homeostasis, including detailed Na$^+$/K$^+$-ATPase activity, glutamate-driven Na$^+$ exchangers, and various metabotropic pumps and channels. Additionally, we treated the syncytium as an effectively steady-state compartment, which may not fully capture the spatial and temporal complexity of real astrocytic networks.
+
+\subsection{Conclusion}
+%\subsection{Summary of Main Findings}
+
+In this study, we provide three contributions to understanding astrocytic potassium buffering. First, we elucidate the role of spatial buffering in K$^+$ regulation by linking experimental observations to the dynamics of the reversal potential. Second, we capture both fast and slow modes of K$^+$ buffering, attributed to local and spatial mechanisms, without explicitly modeling sodium dynamics. Third, we demonstrate the presence of degeneracy in astrocyte membrane potential dynamics and homeostatic function, highlighting the system's robustness and adaptability.
+
+Our investigation reveals that astrocytes regulate K$^+$ concentrations over multiple time scales through distinct buffering regimes. At lower levels of extracellular K$^+$, the system relies predominantly on slow, local mechanisms governed by the Na$^+$/K$^+$-ATPase pump along with passive K$^+$ channels and various exchangers. As K$^+$ concentrations rise, a faster spatial buffering mode becomes prominent, driven by inward-rectifying potassium (Kir) channels working in concert with gap junctions to rapidly redistribute K$^+$. Together, these local and spatial processes, along with the complex morphology of the astrocyte and the abundance of $K^+$ leak channels, produce a wide spectrum of dynamics. The demonstrated degeneracy in both single-cell dynamics and homeostatic function highlights the robustness of this essential physiological process, which is critical to our understanding of resilience. Thus, it offers insight into how astrocytes may adapt to varying conditions while maintaining stable neuronal environments. 
+By maintaining a minimal but flexible framework that can be systematically expanded, future models could account for more complex ionic exchanges, include more detailed neuronal components, and probe the conditions under which robust K$^+$ homeostasis fails. Such models might help clarify how different pathways converge to produce similar dysfunctions, or how subtle changes in astrocytic buffering can influence global network excitability, offering valuable perspectives for understanding and eventually mitigating pathological states.
+\section{Ethics Statement}
+All experimental procedures involving the use of laboratory animals were carried out in France, and approved by the French Ministry of Higher Education and Research (project number: APAFIS \#44598-2023081812555435 v4). Experiments were performed in accordance with relevant guidelines and regulations and are reported in compliance with ARRIVE 2.0 guidelines.
+\section*{Data Availability Statement}
+The simulation code, optimization workflows, and processed data supporting the findings of this study are available at the following repository: \\
+\url{https://github.com/nisma1362/Aitakin-Ezzati}
+
+
+
+
+
+\clearpage
+% ----- Extended Results (numbered, comes after the article) -----
+\section{Extended Results}
+% Put additional analyses, robustness checks, extra figures/tables here.
+% Use \ref to cross-reference figures/tables from the pasted article if needed.
+
+% % ----- Short Discussion / Conclusion -----
+% \section{Discussion and Conclusion}
+
+% \end{document}

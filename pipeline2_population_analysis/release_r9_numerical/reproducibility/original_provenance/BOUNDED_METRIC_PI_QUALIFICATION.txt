@@ -1,0 +1,15 @@
+The generic raw-normal new-animal prediction interval in group_summaries.csv is
+a labelled model approximation, not a guaranteed physical-support interval.
+In particular EBF_AccumulationDominance is bounded (-1,1). Do not interpret its
+unbounded-normal PI as a valid bounded phenotype prediction interval or clip it
+silently. Omit that PI from the scientific figures and conclusions; animal
+observations, population-center bootstrap CI and observed between-animal SD
+remain usable. UndershootPresence already has no generic normal PI.
+
+Positive metrics/ratios can also have negative lower limits under the labelled
+raw-normal approximation. Such limits indicate model mismatch, not admissible
+negative concentrations/rates/ratios. Keep those approximations qualified;
+never turn their lower limits into measured biological support.
+
+The existing R9 execution source snapshot and numerical table are preserved.
+This qualification does not alter values, QC, source decisions or statistics.

@@ -1,0 +1,26 @@
+[
+  {
+    "AnimalID": "Control_ZT3_231002",
+    "PXP": "Kabeer_data/Control Experiment/ZT3/231002/231002_Experiment.pxp",
+    "PXP_SHA256": "47b2e23e137e0ca49bc3bb856e4f5cb897eb4a4c486752a5c6f6f1270ce667c4",
+    "History": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_applied_calibration_r6_20261015T191034Z/01_inventory/Control_ZT3_231002/history.txt",
+    "HistorySHA256": "eb108ad5c876777a69a5311668ffea3385984a4226266c029583da0196aec1e7",
+    "RawWavesRead": 20,
+    "SmallWavesExported": 115,
+    "RawWaveValuesChanged": false,
+    "PriorR6PXP_SHA256": "47b2e23e137e0ca49bc3bb856e4f5cb897eb4a4c486752a5c6f6f1270ce667c4",
+    "MatchesPriorR6": true
+  },
+  {
+    "AnimalID": "Control_ZT3_231003",
+    "PXP": "Kabeer_data/Control Experiment/ZT3/231003/231003_Experiment.pxp",
+    "PXP_SHA256": "0a26b8d1c7d52f51aafe7340f830a4ceb3dbf9eb67dc7c10e66cef4bd974754b",
+    "History": "extra-analysis/K_BUFFERING_FULL_DATASET_PIPELINE/runs/pipeline2_applied_calibration_r6_20261015T191034Z/01_inventory/Control_ZT3_231003/history.txt",
+    "HistorySHA256": "07986e18b651cb3d7cd6d1b907a1506025eb4ce30e7d395c69ac31e9e92e3df2",
+    "RawWavesRead": 20,
+    "SmallWavesExported": 118,
+    "RawWaveValuesChanged": false,
+    "PriorR6PXP_SHA256": "0a26b8d1c7d52f51aafe7340f830a4ceb3dbf9eb67dc7c10e66cef4bd974754b",
+    "MatchesPriorR6": true
+  }
+]

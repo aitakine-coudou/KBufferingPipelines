@@ -1,0 +1,17 @@
+{
+  "stage": "review",
+  "status": "REVIEW_REQUIRED",
+  "n_source_figures": 1080,
+  "n_predictive_only_reviews": 477,
+  "classifier_inputs_kept": 4,
+  "accepted_overlap_is_pass": true,
+  "manual_review_template": "/Users/aitakinezzati/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage33_final_gate_aware_confirmation/stage337_acceptance_signature/visual_review_decisions.csv",
+  "validation": {
+    "stage": "review",
+    "status": "PASS",
+    "n_source_profiles": 1080,
+    "n_figures": 420,
+    "human_visual_review_complete": false
+  },
+  "elapsed_seconds": 138.87972366600297
+}

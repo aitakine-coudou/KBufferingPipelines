@@ -1,0 +1,24 @@
+{
+  "stage": "prepare",
+  "profile": "full",
+  "status": "PASS",
+  "pipeline_version": "3.3.3-publication-orchestrated",
+  "stage2_read_only": true,
+  "stage3_read_only": true,
+  "stage31_32_read_only": true,
+  "config_digest": "3faa7b55ad3281bbc39c00f82075eb6418578424f42623ffcf00f996a316e3e6",
+  "implementation_signature": "753933697a5841997f7f8f7f03e672a4fa72ac72607f7f3af71ec777709c5cdf",
+  "n_hashed_files": 56,
+  "n_robust_CONTROL": 1323,
+  "n_existing_stage31_sources": 266,
+  "n_existing_DH": 86,
+  "n_existing_VH": 180,
+  "gate_aware_DH_challenge_currents": [
+    150,
+    175
+  ],
+  "gate_aware_VH_low_currents": [
+    50,
+    75
+  ]
+}

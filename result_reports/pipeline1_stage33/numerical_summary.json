@@ -1,0 +1,97 @@
+{
+  "source_counts": {
+    "DH": 12,
+    "VH": 8
+  },
+  "origins": "{('DH', 'stage33_dh_synthesis'): 12, ('VH', 'current_robust_CONTROL_ensemble'): 2, ('VH', 'stage31_mechanism_directed_synthesis'): 6}",
+  "source_profile_equilibrium": [
+    {
+      "r": "DH",
+      "profile_equilibrium_types": "stable_nonzero_flux_NESS",
+      "n": 1
+    },
+    {
+      "r": "DH",
+      "profile_equilibrium_types": "stable_nonzero_flux_NESS,stable_zero_throughput_equilibrium",
+      "n": 1
+    },
+    {
+      "r": "DH",
+      "profile_equilibrium_types": "stable_nonzero_flux_NESS,unstable_or_unresolved",
+      "n": 2
+    },
+    {
+      "r": "DH",
+      "profile_equilibrium_types": "stable_zero_throughput_equilibrium",
+      "n": 4
+    },
+    {
+      "r": "DH",
+      "profile_equilibrium_types": "stable_zero_throughput_equilibrium,unstable_or_unresolved",
+      "n": 4
+    },
+    {
+      "r": "VH",
+      "profile_equilibrium_types": "stable_nonzero_flux_NESS",
+      "n": 8
+    }
+  ],
+  "simulations": [
+    {
+      "dataset": "convergence",
+      "input_rows": 2359296,
+      "n_points": 49152,
+      "n_profiles": 393216,
+      "n_failed_simulations": 0,
+      "strict_distance_discrepancies": 0
+    },
+    {
+      "dataset": "mfa_ray",
+      "input_rows": 2520,
+      "n_points": 21,
+      "n_profiles": 420,
+      "n_failed_simulations": 0,
+      "strict_distance_discrepancies": 0
+    },
+    {
+      "dataset": "old_mfa",
+      "input_rows": 120,
+      "n_points": 1,
+      "n_profiles": 20,
+      "n_failed_simulations": 0,
+      "strict_distance_discrepancies": 0
+    },
+    {
+      "dataset": "pilot",
+      "input_rows": 37440,
+      "n_points": 312,
+      "n_profiles": 6240,
+      "n_failed_simulations": 0,
+      "strict_distance_discrepancies": 0
+    }
+  ],
+  "leader_rows": 56,
+  "leaders_peak_compatible": 0,
+  "alternatives": 10,
+  "visual_review": {
+    "PENDING": 1080
+  },
+  "version": "stage33-report-atlas-1.0",
+  "n_figures": 405,
+  "figure_sections": {
+    "01_observation_layer": 12,
+    "02_sources": 12,
+    "03_stimulation": 11,
+    "04_peak_signatures": 6,
+    "05_operator_search": 25,
+    "06_hypothesis_comparison": 25,
+    "07_exact_MFA_ray": 8,
+    "08_robustness_classifier": 5,
+    "09_finalist_details": 132,
+    "10_acceptance_overlap": 20,
+    "11_source_profiles": 140,
+    "12_time_series": 6,
+    "14_age_descriptive": 3
+  },
+  "results_scope": "Supplied completed tables; absent sequential/Stage338 outputs are not results."
+}

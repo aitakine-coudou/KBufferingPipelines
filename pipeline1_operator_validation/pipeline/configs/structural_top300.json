@@ -1,0 +1,16 @@
+{
+  "model_config": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/astrocyte_complete_data_operator_validation/pipeline/configs/full_publication.json",
+
+  "accepted_manifest": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage2/tables/accepted_unique_top300_manifest.csv",
+
+  "stage1_parameters": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/base_results_top300_stage1_raw/tables/screened_trial_parameters_decoded.csv",
+
+  "uncertainty_registry": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage2/tables/complete_uncertainty_registry.pkl",
+
+  "output_dir": "/Users/tng/Documents/GPT_iNTRO_REVISIONS/1st_article_review/Results_figures/final_pipeline/test_pipline/results/complete_data_top300_stage2/structural",
+
+  "simulation_dt_ms": 5.0,
+  "sustained_bath_duration_s": 600.0,
+  "sustained_dt_ms": 50.0,
+  "checkpoint_every": 10
+}

@@ -1,0 +1,314 @@
+[
+  {
+    "id": "A01_baseline_matrix",
+    "title": "Baseline potassium-profile geometry",
+    "caption": "CONTROL reference with passive gK=5. Burden includes log absolute peak, asinh positive exposure and signed endpoint residual at all six loads. Lines separate model labels, not independently sampled biological populations.",
+    "source": "gK5/outputs/distance_matrix_common_cumulative_burden_six_CONTROL.csv",
+    "pdf": "figures/A01_baseline_matrix.pdf",
+    "sha256": "8b7a7da6a3848eeed108f99ab1827a3e76bd170320eaa8c99c6089fc960ff864"
+  },
+  {
+    "id": "A02_paired_burden",
+    "title": "Paired burden displacement",
+    "caption": "Dots are individual fixed models; horizontal marks are medians. Passive gK=0 and native5 use their own CONTROL rulers, so cross-variant distance magnitudes are not a common physical unit. All six loads included.",
+    "source": "both branches: outputs/paired_profile_displacement.csv",
+    "pdf": "figures/A02_paired_burden.pdf",
+    "sha256": "20543f7376851ff779b533d4df18cfb0bfbc17ec86bcc817eed0a988f64d6873"
+  },
+  {
+    "id": "A03_paired_recovery",
+    "title": "Paired recovery displacement",
+    "caption": "Dots are individual fixed models; horizontal marks are medians. Passive gK=0 and native5 use their own CONTROL rulers, so cross-variant distance magnitudes are not a common physical unit. Five-feature kinetic profile at10\u201325mM; unavailable low-load recovery is not set to zero.",
+    "source": "both branches: outputs/paired_profile_displacement.csv",
+    "pdf": "figures/A03_paired_recovery.pdf",
+    "sha256": "60d31ac0919c28734091e0d151e2848099d1d4e54e358d70e44766c12a1d0fa9"
+  },
+  {
+    "id": "A04_baseline_ECDF",
+    "title": "Baseline pairwise distributions",
+    "caption": "All unique pairs are shown. The66 DH,28 VH and96 cross-region pairs are dependent comparisons, not independent biological samples.",
+    "source": "gK5/outputs/pairwise_profile_distances.csv",
+    "pdf": "figures/A04_baseline_ECDF.pdf",
+    "sha256": "eb0e3731845469bf96e6c51b7269865dff83b7620d59aebeee80e65e2e24866f"
+  },
+  {
+    "id": "A05_peak",
+    "title": "Peak concentration under common loading",
+    "caption": "Regional medians across model cells; not animal confidence intervals. Same bath waveform and exchange in all conditions. Missing recovery records remain absent; coverage is exported separately. Passive gK=5. The combined intervention retains10% Kir. Flux fractions are signed, and can be negative or exceed one when pathways oppose one another.",
+    "source": "gK5/outputs/analysis_features.csv",
+    "pdf": "figures/A05_peak.pdf",
+    "sha256": "4cd4805e03551b2f226e7a3fe55332d983222f38f7114815b5eede822a8884d8"
+  },
+  {
+    "id": "A06_t1e",
+    "title": "Fractional recovery after input",
+    "caption": "Regional medians across model cells; not animal confidence intervals. Same bath waveform and exchange in all conditions. Missing recovery records remain absent; coverage is exported separately. Passive gK=5. The combined intervention retains10% Kir. Flux fractions are signed, and can be negative or exceed one when pathways oppose one another.",
+    "source": "gK5/outputs/analysis_features.csv",
+    "pdf": "figures/A06_t1e.pdf",
+    "sha256": "2bcd4e06e14fd53c9f4e6edc049bf28b4877e93a5dd22938b3a9b3f0ccc0ab3b"
+  },
+  {
+    "id": "A07_EF",
+    "title": "Accumulation\u2013clearance balance",
+    "caption": "Regional medians across model cells; not animal confidence intervals. Same bath waveform and exchange in all conditions. Missing recovery records remain absent; coverage is exported separately. Passive gK=5. The combined intervention retains10% Kir. Flux fractions are signed, and can be negative or exceed one when pathways oppose one another.",
+    "source": "gK5/outputs/analysis_features.csv",
+    "pdf": "figures/A07_EF.pdf",
+    "sha256": "2250708e6e6866f2a049c0e7ebec544b1a1b1906f07fa19fd72baf4b200ca264"
+  },
+  {
+    "id": "A09_exposure",
+    "title": "Concentration burden over the complete window",
+    "caption": "Regional medians across model cells; not animal confidence intervals. Same bath waveform and exchange in all conditions. Missing recovery records remain absent; coverage is exported separately. Passive gK=5. The combined intervention retains10% Kir. Flux fractions are signed, and can be negative or exceed one when pathways oppose one another.",
+    "source": "gK5/outputs/analysis_features.csv",
+    "pdf": "figures/A09_exposure.pdf",
+    "sha256": "874e2b4444bf421185a5075321569ad79ea61df0698167a976216ddd738436b3"
+  },
+  {
+    "id": "A10_endpoint",
+    "title": "Finite-window endpoint, not assumed equilibrium",
+    "caption": "Regional medians across model cells; not animal confidence intervals. Same bath waveform and exchange in all conditions. Missing recovery records remain absent; coverage is exported separately. Passive gK=5. The combined intervention retains10% Kir. Flux fractions are signed, and can be negative or exceed one when pathways oppose one another.",
+    "source": "gK5/outputs/analysis_features.csv",
+    "pdf": "figures/A10_endpoint.pdf",
+    "sha256": "03b217e684888983da4a2999f77d55b84cd2b873fe3afae0c033dd4849a6506e"
+  },
+  {
+    "id": "A11_flux_fraction",
+    "title": "What contributes to the descending phase?",
+    "caption": "Regional medians across model cells; not animal confidence intervals. Same bath waveform and exchange in all conditions. Missing recovery records remain absent; coverage is exported separately. Passive gK=5. The combined intervention retains10% Kir. Flux fractions are signed, and can be negative or exceed one when pathways oppose one another.",
+    "source": "gK5/outputs/analysis_features.csv",
+    "pdf": "figures/A11_flux_fraction.pdf",
+    "sha256": "e75b4526b102a2e5b7ac23bc359cd8b9cd846879144b720226c88486a1c4d8b3"
+  },
+  {
+    "id": "A08_EF_robustness",
+    "title": "EF load robustness",
+    "caption": "At least three usable levels and two distinct amplitudes are required. Smaller absolute slopes mean more invariant EF; this does not automatically mean lower K burden or faster recovery. Signed slopes are retained in the tables.",
+    "source": "gK5/outputs/load_robustness_slopes.csv",
+    "pdf": "figures/A08_EF_robustness.pdf",
+    "sha256": "be43e959e3868918c3db9b3cc28c12c7a0a995c4bcadd766029fd704af3cf651"
+  },
+  {
+    "id": "A12_graded_gap",
+    "title": "Graded movement to50% effective gap permeability",
+    "caption": "All twenty model cells. The MFA direction also includes the retained spatial factor and midpoint shift; a pure-gap-only comparison is supplied separately. The Kir sweep uses fractions1,.6,.3,.1,.03,.01, never zero.",
+    "source": "gK5/outputs/graded_perturbation_profiles.csv",
+    "pdf": "figures/A12_graded_gap.pdf",
+    "sha256": "67196647632156e7823c64888694d0e714101e900755570629cc1643aac25cc7"
+  },
+  {
+    "id": "A13_graded_Kir",
+    "title": "Additional Kir reduction: strictly nonzero range",
+    "caption": "All twenty model cells. The MFA direction also includes the retained spatial factor and midpoint shift; a pure-gap-only comparison is supplied separately. The Kir sweep uses fractions1,.6,.3,.1,.03,.01, never zero.",
+    "source": "gK5/outputs/graded_perturbation_profiles.csv",
+    "pdf": "figures/A13_graded_Kir.pdf",
+    "sha256": "7b7e0357e408501977e2e3098fbc6babb48a38f72c00fa0514ac6dd1871b819f"
+  },
+  {
+    "id": "A14_restoration",
+    "title": "Recovery after restoration",
+    "caption": "CONTROL preparation; intervention during30-s input; CONTROL parameters restored at offset without a state reset. Reference is the matching unperturbed trajectory. Threshold uses5% of that model CONTROL evoked amplitude. At25mM all20 return within the150-s follow-up for each intervention.",
+    "source": "gK5/outputs/state_preserving_restoration.csv",
+    "pdf": "figures/A14_restoration.pdf",
+    "sha256": "77692bb0174cab10394c0041e29034076e30e1ddccdff74bf4236adc49cf7051"
+  },
+  {
+    "id": "A15_reference_support",
+    "title": "Conditional-recovery reference support",
+    "caption": "Counts are model\u2013load records with available recovery. Training is CONTROL-only with the entire tested model held out. These are not predictions from Kabeer healthy-animal reference fits.",
+    "source": "gK5/outputs/model_reference_recovery.csv",
+    "pdf": "figures/A15_reference_support.pdf",
+    "sha256": "6be39b747ee795afa146de05d872b3ea241566685a1db857122ed770c1d7ba3f"
+  },
+  {
+    "id": "A16_vulnerability",
+    "title": "Model-reference vulnerability",
+    "caption": "Empty groups are not zero vulnerability. A slope requires at least three supported observations. This describes a model-CONTROL recovery relationship, not a biological disease or seizure-risk measure.",
+    "source": "gK5/outputs/model_reference_vulnerability.csv",
+    "pdf": "figures/A16_vulnerability.pdf",
+    "sha256": "2a5dc4c0272a0abf3e642782a0dd77a4ceb7c3e3468ed137272f3fd6a91d4e08"
+  },
+  {
+    "id": "A17_pure_gap",
+    "title": "Pure-gap comparator",
+    "caption": "Pure-gap branch changes only Pgap to0.5. Main MFA-like branch additionally retains alpha_s factor0.866955 and midpoint shift8.888186mM. Neither mapping was selected against these K outcomes.",
+    "source": "outputs/coupling_only_paired_distance.csv; gK5/outputs/paired_profile_displacement.csv",
+    "pdf": "figures/A17_pure_gap.pdf",
+    "sha256": "56fe20313d3389784a58d3fa48d1845f1b6cef16f6b931b7e7bad8d29acc6caa"
+  },
+  {
+    "id": "A18_sham_adjusted",
+    "title": "No-input-adjusted profile sensitivity",
+    "caption": "Subtracts each condition own no-input trajectory before extraction. It is not a redefinition of the raw extracellular signal or its baseline. Ruler and valid coordinates are reported in the branch outputs.",
+    "source": "gK5/outputs/sham_adjusted_six_profile_displacement.csv",
+    "pdf": "figures/A18_sham_adjusted.pdf",
+    "sha256": "b7696374134d5478058679327be1d4952c51870b02064ab8f0651d0015982b8c"
+  },
+  {
+    "id": "A19_protocol_sensitivity",
+    "title": "Protocol sensitivity",
+    "caption": "The original six-current calibrated exposure uses its recorded condition timing; the common arm uses30s input and150s recovery. Each arm has its own baseline ruler. Do not compare distance magnitudes as identical physical units.",
+    "source": "gK5/outputs/paired_profile_displacement.csv",
+    "pdf": "figures/A19_protocol_sensitivity.pdf",
+    "sha256": "3c39ff5920010bf27e35d12314db47a264d6b12b7cfc3891d7efd56924858eb3"
+  },
+  {
+    "id": "A20_pair_criterion",
+    "title": "Baseline-matched pair test",
+    "caption": "The bottom-quartile K-distance AND upper-half mechanism-distance rule yields no pair here. This is a result for this twenty-model matched-input panel, not a reversal of the earlier larger voltage-based analysis.",
+    "source": "gK5/outputs/baseline_matched_pair_response.csv; baseline_pair_selection.json",
+    "pdf": "figures/A20_pair_criterion.pdf",
+    "sha256": "c596db1b0ad88e8ab061efb9e4c7fd3c633c1ba28c8de94e2cc6428ac50209e1"
+  },
+  {
+    "id": "A21_DH_waveforms",
+    "title": "DH potassium trajectories",
+    "caption": "Pointwise model medians, not an individual trajectory or biological confidence interval. Full individual curves and outputs are retained. Passive gK=5, and10% Kir remains under the combined intervention.",
+    "source": "outputs/pharmacology_plot_waveforms.csv.gz",
+    "pdf": "figures/A21_DH_waveforms.pdf",
+    "sha256": "62bc20ed574ea40a1dcdfc6cda18c60b1f30d2765d4d2b9bf1d3b73d4a48b02e"
+  },
+  {
+    "id": "A22_VH_waveforms",
+    "title": "VH potassium trajectories",
+    "caption": "Pointwise model medians, not an individual trajectory or biological confidence interval. Full individual curves and outputs are retained. Passive gK=5, and10% Kir remains under the combined intervention.",
+    "source": "outputs/pharmacology_plot_waveforms.csv.gz",
+    "pdf": "figures/A22_VH_waveforms.pdf",
+    "sha256": "e5c91e4f2cfb13da54803309764c101f88acaccd707a8f2d8e597dda42fa11b9"
+  },
+  {
+    "id": "Z01_coupling_data",
+    "title": "Source observations for the ZT counterfactual",
+    "caption": "Descriptive geometric means of69 deposited records, not a refit of the paper Bayesian model and not an inferred animal sample size. Each regional mean is divided by its own ZT3 mean to define the mapping.",
+    "source": "evidence/Coupling.csv; evidence/coupling_group_centers.csv",
+    "pdf": "figures/Z01_coupling_data.pdf",
+    "sha256": "bd1c1d542d279990f9d49c7571e452e2e514dfd7c0260a30a626c0aa28650c08"
+  },
+  {
+    "id": "Z02_3D_kinetics",
+    "title": "Three-dimensional potassium-response geometry",
+    "caption": "One line links the same model implementation at three independently prepared static parameter states. Circle:ZT3; triangle:ZT8; square:ZT15. Input25mM for30s. Lines are guides, not a simulated circadian oscillator. Passive gK=5.",
+    "source": "outputs/ZT_features.csv",
+    "pdf": "figures/Z02_3D_kinetics.pdf",
+    "sha256": "f38802e0c188f340c1f1fff07993fd95a7a94c669d8ce4bedaf4b707db67a01c"
+  },
+  {
+    "id": "Z03_3D_parameters",
+    "title": "Three-dimensional mechanism projection",
+    "caption": "The primary hypothesis maps dye-count ratios to Pgap only. Kir, conversion ratio and gate remain fixed. Colour is the simulated EF consequence, not a measured molecular property.",
+    "source": "outputs/ZT_features.csv",
+    "pdf": "figures/Z03_3D_parameters.pdf",
+    "sha256": "899d1d1cceffbd4759e065c5f93240a10cb52be41f7b57030cb91f150052e70f"
+  },
+  {
+    "id": "Z04_DH_time_ZT",
+    "title": "DH K traces across ZT states",
+    "caption": "Solid lines: pointwise model medians. Dotted lines: model interquartile ranges, not animal uncertainty. The source turns on at0 and off at30s; observation ends180s after onset. Each ZT is a separate20-s preparation with altered Pgap, not a longitudinal data fit.",
+    "source": "outputs/ZT_plot_waveforms.csv.gz",
+    "pdf": "figures/Z04_DH_time_ZT.pdf",
+    "sha256": "b765ffe18e112eecd96ed9b583ec156d7e1b606be5855c3e58e917d5f2301ac7"
+  },
+  {
+    "id": "Z05_VH_time_ZT",
+    "title": "VH K traces across ZT states",
+    "caption": "Solid lines: pointwise model medians. Dotted lines: model interquartile ranges, not animal uncertainty. The source turns on at0 and off at30s; observation ends180s after onset. Each ZT is a separate20-s preparation with altered Pgap, not a longitudinal data fit.",
+    "source": "outputs/ZT_plot_waveforms.csv.gz",
+    "pdf": "figures/Z05_VH_time_ZT.pdf",
+    "sha256": "adec95552501d58110b2787474a2044c9b66fbc5bfe2daa580cbfe51b780f462"
+  },
+  {
+    "id": "Z06_baseline",
+    "title": "Pre-input local K (mM) across states",
+    "caption": "Median and model interquartile range, not an animal confidence interval. These are consequences of the assumed dye-to-Pgap mapping. Nominal reservoir baseline remains4.8mM; pre-input local K reflects the finite model preparation.",
+    "source": "outputs/ZT_features.csv",
+    "pdf": "figures/Z06_baseline.pdf",
+    "sha256": "ab39512b329b08a1d84273684e1e2b3cf17cd1c08700f393ac30cc46e01f8d0e"
+  },
+  {
+    "id": "Z07_endpoint",
+    "title": "K at180s after onset (mM) across states",
+    "caption": "Median and model interquartile range, not an animal confidence interval. These are consequences of the assumed dye-to-Pgap mapping. Nominal reservoir baseline remains4.8mM; pre-input local K reflects the finite model preparation.",
+    "source": "outputs/ZT_features.csv",
+    "pdf": "figures/Z07_endpoint.pdf",
+    "sha256": "87e7f36d4597b8bc1e5eb15f150eb6c63a0fa13581bcb2f8e475728b18160525"
+  },
+  {
+    "id": "Z08_peak",
+    "title": "Peak K (mM) across states",
+    "caption": "Median and model interquartile range, not an animal confidence interval. These are consequences of the assumed dye-to-Pgap mapping. Nominal reservoir baseline remains4.8mM; pre-input local K reflects the finite model preparation.",
+    "source": "outputs/ZT_features.csv",
+    "pdf": "figures/Z08_peak.pdf",
+    "sha256": "edcdb8664fd7e5385c5efcf35f748ca6a27146fcb82b66d7fd2d7caf3deae8e1"
+  },
+  {
+    "id": "Z09_recovery",
+    "title": "Direct post-input t1/e (s) across states",
+    "caption": "Median and model interquartile range, not an animal confidence interval. These are consequences of the assumed dye-to-Pgap mapping. Nominal reservoir baseline remains4.8mM; pre-input local K reflects the finite model preparation.",
+    "source": "outputs/ZT_features.csv",
+    "pdf": "figures/Z09_recovery.pdf",
+    "sha256": "5cc9943aad96ce5d81d6bdf2f3e03d19e6bb19696e420f1eb61eaadc6f5d1d88"
+  },
+  {
+    "id": "Z10_EF",
+    "title": "EF = accumulation / clearance across states",
+    "caption": "Median and model interquartile range, not an animal confidence interval. These are consequences of the assumed dye-to-Pgap mapping. Nominal reservoir baseline remains4.8mM; pre-input local K reflects the finite model preparation.",
+    "source": "outputs/ZT_features.csv",
+    "pdf": "figures/Z10_EF.pdf",
+    "sha256": "769bdb3ca44eac3206074815e4a250fb505990f0baad3f0cee78b9ba7da5a167"
+  },
+  {
+    "id": "Z11_EF_heatmap",
+    "title": "ZT and loading EF atlas",
+    "caption": "Rows keep the same fixed model order across all states. Masked entries are undefined EF, not zero-valued balance. Source coupling changes are applied before preparation.",
+    "source": "outputs/ZT_features.csv",
+    "pdf": "figures/Z11_EF_heatmap.pdf",
+    "sha256": "dbcfd90e9c4d26933477e854fb989277dc62bbc68f9793d7dfc4a58906abaeaf"
+  },
+  {
+    "id": "Z12_mapping_sensitivity",
+    "title": "Effective-parameter mapping sensitivity",
+    "caption": "The same raw ratios act on Pgap, on its square-root response, or on spatial conversion alpha_s alone. No direct electrical permeability was measured by the dye assay. These are separately labelled model hypotheses.",
+    "source": "outputs/ZT_paired_profile_distance.csv",
+    "pdf": "figures/Z12_mapping_sensitivity.pdf",
+    "sha256": "74d1646415ad03c2ad13bc905b9775cc1a00cd8eadf8e412370df2ea38fb4a33"
+  },
+  {
+    "id": "Z13_preparation",
+    "title": "Baseline preparation sensitivity",
+    "caption": "20s and300s are both explicit initialization protocols. Neither is automatically an equilibrium or a measured circadian resting potassium concentration. Nominal reservoir concentration is unchanged.",
+    "source": "outputs/ZT_features.csv",
+    "pdf": "figures/Z13_preparation.pdf",
+    "sha256": "75b150d3bea0f99be040ab2205956ff4952b7a45d0de5a2d6f98c21f0cdf1c7d"
+  },
+  {
+    "id": "Z14_protein_proxy",
+    "title": "Protein-to-function sensitivity",
+    "caption": "Only atZT15: the reported27.4% VH normalized protein increase is hypothetically applied to gKir. The primary mapping holds functional Kir fixed because the paper did not detect a temporal current effect. No ZT8 protein factor is invented.",
+    "source": "outputs/ZT_features.csv; Kiani et al. sections3.2.2.3 and3.2.3",
+    "pdf": "figures/Z14_protein_proxy.pdf",
+    "sha256": "4f8e91e03cc95ecb4853039097412ad39d516fe3cca4ba281e8fa6ca8dfa1ac0"
+  },
+  {
+    "id": "Z15_DH_EF_surface",
+    "title": "DH EF loading trajectories",
+    "caption": "No interpolated continuous surface is claimed. The lines connect the six tested levels within each of three static states. Cell-level missingness and valid counts are exported.",
+    "source": "outputs/ZT_features.csv",
+    "pdf": "figures/Z15_DH_EF_surface.pdf",
+    "sha256": "b156dc6d7e48f4865231935edf31c7aa50d5c50fbe054128211158870cbdb58c"
+  },
+  {
+    "id": "Z16_VH_EF_surface",
+    "title": "VH EF loading trajectories",
+    "caption": "No interpolated continuous surface is claimed. The lines connect the six tested levels within each of three static states. Cell-level missingness and valid counts are exported.",
+    "source": "outputs/ZT_features.csv",
+    "pdf": "figures/Z16_VH_EF_surface.pdf",
+    "sha256": "cedb74f2143a0fc1e62f2249b9c13b0b7ee291aaec4072b5205d070a22ae458e"
+  },
+  {
+    "id": "Z17_formulation",
+    "title": "Cumulative versus generic sensitivity",
+    "caption": "Maximum difference over the full saved trace, across models at each load. Generic uses7200s memory. This is protocol-specific and not a global equivalence statement.",
+    "source": "outputs/ZT_formulation_comparison.csv",
+    "pdf": "figures/Z17_formulation.pdf",
+    "sha256": "a68555f89dd9092781610302320afec78f98fa8aef1cc852edf30d263b024321"
+  }
+]
