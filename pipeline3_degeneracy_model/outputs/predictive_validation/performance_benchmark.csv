@@ -1,3 +1,0 @@
-preset,time_points,elapsed_seconds,status,error,recommendation
-coarse,50,2.082155962998513,ok,,coarse_recommended_for_tests
-default,80,2.1340268359926995,ok,,default_or_coarse_available_for_manuscript_rerun

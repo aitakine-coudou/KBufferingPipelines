@@ -1,7 +1,0 @@
-db_name,condition,current_na,parameter_space,fim_is_symmetric,smallest_eigenvalue,largest_eigenvalue,near_zero_mode_count,log10_eigenvalue_span,n_parameters,claim_guardrail
-CONTROL_75nA.db,CONTROL,75,effective,True,1.0053841544010605e-09,8945.381232006404,2,12.94926681780746,9,limited identifiability/sloppiness under Vm-only observation; not biological degeneracy
-CONTROL_75nA.db,CONTROL,75,raw,True,9.093703110977565e-10,8967.924396947197,3,12.993951166973583,10,limited identifiability/sloppiness under Vm-only observation; not biological degeneracy
-MFA_100nA.db,MFA,100,effective,True,6.948976598244399e-09,10273.53470731269,1,12.169799043326904,9,limited identifiability/sloppiness under Vm-only observation; not biological degeneracy
-MFA_100nA.db,MFA,100,raw,True,2.429352747792481e-09,10342.605607227271,2,12.629139384149429,10,limited identifiability/sloppiness under Vm-only observation; not biological degeneracy
-BARIUM_100nA.db,BARIUM,100,effective,True,3.1515185190303934e-10,2367.2887596926034,3,12.875731372518318,9,limited identifiability/sloppiness under Vm-only observation; not biological degeneracy
-BARIUM_100nA.db,BARIUM,100,raw,True,4.6250397703580986e-10,2372.746854186728,4,12.710135934721396,10,limited identifiability/sloppiness under Vm-only observation; not biological degeneracy

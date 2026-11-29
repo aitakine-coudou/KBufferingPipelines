@@ -1,0 +1,11 @@
+K_bath=14.5, Z_th=125.0, Z_s=0.043421052631578944, g_K=20.0
+
+value_after_peak: -69.18215635
+last_value: -70.73460105
+last_peak_relative_pos: 0.16990246
+mean_ISI: [52998.05555556]
+var_ISI: [2.03518812e+08]
+jump_start: [-4.91556695]
+jump_end: [-0.07543052]
+ratio_mean: [0.99444983]
+amp_var: [0.00248641]
