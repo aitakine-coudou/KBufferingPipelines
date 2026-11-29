@@ -10,8 +10,7 @@ file catalogues each one so a package can be made whole again.
 
 Despite the size policy below, the experimental basis of the modelling is
 committed in full. It is Pipeline 1's data and lives at
-`pipeline1_operator_validation/data/`; Pipeline 3 reads the same two directories
-through a symlink rather than a second copy:
+`pipeline1_operator_validation/data/`:
 
 | Data | Files | Size | What it is |
 |---|---|---|---|
@@ -59,7 +58,7 @@ outside the repository — at 35 GB they are too large for git on any policy.
 
 ## Files catalogued individually
 
-26 files, 1097 MB. All are bulk numerical output or
+22 files, 1030 MB. All are bulk numerical output or
 LaTeX source bundles, not primary data. Paths are repository-relative: drop a
 file back at its listed path and the surrounding package is complete. `sha256`
 verifies a restored copy; `data_manifest.csv` carries the full 64-character
@@ -83,17 +82,6 @@ digests plus the rule that excluded each file.
 | 10.5 MB | `pipeline2_population_analysis/release_r9_numerical/acceptance_review/statistical_review/final_r9/PRESPECIFIED_SENSITIVITY_EFFECT_CHANGES.csv` | `9e72f38674ef9a27…` |
 | 10.5 MB | `pipeline2_population_analysis/release_r9_numerical/results/PRESPECIFIED_SENSITIVITY_EFFECT_CHANGES.csv` | `9e72f38674ef9a27…` |
 | 10.2 MB | `pipeline2_population_analysis/release_r9_numerical/sensitivities/sensitivity_contrasts.csv` | `c2aa39025d042893…` |
-
-### Pipeline 3 — degeneracy model
-
-4 files, 67 MB
-
-| Size | Path | sha256 |
-|---:|---|---|
-| 27.7 MB | `pipeline3_degeneracy_model/outputs/legacy_mechanisms/legacy_fit_mechanisms_windowed.csv` | `324093696a8c36cd…` |
-| 13.7 MB | `pipeline3_degeneracy_model/outputs/mechanisms/accepted_fit_mechanisms_windowed.csv` | `3fdea43ef1fccfcb…` |
-| 13.1 MB | `pipeline3_degeneracy_model/outputs/reviewer_synthesis/cell_fits_pre_random_acceptance160_20260614_164228/step04_cell_fits.sqlite` | `c976060a0f7e84ce…` |
-| 12.7 MB | `pipeline3_degeneracy_model/outputs/reviewer_synthesis/cell_fits_pre_random_acceptance160_20260614_164228/candidate_sweep_metrics.csv` | `48bafef91c97d53d…` |
 
 ### Result reports
 

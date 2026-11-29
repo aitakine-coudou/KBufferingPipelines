@@ -12,7 +12,7 @@ packages produced along the way.
 |---|---|---|---|
 | 1 | [Operator validation](pipeline1_operator_validation/) | Model structure, degeneracy and identifiability, validated against the complete K-pump dataset | `pipeline/run_complete_data_pipeline.py` |
 | 2 | [Population analysis](pipeline2_population_analysis/) | The experimental cohort — Control vs pilocarpine, ZT3/ZT8/ZT15, DH vs VH | `analysis/run_full_dataset.sh` |
-| 3 | [Degeneracy model](pipeline3_degeneracy_model/) | A minimal model of local vs long-range buffering, as a ten-step reviewer-response package | `analysis/00_…09_*.ipynb` |
+| 3 | [Degeneracy model](pipeline3_degeneracy_model/) | Resting-state degeneracy in a neuron–astrocyte model, parameter-space exploration and ionic-current analysis (this pipeline has been co-developped with Gianmarco Cafaro) | `visualize_resting_only.py` |
 | — | [Result reports](result_reports/) | Eleven self-contained report packages from successive stages | each package's own README |
 
 Every directory has a README explaining what is inside and how to run it. Start
@@ -41,15 +41,14 @@ and lives at `pipeline1_operator_validation/data/`:
 - **37 K-pump ATF recordings** (508 MB), with DH/VH region and
   CONTROL/MFA/MFA_BA condition per file.
 
-Pipeline 3 reads the same two directories, so its `data/` is a symlink to
-Pipeline 1's rather than a second copy.
+Pipeline 3 uses its own `data/` directory, containing simulation parameters and extracted features in `.txt` files.
 
 Five of those files sit above GitHub's 50 MB advisory threshold and none near its
 100 MB hard limit, so there is no Git LFS to install — a plain `git clone` gets
 everything, it is just a ~2.4 GB clone.
 
 Two things remain outside: the population cohort's raw recordings for Pipeline 2
-(35 GB, too large for git on any policy) and 26 bulk output files the pipelines
+(35 GB, too large for git on any policy) and 22 bulk output files the pipelines
 regenerate. [`DATA.md`](DATA.md) catalogues each with path, size and sha256;
 `data_manifest.csv` is the machine-readable form. The cohort recordings need a
 download link filled in — marked `<ADD PUBLIC DRIVE LINK>` in `DATA.md`.
