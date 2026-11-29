@@ -1,12 +1,4 @@
-# Appendix B delivery
-
-`appendix_b.tex` is the importable appendix body. `main.tex` is its standalone wrapper; **do not import the wrapper into the thesis**. The figure, table and bibliography inputs are included in this directory. This delivery adds the authorized directional comparisons for the 10-Hz, 30-s train while preserving all previously reported numerical results and Figure B.1.
-
-## Build status
-
-**Compiled successfully: twelve pages, including the unchanged figure, four tables and references.** `Appendix_B.pdf` was compiled from the delivered sources with Tectonic 0.17.0 (XeTeX and its BibTeX engine). Every page was rendered and visually checked. Final citations and standalone cross-references resolve; no overfull boxes or clipped assets remain. `build.log` records the actual build and the clean-ZIP reproduction check.
-
-The earlier accepted revision is preserved under `working/pre_directional_extension_20261020/` locally. Its common Figure B.1 limits (−3 to9 reconstructed response units), trajectories and contribution counts are unchanged. The new analysis and review records are in `directional_extension_20261020/`; prior writing checks remain in `working/final_revision_evidence/`.
+# Appendix B 
 
 ## What changed
 
