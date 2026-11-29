@@ -12,7 +12,7 @@ packages produced along the way.
 |---|---|---|---|
 | 1 | [Operator validation](pipeline1_operator_validation/) | Model structure, degeneracy and identifiability, validated against the complete K-pump dataset | `pipeline/run_complete_data_pipeline.py` |
 | 2 | [Population analysis](pipeline2_population_analysis/) | The experimental cohort — Control vs pilocarpine, ZT3/ZT8/ZT15, DH vs VH | `analysis/run_full_dataset.sh` |
-| 3 | [Degeneracy model](pipeline3_degeneracy_model/) | Resting-state degeneracy in a neuron–astrocyte model, parameter-space exploration and ionic-current analysis (this pipeline has been co-developped with Gianmarco Cafaro) | `visualize_resting_only.py` |
+| 3 | [Neuro-glia model](pipeline3_degeneracy_model/) | Resting-state degeneracy in a neuron–astrocyte model, parameter-space exploration and ionic-current analysis (this pipeline has been co-developped with Gianmarco Cafaro) | `visualize_resting_only.py` |
 | — | [Result reports](result_reports/) | Eleven self-contained report packages from successive stages | each package's own README |
 
 Every directory has a README explaining what is inside and how to run it. Start
